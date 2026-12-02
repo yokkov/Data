@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES } from '../data/categories';
+import { BRANDS } from '../data/brands';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line bg-elevated">
+  <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <Logo />
+      <p class="mt-4 max-w-xs text-sm text-muted">
+        Des tutoriels clairs, testés et pas à pas pour réparer votre téléphone vous-même — et lui offrir une seconde vie.
+      </p>
+    </div>
+    <div>
+      <h2 class="eyebrow mb-4">Pannes</h2>
+      <ul class="space-y-2 text-sm">
+        {CATEGORIES.map((c) => <li><a class="text-muted hover:text-ink" href={`/pannes/${c.id}/`}>{c.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="eyebrow mb-4">Marques</h2>
+      <ul class="space-y-2 text-sm">
+        {BRANDS.map((b) => <li><a class="text-muted hover:text-ink" href={`/marques/${b.id}/`}>{b.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="eyebrow mb-4">Ressources</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a class="text-muted hover:text-ink" href="/diagnostic/">Assistant de diagnostic</a></li>
+        <li><a class="text-muted hover:text-ink" href="/outils/">Outils indispensables</a></li>
+        <li><a class="text-muted hover:text-ink" href="/securite/">Sécurité & batteries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <p class="container-x py-6 text-xs text-muted">
+      © {year} FixLab. Les marques et noms de modèles cités appartiennent à leurs propriétaires et sont utilisés à titre descriptif. Toute réparation se fait à vos risques : lisez toujours les avertissements de sécurité.
+    </p>
+  </div>
+</footer>

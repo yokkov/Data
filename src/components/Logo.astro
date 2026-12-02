@@ -1,0 +1,15 @@
+---
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+
+<a href="/" class:list={['group inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight', className]} aria-label="FixLab, accueil">
+  <span class="relative grid size-9 place-items-center rounded-xl bg-accent text-accent-ink shadow-[0_6px_24px_-8px_var(--accent)] transition group-hover:rotate-[-8deg]">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="7" y="3" width="10" height="18" rx="2.2" />
+      <path d="m10 10 2 2 3-3" />
+      <path d="M11 17.5h2" />
+    </svg>
+  </span>
+  <span>Fix<span class="text-accent">Lab</span></span>
+</a>

@@ -1,0 +1,8 @@
+[
+  { "id": "iphone-13", "name": "iPhone 13", "brand": "apple", "year": 2021, "screw": "2 vis pentalobe P2", "opening": "Chaleur + ventouse, l'écran s'ouvre comme un livre vers la droite" },
+  { "id": "iphone-12", "name": "iPhone 12", "brand": "apple", "year": 2020, "screw": "2 vis pentalobe P2", "opening": "Chaleur + ventouse, l'écran s'ouvre comme un livre vers la droite" },
+  { "id": "galaxy-s21", "name": "Galaxy S21", "brand": "samsung", "year": 2021, "screw": "Aucune", "opening": "Dos plastique collé, ouverture à la chaleur" },
+  { "id": "galaxy-a52", "name": "Galaxy A52", "brand": "samsung", "year": 2021, "screw": "Aucune", "opening": "Dos plastique collé, ouverture à la chaleur" },
+  { "id": "pixel-6", "name": "Pixel 6", "brand": "google", "year": 2021, "screw": "Aucune", "opening": "Écran collé, ouverture par l'avant" },
+  { "id": "redmi-note-10", "name": "Redmi Note 10", "brand": "xiaomi", "year": 2021, "screw": "Aucune", "opening": "Dos en verre collé, ouverture à la chaleur" }
+]

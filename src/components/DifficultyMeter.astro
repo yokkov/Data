@@ -1,0 +1,15 @@
+---
+import { difficultyLabel } from '../lib/format';
+
+interface Props { level: number; compact?: boolean }
+const { level, compact = false } = Astro.props;
+const label = difficultyLabel(level);
+const tone = level <= 2 ? 'bg-teal' : level === 3 ? 'bg-warn' : 'bg-danger';
+---
+
+<span class="inline-flex items-center gap-2" title={`Difficulté : ${label}`}>
+  <span class="flex gap-0.5" aria-hidden="true">
+    {[1, 2, 3, 4, 5].map((i) => <span class:list={['h-3 w-1.5 rounded-full', i <= level ? tone : 'bg-line']} />)}
+  </span>
+  <span class:list={[compact ? 'sr-only' : 'text-sm font-medium']}>{label}</span>
+</span>

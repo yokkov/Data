@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+type Variant = 'warning' | 'danger' | 'tip' | 'note';
+interface Props { variant?: Variant; title?: string }
+
+const { variant = 'note', title } = Astro.props;
+const styles: Record<Variant, { icon: IconName; box: string; label: string }> = {
+  warning: { icon: 'alert', box: 'border-warn/40 bg-warn-soft [--tone:var(--warn)]', label: 'Attention' },
+  danger: { icon: 'alert', box: 'border-danger/50 bg-danger-soft [--tone:var(--danger)]', label: 'Danger' },
+  tip: { icon: 'bulb', box: 'border-teal/40 bg-teal-soft [--tone:var(--teal)]', label: 'Astuce' },
+  note: { icon: 'info', box: 'border-line bg-surface-2 [--tone:var(--muted)]', label: 'À savoir' },
+};
+const s = styles[variant];
+---
+
+<aside class:list={['my-4 flex gap-3 rounded-xl border p-4 text-[0.95rem]', s.box]} role="note" data-callout={variant}>
+  <span class="mt-0.5 shrink-0 text-(--tone)"><Icon name={s.icon} /></span>
+  <div class="[&>p]:my-0 [&>p+p]:mt-2">
+    <strong class="mb-0.5 block font-semibold text-(--tone)">{title ?? s.label}</strong>
+    <slot />
+  </div>
+</aside>

@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import DifficultyMeter from './DifficultyMeter.astro';
+import { categoryById } from '../data/categories';
+import { formatDuration } from '../lib/format';
+import type { TutorialCardData } from '../lib/catalog';
+
+interface Props { tutorial: TutorialCardData }
+const { tutorial: t } = Astro.props;
+const category = categoryById(t.category);
+---
+
+<article
+  class="card-link group relative flex h-full flex-col p-5"
+  data-tutorial
+  data-brand={t.brand ?? ''}
+  data-category={t.category}
+  data-difficulty={t.difficulty}
+  data-duration={t.durationMinutes}
+  data-title={t.title}
+  data-device={t.deviceName}
+>
+  <div class="flex items-start justify-between gap-3">
+    <span class="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
+      <Icon name={category.icon} size={22} />
+    </span>
+    <span class="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">{t.deviceName}</span>
+  </div>
+  <h3 class="mt-4 text-lg leading-snug font-semibold">
+    <a href={t.url} class="after:absolute after:inset-0 after:rounded-2xl focus:outline-none">{t.title}</a>
+  </h3>
+  <p class="mt-2 line-clamp-2 text-sm text-muted">{t.summary}</p>
+  <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-sm text-muted">
+    <DifficultyMeter level={t.difficulty} />
+    <span class="inline-flex items-center gap-1.5"><Icon name="clock" size={16} />{formatDuration(t.durationMinutes)}</span>
+    <span class="inline-flex items-center gap-1.5 font-mono text-xs">{t.steps} étapes</span>
+  </div>
+  <span class="pointer-events-none absolute right-5 bottom-5 translate-x-1 text-accent opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100">
+    <Icon name="arrowRight" />
+  </span>
+</article>

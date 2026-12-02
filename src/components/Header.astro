@@ -1,0 +1,54 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '/tutoriels/', label: 'Tutoriels' },
+  { href: '/diagnostic/', label: 'Diagnostic' },
+  { href: '/outils/', label: 'Outils' },
+  { href: '/securite/', label: 'Sécurité' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/65">
+  <div class="container-x flex h-16 items-center gap-4">
+    <Logo />
+    <nav class="ml-6 hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-surface hover:text-ink',
+              path.startsWith(link.href) ? 'text-ink' : 'text-muted',
+            ]}
+            aria-current={path.startsWith(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <button type="button" data-open-search class="hidden h-10 items-center gap-3 rounded-xl border border-line bg-surface pr-2 pl-3 text-sm text-muted transition hover:border-accent/60 hover:text-ink sm:flex">
+        <Icon name="search" size={16} />
+        <span>Rechercher…</span>
+        <kbd class="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[11px]">Ctrl K</kbd>
+      </button>
+      <button type="button" data-open-search class="grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted sm:hidden" aria-label="Rechercher">
+        <Icon name="search" />
+      </button>
+      <ThemeToggle />
+      <details class="group relative md:hidden">
+        <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-xl border border-line bg-surface text-muted [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <Icon name="menu" />
+        </summary>
+        <nav class="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-elevated p-2 shadow-2xl" aria-label="Navigation mobile">
+          {links.map((link) => <a href={link.href} class="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-surface-2">{link.label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

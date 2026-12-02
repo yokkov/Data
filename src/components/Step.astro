@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import Figure from './Figure.astro';
+import type { FigureName } from '../data/figures';
+
+interface Screw { count: number; type: string; length: string }
+interface Props {
+  n: number;
+  title: string;
+  figure?: FigureName;
+  caption?: string;
+  screws?: Screw[];
+}
+
+const { n, title, figure, caption, screws = [] } = Astro.props;
+---
+
+<section id={`etape-${n}`} class="step group/step relative scroll-mt-24 pb-10 pl-14 sm:pl-16" data-step={n} data-step-title={title}>
+  <span class="absolute top-12 bottom-0 left-[19px] w-px bg-line group-last/step:hidden sm:left-[23px]" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="step-toggle absolute top-0 left-0 grid size-10 place-items-center rounded-xl border-2 border-line bg-surface font-mono text-sm font-bold text-muted transition hover:border-accent sm:size-12 aria-pressed:border-teal aria-pressed:bg-teal aria-pressed:text-bg"
+    aria-pressed="false"
+    aria-label={`Marquer l'étape ${n} comme terminée`}
+    data-toggle-step={n}
+  >
+    <span class="step-num">{String(n).padStart(2, '0')}</span>
+    <span class="step-check hidden"><Icon name="check" /></span>
+  </button>
+  <div class="step-body rounded-2xl transition">
+    <p class="eyebrow">Étape {n}</p>
+    <h3 class="mt-1 text-xl font-bold sm:text-2xl">{title}</h3>
+    {figure && <Figure name={figure} caption={caption} />}
+    <div class="prose-fix"><slot /></div>
+    {
+      screws.length > 0 && (
+        <div class="mt-4 rounded-xl border border-dashed border-line p-3">
+          <p class="mb-2 flex items-center gap-2 text-sm font-semibold"><Icon name="screw" size={16} class="text-accent" /> Vis de cette étape</p>
+          <ul class="flex flex-wrap gap-2">
+            {screws.map((s) => (
+              <li class="rounded-lg bg-surface-2 px-2.5 py-1 font-mono text-xs">
+                {s.count} × {s.type} — <span class="text-accent">{s.length}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

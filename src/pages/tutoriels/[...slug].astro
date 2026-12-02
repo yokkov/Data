@@ -1,0 +1,177 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DifficultyMeter from '../../components/DifficultyMeter.astro';
+import Icon from '../../components/Icon.astro';
+import ToolList from '../../components/ToolList.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import Step from '../../components/Step.astro';
+import Warning from '../../components/Warning.astro';
+import Danger from '../../components/Danger.astro';
+import Tip from '../../components/Tip.astro';
+import Note from '../../components/Note.astro';
+import Figure from '../../components/Figure.astro';
+import { categoryById } from '../../data/categories';
+import { brandById } from '../../data/brands';
+import { formatCost, formatDuration } from '../../lib/format';
+import { getTutorialCards, type TutorialEntry } from '../../lib/catalog';
+import { countSteps } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('tutorials');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: TutorialEntry }
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const data = entry.data;
+const device = data.device ? await getEntry(data.device) : undefined;
+const brand = device ? brandById(device.data.brand) : undefined;
+const category = categoryById(data.category);
+const totalSteps = countSteps(entry.body);
+const stepTitles = [...(entry.body ?? '').matchAll(/<Step[^>]*?title="([^"]+)"/g)].map((m) => m[1]);
+const related = (await getTutorialCards())
+  .filter((t) => t.id !== entry.id && (t.category === data.category || (device && t.deviceName === device.data.name)))
+  .slice(0, 3);
+
+const deviceLabel = device?.data.name ?? 'Tous les téléphones';
+const crumbs = [
+  { label: 'Tutoriels', href: '/tutoriels/' },
+  ...(brand && device ? [{ label: brand.name, href: `/marques/${brand.id}/` }, { label: device.data.name, href: `/appareils/${device.id}/` }] : []),
+  { label: category.label },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: data.title,
+  description: data.summary,
+  totalTime: `PT${data.durationMinutes}M`,
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'EUR', minValue: data.cost.min, maxValue: data.cost.max },
+  tool: (await Promise.all(data.tools.map((t) => getEntry(t)))).map((t) => ({ '@type': 'HowToTool', name: t?.data.name })),
+  supply: data.parts.map((p) => ({ '@type': 'HowToSupply', name: p.name })),
+  step: stepTitles.map((title, i) => ({ '@type': 'HowToStep', position: i + 1, name: title, url: `${Astro.url.href}#etape-${i + 1}` })),
+};
+void headings;
+---
+
+<BaseLayout title={`${data.title} — ${deviceLabel}`} description={data.summary} jsonLd={jsonLd}>
+  <article data-tutorial-root data-tutorial-id={entry.id} data-pagefind-body>
+    <header class="blueprint relative overflow-hidden border-b border-line">
+      <div class="pointer-events-none absolute -top-40 -right-40 size-[480px] rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+      <div class="container-x relative py-10 sm:py-14">
+        <Breadcrumbs items={crumbs} />
+        <div class="mt-6 flex flex-wrap items-center gap-2">
+          <a href={`/pannes/${category.id}/`} class="chip"><Icon name={category.icon} size={16} class="text-accent" /> {category.label}</a>
+          <span class="chip font-mono text-xs" data-pagefind-meta="device">{deviceLabel}</span>
+        </div>
+        <h1 class="mt-4 max-w-3xl text-4xl leading-[1.05] font-bold sm:text-5xl" data-pagefind-meta="title">{data.title}</h1>
+        <p class="mt-4 max-w-2xl text-lg text-muted">{data.summary}</p>
+
+        <dl class="mt-8 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="card p-4"><dt class="eyebrow text-muted!">Difficulté</dt><dd class="mt-2"><DifficultyMeter level={data.difficulty} /></dd></div>
+          <div class="card p-4"><dt class="eyebrow text-muted!">Durée</dt><dd class="mt-2 font-display text-xl font-bold">{formatDuration(data.durationMinutes)}</dd></div>
+          <div class="card p-4"><dt class="eyebrow text-muted!">Pièces</dt><dd class="mt-2 font-display text-xl font-bold">{formatCost(data.cost)}</dd></div>
+          <div class="card p-4"><dt class="eyebrow text-muted!">Étapes</dt><dd class="mt-2 font-display text-xl font-bold">{totalSteps}</dd></div>
+        </dl>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#etape-1" class="btn-primary">Commencer la réparation <Icon name="arrowRight" size={18} /></a>
+          <button type="button" class="btn-ghost" data-open-workshop><Icon name="maximize" size={18} /> Mode atelier</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-x grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
+      <div class="min-w-0">
+        {data.warnings.length > 0 && (
+          <Danger title="Avant de commencer">
+            <ul class="mt-1 list-disc space-y-1 pl-4">{data.warnings.map((w) => <li>{w}</li>)}</ul>
+          </Danger>
+        )}
+
+        <section class="mt-6" aria-labelledby="materiel"><h2 id="materiel" class="sr-only">Matériel</h2><ToolList tools={data.tools} parts={data.parts} /></section>
+
+        <div class="mt-12">
+          <Content components={{ Step, Warning, Danger, Tip, Note, Figure }} />
+        </div>
+
+        <div data-complete hidden class="mt-4 rounded-2xl border border-teal/50 bg-teal-soft p-6 text-center sm:p-10">
+          <p class="text-5xl" aria-hidden="true">🎉</p>
+          <h2 class="mt-3 text-2xl font-bold">Réparation terminée !</h2>
+          <p class="mx-auto mt-2 max-w-md text-muted">Bravo, vous venez d'offrir une seconde vie à votre téléphone. Pensez à déposer l'ancienne pièce dans un point de collecte.</p>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-24 lg:self-start" data-pagefind-ignore>
+        <div class="card p-5">
+          <div class="flex items-center gap-4">
+            <svg viewBox="0 0 36 36" class="size-16 -rotate-90" aria-hidden="true">
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--border)" stroke-width="3" />
+              <circle data-progress-ring cx="18" cy="18" r="15.9" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" pathLength="100" style="stroke-dasharray: calc(var(--p, 0) * 1) 100; transition: stroke-dasharray .4s" />
+            </svg>
+            <div>
+              <p class="font-display text-2xl font-bold" data-progress-percent>0 %</p>
+              <p class="text-sm text-muted"><span data-progress-count>0/{totalSteps}</span> étapes faites</p>
+            </div>
+          </div>
+          <ol class="mt-5 max-h-[45vh] space-y-0.5 overflow-y-auto text-sm">
+            {stepTitles.map((title, i) => (
+              <li>
+                <a href={`#etape-${i + 1}`} data-toc-step={i + 1} class="toc-link flex gap-2.5 rounded-lg px-2 py-1.5 text-muted hover:bg-surface-2 hover:text-ink">
+                  <span class="toc-dot mt-1.5 size-2 shrink-0 rounded-full bg-line"></span>
+                  <span>{title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-4 flex gap-2 border-t border-line pt-4">
+            <button type="button" class="btn-primary flex-1 px-3" data-open-workshop><Icon name="maximize" size={16} /> Atelier</button>
+            <button type="button" class="btn-ghost px-3" data-reset-progress title="Réinitialiser la progression">Réinit.</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="container-x" data-pagefind-ignore aria-labelledby="related">
+        <h2 id="related" class="text-2xl font-bold">Tutoriels liés</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{related.map((t) => <TutorialCard tutorial={t} />)}</div>
+      </section>
+    )}
+  </article>
+
+  <div id="workshop-stage" class="fixed inset-0 z-50 flex-col bg-bg" role="dialog" aria-modal="true" aria-label="Mode atelier" aria-hidden="true">
+    <div class="h-1 bg-line"><div data-stage-bar class="h-full bg-accent transition-all"></div></div>
+    <div class="container-x flex h-16 items-center justify-between">
+      <p data-stage-counter class="font-mono text-sm text-muted"></p>
+      <p class="hidden truncate px-4 text-sm font-semibold sm:block">{data.title}</p>
+      <button type="button" data-stage-close class="grid size-10 place-items-center rounded-xl border border-line" aria-label="Quitter le mode atelier"><Icon name="close" /></button>
+    </div>
+    <div data-stage-body class="workshop-body container-x flex-1 overflow-y-auto py-4 text-lg"></div>
+    <div class="border-t border-line bg-elevated">
+      <div class="container-x flex items-center gap-3 py-4">
+        <button type="button" data-stage-prev class="btn-ghost h-14 px-5 disabled:opacity-40" aria-label="Étape précédente"><Icon name="arrowLeft" /></button>
+        <button type="button" data-stage-done aria-pressed="false" class="btn h-14 flex-1 border-2 border-teal text-base text-teal aria-pressed:bg-teal aria-pressed:text-bg"><Icon name="check" /><span>Marquer comme faite</span></button>
+        <button type="button" data-stage-next class="btn-primary h-14 px-5 disabled:opacity-40" aria-label="Étape suivante"><Icon name="arrowRight" /></button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .step.is-done .step-body { opacity: 0.6; }
+  .toc-link.is-done { color: var(--text); }
+  .toc-link.is-done .toc-dot { background: var(--teal); }
+  .workshop-body .step-body { max-width: 52rem; margin-inline: auto; opacity: 1 !important; }
+  .workshop-body h3 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .workshop-body .prose-fix { font-size: 1.2rem; }
+</style>
+
+<script>
+  import { initTutorial } from '../../lib/tutorial-client';
+  const root = document.querySelector<HTMLElement>('[data-tutorial-root]');
+  if (root) initTutorial(root);
+</script>

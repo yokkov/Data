@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="theme-toggle grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted transition hover:text-ink" aria-label="Basculer le thème clair / sombre">
+  <span class="hidden dark:block"><Icon name="sun" /></span>
+  <span class="block dark:hidden"><Icon name="moon" /></span>
+</button>
+
+<script>
+  import { setTheme, currentTheme } from '../lib/theme-client';
+
+  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((button) => {
+    button.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
+  });
+</script>

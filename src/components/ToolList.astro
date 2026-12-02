@@ -1,0 +1,54 @@
+---
+import { getEntries, type CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  tools: CollectionEntry<'tutorials'>['data']['tools'];
+  parts: CollectionEntry<'tutorials'>['data']['parts'];
+}
+const { tools: toolRefs, parts } = Astro.props;
+const tools = (await getEntries(toolRefs)).filter(Boolean);
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  <div class="card p-5">
+    <h2 class="flex items-center gap-2 text-lg font-bold"><Icon name="wrench" class="text-accent" /> Outils</h2>
+    <ul class="mt-3 space-y-1">
+      {
+        tools.map((tool) => (
+          <li>
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg p-2 hover:bg-surface-2">
+              <input type="checkbox" class="mt-1 size-4 accent-(--accent)" />
+              <span>
+                <a href={`/outils/#${tool.id}`} class="font-medium hover:text-accent">{tool.data.name}</a>
+                <span class="block text-xs text-muted">{tool.data.price}</span>
+              </span>
+            </label>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="card p-5">
+    <h2 class="flex items-center gap-2 text-lg font-bold"><Icon name="layers" class="text-accent" /> Pièces</h2>
+    {
+      parts.length === 0 ? (
+        <p class="mt-3 text-sm text-muted">Aucune pièce à acheter pour ce tutoriel.</p>
+      ) : (
+        <ul class="mt-3 space-y-1">
+          {parts.map((part) => (
+            <li>
+              <label class="flex cursor-pointer items-start gap-3 rounded-lg p-2 hover:bg-surface-2">
+                <input type="checkbox" class="mt-1 size-4 accent-(--accent)" />
+                <span>
+                  <span class="font-medium">{part.name}</span>
+                  {part.note && <span class="block text-xs text-muted">{part.note}</span>}
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</div>

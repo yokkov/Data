@@ -1,0 +1,45 @@
+---
+title: Remplacer le connecteur de charge
+summary: Le nettoyage n'a rien donné et le câble ne tient toujours pas ? Remplacez la carte fille USB‑C du Galaxy A52, qui porte aussi le micro.
+device: galaxy-a52
+category: connecteur-charge
+difficulty: 3
+durationMinutes: 60
+cost: { min: 10, max: 25 }
+tools: [tournevis-precision, source-chaleur, ventouse, mediators, spudger, pince-brucelles, adhesif-b7000]
+parts:
+  - { name: "Carte fille connecteur USB‑C Galaxy A52", note: "Inclut micro principal" }
+  - { name: "Adhésif de dos pré-découpé" }
+warnings:
+  - "Essayez d'abord le tutoriel de nettoyage du port : il résout la majorité des pannes."
+  - "Déconnectez la batterie avant la nappe principale."
+updated: 2026-10-21
+---
+
+<Step n={1} title="Vérifiez que le nettoyage ne suffit pas">
+Avant d'acheter une pièce, suivez le tutoriel [Nettoyer un port de charge encrassé](/tutoriels/universel/nettoyer-port-charge/) et testez avec **au moins deux câbles différents**.
+</Step>
+
+<Step n={2} title="Éteignez et chauffez le dos" figure="heat">
+Éteignez le téléphone, retirez le tiroir SIM et chauffez les bords du dos en plastique pendant 2 minutes.
+</Step>
+
+<Step n={3} title="Retirez le dos" figure="suction">
+Créez un écart avec la ventouse et découpez l'adhésif au médiator tout autour du dos.
+</Step>
+
+<Step n={4} title="Déposez le cache inférieur" figure="screws" screws={[{ count: 8, type: "Phillips #000", length: "3,4 mm" }]}>
+Retirez les vis du cache plastique inférieur (haut-parleur) et soulevez-le.
+</Step>
+
+<Step n={5} title="Déconnectez la batterie et les nappes" figure="connector">
+Déconnectez la batterie, puis la nappe principale (qui relie la carte mère à la carte fille) et le câble d'antenne coaxial.
+</Step>
+
+<Step n={6} title="Retirez la carte fille">
+La carte fille est légèrement collée : glissez un médiator dessous et soulevez-la. Vérifiez la présence du joint caoutchouc autour du port.
+</Step>
+
+<Step n={7} title="Installez la nouvelle carte et testez" figure="reassemble">
+Installez la carte neuve, reconnectez antenne, nappe principale puis batterie. Testez la charge, le transfert de données et le micro (mémo vocal) avant de refermer.
+</Step>

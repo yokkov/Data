@@ -1,0 +1,13 @@
+[
+  { "id": "tournevis-precision", "name": "Kit de tournevis de précision", "description": "Embouts Phillips 000, pentalobe P2, tri-point Y000 et Torx. Le cœur de toute trousse de réparation.", "essential": true, "price": "15 – 30 €" },
+  { "id": "ventouse", "name": "Ventouse de levage", "description": "Crée l'écart initial entre l'écran (ou le dos) et le châssis pour glisser un médiator.", "essential": true, "price": "3 – 8 €" },
+  { "id": "mediators", "name": "Médiators d'ouverture", "description": "Fines lames en plastique souple qui découpent l'adhésif sans rayer le châssis.", "essential": true, "price": "3 – 6 €" },
+  { "id": "spudger", "name": "Spatule antistatique (spudger)", "description": "Pour déclipser les nappes et soulever les connecteurs sans court-circuit.", "essential": true, "price": "2 – 5 €" },
+  { "id": "pince-brucelles", "name": "Pinces brucelles", "description": "Pinces fines et anti-magnétiques pour manipuler vis et petits composants.", "essential": true, "price": "4 – 10 €" },
+  { "id": "source-chaleur", "name": "Pistolet à chaleur ou iOpener", "description": "Ramollit la colle des écrans et dos. Un sèche-cheveux puissant peut dépanner.", "essential": true, "price": "10 – 35 €" },
+  { "id": "tapis-magnetique", "name": "Tapis magnétique à vis", "description": "Un tapis quadrillé où noter chaque étape et ranger les vis au bon endroit.", "essential": false, "price": "8 – 20 €" },
+  { "id": "alcool-isopropylique", "name": "Alcool isopropylique 99 %", "description": "Dissout les résidus de colle et nettoie les contacts sans laisser de trace.", "essential": false, "price": "5 – 10 €" },
+  { "id": "adhesif-b7000", "name": "Adhésif pré-découpé / B-7000", "description": "Pour recoller écran ou dos proprement et retrouver une bonne étanchéité.", "essential": false, "price": "3 – 8 €" },
+  { "id": "brosse-antistatique", "name": "Brosse antistatique", "description": "Poils fins pour déloger poussière et peluches des ports et grilles.", "essential": false, "price": "2 – 5 €" },
+  { "id": "cure-dent-bois", "name": "Cure-dent en bois", "description": "L'outil le plus sûr pour gratter la peluche tassée au fond d'un port de charge.", "essential": false, "price": "1 €" }
+]

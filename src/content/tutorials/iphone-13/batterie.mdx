@@ -1,0 +1,81 @@
+---
+title: Remplacer la batterie
+summary: Autonomie en chute libre, extinctions à 20 % ou santé de batterie sous 80 % ? Redonnez une journée complète d'autonomie à votre iPhone 13.
+device: iphone-13
+category: batterie
+difficulty: 3
+durationMinutes: 60
+cost: { min: 25, max: 60 }
+tools: [tournevis-precision, source-chaleur, ventouse, mediators, spudger, pince-brucelles, tapis-magnetique, alcool-isopropylique, adhesif-b7000]
+parts:
+  - { name: "Batterie de remplacement iPhone 13", note: "Avec adhésifs à tirettes neufs" }
+  - { name: "Joint adhésif d'écran", note: "Pour retrouver l'étanchéité" }
+warnings:
+  - "Déchargez la batterie sous 25 % : une batterie chargée percée peut prendre feu."
+  - "Ne percez, ne pliez et ne chauffez jamais directement la batterie."
+  - "Gardez à portée un bac métallique rempli de sable en cas d'emballement thermique."
+updated: 2026-11-18
+featured: true
+---
+
+<Note>
+Après remplacement par une pièce non certifiée, iOS affiche le message « Pièce inconnue » dans *Réglages › Batterie*. Le téléphone fonctionne normalement, seul le pourcentage de santé peut ne plus s'afficher.
+</Note>
+
+<Step n={1} title="Déchargez puis éteignez l'iPhone" figure="power" caption="Sous 25 % de charge, l'énergie libérable en cas d'incident est fortement réduite.">
+Laissez la batterie descendre **sous 25 %**, puis éteignez complètement l'iPhone (bouton latéral + volume, puis glisser pour éteindre). Retirez la carte SIM pour plus de sécurité.
+</Step>
+
+<Step n={2} title="Retirez les deux vis pentalobe" figure="screws" screws={[{ count: 2, type: "Pentalobe P2", length: "6,8 mm" }]}>
+De part et d'autre du port Lightning, dévissez les deux vis pentalobe. Rangez-les sur votre tapis magnétique dans une case « étape 2 ».
+</Step>
+
+<Step n={3} title="Chauffez le bas de l'écran" figure="heat" caption="La colle cède vers 80 °C. L'écran doit être chaud au toucher, pas brûlant.">
+Chauffez le bord inférieur de l'écran **1 à 2 minutes** avec un iOpener ou un pistolet à chaleur à distance. Le but est de ramollir l'adhésif d'étanchéité.
+
+<Tip>
+Si l'écran est fissuré, recouvrez-le de ruban adhésif d'emballage : la ventouse adhérera mieux et vous éviterez les éclats de verre.
+</Tip>
+</Step>
+
+<Step n={4} title="Créez une ouverture avec la ventouse" figure="suction">
+Placez la ventouse sur le bas de l'écran, au-dessus du port. Tirez **fermement et régulièrement** pour créer un léger écart, puis glissez un médiator dans l'interstice.
+</Step>
+
+<Step n={5} title="Découpez l'adhésif tout autour" figure="slice" caption="N'insérez pas le médiator à plus de 3 mm : des nappes passent juste dessous.">
+Faites glisser le médiator le long du bord gauche, puis du haut (en douceur, l'écran est retenu par des clips en haut), puis du bord droit. Laissez un médiator en place dans chaque coin pour empêcher la colle de se refermer.
+
+<Warning>
+Sur le **côté droit**, ne descendez pas le médiator en profondeur : les nappes d'écran s'y trouvent.
+</Warning>
+</Step>
+
+<Step n={6} title="Ouvrez l'écran comme un livre" figure="book" caption="L'écran pivote sur son bord droit, comme la page d'un livre.">
+Faites pivoter l'écran vers la droite, comme la couverture d'un livre, et posez-le contre un support (une boîte de mouchoirs fait l'affaire) pour ne pas tirer sur les nappes.
+</Step>
+
+<Step n={7} title="Déconnectez la batterie en premier" figure="connector" screws={[{ count: 2, type: "Tri-point Y000", length: "1,1 mm" }]}>
+Retirez les vis du cache de connecteur de batterie, puis le cache. Avec la pointe du spudger, **soulevez verticalement** le connecteur de batterie pour le déconnecter.
+
+<Danger>
+Déconnectez toujours la batterie **avant** toute autre nappe. Un court-circuit sur une carte sous tension peut la détruire.
+</Danger>
+</Step>
+
+<Step n={8} title="Libérez et retirez l'écran" screws={[{ count: 4, type: "Tri-point Y000", length: "1,3 mm" }]}>
+Retirez le cache des connecteurs d'écran, puis déconnectez les nappes de l'écran et du capteur. Mettez l'écran de côté, face vers le bas, sur un chiffon propre.
+</Step>
+
+<Step n={9} title="Retirez la batterie avec les tirettes" figure="battery" caption="Tirez à plat et lentement : environ 1 cm par seconde.">
+Décollez les extrémités des tirettes adhésives sous la batterie. Enroulez chaque tirette autour d'un spudger et **tirez lentement, presque parallèlement au téléphone**. L'adhésif s'étire et se décolle.
+
+<Tip>
+Si une tirette casse, déposez quelques gouttes d'alcool isopropylique sous la batterie et attendez une minute avant de la soulever avec une carte plastique, **jamais** avec un outil métallique.
+</Tip>
+</Step>
+
+<Step n={10} title="Installez la nouvelle batterie et testez" figure="reassemble">
+Collez la batterie neuve, reconnectez les nappes d'écran **puis la batterie en dernier**. Allumez l'iPhone pour vérifier l'affichage, le tactile, Face ID et la charge **avant** de recoller l'écran.
+
+Une fois tout validé : nettoyez l'ancienne colle à l'alcool isopropylique, posez le joint adhésif neuf, refermez et revissez les vis pentalobe.
+</Step>

@@ -1,0 +1,58 @@
+---
+title: Remplacer la batterie
+summary: Le Galaxy S21 ne tient plus la journée ou son dos se bombe ? Remplacez sa batterie collée en toute sécurité.
+device: galaxy-s21
+category: batterie
+difficulty: 4
+durationMinutes: 100
+cost: { min: 25, max: 50 }
+tools: [tournevis-precision, source-chaleur, ventouse, mediators, spudger, pince-brucelles, alcool-isopropylique, adhesif-b7000]
+parts:
+  - { name: "Batterie EB-BG991ABY", note: "Référence de la batterie du Galaxy S21" }
+  - { name: "Adhésif de dos pré-découpé" }
+warnings:
+  - "Si la batterie est gonflée, ne la chargez plus et intervenez rapidement : n'appuyez jamais dessus."
+  - "La batterie est collée fermement : n'utilisez jamais d'outil métallique pour faire levier dessus."
+  - "Déchargez sous 25 % avant de commencer."
+updated: 2026-11-02
+---
+
+<Step n={1} title="Déchargez et éteignez" figure="power">
+Videz la batterie sous 25 % puis éteignez le téléphone. Retirez le tiroir SIM.
+</Step>
+
+<Step n={2} title="Chauffez le dos" figure="heat">
+Le dos du S21 est en plastique : chauffez-le **sans excès**, environ 2 minutes, en insistant sur les bords. Trop de chaleur le déformerait.
+</Step>
+
+<Step n={3} title="Décollez le dos" figure="slice">
+Créez un écart avec la ventouse près du bord inférieur et faites glisser un médiator tout autour. Allez lentement autour du module photo, où la colle est plus épaisse.
+</Step>
+
+<Step n={4} title="Retirez la plaque de recharge sans fil" screws={[{ count: 11, type: "Phillips #000", length: "3,5 mm" }]}>
+Dévissez la plaque NFC / recharge sans fil et soulevez-la par le bas. Elle est légèrement collée à la batterie : décollez-la avec un médiator.
+</Step>
+
+<Step n={5} title="Déconnectez la batterie" figure="connector">
+Déconnectez le connecteur de batterie avec le spudger, à la verticale.
+</Step>
+
+<Step n={6} title="Ramollissez l'adhésif de la batterie" figure="battery">
+Déposez quelques gouttes d'alcool isopropylique sur les bords de la batterie et attendez **2 à 3 minutes** pour que la colle se dissolve.
+
+<Danger>
+Ne forcez jamais. Si la batterie se plie, s'échauffe ou dégage une odeur, arrêtez tout et posez le téléphone dans le bac de sable, à l'extérieur.
+</Danger>
+</Step>
+
+<Step n={7} title="Soulevez la batterie">
+Glissez une carte plastique sous la batterie depuis le côté et soulevez-la progressivement, en ajoutant de l'alcool si besoin.
+</Step>
+
+<Step n={8} title="Installez la nouvelle batterie et testez" figure="reassemble">
+Nettoyez les résidus de colle, posez la batterie neuve avec son adhésif, reconnectez-la, reposez la plaque de recharge et testez démarrage, charge filaire et sans fil.
+</Step>
+
+<Step n={9} title="Recollez le dos">
+Posez l'adhésif pré-découpé, refermez le dos et maintenez une pression uniforme pendant 30 minutes.
+</Step>

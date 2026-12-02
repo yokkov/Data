@@ -1,0 +1,19 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props { items: Crumb[] }
+const { items } = Astro.props;
+---
+
+<nav aria-label="Fil d'Ariane" class="text-sm text-muted">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    <li><a href="/" class="hover:text-ink">Accueil</a></li>
+    {
+      items.map((item) => (
+        <li class="flex items-center gap-1.5">
+          <span aria-hidden="true" class="text-line">/</span>
+          {item.href ? <a href={item.href} class="hover:text-ink">{item.label}</a> : <span aria-current="page" class="text-ink">{item.label}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

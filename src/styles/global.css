@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --bg: #f5f3ee;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #efece5;
+  --border: #ddd8cd;
+  --text: #16191d;
+  --muted: #5d6670;
+  --accent: #e0531b;
+  --accent-strong: #c4430f;
+  --accent-soft: #fde5d9;
+  --accent-ink: #ffffff;
+  --teal: #0e8f82;
+  --teal-soft: #d6f2ee;
+  --danger: #c92a2a;
+  --danger-soft: #fde3e3;
+  --warn: #a15c00;
+  --warn-soft: #fff0d1;
+  --grid: rgba(22, 25, 29, 0.05);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0a0c0f;
+  --bg-elevated: #10141a;
+  --surface: #12171d;
+  --surface-2: #19202891;
+  --border: #252e39;
+  --text: #e9eef3;
+  --muted: #94a2b1;
+  --accent: #ff7a3d;
+  --accent-strong: #ff9663;
+  --accent-soft: #ff7a3d1f;
+  --accent-ink: #160a03;
+  --teal: #3fd8c6;
+  --teal-soft: #3fd8c61a;
+  --danger: #ff6b6b;
+  --danger-soft: #ff6b6b1c;
+  --warn: #ffc14d;
+  --warn-soft: #ffc14d1a;
+  --grid: rgba(233, 238, 243, 0.035);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+@utility eyebrow { @apply font-mono text-xs uppercase tracking-[0.18em] text-accent; }
+@utility card { @apply rounded-2xl border border-line bg-surface transition duration-200; }
+@utility card-link {
+  @apply card hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-[0_12px_40px_-18px_var(--accent)];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 select-none;
+}
+@utility btn-primary { @apply btn bg-accent text-accent-ink hover:bg-accent-strong active:scale-[0.98]; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-ink hover:border-accent/60; }
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium text-muted transition hover:text-ink;
+  &[aria-pressed='true'] { @apply border-accent bg-accent-soft text-ink; }
+}
+@utility blueprint {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ---------- Long-form tutorial prose ---------- */
+.prose-fix { @apply text-[1.0625rem] leading-relaxed text-ink; }
+.prose-fix p { @apply my-3; }
+.prose-fix strong { @apply font-semibold text-ink; }
+.prose-fix ul { @apply my-3 list-disc space-y-1.5 pl-5 marker:text-accent; }
+.prose-fix ol { @apply my-3 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-accent; }
+.prose-fix code { @apply rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.9em]; }
+.prose-fix a { @apply font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent; }
+.prose-fix h2 { @apply mt-12 mb-4 text-2xl font-bold; }
+
+/* ---------- Workshop (one step at a time) mode ---------- */
+body.workshop { overflow: hidden; }
+body.workshop #workshop-stage { display: flex; }
+#workshop-stage { display: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
