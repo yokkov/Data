@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neonwave Copy Terminal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700;800&family=Orbitron:wght@700;900&display=swap">
+<style>
+/* Layout: one phone-width "device" column of stacked neon panels, synthwave chart in the middle, terminal below. Deliberately single dark theme. */
+:root {
+  --bg: #0d0414;
+  --panel: #1a0820;
+  --panel-2: #24092c;
+  --line: #ff2bd6;
+  --line-dim: #7a1a6a;
+  --fg: #f6e6ff;
+  --muted: #b48ac0;
+  --gain: #3dffa8;
+  --loss: #ff4d6d;
+  --warn: #ffd23d;
+  --sun-a: #ff2bd6;
+  --sun-b: #ff8a3d;
+  --f-display: "Orbitron", "Arial Black", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-pixel: "VT323", ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(120% 60% at 50% 0%, #2a0a35 0%, var(--bg) 60%) fixed, var(--bg);
+  color: var(--fg);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  font-variant-numeric: tabular-nums;
+}
+.device {
+  max-width: 460px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 12px;
+  border: 3px solid var(--line); border-radius: 34px; padding: 14px;
+  background: var(--bg);
+  box-shadow: 0 0 0 2px #3b0d44, 0 0 40px rgba(255, 43, 214, .35), inset 0 0 30px rgba(255, 43, 214, .12);
+}
+.sim-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border: 1px dashed var(--warn); color: var(--warn); border-radius: 10px;
+  padding: 6px 10px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--panel-2); border: 1px solid var(--line-dim); border-radius: 14px; padding: 8px 12px;
+  min-height: 46px;
+}
+.toast .dot { width: 26px; height: 26px; border-radius: 8px; background: var(--line); box-shadow: 0 0 12px var(--line); flex: none; }
+.toast .txt { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast .pill { margin-left: auto; flex: none; }
+.eyebrow { font-family: var(--f-pixel); font-size: 15px; color: var(--muted); letter-spacing: .18em; text-transform: uppercase; }
+.tape { overflow: hidden; border-block: 1px solid var(--line-dim); padding: 4px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.tape-inner { display: inline-flex; gap: 22px; white-space: nowrap; animation: scroll 28s linear infinite; font-size: 11px; font-weight: 700; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+.up { color: var(--gain); } .down { color: var(--loss); }
+
+.panel { border: 2px solid var(--line); border-radius: 18px; background: var(--panel); padding: 14px; box-shadow: inset 0 0 24px rgba(255, 43, 214, .08); }
+.equity-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
+.label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.equity { font-family: var(--f-display); font-size: 20px; margin-top: 2px; }
+.pnl-big { font-family: var(--f-display); font-weight: 900; font-size: clamp(34px, 11vw, 50px); line-height: 1.05; margin-top: 4px; text-shadow: 0 0 18px currentColor; }
+.pill { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid currentColor; border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; }
+.pill.solid { background: rgba(61, 255, 168, .12); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.gauge { width: 100px; text-align: center; }
+.gauge svg { width: 100%; height: auto; display: block; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.stat { border: 1px solid var(--line-dim); border-radius: 10px; padding: 7px 8px; min-width: 0; }
+.stat b { display: block; font-size: 14px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chart-wrap { position: relative; border-radius: 12px; overflow: hidden; margin-top: 12px; border: 1px solid var(--line-dim); }
+canvas#chart { display: block; width: 100%; height: 150px; }
+
+.term { border: 2px solid var(--line); border-radius: 18px; background: #12051a; overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line-dim); font-size: 10.5px; color: var(--muted); }
+.term-bar i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.term-bar .path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live { margin-left: auto; color: var(--gain); font-weight: 800; flex: none; }
+.live.off { color: var(--warn); }
+.term-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; padding: 10px; }
+.radar { border: 1px solid var(--line-dim); border-radius: 12px; padding: 8px; position: relative; text-align: center; }
+.radar canvas { width: 100%; aspect-ratio: 1; max-width: 100%; display: block; }
+.radar .tgt { font-family: var(--f-display); font-size: 15px; margin-top: 2px; }
+.intel { border: 2px solid var(--fg); border-radius: 12px; padding: 9px; min-width: 0; }
+.intel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #f7c8ff 55%, var(--line)); box-shadow: 0 0 14px #fff8; flex: none; }
+.sym { font-family: var(--f-display); font-size: 15px; font-weight: 900; }
+.mc { font-size: 9.5px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
+.kv div { background: var(--panel-2); border-radius: 6px; padding: 4px 6px; min-width: 0; }
+.kv span { display: block; font-size: 8.5px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.kv b { font-size: 12px; }
+.checks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 2px; font-size: 10.5px; }
+.checks li::before { content: "✓ "; color: var(--gain); font-weight: 800; }
+.checks li.bad { color: var(--loss); }
+.checks li.bad::before { content: "✗ "; color: var(--loss); }
+.verdict { margin-top: 6px; font-weight: 800; font-size: 10.5px; }
+
+.log { font-family: var(--f-pixel); font-size: 15px; line-height: 1.15; padding: 0 12px 8px; max-height: 150px; overflow-y: auto; }
+.log div { display: grid; grid-template-columns: 58px 56px 64px minmax(0, 1fr); gap: 6px; white-space: nowrap; }
+.log div span:last-child { overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.log .k { color: var(--line); }
+.cmd { display: flex; gap: 6px; align-items: center; border-top: 1px solid var(--line-dim); padding: 8px 12px; }
+.cmd label { color: var(--muted); flex: none; font-size: 11px; }
+.cmd input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--fg); font: 700 12px var(--f-mono); outline: none; caret-color: var(--line); }
+.cmd input:focus-visible { box-shadow: 0 1px 0 var(--line); }
+
+.controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.btn { font: 800 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 11px 6px; cursor: pointer; }
+.btn:hover { background: #3a0f46; }
+.btn:focus-visible { outline: 2px solid var(--warn); outline-offset: 2px; }
+.btn.primary { background: var(--line); color: #1a0020; box-shadow: 0 0 18px rgba(255, 43, 214, .5); }
+.btn[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: #1a0020; }
+.settings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.settings label { display: flex; flex-direction: column; gap: 4px; font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.settings input { background: var(--panel-2); border: 1px solid var(--line-dim); border-radius: 8px; color: var(--fg); font: 700 13px var(--f-mono); padding: 7px 8px; width: 100%; }
+.disclaimer { font-size: 10.5px; color: var(--muted); line-height: 1.5; max-width: 460px; margin: 14px auto 0; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .tape-inner { animation: none; } }
+@media (max-width: 380px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .term-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="device" aria-label="Terminal de copy-trading simulé">
+  <div class="sim-banner" role="note"><span>⚠ Mode simulation · aucun vrai fonds</span><span id="clock">--:--</span></div>
+
+  <div class="toast" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="txt" id="toast">Prêt. Appuie sur START pour lancer le bot.</span>
+    <span class="pill up" id="toastPill" hidden></span>
+  </div>
+
+  <div class="eyebrow">// neonwave terminal · solana · paper</div>
+  <div class="tape" aria-hidden="true"><div class="tape-inner" id="tape"></div></div>
+
+  <section class="panel" aria-label="Performance">
+    <div class="equity-row">
+      <div>
+        <div class="label">Equity</div>
+        <div class="equity" id="equity">$0.00</div>
+        <div class="label" style="margin-top:8px">PnL · since <span id="since">--:--</span></div>
+        <div class="pnl-big up" id="pnlBig">+$0.00</div>
+        <div class="chips">
+          <span class="pill solid up" id="pnlPct">▲ +0%</span>
+          <span class="pill up" id="athChip" hidden>▲ NEW ATH</span>
+          <span class="mono" id="solBal">◎ 0.000 SOL</span>
+        </div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 120 110" role="img" aria-labelledby="roiLabel">
+          <title id="roiLabel">ROI</title>
+          <g id="gaugeTicks"></g>
+          <text x="60" y="62" text-anchor="middle" fill="var(--fg)" font-family="Orbitron, sans-serif" font-weight="900" font-size="22" id="roiText">1.00×</text>
+          <text x="60" y="80" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">ROI</text>
+          <text x="60" y="104" text-anchor="middle" fill="var(--fg)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">0× → 3×</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="label">Best trade</span><b id="best" class="up">—</b></div>
+      <div class="stat"><span class="label">Worst</span><b id="worst" class="down">—</b></div>
+      <div class="stat"><span class="label">Win rate</span><b id="winrate">—</b></div>
+      <div class="stat"><span class="label">Copied</span><b id="copied">0</b></div>
+    </div>
+
+    <div class="chart-wrap"><canvas id="chart" aria-label="Courbe d'equity"></canvas></div>
+  </section>
+
+  <section class="term" aria-label="Copy engine">
+    <div class="term-bar">
+      <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+      <span class="path">neonwave@solana: ~/copy-engine — target</span>
+      <span class="live off" id="live">● IDLE</span>
+    </div>
+    <div class="term-grid">
+      <div class="radar">
+        <div class="label" style="text-align:left">Target · <span id="walletCount">658</span> wallets</div>
+        <canvas id="radar" width="300" height="300"></canvas>
+        <div class="tgt" id="radarPnl">—</div>
+        <div class="label" id="radarState">scanning</div>
+      </div>
+      <div class="intel">
+        <div class="label">Intel</div>
+        <div class="intel-head">
+          <span class="avatar" aria-hidden="true"></span>
+          <span class="sym" id="sym">$—</span>
+          <span class="mc" id="mc">MC —</span>
+        </div>
+        <div class="kv">
+          <div><span>Vol 24h</span><b id="vol">—</b></div>
+          <div><span>Txns</span><b id="txns">—</b></div>
+          <div><span>Smart $</span><b id="smart">—</b></div>
+          <div><span>Size</span><b id="size">—</b></div>
+        </div>
+        <ul class="checks" id="checks"></ul>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+    <div class="log" id="log" aria-live="off"></div>
+    <form class="cmd" id="cmdForm" autocomplete="off">
+      <label for="cmd">neonwave:~/copy-engine$</label>
+      <input id="cmd" name="cmd" placeholder="help" spellcheck="false">
+    </form>
+  </section>
+
+  <div class="controls">
+    <button class="btn primary" id="startBtn" type="button" aria-pressed="false">Start</button>
+    <button class="btn" id="stepBtn" type="button">1 trade</button>
+    <button class="btn" id="resetBtn" type="button">Reset</button>
+  </div>
+
+  <div class="settings">
+    <label for="startSol">Capital (SOL)<input id="startSol" type="number" min="0.1" max="1000" step="0.1" value="2"></label>
+    <label for="sizePct">Taille / trade (%)<input id="sizePct" type="number" min="1" max="100" step="1" value="25"></label>
+    <label for="solUsd">Prix SOL ($)<input id="solUsd" type="number" min="1" max="10000" step="1" value="150"></label>
+    <label for="seed">Seed<input id="seed" type="number" min="1" step="1" value="1842"></label>
+  </div>
+</main>
+<p class="disclaimer">Simulation éducative. Aucune connexion à un wallet, aucune clé privée, aucun ordre réel. Les résultats sont tirés au hasard selon une distribution réaliste : la majorité des memecoins font perdre de l'argent. Ce n'est pas un conseil financier.</p>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
