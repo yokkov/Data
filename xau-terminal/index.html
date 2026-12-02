@@ -126,6 +126,16 @@
       </section>
 
       <section class="card">
+        <div class="card-head"><h2>STRATÉGIE CANDIDATE · PAPIER</h2></div>
+        <p id="cd-status" class="muted">--</p>
+        <dl class="levels mono">
+          <dt>Backtest 19 mois</dt><dd id="cd-ref">--</dd>
+          <dt>Suivi réel (papier)</dt><dd id="cd-forward">--</dd>
+        </dl>
+        <p class="muted">Prise de liquidité (PDH/PDL, range Asie) dans le sens de la tendance H4, volatilité normale ; achats et ventes. Entrée à l’ouverture suivante, 50 % à TP1 (1,5 R), puis stop suiveur 2 ATR. Seule configuration sur 72 à passer le protocole du laboratoire, mais avantage non prouvé (IC 90 % : −0,06 à +0,50 R) : suivi en papier uniquement, aucun ordre réel. Données Coinbase PAXG/USD H1, prix ramenés au spot XAU.</p>
+      </section>
+
+      <section class="card">
         <div class="card-head"><h2>BACKTEST DES RÈGLES</h2></div>
         <dl class="levels mono">
           <dt id="bt-ref-period">Historique</dt><dd id="bt-ref">--</dd>
@@ -166,6 +176,11 @@
   <script src="js/macro.js"></script>
   <script src="js/backtest.js"></script>
   <script src="js/backtest-ref.js"></script>
+  <script src="lab/series.js"></script>
+  <script src="lab/strategies.js"></script>
+  <script src="lab/executor.js"></script>
+  <script src="js/candidate.js"></script>
+  <script src="js/candidate-ui.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>

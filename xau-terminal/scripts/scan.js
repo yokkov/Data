@@ -10,6 +10,8 @@
  *                or the TinyFish fetch_content result that wraps it
  *     --dxy, --us10y  Yahoo chart JSON for DX-Y.NYB and ^TNX (optional: adds the macro context line)
  *     --payems   FRED fredgraph.csv for PAYEMS (optional: NFP actual after the release)
+ *     --cb1, --cb2, --cb3  Coinbase PAXG-USD H1 chunks from js/candidate.js coinbaseUrls() (optional:
+ *                candidate strategy signals, paper only)
  *
  * Prints one JSON object: { notify, title, message, ... }. Exit code 0 on success, 2 on bad input.
  */
@@ -22,6 +24,7 @@ const L = require(path.join(__dirname, '..', 'js', 'live.js'));
 const C = require(path.join(__dirname, '..', 'js', 'calendar.js'));
 const M = require(path.join(__dirname, '..', 'js', 'macro.js'));
 const REF = require(path.join(__dirname, '..', 'js', 'backtest-ref.js'));
+const K = require(path.join(__dirname, '..', 'js', 'candidate.js'));
 
 const PRE_ALERT_NOTIFY_MS = 90 * 60 * 1000;
 const SWEEP_LOOKBACK = 1; // hourly runs: only the last closed H1 candle, so each sweep is reported once
@@ -100,6 +103,12 @@ function scan(spot, rawCandles, now, macro) {
     if (dataOk) sweeps.forEach((s) => reasons.push('💧 Prise de liquidité ' + s.side + ' ' + s.id + ' (' + f2(s.price) + '), clôture en retour → lecture ' + s.reading + '.'));
   }
   const stale = spotAgeMs !== null && spotAgeMs > STALE_SPOT_MS;
+  // Candidate strategy (paper only): events on the last closed Coinbase candle, reported once per run.
+  const candidate = mx.coinbase ? K.analyze(mx.coinbase, events.map((e) => Date.parse(e.time)), nowMs) : null;
+  if (candidate && candidate.ready && !closedMarket) {
+    const basis = spot.price - candidate.last.c;
+    candidate.events.forEach((ev) => reasons.push(K.describeEvent(ev, basis) + ' (papier)'));
+  }
   const notify = reasons.length > 0 && !stale;
   const reading = M.macroReading(mx.dxy, mx.us10y, setup.bias);
   const extras = [];
@@ -121,6 +130,7 @@ function scan(spot, rawCandles, now, macro) {
     sweeps,
     data: { ok: dataOk, missingCandles72h: gaps.missing },
     macro: { dxy: mx.dxy || null, us10y: mx.us10y || null, reading },
+    candidate: candidate ? { ready: candidate.ready, reason: candidate.reason || null, position: candidate.position || null, events: (candidate.events || []).map((e) => e.type) } : null,
   };
 }
 
@@ -148,7 +158,10 @@ function main() {
     dxy: optional(args.dxy, M.parseYahooChart),
     us10y: optional(args.us10y, M.parseYahooChart),
     payrolls: obs ? M.payrollChanges(obs) : {},
+    coinbase: null,
   };
+  const chunks = ['cb1', 'cb2', 'cb3'].map((k) => optional(args[k], K.parseCoinbase));
+  if (chunks.every(Boolean)) macro.coinbase = K.mergeCandles(chunks, now.getTime());
   process.stdout.write(JSON.stringify(scan(spot, candles, now, macro), null, 2) + '\n');
 }
 

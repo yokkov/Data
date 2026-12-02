@@ -46,7 +46,10 @@ Robustesse : l'espérance reste positive avec des coûts de 0,80 $/oz (+0,22 R) 
 - gains concentrés sur déc. 2025–mars 2026 et août 2026 ;
 - t = 1,5, intervalle de confiance à 90 % de −0,06 à +0,50 R, soit environ 10 % de chances d'un avantage nul ou négatif, et ce avant même de tenir compte des 72 essais.
 
-C'est une **candidate à suivre en papier**, pas une stratégie prouvée. Le terminal et les alertes gardent pour l'instant la règle pullback.
+C'est une **candidate à suivre en papier**, pas une stratégie prouvée. Le setup principal du terminal reste la règle pullback.
+
+### Suivi en papier de la candidate (`js/candidate.js`, `js/candidate-ui.js`)
+La carte « Stratégie candidate · papier » rejoue exactement le code du backtest (`lab/executor.js`) sur les bougies H1 **clôturées** de Coinbase PAXG-USD, la source sur laquelle la stratégie a été validée. Il faut environ 850 h d'historique, récupérées en 3 blocs de 300 h. Elle affiche la position en cours ou le signal (entrée à l'ouverture suivante), et inscrit SIGNAL / ENTRÉE / TP1 / SORTIE dans la console (tag `CANDIDATE`). Les prix sont ramenés à l'échelle XAU spot en ajoutant l'écart spot − PAXG. Le **suivi réel** (trades ouverts après la date d'activation) est enregistré à part du compte papier principal (`data/users/<id>/candidate`) : c'est lui, et non le backtest, qui dira si l'avantage tient. Aucun ordre réel, aucun effet sur le compte papier principal.
 
 ## Compte papier
 - **Ordres limites** : « Placer un ordre limite » pose un ordre dans la zone d'entrée. Il est exécuté quand le prix spot entre dans la zone, au meilleur entre ce prix et le bord de la zone. Il est annulé à expiration (4 h), si le SL est touché avant l'exécution, en cas de verrou macro ou si le biais s'inverse.
@@ -58,7 +61,7 @@ C'est une **candidate à suivre en papier**, pas une stratégie prouvée. Le ter
 `liquidityLevels` calcule le plus haut et le plus bas de la veille (PDH/PDL, sans le week-end), le range Asie 23:00–08:00 UTC (ASH/ASL, `*` = en cours) et la semaine précédente (PWH/PWL). `detectSweeps` signale une mèche au-delà d'un niveau suivie d'une clôture en retour.
 
 ## Alertes push (`scripts/scan.js`)
-`node xau-terminal/scripts/scan.js --spot spot.json --candles candles.json [--dxy dxy.json --us10y us10y.json --payems payems.csv] [--now ISO]` applique les mêmes règles et renvoie `{notify, title, message, ...}`. Une notification part sur : un setup qui **devient** valide (déduplication sans état, par rapport à la bougie H1 précédente), une prise de liquidité sur la dernière bougie clôturée, la pré-alerte NFP/CPI/FOMC (≤ 90 min), le chiffre NFP réel après publication, le verrou et la fenêtre post-annonce. Rien n'est envoyé si le marché est fermé ou si le prix spot a plus de 30 min. Une tâche programmée exécute ce scan toutes les heures en semaine.
+`node xau-terminal/scripts/scan.js --spot spot.json --candles candles.json [--dxy dxy.json --us10y us10y.json --payems payems.csv] [--cb1 cb1.json --cb2 cb2.json --cb3 cb3.json] [--now ISO]` applique les mêmes règles et renvoie `{notify, title, message, ...}`. Une notification part sur : un setup qui **devient** valide (déduplication sans état, par rapport à la bougie H1 précédente), une prise de liquidité sur la dernière bougie clôturée, la pré-alerte NFP/CPI/FOMC (≤ 90 min), le chiffre NFP réel après publication, le verrou et la fenêtre post-annonce, et les événements de la stratégie candidate (marqués « papier ») quand les 3 blocs Coinbase sont fournis. Rien n'est envoyé si le marché est fermé ou si le prix spot a plus de 30 min. Une tâche programmée exécute ce scan toutes les heures en semaine.
 
 ## Règles du setup (`buildSetup`)
 - Biais HAUSSIER si Prix > EMA20 > EMA50, BAISSIER si l'ordre est inverse, sinon NEUTRE.

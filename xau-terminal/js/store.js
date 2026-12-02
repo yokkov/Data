@@ -6,14 +6,14 @@
 (function (root) {
   'use strict';
 
-  const LOCAL_KEY = 'xau-terminal:account:v1';
   const DB_TIMEOUT_MS = 10000;
 
   function withTimeout(promise, ms) {
     return Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
   }
 
-  function localBackend() {
+  function localBackend(name) {
+    const LOCAL_KEY = 'xau-terminal:' + name + ':v1';
     try {
       const probe = '__xau_probe__';
       root.localStorage.setItem(probe, '1');
@@ -37,14 +37,14 @@
     };
   }
 
-  async function cloudBackend() {
+  async function cloudBackend(name) {
     const claude = root.claude;
     if (!claude || typeof claude.use !== 'function') return null;
     const [db, user] = await withTimeout(Promise.all([claude.use('db'), claude.use('user')]), DB_TIMEOUT_MS) || [];
     if (!db || !user) return null;
     const id = await user.id();
     if (!id) return null;
-    const ref = db.doc('data/users/' + id + '/account');
+    const ref = db.doc('data/users/' + id + '/' + name);
     return {
       kind: 'cloud',
       async load() {
@@ -59,17 +59,18 @@
   }
 
   /**
-   * Open the best available store. Returns { kind, load(), save(account) }.
+   * Open the best available store for document `name` (default 'account'). Returns { kind, load(), save(data) }.
    * save() is serialized: one write in flight, later calls coalesce to the latest state.
    */
-  async function open(onError) {
+  async function open(onError, name) {
+    const doc = name || 'account';
     let backend = null;
     try {
-      backend = await cloudBackend();
+      backend = await cloudBackend(doc);
     } catch (err) {
       backend = null;
     }
-    if (!backend) backend = localBackend();
+    if (!backend) backend = localBackend(doc);
     if (!backend) return { kind: 'none', load: async () => null, save: () => {} };
 
     let pending = null;

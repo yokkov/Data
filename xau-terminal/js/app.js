@@ -637,5 +637,11 @@
       state = Object.assign({}, state, { macro: Object.assign({}, state.macro, { status }) });
     },
   });
+  window.XauCandidateUI.start({
+    log,
+    spot: () => state.live.spot,
+    eventTimes: state.events.map((e) => Date.parse(e.time)),
+    store: S,
+  });
   setInterval(() => { step(new Date()); render(); }, TICK_MS);
 })();
