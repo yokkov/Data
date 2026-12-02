@@ -1,6 +1,10 @@
 # Data
 
-Data service. The project purpose and stack are still to be defined; update this file as code lands.
+Data service. First component: `terminal/`, a static XAU/USD-only institutional trading terminal
+(vanilla HTML/CSS/ES modules, no dependencies). See `terminal/README.md`.
+
+- Run: `cd terminal && npm start`; tests: `npm test` (node:test), coverage: `npm run coverage`.
+- Pure logic lives in `terminal/js/` modules (engine, smc, macro, risk, parser, metrics, backtest); DOM code in `app.js`, `ui.js`, `chart.js`, `tape.js`.
 
 ## Tooling
 
@@ -12,4 +16,4 @@ Data service. The project purpose and stack are still to be defined; update this
 
 - Work on a feature branch and open a pull request into `main`.
 - Never commit secrets: `.env` files are ignored by `.gitignore`.
-- Add tests alongside new code once a stack is chosen.
+- Add tests alongside new code (`terminal/tests/*.test.mjs`).

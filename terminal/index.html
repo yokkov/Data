@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XAU/USD Institutional Terminal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- 1. Bandeau supérieur -->
+  <header class="card statusbar" aria-label="Statut et métriques">
+    <div class="brand">
+      <span class="badge">XAU/USD ONLY • INSTITUTIONAL ENGINE</span>
+      <span class="badge badge-cyan pulse" id="feed-badge">RADAR</span>
+      <span class="badge badge-amber" id="mode-badge">SIMULATION / ANALYSE SUR DONNÉES DISPONIBLES</span>
+      <span class="badge" id="session-badge">—</span>
+      <span class="mono dim" id="ny-clock" title="Heure de New York">--:--:-- NY</span>
+    </div>
+    <div class="metrics" id="metrics">
+      <div class="metric"><span class="metric-label">Equity</span><span class="metric-value" id="m-equity">—</span></div>
+      <div class="metric"><span class="metric-label">Session P&amp;L</span><span class="metric-value" id="m-session">—</span></div>
+      <div class="metric"><span class="metric-label">Win rate</span><span class="metric-value" id="m-winrate">—</span></div>
+      <div class="metric"><span class="metric-label">Profit factor</span><span class="metric-value" id="m-pf">—</span></div>
+      <div class="metric"><span class="metric-label">Max drawdown</span><span class="metric-value" id="m-dd">—</span></div>
+      <span class="metric-src" id="m-source">BACKTEST —</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- 2. Zone centrale -->
+      <section class="card area-chart" aria-label="Graphique XAU/USD">
+        <div class="card-head chart-toolbar">
+          <h2 class="card-title">XAU/USD · M15</h2>
+          <span class="price-big" id="price">—</span>
+          <span class="status-pill status-SCANNING" id="status-pill">SCANNING</span>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" id="tab-engine" aria-selected="true" aria-controls="panel-engine">Moteur SMC</button>
+            <button class="tab" role="tab" id="tab-tv" aria-selected="false" aria-controls="panel-tv">TradingView</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="panel-engine" role="tabpanel" aria-labelledby="tab-engine">
+          <canvas id="chart" aria-label="Chandeliers XAU/USD avec niveaux du setup"></canvas>
+        </div>
+        <div class="chart-wrap" id="panel-tv" role="tabpanel" aria-labelledby="tab-tv" hidden></div>
+        <div class="setup-strip" aria-label="Niveaux du setup actif">
+          <div class="setup-cell"><span class="metric-label">Direction</span><span class="metric-value" id="s-dir">—</span></div>
+          <div class="setup-cell"><span class="metric-label">Entry zone</span><span class="metric-value" id="s-entry">—</span></div>
+          <div class="setup-cell"><span class="metric-label">Stop loss</span><span class="metric-value down" id="s-sl">—</span></div>
+          <div class="setup-cell"><span class="metric-label">TP1 interne</span><span class="metric-value up" id="s-tp1">—</span></div>
+          <div class="setup-cell"><span class="metric-label">TP2 externe</span><span class="metric-value up" id="s-tp2">—</span></div>
+          <div class="setup-cell"><span class="metric-label">R:R</span><span class="metric-value" id="s-rr">—</span></div>
+        </div>
+      </section>
+
+      <details class="card area-report" id="report-card" open>
+        <summary class="card-head"><h2 class="card-title">Rapport d'analyse</h2><span class="dim mono" id="report-time">—</span></summary>
+        <div class="card-body"><pre class="report" id="report">Initialisation du moteur…</pre></div>
+      </details>
+
+    <!-- 3. Panneau latéral droit -->
+    <aside class="col area-intel" aria-label="Intel institutionnel">
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Radar NFP &amp; Macro</h2><span class="badge" id="impact-badge">—</span></div>
+        <div class="card-body">
+          <div class="lock-banner" id="lock-banner" hidden></div>
+          <div>
+            <div class="metric-label" id="next-label">Prochaine publication</div>
+            <div class="countdown" id="countdown">—</div>
+            <div class="dim mono" id="next-meta">—</div>
+          </div>
+          <div class="kv">
+            <div><span class="metric-label">Précédent</span><span class="metric-value" id="ev-prev">—</span></div>
+            <div><span class="metric-label">Consensus</span><span class="metric-value" id="ev-cons">—</span></div>
+            <div><span class="metric-label">Réel</span><span class="metric-value" id="ev-act">—</span></div>
+          </div>
+          <div class="kv">
+            <div class="field"><label for="dxy">DXY</label>
+              <select id="dxy"><option value="">N/A</option><option value="UP">▲ Hausse</option><option value="DOWN">▼ Baisse</option></select></div>
+            <div class="field"><label for="us10y">US10Y</label>
+              <select id="us10y"><option value="">N/A</option><option value="UP">▲ Hausse</option><option value="DOWN">▼ Baisse</option></select></div>
+            <div><span class="metric-label">ATR M15</span><span class="metric-value" id="atr">—</span></div>
+          </div>
+          <div class="dim mono" id="intermarket">Corrélation : —</div>
+          <ul class="event-list" id="event-list"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Checklist de confluence</h2><span class="score" id="score">0/6</span></div>
+        <div class="card-body">
+          <div class="score-bar"><span id="score-bar" style="width:0%"></span></div>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Calculateur de risque</h2><span class="dim mono">1 lot = 100 oz</span></div>
+        <div class="card-body">
+          <form class="form-grid" id="risk-form" novalidate>
+            <div class="field"><label for="r-equity">Capital ($)</label><input id="r-equity" type="number" min="1" step="100" value="10000"></div>
+            <div class="field"><label for="r-risk">Risque (%)</label><input id="r-risk" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+            <div class="field"><label for="r-entry">Entrée</label><input id="r-entry" type="number" step="0.01"></div>
+            <div class="field"><label for="r-stop">Stop loss</label><input id="r-stop" type="number" step="0.01"></div>
+          </form>
+          <label class="hint"><input type="checkbox" id="r-auto" checked style="width:auto"> Synchroniser entrée / SL avec le setup actif</label>
+          <div class="risk-out">
+            <div><span class="metric-label">Taille de lot</span><div class="lots" id="r-lots">—</div></div>
+            <div><span class="metric-label">Risque réel</span><div class="metric-value" id="r-amount">—</div>
+              <span class="metric-label">Gain TP1 / TP2</span><div class="metric-value up" id="r-gain">—</div></div>
+          </div>
+          <p class="hint" id="r-error"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Entrée données</h2><span class="dim mono">Webhook · CSV · Macro</span></div>
+        <div class="card-body">
+          <div class="field"><label for="data-input">Coller une alerte TradingView, un CSV OHLC, des valeurs d'indicateurs ou une donnée macro</label>
+            <textarea id="data-input" spellcheck="false" placeholder='{"ticker":"OANDA:XAUUSD","close":2658.4,"rsi":71,"atr":12.5,"htf_bias":"bearish","dxy":"up"}'></textarea></div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="parse-btn">Analyser</button>
+            <button class="btn btn-ghost" type="button" id="sim-btn">Revenir en simulation</button>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="sim-base">Prix de réf. simulation (fictif)</label><input id="sim-base" type="number" step="1" value="2650"></div>
+            <div class="field"><label for="sim-seed">Graine</label><input id="sim-seed" type="number" step="1" value="42"></div>
+          </div>
+          <p class="hint">Exemples : <span class="mono">RSI=42 ATR=11.8 VWAP=2651.2</span> · <span class="mono">{"event":"NFP","previous":150,"consensus":180,"actual":210}</span></p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 4. Console inférieure -->
+    <section class="card area-tape" aria-label="Live execution et signal tape">
+      <div class="card-head"><h2 class="card-title">Live execution · Signal tape</h2><button class="btn btn-ghost" type="button" id="clear-log">Effacer</button></div>
+      <ul class="console" id="console" aria-live="polite"></ul>
+    </section>
+  </div>
+
+
+  <p class="disclaimer">Outil d'aide à la décision et de simulation quantitative — ne constitue pas un conseil en investissement. Aucune cotation n'est inventée : sans flux connecté, les prix affichés sont simulés ou fournis par l'utilisateur.</p>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
