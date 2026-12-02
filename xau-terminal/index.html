@@ -91,10 +91,11 @@
         <div id="radar-count" class="countdown mono">--</div>
         <p id="radar-advice" class="muted"></p>
         <div class="macro-form">
-          <label>Précédent <input id="in-prev" type="number" step="1" placeholder="K"></label>
+          <label>Précédent <input id="in-prev" type="number" step="1" placeholder="auto"></label>
           <label>Consensus <input id="in-cons" type="number" step="1" placeholder="K"></label>
-          <label>Réel <input id="in-act" type="number" step="1" placeholder="K"></label>
+          <label>Réel <input id="in-act" type="number" step="1" placeholder="auto"></label>
         </div>
+        <p id="nfp-note" class="muted"></p>
         <div id="radar-surprise" class="mono surprise"></div>
       </section>
 
@@ -109,8 +110,9 @@
         <dl class="levels mono">
           <dt>DXY</dt><dd id="mk-dxy">N/D</dd>
           <dt>US 10Y</dt><dd id="mk-10y">N/D</dd>
+          <dt>Lecture or</dt><dd id="mk-read">N/D</dd>
         </dl>
-        <p class="muted">Pas de flux connecté : collez <code>dxy</code> / <code>us10y</code> dans le payload TradingView. Lecture usuelle : DXY ↑ et rendements réels ↑ pèsent sur l'or.</p>
+        <p id="mk-note" class="muted"></p>
       </section>
 
       <section class="card">
@@ -121,6 +123,15 @@
       <section class="card">
         <div class="card-head"><h2>CHECKLIST SETUP</h2></div>
         <ul id="checklist" class="checklist"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>BACKTEST DES RÈGLES</h2></div>
+        <dl class="levels mono">
+          <dt id="bt-ref-period">Historique</dt><dd id="bt-ref">--</dd>
+          <dt>30 derniers jours</dt><dd id="bt-live">--</dd>
+        </dl>
+        <p id="bt-note" class="muted"></p>
       </section>
 
       <section class="card">
@@ -148,9 +159,13 @@
   </footer>
 
   <script src="js/engine.js"></script>
+  <script src="js/calendar.js"></script>
   <script src="js/chart.js"></script>
   <script src="js/feed.js"></script>
   <script src="js/live.js"></script>
+  <script src="js/macro.js"></script>
+  <script src="js/backtest.js"></script>
+  <script src="js/backtest-ref.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -34,31 +34,6 @@
     { id: 'NEW_YORK', label: 'New York', start: 12, end: 21 },
   ]);
 
-  // Scheduled high-impact events (UTC). Sources: BLS & Federal Reserve calendars.
-  // Consensus/actual are left null unless provided by the user (never invented).
-  const DEFAULT_EVENTS = Object.freeze([
-    {
-      id: 'NFP-2026-11',
-      name: 'NFP — Employment Situation (nov. 2026)',
-      time: '2026-12-04T13:30:00Z',
-      impact: 'HIGH',
-      previous: null,
-      consensus: null,
-      actual: null,
-      unit: 'K',
-    },
-    {
-      id: 'FOMC-2026-12',
-      name: 'FOMC — Décision de taux',
-      time: '2026-12-09T19:00:00Z',
-      impact: 'HIGH',
-      previous: null,
-      consensus: null,
-      actual: null,
-      unit: '',
-    },
-  ]);
-
   function isFiniteNumber(v) {
     return typeof v === 'number' && Number.isFinite(v);
   }
@@ -445,7 +420,7 @@
   }
 
   const api = {
-    SYMBOL, OZ_PER_LOT, RADAR, SETUP, SESSIONS, DEFAULT_EVENTS,
+    SYMBOL, OZ_PER_LOT, RADAR, SETUP, SESSIONS,
     activeSessions, isWeekendClosed, sessionLabel, radarStatus, surprise, formatCountdown,
     ema, rsi, atr, swingLevels, snapshotFromCandles,
     determineBias, buildSetup, positionSize, parseTradingViewPayload, round,

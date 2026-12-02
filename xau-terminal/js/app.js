@@ -6,6 +6,10 @@
   const F = window.XauFeed;
   const L = window.XauLive;
   const S = window.XauStore;
+  const C = window.XauCalendar;
+  const M = window.XauMacro;
+  const B = window.XauBacktest;
+  const REF = window.XauBacktestRef;
   const REFERENCE_PRICE = 3665; // SIM seed: XAU spot checked on 2026-12-02 (gold-api.com, PAXG)
   const HISTORY = 220;
   const TICK_MS = 1500;
@@ -27,7 +31,12 @@
     mode: 'SIM',
     feed: { candles: F.generateHistory(REFERENCE_PRICE, HISTORY, 11), tickCount: 0 },
     overrides: {},
-    events: E.DEFAULT_EVENTS.map((e) => Object.assign({}, e)),
+    events: C.allEvents(),
+    nfpInputs: {},
+    payrolls: {},
+    macro: { dxy: null, us10y: null, status: {} },
+    lastPressure: null,
+    btLive: null,
     account: F.newAccount(10000),
     storeKind: null,
     liquidity: [],
@@ -216,7 +225,46 @@
     $('btn-reset').textContent = Date.now() < resetArmedUntil ? 'Confirmer la remise à zéro' : 'Nouveau compte';
   }
 
-  function renderRadar(now, radar) {
+  // Calendar events with FRED payrolls (actual/previous) and the user's NFP inputs applied.
+  function eventsView() {
+    return M.applyPayrolls(state.events, state.payrolls).map((e) => {
+      const manual = state.nfpInputs[e.id];
+      if (!manual) return e;
+      const pick = (k) => (Number.isFinite(manual[k]) ? manual[k] : e[k]);
+      return Object.assign({}, e, { previous: pick('previous'), consensus: pick('consensus'), actual: pick('actual') });
+    });
+  }
+
+  // The NFP being prepared or just published (until the post-release window ends).
+  function focusNfp(events, nowMs) {
+    return events.find((e) => e.kind === 'NFP' && Date.parse(e.time) >= nowMs - E.RADAR.POST_WINDOW_MS) || null;
+  }
+
+  const CALENDAR_LIST_MAX = 6;
+  const CALENDAR_LOOKBACK_MS = 24 * 3600 * 1000;
+
+  function renderNfp(nfp) {
+    const inputs = { previous: $('in-prev'), consensus: $('in-cons'), actual: $('in-act') };
+    if (inputs.consensus.dataset.event !== (nfp ? nfp.id : '')) {
+      const manual = (nfp && state.nfpInputs[nfp.id]) || {};
+      Object.keys(inputs).forEach((k) => {
+        inputs[k].dataset.event = nfp ? nfp.id : '';
+        inputs[k].value = Number.isFinite(manual[k]) ? manual[k] : '';
+      });
+    }
+    inputs.previous.placeholder = nfp && Number.isFinite(nfp.previous) ? String(nfp.previous) : 'auto';
+    inputs.actual.placeholder = nfp && Number.isFinite(nfp.actual) ? String(nfp.actual) : 'auto';
+    const sp = E.surprise(nfp);
+    const prevTxt = nfp && Number.isFinite(nfp.previous) ? ' · Préc. ' + (nfp.previous > 0 ? '+' : '') + nfp.previous + 'K' : '';
+    const actTxt = nfp && Number.isFinite(nfp.actual) ? 'Réel ' + (nfp.actual > 0 ? '+' : '') + nfp.actual + 'K' : '';
+    $('radar-surprise').textContent = !nfp ? 'Aucun NFP au calendrier.' : sp
+      ? 'Écart réel − consensus : ' + (sp.diff > 0 ? '+' : '') + sp.diff + 'K → lecture 1er ordre or : ' + sp.goldImpact + prevTxt
+      : (actTxt ? actTxt + ' · consensus à saisir pour l’écart' : 'Consensus / réel : N/D') + prevTxt;
+    $('radar-surprise').className = 'mono surprise ' + (sp ? (sp.goldImpact === 'HAUSSIER' ? 'pos' : sp.goldImpact === 'BAISSIER' ? 'neg' : '') : 'muted');
+    $('nfp-note').textContent = (nfp ? nfp.name + '. ' : '') + 'Réel et précédent : FRED PAYEMS, automatiques après publication (révisables). Consensus : à saisir. Calendrier BLS/Fed vérifié le ' + C.CALENDAR_CHECKED + '.';
+  }
+
+  function renderRadar(now, radar, events) {
     const phaseLabel = { LOCK: 'NFP_LOCK', POST: 'POST-ANNONCE', PRE_ALERT: 'PRÉ-ALERTE', CLEAR: 'CLEAR' };
     $('radar-phase').textContent = phaseLabel[radar.phase];
     $('radar-phase').className = 'radar-phase mono ph-' + radar.phase.toLowerCase();
@@ -224,17 +272,11 @@
     $('radar-event').textContent = ev ? ev.name + ' · ' + new Date(ev.time).toUTCString().slice(0, 22) + ' UTC' : 'Aucun événement programmé';
     $('radar-count').textContent = ev ? E.formatCountdown(radar.deltaMs) : '--';
     $('radar-advice').textContent = radarAdvice(radar);
+    renderNfp(focusNfp(events, now.getTime()));
 
-    const nfp = state.events.find((e) => e.id.startsWith('NFP'));
-    const sp = E.surprise(nfp);
-    const prevTxt = Number.isFinite(nfp.previous) ? ' · Préc. ' + nfp.previous + 'K' : '';
-    $('radar-surprise').textContent = sp
-      ? 'Écart réel − consensus : ' + (sp.diff > 0 ? '+' : '') + sp.diff + 'K → lecture 1er ordre or : ' + sp.goldImpact + prevTxt
-      : 'Consensus / réel : N/D (saisir quand disponible)' + prevTxt;
-    $('radar-surprise').className = 'mono surprise ' + (sp ? (sp.goldImpact === 'HAUSSIER' ? 'pos' : sp.goldImpact === 'BAISSIER' ? 'neg' : '') : 'muted');
-
+    const shown = events.filter((e) => Date.parse(e.time) >= now.getTime() - CALENDAR_LOOKBACK_MS).slice(0, CALENDAR_LIST_MAX);
     const ul = $('events');
-    ul.replaceChildren.apply(ul, state.events.map((e) => {
+    ul.replaceChildren.apply(ul, shown.map((e) => {
       const li = document.createElement('li');
       const d = Date.parse(e.time) - now.getTime();
       li.textContent = e.time.slice(5, 16).replace('T', ' ') + 'Z  ' + e.name + '  ' + (d > 0 ? E.formatCountdown(d) : 'publié');
@@ -243,9 +285,46 @@
     }));
   }
 
-  function renderMacroPrices() {
-    $('mk-dxy').textContent = Number.isFinite(state.overrides.dxy) ? fmt(state.overrides.dxy) : 'N/D';
-    $('mk-10y').textContent = Number.isFinite(state.overrides.us10y) ? fmt(state.overrides.us10y) + '%' : 'N/D';
+  function quoteText(q, unit, digits) {
+    const sign = (v) => (v >= 0 ? '+' : '');
+    if (unit === '%') return fmt(q.price) + ' % (' + sign(q.change) + Math.round(q.change * 100) + ' pb)';
+    return fmt(q.price) + ' (' + sign(q.changePct) + fmt(q.changePct, digits) + ' %)';
+  }
+
+  function renderMacroPrices(setup) {
+    const ov = state.overrides;
+    const { dxy, us10y } = state.macro;
+    $('mk-dxy').textContent = Number.isFinite(ov.dxy) ? fmt(ov.dxy) + ' (TV)' : dxy ? quoteText(dxy, '', 2) : 'N/D';
+    $('mk-10y').textContent = Number.isFinite(ov.us10y) ? fmt(ov.us10y) + ' % (TV)' : us10y ? quoteText(us10y, '%') : 'N/D';
+    const reading = M.macroReading(dxy, us10y, setup.bias);
+    $('mk-read').textContent = reading ? reading.pressure + (reading.vsBias ? ' · ' + reading.vsBias : '') : 'N/D';
+    $('mk-read').className = reading ? (reading.pressure === 'SOUTIEN' ? 'pos' : reading.pressure === 'PRESSION' ? 'neg' : '') : '';
+    const errs = Object.keys(state.macro.status).map((k) => state.macro.status[k]).filter((x) => !x.ok).map((x) => x.message);
+    const age = dxy && dxy.time ? ' Dernière cotation DXY ' + ageText(Date.now() - dxy.time) + '.' : '';
+    $('mk-note').textContent = (dxy || us10y
+      ? 'Yahoo Finance (DX-Y.NYB, ^TNX) via TinyFish, toutes les 10 min, variation sur la séance.' + age
+      : 'En attente de Yahoo Finance via TinyFish (ou collez dxy / us10y dans le payload TradingView).') +
+      ' Dollar ↓ et taux ↓ soutiennent l’or ; information seulement, ne valide ni ne bloque un setup.' + (errs.length ? ' ' + errs.join(' ') : '');
+    if (reading && reading.pressure !== state.lastPressure) {
+      state = Object.assign({}, state, { lastPressure: reading.pressure });
+      log('MACRO', M.describeMacro(dxy, us10y, reading, setup.bias));
+    }
+  }
+
+  function btText(st) {
+    if (!st || !st.n) return 'aucun trade';
+    return st.n + ' trades · ' + (st.expectancyR >= 0 ? '+' : '') + st.expectancyR.toFixed(2) + ' R/trade · PF ' + (st.profitFactor === null ? '--' : st.profitFactor);
+  }
+
+  function renderBacktest() {
+    $('bt-ref-period').textContent = REF.from.slice(0, 7) + ' → ' + REF.to.slice(0, 7);
+    $('bt-ref').textContent = REF.trades + ' trades · ' + (REF.expectancyR >= 0 ? '+' : '') + REF.expectancyR.toFixed(2) + ' R/trade · PF ' + REF.profitFactor;
+    $('bt-ref').className = REF.expectancyR > 0 ? 'pos' : 'neg';
+    $('bt-live').textContent = state.btLive ? btText(state.btLive) : 'en attente des bougies Kraken';
+    $('bt-note').textContent = 'Mêmes règles rejouées bougie par bougie (' + REF.source + ', coûts ' + REF.costPerOz + ' $/oz, calculé le ' + REF.computedOn +
+      ') : réussite ' + Math.round(REF.winRate * 100) + ' %, drawdown max ' + REF.maxDrawdownR.toFixed(0) + ' R, pire série ' + REF.maxLosingStreak + ' pertes. ' +
+      (REF.expectancyR > 0 ? '' : 'Aucun avantage démontré : ne tradez pas ces signaux en réel sans meilleure preuve. ') +
+      '30 jours = échantillon trop court pour conclure.';
   }
 
   // ---------- Events / transitions ----------
@@ -381,6 +460,9 @@
     }
     state = Object.assign({}, state, { live, feed });
     if (!hadRaw) log('LIVE', raw.length + ' bougies H1 PAXG/USD reçues (Kraken).');
+    // The forming candle is excluded: the backtest replays closed candles only.
+    const bt = B.runBacktest(raw.slice(0, -1), { events: state.events });
+    state = Object.assign({}, state, { btLive: bt.stats });
     const gaps = E.countGaps(raw, E.DATA_QUALITY.WINDOW_MS);
     if (gaps.missing > E.DATA_QUALITY.MAX_MISSING && gaps.missing !== state.live.gapWarned) {
       log('ALERT', 'Historique Kraken incomplet : ' + gaps.missing + ' bougies H1 manquantes sur 72 h. EMA/ATR et niveaux de liquidité moins fiables.');
@@ -420,7 +502,8 @@
 
   function render() {
     const now = new Date();
-    const radar = E.radarStatus(now, state.events);
+    const events = eventsView();
+    const radar = E.radarStatus(now, events);
     const sessions = E.isWeekendClosed(now) ? [] : E.activeSessions(now);
     const market = computeMarket();
     const setup = E.buildSetup(market, radar, sessions);
@@ -435,8 +518,9 @@
     renderPrice(market);
     renderSetup(setup, market, sessions, radar);
     renderRisk(setup, radar);
-    renderRadar(now, radar);
-    renderMacroPrices();
+    renderRadar(now, radar, events);
+    renderMacroPrices(setup);
+    renderBacktest();
 
     const closes = state.feed.candles.map((c) => c.c);
     chart.update({ candles: state.feed.candles, ema20: E.ema(closes, 20), ema50: E.ema(closes, 50), setup, liquidity, order: state.account.order, position: state.account.position });
@@ -507,11 +591,12 @@
 
   ['in-prev', 'in-cons', 'in-act'].forEach((id) => {
     $(id).addEventListener('input', () => {
+      const id_ = $('in-cons').dataset.event;
+      if (!id_) return;
       const num = (v) => (v === '' ? null : Number(v));
-      const events = state.events.map((e) => (e.id.startsWith('NFP')
-        ? Object.assign({}, e, { previous: num($('in-prev').value), consensus: num($('in-cons').value), actual: num($('in-act').value) })
-        : e));
-      state = Object.assign({}, state, { events });
+      const nfpInputs = Object.assign({}, state.nfpInputs);
+      nfpInputs[id_] = { previous: num($('in-prev').value), consensus: num($('in-cons').value), actual: num($('in-act').value) };
+      state = Object.assign({}, state, { nfpInputs });
       render();
     });
   });
@@ -532,6 +617,25 @@
   L.connect({ onSpot, onCandles, onStatus: onLiveStatus }).then((ok) => {
     if (!ok) log('ALERT', 'Connecteurs claude.ai indisponibles dans cette vue : mode SIM. Ouvrez la page sur claude.ai pour le flux live.');
     else log('SCAN', 'Connexion aux sources live (TinyFish → gold-api.com et Kraken PAXG/USD H1)…');
+  });
+  M.connect({
+    onQuote(key, quote) {
+      const macro = Object.assign({}, state.macro);
+      macro[key] = quote;
+      state = Object.assign({}, state, { macro });
+    },
+    onPayrolls(changes) {
+      const first = Object.keys(state.payrolls).length === 0;
+      state = Object.assign({}, state, { payrolls: changes });
+      const months = Object.keys(changes).sort();
+      const last = months[months.length - 1];
+      if (first && last) log('MACRO', 'Emplois US (FRED PAYEMS) : ' + last + ' ' + (changes[last] > 0 ? '+' : '') + changes[last] + 'K.');
+    },
+    onStatus(st) {
+      const status = Object.assign({}, state.macro.status);
+      status[st.source] = st;
+      state = Object.assign({}, state, { macro: Object.assign({}, state.macro, { status }) });
+    },
   });
   setInterval(() => { step(new Date()); render(); }, TICK_MS);
 })();
