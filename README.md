@@ -1,24 +1,23 @@
 # Data
 
-## Trading desk : salle de marché IA (paper trading)
+## Trading desk : salle de marché IA
 
 Six agents Claude discutent dans un même fil pour chaque titre, puis tranchent **ACHETER / VENDRE / ATTENDRE / PASSER** :
 
 | Bot | Rôle |
 |---|---|
-| Scanner | repère volume/variation anormaux (calcul déterministe + avis IA). Si rien d'anormal, la ronde s'arrête là (économise les appels). |
-| News | cherche l'actualité sur le web (recherche web de Claude, côté serveur) et explique le mouvement |
+| Scanner | repère volume / amplitude / variation anormaux. Si rien d'anormal, la ronde s'arrête là (1 seul appel). |
+| News | cherche l'actualité sur le web (recherche web de Claude) et explique le mouvement |
 | Trader | choisit le sens (ACHAT ou VENTE) et propose entrée / objectif / stop |
 | Sceptique | conteste chaque trade, note son objection de 1 à 5 |
-| Risque | fixe la taille de position (% du capital) |
+| Risque | propose la taille de position |
 | Chef | lit tout le fil et décide |
 
-**Garde-fous codés en dur** (l'IA ne peut pas les contourner) : à l'achat stop < entrée < objectif, à la vente
-objectif < entrée < stop, décision du chef dans le même sens que le plan du trader, entrée à ±2 % du marché,
-gain/risque ≥ 1,5, veto du sceptique à 5/5, taille plafonnée (5 % par défaut). Sinon → ATTENDRE.
+Tous les bots reçoivent aussi le **contexte macro de la base de données** (emploi US, chômage, inflation, taux,
+calendrier économique, actualités).
 
-> ⚠️ Pas un conseil financier. **Paper trading seulement** : le courtier est simulé (`desk_state/portfolio.json`),
-> aucun ordre réel n'est envoyé.
+> ⚠️ Pas un conseil financier. Les CFD sur l'or sont à effet de levier : selon OANDA, la majorité des comptes
+> particuliers perdent de l'argent. Commence en **paper**, puis en **démo OANDA**, avant tout argent réel.
 
 ### Installation
 
@@ -27,40 +26,93 @@ pip install -e '.[yahoo,dev]'
 export ANTHROPIC_API_KEY=...   # ta clé Claude (console.anthropic.com)
 ```
 
-### Utilisation
+### Les trois modes
+
+| Mode | Commande | Argent | Prix |
+|---|---|---|---|
+| Paper (défaut) | `python -m trading_desk XAUUSD` | fictif, simulé en local | Yahoo (GC=F) |
+| Démo OANDA | `python -m trading_desk XAUUSD --broker oanda-demo` | fictif, vrais ordres sur le compte démo | OANDA (XAU_USD) |
+| **Réel OANDA** | `python -m trading_desk XAUUSD --broker oanda-reel` | **réel** | OANDA (XAU_USD) |
+
+Ajoute `--loop 900` pour une ronde toutes les 15 minutes, en continu.
+
+### Brancher OANDA (démo d'abord)
+
+1. Ouvre un compte **démo** (fxTrade Practice) sur oanda.com.
+2. Dans le portail du compte (*Account Management Portal*) : **Manage API Access** → génère ton jeton personnel.
+3. Note l'identifiant du compte (format `101-004-1234567-001`).
+4. Lance :
 
 ```bash
-# Une ronde sur des actions / crypto (données Yahoo, intervalle 15 min)
-python -m trading_desk AAPL NVDA BTC-USD
-
-# En continu, une ronde toutes les 15 minutes (le « 24 h/24 » de la vidéo)
-python -m trading_desk AAPL NVDA --loop 900
-
-# Or (XAUUSD) : lu via le contrat à terme GC=F chez Yahoo (le spot n'a pas de volume).
-# Le scanner regarde aussi l'amplitude des bougies, utile quand le volume manque.
-python -m trading_desk XAUUSD --loop 900
-
-# Hors ligne, avec un CSV (time,open,high,low,close,volume) dans data/
-python -m trading_desk DEMO --data csv
+export OANDA_API_TOKEN=ton_jeton        # jamais dans le code ni sur GitHub
+export OANDA_ACCOUNT_ID=101-004-1234567-001
+python -m trading_desk XAUUSD --broker oanda-demo --loop 900
 ```
 
-Options utiles : `--cash 10000` (capital fictif), `--max-position 5`, `--effort low|medium|high`,
-`--model claude-opus-5-5`, `--state chemin.json`.
+### Passer au réel, quand tu seras prêt
 
-Coût : jusqu'à 6 appels Claude par titre et par ronde (1 seul si le marché est calme). Avec `--loop`, surveille ta facture.
+Avant : plusieurs semaines en démo, résultats relus dans le journal, et uniquement de l'argent que tu peux perdre.
+
+```bash
+export OANDA_API_TOKEN=jeton_du_compte_reel
+export OANDA_ACCOUNT_ID=id_du_compte_reel
+export TRADING_DESK_LIVE=JE-COMPRENDS-LES-RISQUES   # sans ça, le mode réel refuse de démarrer
+python -m trading_desk XAUUSD --broker oanda-reel --risk 0.25 --loop 900
+```
+
+### Sécurités (codées en dur, l'IA ne peut pas les contourner)
+
+| Règle | Défaut | Option |
+|---|---|---|
+| Stop et objectif cohérents avec le sens, entrée à ±2 % du marché | — | — |
+| Gain/risque minimum | 1,5 | — |
+| Veto du sceptique | objection 5/5 | — |
+| Pas de nouveau trade 30 min avant/après une annonce US majeure (NFP, CPI, Fed…) | 30 min | — |
+| Perte maximale si le stop saute | 0,5 % du capital | `--risk` |
+| Valeur engagée max par trade | 5 % | `--max-position` |
+| Perte du jour qui coupe les nouveaux trades | 2 % | `--daily-loss` |
+| Une seule position à la fois par instrument | — | — |
+| Chez OANDA : stop et objectif posés **avec** l'ordre, ordre annulé si le prix a glissé de plus de 0,15 % | — | — |
+
+**Arrêt d'urgence** : `touch desk_state/STOP` → plus aucune nouvelle position (supprime le fichier pour reprendre).
+Les positions déjà ouvertes gardent leur stop et objectif chez OANDA ; pour les fermer, utilise l'appli OANDA.
+
+Note : la taille est calculée comme si le compte était en dollars. Avec un compte en euros, le risque réel est
+un peu plus faible que `--risk` (prudent).
+
+### Base de données (emploi US, actualités…)
+
+`desk_state/desk.db` (SQLite), mise à jour automatiquement toutes les 6 h pendant que le desk tourne, ou à la main :
+
+```bash
+python -m trading_desk.intel            # met à jour et affiche le résumé
+python -m trading_desk.intel --no-llm   # seulement les chiffres officiels (gratuit)
+```
+
+| Source | Contenu | Clé |
+|---|---|---|
+| BLS (bls.gov) | emplois non agricoles (NFP), chômage, inflation CPI, salaires | aucune (optionnelle : `BLS_API_KEY`) |
+| FRED (Fed de St. Louis) | taux 10 ans, taux réel 10 ans, dollar, Fed Funds | `FRED_API_KEY` gratuite (sinon ignoré) |
+| Recherche web Claude | calendrier économique de la semaine, actualités de l'or | ta clé Claude |
 
 ### Tableau de bord (style néon)
 
 Dans un 2ᵉ terminal, pendant que le desk tourne :
 
 ```bash
-python -m trading_desk.dashboard            # puis ouvre http://127.0.0.1:8765
-python -m trading_desk.dashboard --host 0.0.0.0   # pour l'ouvrir depuis ton téléphone (même Wi-Fi)
+python -m trading_desk.dashboard                  # puis ouvre http://127.0.0.1:8765
+python -m trading_desk.dashboard --host 0.0.0.0   # depuis ton téléphone (même Wi-Fi, sans mot de passe)
 ```
 
-Affiche la valeur du portefeuille, le P&L, le ROI, la courbe, le fil des six bots de la dernière
-ronde, les garde-fous ✓/✗, les positions ouvertes et le journal. Rafraîchi toutes les 5 s, en lecture
-seule (les fichiers de `desk_state/`). Sans serveur, la page affiche des données d'exemple marquées DÉMO.
+Valeur, P&L, ROI, courbe, fil des six bots, garde-fous ✓/✗, économie US, calendrier, positions et journal des ordres.
+Le badge en haut indique le mode : PAPER, DÉMO OANDA ou **RÉEL** (rouge).
+
+### Autres données
+
+```bash
+python -m trading_desk AAPL NVDA BTC-USD          # Yahoo
+python -m trading_desk DEMO --data csv            # CSV (time,open,high,low,close,volume) dans data/
+```
 
 ### Tests
 

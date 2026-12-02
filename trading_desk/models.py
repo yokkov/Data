@@ -119,6 +119,16 @@ def signed_pnl(side: Side, entry: float, price: float, quantity: float) -> float
     return (price - entry) * quantity * direction
 
 
+class ExecutionResult(Frozen):
+    """Résultat d'un passage d'ordre chez le courtier."""
+
+    status: str  # "exécuté", "ignoré" ou "refusé"
+    detail: str
+    order_id: str | None = None
+    units: float = 0.0
+    price: float | None = None
+
+
 class Position(Frozen):
     ticker: str
     side: Side = Side.ACHAT
@@ -145,5 +155,7 @@ class ClosedTrade(Frozen):
 
 class Portfolio(Frozen):
     cash: float
+    nav: float | None = Field(default=None, description="Valeur donnée par le courtier réel (sinon calculée)")
+    currency: str = "USD"
     positions: tuple[Position, ...] = ()
     history: tuple[ClosedTrade, ...] = ()

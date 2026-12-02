@@ -99,3 +99,29 @@ def test_server_rejects_other_paths(server):
         with pytest.raises(urllib.error.HTTPError) as err:
             urllib.request.urlopen(server + path)
         assert err.value.code == 404
+
+
+def test_state_includes_mode_intel_and_execution(tmp_path: Path):
+    from trading_desk.intel import IntelRepository, Observation
+    from trading_desk.models import ExecutionResult
+
+    portfolio, journal = sample()
+    last = journal.entries[-1].model_copy(update={"execution": ExecutionResult(status="exécuté", detail="Ordre rempli chez OANDA.")})
+    journal = journal.model_copy(update={"entries": (last,), "broker_mode": "oanda-demo"})
+    save_portfolio(portfolio, tmp_path / "portfolio.json")
+    save_journal(journal, tmp_path / "journal.json")
+    repo = IntelRepository(tmp_path / "desk.db")
+    repo.upsert_observations([Observation(series_id="LNS14000000", period="2026-10", value=4.1, label="Chômage", source="BLS")], T0)
+    repo.close()
+    httpd = make_server(tmp_path, port=0)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        state = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{httpd.server_address[1]}/api/state").read())
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+    assert state["broker_mode"] == "oanda-demo"
+    assert state["intel"]["macro"][0]["value"] == 4.1
+    assert "Ordre rempli" in state["tape"][0]["text"]

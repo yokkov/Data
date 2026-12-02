@@ -19,6 +19,8 @@ def _position_value(position: Position, price: float) -> float:
 
 
 def equity(portfolio: Portfolio, prices: dict[str, float]) -> float:
+    if portfolio.nav is not None:
+        return portfolio.nav
     held = sum(_position_value(p, prices.get(p.ticker, p.entry)) for p in portfolio.positions)
     return portfolio.cash + held
 

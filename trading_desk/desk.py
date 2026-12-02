@@ -25,7 +25,8 @@ COMMON = (
     "Tu fais partie d'une petite salle de marché de six bots qui discutent dans un groupe. "
     "On fait du paper trading (argent fictif), à l'achat comme à la vente, horizon intraday "
     "à quelques jours. Réponds en français, court et concret, comme dans un chat d'équipe. "
-    "N'invente aucun chiffre : appuie-toi sur les données fournies et le fil."
+    "N'invente aucun chiffre : appuie-toi sur les données fournies et le fil. Pour l'or, surveille le "
+    "dollar, les taux réels US, la Fed et les chiffres de l'emploi et de l'inflation US."
 )
 
 ROLES = {
@@ -56,11 +57,20 @@ ROLES = {
 
 
 @dataclass(frozen=True)
+class DeskContext:
+    """Infos externes données aux bots : macro, calendrier, actualités (depuis la base)."""
+
+    macro: str = ""
+    imminent_events: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class RiskLimits:
     max_position_pct: float = 5.0
     min_reward_risk: float = 1.5
     max_entry_gap_pct: float = 2.0
     skeptic_veto: int = 5
+    event_blackout_min: int = 30
 
 
 def _system(role: str) -> str:
@@ -85,35 +95,42 @@ def _describe(snapshot: MarketSnapshot) -> str:
     )
 
 
-def _prompt(snapshot: MarketSnapshot, transcript: tuple[DeskMessage, ...]) -> str:
+def _prompt(snapshot: MarketSnapshot, transcript: tuple[DeskMessage, ...], context: DeskContext) -> str:
     thread = "\n".join(f"[{m.bot}] {m.text}" for m in transcript) or "(vide)"
-    return f"Données de marché :\n{_describe(snapshot)}\n\nFil du groupe :\n{thread}"
+    macro = f"\n\nContexte macro (base de données du desk) :\n{context.macro}" if context.macro else ""
+    return f"Données de marché :\n{_describe(snapshot)}{macro}\n\nFil du groupe :\n{thread}"
 
 
-def run_desk(snapshot: MarketSnapshot, llm: LLM, limits: RiskLimits) -> Decision:
+def run_desk(
+    snapshot: MarketSnapshot, llm: LLM, limits: RiskLimits, context: DeskContext | None = None
+) -> Decision:
     """Fait tourner une ronde de discussion sur un titre et renvoie la décision finale."""
+    context = context or DeskContext()
     transcript: tuple[DeskMessage, ...] = ()
+
+    def ask(role: str, schema):
+        return llm.structured(_system(role), _prompt(snapshot, transcript, context), schema)
 
     def say(bot: str, text: str) -> None:
         nonlocal transcript
         transcript = (*transcript, DeskMessage(bot=bot, text=text))
 
-    scan = llm.structured(_system("Scanner"), _prompt(snapshot, transcript), ScannerView)
+    scan = ask("Scanner", ScannerView)
     say("Scanner", scan.message)
     if not scan.unusual:
         return Decision(ticker=snapshot.ticker, verdict=Verdict.PASSER, transcript=transcript)
 
-    say("News", llm.research(_system("News"), _prompt(snapshot, transcript)))
-    plan = llm.structured(_system("Trader"), _prompt(snapshot, transcript), TraderPlan)
+    say("News", llm.research(_system("News"), _prompt(snapshot, transcript, context)))
+    plan = ask("Trader", TraderPlan)
     say("Trader", plan.message)
-    skeptic = llm.structured(_system("Sceptique"), _prompt(snapshot, transcript), SkepticView)
+    skeptic = ask("Sceptique", SkepticView)
     say("Sceptique", skeptic.message)
-    risk = llm.structured(_system("Risque"), _prompt(snapshot, transcript), RiskView)
+    risk = ask("Risque", RiskView)
     say("Risque", risk.message)
-    chief = llm.structured(_system("Chef"), _prompt(snapshot, transcript), ChiefDecision)
+    chief = ask("Chef", ChiefDecision)
     say("Chef", chief.message)
 
-    return apply_guardrails(snapshot, plan, skeptic, risk, chief, transcript, limits)
+    return apply_guardrails(snapshot, plan, skeptic, risk, chief, transcript, limits, context.imminent_events)
 
 
 def apply_guardrails(
@@ -124,6 +141,7 @@ def apply_guardrails(
     chief: ChiefDecision,
     transcript: tuple[DeskMessage, ...],
     limits: RiskLimits,
+    imminent_events: tuple[str, ...] = (),
 ) -> Decision:
     """Règles en code : l'IA peut proposer, mais ne peut pas contourner ces limites."""
     base = Decision(ticker=snapshot.ticker, verdict=chief.verdict, transcript=transcript)
@@ -131,7 +149,7 @@ def apply_guardrails(
     if wanted_side is None:
         return base
 
-    checks = evaluate_checks(snapshot, plan, skeptic, limits, wanted_side)
+    checks = evaluate_checks(snapshot, plan, skeptic, limits, wanted_side, imminent_events)
     base = base.model_copy(update={"checks": checks})
     failed = next((c for c in checks if not c.ok), None)
     if failed:
@@ -149,6 +167,7 @@ def evaluate_checks(
     skeptic: SkepticView,
     limits: RiskLimits,
     wanted_side: Side,
+    imminent_events: tuple[str, ...] = (),
 ) -> tuple[Check, ...]:
     """Évalue chaque garde-fou. Tous doivent passer pour qu'un trade soit pris."""
     if plan.side is Side.ACHAT:
@@ -178,4 +197,7 @@ def evaluate_checks(
               else f"Rapport gain/risque trop faible ({reward_risk:.2f} < {limits.min_reward_risk})."),
         Check(label="Avis du sceptique", ok=not veto,
               detail=f"Objection {skeptic.objection_strength}/5." if not veto else "Veto du sceptique."),
+        Check(label="Calendrier économique", ok=not imminent_events,
+              detail="Aucune annonce majeure US imminente." if not imminent_events
+              else "Annonce majeure imminente : " + ", ".join(imminent_events) + "."),
     )

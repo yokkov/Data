@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import sqlite3
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +17,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any, Sequence
 
+from .intel import IntelRepository, dashboard_payload
 from .journal import Journal, JournalEntry, load_journal
 from .models import Portfolio, signed_pnl
 from .paper_broker import load_portfolio
@@ -26,7 +28,7 @@ DEFAULT_PORT = 8765
 TAPE_LENGTH = 40
 
 
-def build_state(portfolio: Portfolio, journal: Journal) -> dict[str, Any]:
+def build_state(portfolio: Portfolio, journal: Journal, intel: dict | None = None) -> dict[str, Any]:
     """Résumé JSON de tout ce que la page affiche."""
     initial = journal.initial_cash
     equity = journal.equity_curve[-1].equity if journal.equity_curve else portfolio.cash
@@ -36,6 +38,9 @@ def build_state(portfolio: Portfolio, journal: Journal) -> dict[str, Any]:
 
     return {
         "updated_at": datetime.now(timezone.utc).isoformat(),
+        "broker_mode": journal.broker_mode,
+        "currency": portfolio.currency,
+        "intel": intel,
         "initial_cash": initial,
         "equity": equity,
         "cash": portfolio.cash,
@@ -79,6 +84,8 @@ def _tape(portfolio: Portfolio, entries: Sequence[JournalEntry]) -> list[dict[st
             events.append({"t": e.time.isoformat(), "ticker": e.ticker, "kind": "ERREUR", "text": e.error})
         elif e.decision:
             text = e.decision.override_reason or (e.decision.transcript[-1].text if e.decision.transcript else "")
+            if e.execution:
+                text = f"{text} · ordre {e.execution.status} : {e.execution.detail}"
             events.append({"t": e.time.isoformat(), "ticker": e.ticker, "kind": e.decision.verdict.value,
                            "text": text, "price": e.price})
     for t in portfolio.history:
@@ -88,6 +95,16 @@ def _tape(portfolio: Portfolio, entries: Sequence[JournalEntry]) -> list[dict[st
     return events[:TAPE_LENGTH]
 
 
+def _intel(db_path: Path) -> dict | None:
+    if not db_path.is_file():
+        return None
+    repo = IntelRepository(db_path)
+    try:
+        return dashboard_payload(repo, datetime.now(timezone.utc))
+    finally:
+        repo.close()
+
+
 def _page() -> bytes:
     return resources.files("trading_desk").joinpath("static/dashboard.html").read_bytes()
 
@@ -95,6 +112,7 @@ def _page() -> bytes:
 def make_server(state_dir: Path, host: str = "127.0.0.1", port: int = DEFAULT_PORT) -> ThreadingHTTPServer:
     portfolio_path = state_dir / "portfolio.json"
     journal_path = state_dir / "journal.json"
+    db_path = state_dir / "desk.db"
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:  # noqa: N802 - nom imposé par http.server
@@ -110,8 +128,8 @@ def make_server(state_dir: Path, host: str = "127.0.0.1", port: int = DEFAULT_PO
             try:
                 journal = load_journal(journal_path, initial_cash=0)
                 portfolio = load_portfolio(portfolio_path, initial_cash=journal.initial_cash)
-                body = json.dumps(build_state(portfolio, journal)).encode()
-            except (OSError, ValueError) as exc:
+                body = json.dumps(build_state(portfolio, journal, _intel(db_path))).encode()
+            except (OSError, ValueError, sqlite3.Error) as exc:
                 logger.error("Lecture de l'état impossible : %s", exc)
                 body = json.dumps({"error": "État illisible, voir les logs du serveur."}).encode()
                 self._send(HTTPStatus.INTERNAL_SERVER_ERROR, "application/json", body)

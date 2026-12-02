@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Sequence
 
-from .models import Decision, Frozen, MarketSnapshot
+from .models import Decision, ExecutionResult, Frozen, MarketSnapshot
 from .storage import atomic_write_text
 
 MAX_ENTRIES = 200
@@ -24,11 +24,13 @@ class JournalEntry(Frozen):
     price: float | None = None
     snapshot: MarketSnapshot | None = None
     decision: Decision | None = None
+    execution: ExecutionResult | None = None
     error: str | None = None
 
 
 class Journal(Frozen):
     initial_cash: float
+    broker_mode: str = "paper"
     equity_curve: tuple[EquityPoint, ...] = ()
     entries: tuple[JournalEntry, ...] = ()
 

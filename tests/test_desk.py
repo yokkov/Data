@@ -169,7 +169,7 @@ def test_decision_lists_every_guardrail_check(snapshot):
     decision = run_desk(snapshot, FakeLLM(bullish_answers()), RiskLimits())
 
     labels = [c.label for c in decision.checks]
-    assert labels == ["Plan du trader", "Sens cohérent", "Stop et objectif", "Entrée proche du marché", "Gain/risque", "Avis du sceptique"]
+    assert labels == ["Plan du trader", "Sens cohérent", "Stop et objectif", "Entrée proche du marché", "Gain/risque", "Avis du sceptique", "Calendrier économique"]
     assert all(c.ok for c in decision.checks)
     assert "2.00" in decision.checks[4].detail
 
@@ -182,3 +182,33 @@ def test_failed_check_is_marked_and_becomes_reason(snapshot):
     failed = [c for c in decision.checks if not c.ok]
     assert [c.label for c in failed] == ["Gain/risque"]
     assert decision.override_reason == failed[0].detail
+
+
+def test_imminent_major_event_blocks_trade(snapshot):
+    from trading_desk.desk import DeskContext
+
+    context = DeskContext(macro="NFP préc. 150k", imminent_events=("Non-Farm Payrolls (13:30 UTC)",))
+
+    decision = run_desk(snapshot, FakeLLM(bullish_answers()), RiskLimits(), context)
+
+    assert decision.verdict is Verdict.ATTENDRE
+    assert "Non-Farm Payrolls" in decision.override_reason
+
+
+def test_macro_context_reaches_every_bot(snapshot):
+    from trading_desk.desk import DeskContext
+
+    prompts: list[str] = []
+
+    class SpyLLM(FakeLLM):
+        def structured(self, system, prompt, schema):
+            prompts.append(prompt)
+            return super().structured(system, prompt, schema)
+
+        def research(self, system, prompt):
+            prompts.append(prompt)
+            return super().research(system, prompt)
+
+    run_desk(snapshot, SpyLLM(bullish_answers()), RiskLimits(), DeskContext(macro="Chômage US 4.1 %"))
+
+    assert len(prompts) == 6 and all("Chômage US 4.1 %" in p for p in prompts)
