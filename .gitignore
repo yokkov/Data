@@ -21,3 +21,13 @@ build/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Python tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local database
+data/
+*.db
