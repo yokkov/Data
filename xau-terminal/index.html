@@ -64,7 +64,7 @@
         <div class="setup-block">
           <h3>3 · Risque &amp; Exécution</h3>
           <div class="risk-row">
-            <label>Capital <input id="in-equity" type="number" min="100" step="100" value="10000"></label>
+            <label>Capital initial <input id="in-equity" type="number" min="100" step="100" value="10000"></label>
             <label>Risque % <input id="in-risk" type="number" min="0.1" max="2" step="0.1" value="1"></label>
           </div>
           <dl class="levels mono">
@@ -73,7 +73,12 @@
             <dt>R:R</dt><dd id="rk-rr">--</dd>
           </dl>
           <p id="rk-note" class="muted"></p>
-          <button id="btn-paper" class="btn" disabled>Ouvrir un trade papier</button>
+          <button id="btn-paper" class="btn" disabled>Placer un ordre limite</button>
+          <p id="acct-note" class="muted"></p>
+          <div class="row">
+            <button id="btn-export" class="btn btn-ghost" disabled>Exporter CSV</button>
+            <button id="btn-reset" class="btn btn-ghost">Nouveau compte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -91,6 +96,12 @@
           <label>Réel <input id="in-act" type="number" step="1" placeholder="K"></label>
         </div>
         <div id="radar-surprise" class="mono surprise"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>LIQUIDITÉ</h2></div>
+        <ul id="liquidity" class="liquidity mono"></ul>
+        <p class="muted">PDH/PDL : plus haut/bas de la veille · ASH/ASL : range Asie (23:00–08:00 UTC, * = en cours) · PWH/PWL : semaine précédente. Une mèche au-delà suivie d’une clôture en retour est signalée dans le journal.</p>
       </section>
 
       <section class="card">
@@ -140,6 +151,7 @@
   <script src="js/chart.js"></script>
   <script src="js/feed.js"></script>
   <script src="js/live.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

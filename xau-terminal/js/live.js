@@ -16,7 +16,7 @@
   const CANDLE_TF = '1hr';
   const SPOT_REFRESH_MS = 5 * 60 * 1000;
   const CANDLE_REFRESH_MS = 5 * 60 * 1000;
-  const MAX_CANDLES = 160;
+  const MAX_CANDLES = 400; // ~16 days of H1: covers the previous week for PWH/PWL
   const STALE_SPOT_MS = 10 * 60 * 1000;
 
   // Connector text can arrive wrapped in markers (e.g. <tool-output ...>…</tool-output>).

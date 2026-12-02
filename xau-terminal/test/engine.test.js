@@ -121,3 +121,54 @@ test('parseTradingViewPayload: rejects other symbols and bad input', () => {
   assert.equal(E.parseTradingViewPayload('{"rsi":150}').ok, false);
   assert.equal(E.parseTradingViewPayload('{"foo":1}').ok, false);
 });
+
+// ---------- Liquidity ----------
+const H = 3600 * 1000;
+function hourly(fromIso, hours, fn) {
+  const start = Date.parse(fromIso);
+  return Array.from({ length: hours }, (_, i) => {
+    const t = start + i * H;
+    const base = fn(t);
+    return { t, o: base, h: base + 1, l: base - 1, c: base };
+  });
+}
+
+test('liquidityLevels: previous day, Asia range and previous week', () => {
+  // Mon 2026-11-23 → Wed 2026-12-02 12:00 UTC, price = day-of-month * 10
+  const candles = hourly('2026-11-23T00:00:00Z', 9 * 24 + 12, (t) => new Date(t).getUTCDate() * 10);
+  const now = Date.parse('2026-12-02T12:30:00Z');
+  const byId = Object.fromEntries(E.liquidityLevels(candles, now).map((l) => [l.id, l]));
+  assert.equal(byId.PDH.price, 11);          // Dec 1 → 10 + 1
+  assert.equal(byId.PDL.price, 9);
+  assert.equal(byId.ASH.price, 21);          // 23:00 Dec 1 (10) .. 07:00 Dec 2 (20) → high 21
+  assert.equal(byId.ASL.price, 9);
+  assert.equal(byId.ASH.partial, false);
+  assert.equal(byId.PWH.price, 291);         // Nov 23–29 → 29*10 + 1 (Nov 30 is this week)
+  assert.equal(byId.PWL.price, 229);
+});
+
+test('liquidityLevels: Monday previous day skips the weekend', () => {
+  const candles = hourly('2026-11-27T00:00:00Z', 4 * 24, (t) => new Date(t).getUTCDate());
+  const byId = Object.fromEntries(E.liquidityLevels(candles, Date.parse('2026-11-30T10:00:00Z')).map((l) => [l.id, l]));
+  assert.equal(byId.PDH.price, 28);          // Friday Nov 27 → 27 + 1
+});
+
+test('liquidityLevels: Asia range flagged partial before 08:00 UTC', () => {
+  const candles = hourly('2026-12-01T00:00:00Z', 30, () => 100);
+  const lv = E.liquidityLevels(candles, Date.parse('2026-12-02T05:00:00Z')).find((l) => l.id === 'ASH');
+  assert.equal(lv.partial, true);
+});
+
+test('detectSweeps: wick above PDH closing back below is bearish', () => {
+  const levels = [{ id: 'PDH', label: 'Plus haut veille', price: 100, partial: false }, { id: 'PDL', label: 'Plus bas veille', price: 90, partial: false }];
+  const candles = [{ t: 1, o: 95, h: 96, l: 94, c: 95 }, { t: 2, o: 98, h: 101.5, l: 97, c: 99 }];
+  const s = E.detectSweeps(candles, levels, 2);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].id, 'PDH');
+  assert.equal(s[0].reading, 'BAISSIER');
+});
+
+test('detectSweeps: a close beyond the level is a breakout, not a sweep', () => {
+  const levels = [{ id: 'PDH', label: 'x', price: 100, partial: false }];
+  assert.equal(E.detectSweeps([{ t: 1, o: 99, h: 103, l: 98, c: 102 }], levels, 1).length, 0);
+});

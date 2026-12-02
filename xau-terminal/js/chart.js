@@ -15,6 +15,8 @@
     tp: '#39ff88',
     text: '#c4b5fd',
     priceTag: '#f5d06f',
+    liquidity: 'rgba(245, 208, 111, 0.55)',
+    position: '#f5d06f',
   };
   const PAD = { top: 16, right: 74, bottom: 22, left: 8 };
   const VISIBLE = 96;
@@ -76,6 +78,11 @@
 
     drawGrid(ctx, w, h, min, max, y);
     if (lv) drawLevels(ctx, w, lv, y);
+    drawLiquidity(ctx, w, this.state.liquidity || [], y, min, max);
+    if (this.state.position) {
+      const p = this.state.position;
+      hLine(ctx, w, y(p.entry), COLORS.position, 'POSITION ' + p.direction + ' @ ' + p.entry.toFixed(2) + (p.tp1Hit ? ' · SL=BE' : ''), []);
+    }
     drawLine(ctx, e50, x, y, COLORS.ema50);
     drawLine(ctx, e20, x, y, COLORS.ema20);
     drawCandles(ctx, candles, x, y, step);
@@ -156,6 +163,26 @@
     hLine(ctx, w, y(lv.stopLoss), COLORS.sl, 'SL ' + lv.stopLoss.toFixed(2), [6, 4]);
     hLine(ctx, w, y(lv.tp1), COLORS.tp, 'TP1 ' + lv.tp1.toFixed(2), [6, 4]);
     hLine(ctx, w, y(lv.tp2), COLORS.tp, 'TP2 ' + lv.tp2.toFixed(2), [2, 4]);
+  }
+
+  // Liquidity references are drawn only when they fall inside the visible price range.
+  function drawLiquidity(ctx, w, levels, y, min, max) {
+    ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
+    levels.forEach((l) => {
+      if (l.price < min || l.price > max) return;
+      const yy = y(l.price);
+      ctx.save();
+      ctx.strokeStyle = COLORS.liquidity;
+      ctx.setLineDash([1, 5]);
+      ctx.beginPath();
+      ctx.moveTo(PAD.left, yy);
+      ctx.lineTo(w - PAD.right, yy);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = COLORS.liquidity;
+      const label = l.id + (l.partial ? '*' : '');
+      ctx.fillText(label, w - PAD.right - ctx.measureText(label).width - 6, yy - 6);
+    });
   }
 
   function drawLine(ctx, series, x, y, color) {

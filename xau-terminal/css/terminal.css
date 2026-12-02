@@ -147,7 +147,7 @@ textarea { resize: vertical; }
 
 /* ---------- Console ---------- */
 .log { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; font-size: 12px; }
-.log li { display: grid; grid-template-columns: 70px 140px 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(168,85,247,.08); }
+.log li { display: grid; grid-template-columns: 70px 150px 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(168,85,247,.08); }
 .log-time { color: var(--muted); }
 .tag { font-weight: 700; }
 .tag-scan { color: var(--cyan); }
@@ -157,6 +157,11 @@ textarea { resize: vertical; }
 .tag-tv_update { color: #c084fc; }
 .tag-trade { color: var(--gold); }
 .tag-live { color: var(--green); }
+.tag-liquidity { color: var(--pink); }
+.liquidity { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+.liquidity li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed rgba(168,85,247,.18); }
+.liquidity li.above span:first-child { color: var(--red); }
+.liquidity li.below span:first-child { color: var(--green); }
 
 .disclaimer { padding-block: 0 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--muted); font-size: 11px; max-width: 1100px; }
 

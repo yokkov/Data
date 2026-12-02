@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+/*
+ * XAU/USD alert scan — same rules as the terminal, for the scheduled push-notification task.
+ *
+ * Usage:
+ *   node xau-terminal/scripts/scan.js --spot <file> --candles <file> [--now <ISO date>]
+ *     --spot     gold-api.com XAU JSON, or the TinyFish fetch_content result that wraps it
+ *     --candles  Gemini gemini_list_candles PAXGUSD 1hr result (raw tool text is fine)
+ *
+ * Prints one JSON object: { notify, title, message, ... }. Exit code 0 on success, 2 on bad input.
+ */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const E = require(path.join(__dirname, '..', 'js', 'engine.js'));
+const L = require(path.join(__dirname, '..', 'js', 'live.js'));
+
+const PRE_ALERT_NOTIFY_MS = 90 * 60 * 1000;
+const SWEEP_LOOKBACK = 1; // hourly runs: only the last closed H1 candle, so each sweep is reported once
+const HOUR_MS = 60 * 60 * 1000;
+const STALE_SPOT_MS = 30 * 60 * 1000;
+
+function parseArgs(argv) {
+  const out = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    const key = argv[i];
+    if (!key || !key.startsWith('--')) throw new Error('Argument inattendu : ' + key);
+    out[key.slice(2)] = argv[i + 1];
+  }
+  return out;
+}
+
+const f2 = (v) => (Number.isFinite(v) ? v.toFixed(2) : '--');
+
+function describeSetup(setup) {
+  const lv = setup.levels;
+  return lv.direction + ' zone ' + f2(lv.entryZone[0]) + '–' + f2(lv.entryZone[1]) +
+    ' · SL ' + f2(lv.stopLoss) + ' · TP1 ' + f2(lv.tp1) + ' · TP2 ' + f2(lv.tp2) + ' (1:' + lv.rrTp2 + ')';
+}
+
+/** Pure scan: returns the alert decision for the given data and time. */
+function scan(spot, rawCandles, now) {
+  const nowMs = now.getTime();
+  const aligned = L.alignToSpot(rawCandles, spot.price).candles;
+  const market = E.snapshotFromCandles(aligned);
+  const radar = E.radarStatus(now, E.DEFAULT_EVENTS);
+  const closedMarket = E.isWeekendClosed(now);
+  const sessions = closedMarket ? [] : E.activeSessions(now);
+  const setup = E.buildSetup(market, radar, sessions);
+  const liquidity = E.liquidityLevels(aligned, nowMs);
+  const sweeps = E.detectSweeps(aligned.slice(0, -1), liquidity, SWEEP_LOOKBACK);
+  const spotAgeMs = Number.isFinite(spot.updatedAt) ? nowMs - spot.updatedAt : null;
+
+  // Stateless de-duplication: a setup is new only if it was not already valid one H1 candle earlier.
+  const prevNow = new Date(nowMs - HOUR_MS);
+  const prevSetup = E.buildSetup(
+    E.snapshotFromCandles(aligned.slice(0, -1)),
+    E.radarStatus(prevNow, E.DEFAULT_EVENTS),
+    E.isWeekendClosed(prevNow) ? [] : E.activeSessions(prevNow),
+  );
+  const setupIsNew = setup.status === 'SETUP_VALIDATED' && !(prevSetup.status === 'SETUP_VALIDATED' &&
+    prevSetup.levels && prevSetup.levels.direction === setup.levels.direction);
+
+  const reasons = [];
+  if (!closedMarket) {
+    if (radar.phase === 'LOCK') reasons.push('⛔ NFP_LOCK : ' + radar.event.name + ' ' + E.formatCountdown(radar.deltaMs) + ' — NO-TRADE.');
+    else if (radar.phase === 'POST') reasons.push('⚠️ Post-annonce ' + radar.event.name + ' : attendre la clôture M5/M15 et un retest.');
+    else if (radar.phase === 'PRE_ALERT' && radar.deltaMs <= PRE_ALERT_NOTIFY_MS) reasons.push('⏱ ' + radar.event.name + ' dans ' + E.formatCountdown(radar.deltaMs).slice(2) + ' : réduire ou couper l’exposition.');
+    if (setupIsNew) reasons.push('✅ SETUP_VALIDATED ' + setup.bias + ' : ' + describeSetup(setup) + '.');
+    sweeps.forEach((s) => reasons.push('💧 Prise de liquidité ' + s.side + ' ' + s.id + ' (' + f2(s.price) + '), clôture en retour → lecture ' + s.reading + '.'));
+  }
+  const stale = spotAgeMs !== null && spotAgeMs > STALE_SPOT_MS;
+  const notify = reasons.length > 0 && !stale;
+
+  return {
+    notify,
+    title: notify ? 'XAU/USD ' + f2(spot.price) + ' — ' + (reasons.length > 1 ? reasons.length + ' alertes' : 'alerte') : 'XAU/USD ' + f2(spot.price) + ' — RAS',
+    message: notify ? reasons.join('\n') : (closedMarket ? 'Marché fermé.' : stale ? 'Prix spot trop ancien (' + Math.round(spotAgeMs / 60000) + ' min) : pas d’alerte.' : setup.status === 'SETUP_VALIDATED' ? 'Setup ' + setup.bias + ' toujours valide (déjà signalé) : ' + describeSetup(setup) + '.' : 'Aucun signal : ' + (setup.status === 'WAIT' ? 'setup en attente (' + setup.checklist.filter((c) => !c.ok).map((c) => c.label).join(', ') + ')' : setup.status) + '.'),
+    price: spot.price,
+    spotAgeMin: spotAgeMs === null ? null : Math.round(spotAgeMs / 60000),
+    session: E.sessionLabel(now),
+    radar: { phase: radar.phase, event: radar.event ? radar.event.name : null, countdown: radar.event ? E.formatCountdown(radar.deltaMs) : null },
+    setup: { status: setup.status, bias: setup.bias, isNew: setupIsNew, levels: setup.levels },
+    indicators: { ema20: market.ema20, ema50: market.ema50, rsi: market.rsi, atr: market.atr },
+    liquidity,
+    sweeps,
+  };
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (!args.spot || !args.candles) throw new Error('Il faut --spot et --candles.');
+  const spot = L.parseSpot(fs.readFileSync(args.spot, 'utf8'));
+  if (!spot) throw new Error('Prix spot illisible dans ' + args.spot);
+  const candles = L.parseCandles(fs.readFileSync(args.candles, 'utf8'), 400);
+  if (!candles || candles.length < 60) throw new Error('Bougies insuffisantes dans ' + args.candles);
+  const now = args.now ? new Date(args.now) : new Date();
+  if (Number.isNaN(now.getTime())) throw new Error('Date --now invalide.');
+  process.stdout.write(JSON.stringify(scan(spot, candles, now), null, 2) + '\n');
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (err) {
+    process.stderr.write('scan: ' + err.message + '\n');
+    process.exit(2);
+  }
+}
+
+module.exports = { scan };

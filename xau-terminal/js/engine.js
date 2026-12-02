@@ -318,11 +318,97 @@
     return { ok: true, data };
   }
 
+
+  // ---------- Liquidity levels ----------
+
+  const DAY_MS = 24 * HOUR;
+
+  function utcDayStart(ms) {
+    const d = new Date(ms);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+
+  function utcWeekStart(ms) {
+    const day = utcDayStart(ms);
+    const dow = (new Date(day).getUTCDay() + 6) % 7; // Monday = 0
+    return day - dow * DAY_MS;
+  }
+
+  function rangeOf(candles, from, to) {
+    const inRange = candles.filter((c) => Number.isFinite(c.t) && c.t >= from && c.t < to);
+    if (inRange.length === 0) return null;
+    return {
+      high: Math.max.apply(null, inRange.map((c) => c.h)),
+      low: Math.min.apply(null, inRange.map((c) => c.l)),
+      count: inRange.length,
+    };
+  }
+
+  function previousTradingDay(candles, todayStart) {
+    for (let k = 1; k <= 7; k++) {
+      const from = todayStart - k * DAY_MS;
+      const dow = new Date(from).getUTCDay();
+      if (dow === 0 || dow === 6) continue;
+      const r = rangeOf(candles, from, from + DAY_MS);
+      if (r) return r;
+    }
+    return null;
+  }
+
+  /**
+   * Classic gold liquidity references from timestamped candles (t = open time, UTC):
+   * previous trading day high/low, Asian range (23:00–08:00 UTC), previous week high/low.
+   */
+  function liquidityLevels(candles, nowMs) {
+    if (!Array.isArray(candles) || candles.length === 0) return [];
+    const today = utcDayStart(nowMs);
+    const levels = [];
+    const pd = previousTradingDay(candles, today);
+    if (pd) {
+      levels.push({ id: 'PDH', label: 'Plus haut veille', price: pd.high, partial: false });
+      levels.push({ id: 'PDL', label: 'Plus bas veille', price: pd.low, partial: false });
+    }
+    const asiaFrom = today - HOUR;
+    const asiaTo = today + 8 * HOUR;
+    if (nowMs >= asiaFrom) {
+      const asia = rangeOf(candles, asiaFrom, Math.min(asiaTo, nowMs + 1));
+      if (asia) {
+        const partial = nowMs < asiaTo;
+        levels.push({ id: 'ASH', label: 'Haut Asie', price: asia.high, partial });
+        levels.push({ id: 'ASL', label: 'Bas Asie', price: asia.low, partial });
+      }
+    }
+    const week = utcWeekStart(nowMs);
+    const pw = rangeOf(candles, week - 7 * DAY_MS, week);
+    if (pw) {
+      levels.push({ id: 'PWH', label: 'Plus haut sem. préc.', price: pw.high, partial: false });
+      levels.push({ id: 'PWL', label: 'Plus bas sem. préc.', price: pw.low, partial: false });
+    }
+    return levels.map((l) => Object.assign({}, l, { price: round(l.price) }));
+  }
+
+  /**
+   * Liquidity sweeps in the last `lookback` candles: wick through a level, close back inside.
+   * High-side sweep → bearish reading, low-side sweep → bullish reading.
+   */
+  function detectSweeps(candles, levels, lookback) {
+    const recent = candles.slice(-(lookback || 2));
+    const out = [];
+    for (const lv of levels) {
+      if (lv.partial) continue;
+      const isHigh = /H$/.test(lv.id);
+      const hit = recent.find((c) => (isHigh ? c.h > lv.price && c.c < lv.price : c.l < lv.price && c.c > lv.price));
+      if (hit) out.push({ id: lv.id, label: lv.label, price: lv.price, side: isHigh ? 'HAUT' : 'BAS', reading: isHigh ? 'BAISSIER' : 'HAUSSIER', t: hit.t });
+    }
+    return out;
+  }
+
   const api = {
     SYMBOL, OZ_PER_LOT, RADAR, SETUP, SESSIONS, DEFAULT_EVENTS,
     activeSessions, isWeekendClosed, sessionLabel, radarStatus, surprise, formatCountdown,
     ema, rsi, atr, swingLevels, snapshotFromCandles,
     determineBias, buildSetup, positionSize, parseTradingViewPayload, round,
+    liquidityLevels, detectSweeps, utcDayStart, utcWeekStart,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

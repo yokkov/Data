@@ -5,6 +5,7 @@
   const E = window.XauEngine;
   const F = window.XauFeed;
   const L = window.XauLive;
+  const S = window.XauStore;
   const REFERENCE_PRICE = 3665; // SIM seed: XAU spot checked on 2026-12-02 (gold-api.com, Gemini PAXG)
   const HISTORY = 220;
   const TICK_MS = 1500;
@@ -18,6 +19,9 @@
 
   const rand = F.rng(Date.now() % 100000);
   const chart = new window.NeonChart($('chart'));
+  const sweepsLogged = new Set();
+  let store = null;
+  let resetArmedUntil = 0;
 
   let state = {
     mode: 'SIM',
@@ -25,6 +29,8 @@
     overrides: {},
     events: E.DEFAULT_EVENTS.map((e) => Object.assign({}, e)),
     account: F.newAccount(10000),
+    storeKind: null,
+    liquidity: [],
     live: { spot: null, updatedAt: null, basis: null, raw: null, status: { spot: null, candles: null } },
     lastStatus: null,
     lastPhase: null,
@@ -169,7 +175,7 @@
   }
 
   function renderRisk(setup, radar) {
-    const equity = Number($('in-equity').value);
+    const equity = state.account.equity;
     const riskPct = Math.min(MAX_RISK_PCT, Number($('in-risk').value));
     const lv = setup.levels;
     const size = lv ? E.positionSize(equity, riskPct, lv.entry, lv.stopLoss) : null;
@@ -181,10 +187,33 @@
     if (radar.phase === 'LOCK' || radar.phase === 'POST') notes.push('Spread élargi : vérifier l’exécution réelle chez le courtier.');
     $('rk-note').textContent = notes.join(' ');
 
+    renderAccountControls(setup, size);
+  }
+
+  function renderAccountControls(setup, size) {
     const pos = state.account.position;
+    const ord = state.account.order;
+    const live = state.mode === 'LIVE';
     const btn = $('btn-paper');
-    btn.disabled = !!pos || setup.status !== 'SETUP_VALIDATED' || !size;
-    btn.textContent = pos ? 'Position ' + pos.direction + ' ouverte @ ' + fmt(pos.entry) + (pos.tp1Hit ? ' · SL=BE' : '') : 'Ouvrir un trade papier';
+    if (pos) {
+      btn.disabled = true;
+      btn.textContent = 'Position ' + pos.direction + ' @ ' + fmt(pos.entry) + (pos.tp1Hit ? ' · SL=BE' : '');
+    } else if (ord) {
+      btn.disabled = false;
+      btn.textContent = 'Annuler l’ordre ' + ord.direction + ' ' + fmt(ord.zone[0]) + '–' + fmt(ord.zone[1]);
+    } else {
+      btn.disabled = !live || !state.storeKind || setup.status !== 'SETUP_VALIDATED' || !size;
+      btn.textContent = 'Placer un ordre limite';
+    }
+    const storeText = { cloud: 'Compte enregistré sur votre compte Claude (tous vos appareils).', local: 'Compte enregistré sur cet appareil uniquement.', none: 'Compte non enregistré (stockage indisponible).' };
+    const notes = [];
+    if (!live) notes.push('Ordres papier disponibles en LIVE uniquement : les prix simulés fausseraient vos statistiques.');
+    if (ord) notes.push('Ordre en attente, expire à ' + new Date(ord.expiresAt).toISOString().slice(11, 16) + ' UTC. Annulé si SL touché avant, verrou macro ou biais inversé.');
+    if (live && (ord || pos)) notes.push('Vérifié à chaque prix spot (toutes les 5 min) : une mèche entre deux relevés peut être manquée.');
+    notes.push(state.storeKind ? storeText[state.storeKind] : 'Chargement du compte…');
+    $('acct-note').textContent = notes.join(' ');
+    $('btn-export').disabled = state.account.trades.length === 0;
+    $('btn-reset').textContent = Date.now() < resetArmedUntil ? 'Confirmer la remise à zéro' : 'Nouveau compte';
   }
 
   function renderRadar(now, radar) {
@@ -239,13 +268,76 @@
     }
   }
 
-  function evaluateOpenPosition() {
+  // ---------- Paper account ----------
+
+  function setAccount(account) {
+    state = Object.assign({}, state, { account });
+    if (store) store.save(account);
+  }
+
+  function lastPrice() {
     const c = state.feed.candles;
-    const res = F.evaluatePosition(state.account, c[c.length - 1].c, E.OZ_PER_LOT);
-    if (!res.event) return;
-    state = Object.assign({}, state, { account: res.account });
-    if (res.event.type === 'TP1') log('TRADE', 'TP1 atteint, SL déplacé au point d’entrée.');
-    else log('TRADE', 'Clôture ' + res.event.reason + ' @ ' + fmt(res.event.exit) + ' · P&L ' + money(res.event.pnl));
+    return c[c.length - 1].c;
+  }
+
+  /** Orders and positions only follow real (LIVE) prices; simulated prices never touch the saved account. */
+  function evaluateAccount(setup) {
+    if (state.mode !== 'LIVE' || !state.storeKind) return;
+    const price = lastPrice();
+    const now = Date.now();
+    const ctx = setup && setup.levels
+      ? { status: setup.status, direction: setup.levels.direction }
+      : { status: setup ? setup.status : null, direction: null };
+    const o = F.evaluateOrder(state.account, price, now, ctx);
+    if (o.event) {
+      setAccount(o.account);
+      if (o.event.type === 'FILL') log('TRADE', 'Ordre limite exécuté @ ' + fmt(o.event.price) + ' (' + state.account.position.direction + ' ' + fmt(state.account.position.lots) + ' lot).');
+      else log('TRADE', 'Ordre limite annulé : ' + o.event.reason + '.');
+    }
+    const p = F.evaluatePosition(state.account, price, E.OZ_PER_LOT, now);
+    if (p.event) {
+      setAccount(p.account);
+      if (p.event.type === 'TP1') log('TRADE', 'TP1 atteint, SL déplacé au point d’entrée.');
+      else log('TRADE', 'Clôture ' + p.event.reason + ' @ ' + fmt(p.event.exit) + ' · P&L ' + money(p.event.pnl));
+    }
+  }
+
+  // ---------- Liquidity ----------
+
+  function renderLiquidity(price, atr) {
+    const ul = $('liquidity');
+    const levels = state.liquidity;
+    if (levels.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'muted';
+      li.textContent = 'Historique insuffisant pour calculer les niveaux.';
+      ul.replaceChildren(li);
+      return;
+    }
+    const sorted = levels.slice().sort((a, b) => b.price - a.price);
+    ul.replaceChildren.apply(ul, sorted.map((l) => {
+      const li = document.createElement('li');
+      const d = l.price - price;
+      const inAtr = Number.isFinite(atr) && atr > 0 ? ' · ' + fmt(Math.abs(d) / atr, 1) + ' ATR' : '';
+      li.className = d >= 0 ? 'above' : 'below';
+      const name = document.createElement('span');
+      name.textContent = l.id + (l.partial ? '*' : '');
+      const val = document.createElement('span');
+      val.textContent = fmt(l.price) + '  ' + (d >= 0 ? '+' : '') + fmt(d) + inAtr;
+      li.title = l.label;
+      li.append(name, val);
+      return li;
+    }));
+  }
+
+  function logSweeps() {
+    const closed = state.feed.candles.slice(0, -1); // completed candles only
+    E.detectSweeps(closed, state.liquidity, 2).forEach((sw) => {
+      const key = sw.id + ':' + sw.t;
+      if (sweepsLogged.has(key)) return;
+      sweepsLogged.add(key);
+      log('LIQUIDITY', (state.mode === 'LIVE' ? '' : '[SIM] ') + 'Prise de liquidité ' + sw.side + ' sur ' + sw.id + ' (' + fmt(sw.price) + ') puis clôture en retour → lecture ' + sw.reading + '.');
+    });
   }
 
   // ---------- Live connectors ----------
@@ -275,7 +367,6 @@
     state = Object.assign({}, state, { mode: 'LIVE', live, feed });
     if (first) log('LIVE', 'Flux XAU spot connecté : ' + fmt(spot.price) + ' (gold-api.com via TinyFish).');
     else if (prevSpot !== spot.price) log('LIVE', 'XAU spot ' + fmt(spot.price) + ' (' + (spot.price - prevSpot >= 0 ? '+' : '') + fmt(spot.price - prevSpot) + ').');
-    evaluateOpenPosition();
     render();
   }
 
@@ -315,7 +406,6 @@
       const vol = radar.phase === 'LOCK' ? F.NFP_VOL_MULT : 1;
       const next = F.tick(state.feed, vol, rand);
       state = Object.assign({}, state, { feed: { candles: next.candles, tickCount: next.tickCount } });
-      evaluateOpenPosition();
     }
     if (state.ticks % SCAN_EVERY_TICKS === 0) {
       const m = state.market;
@@ -329,9 +419,13 @@
     const sessions = E.isWeekendClosed(now) ? [] : E.activeSessions(now);
     const market = computeMarket();
     const setup = E.buildSetup(market, radar, sessions);
-    state = Object.assign({}, state, { market, setup });
+    const liquidity = E.liquidityLevels(state.feed.candles, now.getTime());
+    state = Object.assign({}, state, { market, setup, liquidity });
 
     handleTransitions(setup, radar);
+    evaluateAccount(setup);
+    logSweeps();
+    renderLiquidity(market.price, market.atr);
     renderTop(now, radar);
     renderPrice(market);
     renderSetup(setup, market, sessions, radar);
@@ -340,7 +434,7 @@
     renderMacroPrices();
 
     const closes = state.feed.candles.map((c) => c.c);
-    chart.update({ candles: state.feed.candles, ema20: E.ema(closes, 20), ema50: E.ema(closes, 50), setup });
+    chart.update({ candles: state.feed.candles, ema20: E.ema(closes, 20), ema50: E.ema(closes, 50), setup, liquidity, order: state.account.order, position: state.account.position });
   }
 
   // ---------- Inputs ----------
@@ -365,14 +459,44 @@
   });
 
   $('btn-paper').addEventListener('click', () => {
+    if (state.account.order) {
+      setAccount(F.cancelOrder(state.account, 'MANUEL').account);
+      log('TRADE', 'Ordre limite annulé manuellement.');
+      render();
+      return;
+    }
     const setup = state.setup;
-    if (!setup || setup.status !== 'SETUP_VALIDATED') return;
+    if (state.mode !== 'LIVE' || !setup || setup.status !== 'SETUP_VALIDATED' || state.account.position) return;
+    const lv = setup.levels;
     const riskPct = Math.min(MAX_RISK_PCT, Number($('in-risk').value));
-    const price = state.feed.candles[state.feed.candles.length - 1].c;
-    const size = E.positionSize(state.account.equity, riskPct, price, setup.levels.stopLoss);
+    const worstEntry = lv.direction === 'LONG' ? lv.entryZone[1] : lv.entryZone[0];
+    const size = E.positionSize(state.account.equity, riskPct, worstEntry, lv.stopLoss);
     if (!size) return;
-    state = Object.assign({}, state, { account: F.openPosition(state.account, setup.levels, price, size.lots) });
-    log('TRADE', 'Ouverture papier ' + setup.levels.direction + ' ' + fmt(size.lots) + ' lot @ ' + fmt(price));
+    setAccount(F.placeOrder(state.account, lv, size.lots, Date.now()));
+    log('TRADE', 'Ordre limite ' + lv.direction + ' ' + fmt(size.lots) + ' lot · zone ' + fmt(lv.entryZone[0]) + '–' + fmt(lv.entryZone[1]) + ' · SL ' + fmt(lv.stopLoss) + ' · TP2 ' + fmt(lv.tp2) + '.');
+    render();
+  });
+
+  $('btn-export').addEventListener('click', async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const res = await S.exportCsv('xau-trades-papier-' + day + '.csv', F.tradesToCsv(state.account.trades));
+    if (res.ok) log('SCAN', 'Journal exporté (' + state.account.trades.length + ' trades).');
+    else if (res.code === 'declined') log('SCAN', 'Export annulé.');
+    else if (res.code === 'host_unavailable') log('ALERT', 'Cette app ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.');
+    else log('ALERT', 'Export indisponible dans cette vue.');
+  });
+
+  $('btn-reset').addEventListener('click', () => {
+    if (Date.now() >= resetArmedUntil) {
+      resetArmedUntil = Date.now() + 5000;
+      render();
+      return;
+    }
+    resetArmedUntil = 0;
+    const eq = Number($('in-equity').value);
+    const start = Number.isFinite(eq) && eq >= 100 ? eq : 10000;
+    setAccount(F.newAccount(start));
+    log('SCAN', 'Nouveau compte papier : ' + money(start) + '.');
     render();
   });
 
@@ -387,20 +511,19 @@
     });
   });
 
-  $('in-equity').addEventListener('change', () => {
-    const eq = Number($('in-equity').value);
-    if (Number.isFinite(eq) && eq > 0 && !state.account.position) {
-      state = Object.assign({}, state, { account: F.newAccount(eq) });
-      log('SCAN', 'Compte papier réinitialisé à ' + money(eq) + '.');
-    }
-    render();
-  });
   $('in-risk').addEventListener('input', render);
 
   // ---------- Boot ----------
 
   log('SCAN', 'Terminal XAU/USD initialisé · SIM en attendant le flux live (référence ' + REFERENCE_PRICE + ').');
   render();
+  S.open(() => log('ALERT', 'Sauvegarde du compte impossible pour le moment.')).then(async (opened) => {
+    const saved = F.restoreAccount(await opened.load());
+    store = opened;
+    state = Object.assign({}, state, { storeKind: opened.kind, account: saved || state.account });
+    if (saved) log('SCAN', 'Compte papier restauré : ' + money(saved.equity) + ', ' + saved.trades.length + ' trades' + (saved.order ? ', 1 ordre en attente' : '') + (saved.position ? ', 1 position ouverte' : '') + '.');
+    render();
+  });
   L.connect({ onSpot, onCandles, onStatus: onLiveStatus }).then((ok) => {
     if (!ok) log('ALERT', 'Connecteurs claude.ai indisponibles dans cette vue : mode SIM. Ouvrez la page sur claude.ai pour le flux live.');
     else log('SCAN', 'Connexion aux sources live (TinyFish → gold-api.com, Gemini → PAXG/USD H1)…');
