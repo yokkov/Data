@@ -17,9 +17,9 @@ interface RightIntelPanelProps {
   onSimulateActualOutcome: (mode: 'SOFT' | 'HOT' | 'PENDING') => void;
   simulateNfpLock: boolean;
   onToggleSimulateNfp: () => void;
-  interMarket: InterMarketSnapshot;
-  atr: number;
-  rsi: number;
+  interMarket: InterMarketSnapshot | null;
+  atr: number | null;
+  rsi: number | null;
   checklist: ConfluenceChecklist;
   tradePlan: TradePlan;
   equityInput: number;
@@ -201,28 +201,43 @@ export function RightIntelPanel({
         <div className="grid grid-cols-3 gap-2 font-mono text-xs tabular-nums">
           <div className="rounded border border-slate-800 bg-[#080410] p-2">
             <div className="text-[10px] text-slate-400">DXY BIAS</div>
-            <div className="font-bold text-white">{interMarket.dxyPrice.toFixed(2)}</div>
-            <div
-              className={`text-[10px] font-semibold ${
-                interMarket.dxyBias === 'BEARISH' ? 'text-[#00ff9d]' : 'text-[#ff2a6d]'
-              }`}
-            >
-              {interMarket.dxyBias} ({interMarket.dxyChangePct >= 0 ? '+' : ''}
-              {interMarket.dxyChangePct.toFixed(2)}%)
-            </div>
+            {interMarket ? (
+              <>
+                <div className="font-bold text-white">{interMarket.dxyPrice.toFixed(2)}</div>
+                <div
+                  className={`text-[10px] font-semibold ${
+                    interMarket.dxyBias === 'BEARISH' ? 'text-[#00ff9d]' : 'text-[#ff2a6d]'
+                  }`}
+                >
+                  {interMarket.dxyBias}
+                  {interMarket.dxyChangePct !== null &&
+                    ` (${interMarket.dxyChangePct >= 0 ? '+' : ''}${interMarket.dxyChangePct.toFixed(2)}%)`}
+                </div>
+              </>
+            ) : (
+              <div className="text-slate-500" title="Cliquer sur Sync Macro / DXY">— non synchronisé</div>
+            )}
           </div>
           <div className="rounded border border-slate-800 bg-[#080410] p-2">
             <div className="text-[10px] text-slate-400">US10Y</div>
-            <div className="font-bold text-white">{interMarket.us10yYield.toFixed(2)}%</div>
-            <div className="text-[10px] text-slate-300">
-              {interMarket.us10yChangeBps >= 0 ? '+' : ''}
-              {interMarket.us10yChangeBps} bps
-            </div>
+            {interMarket ? (
+              <>
+                <div className="font-bold text-white">{interMarket.us10yYield.toFixed(2)}%</div>
+                {interMarket.us10yChangeBps !== null && (
+                  <div className="text-[10px] text-slate-300">
+                    {interMarket.us10yChangeBps >= 0 ? '+' : ''}
+                    {interMarket.us10yChangeBps} bps
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-slate-500">—</div>
+            )}
           </div>
           <div className="rounded border border-slate-800 bg-[#080410] p-2">
-            <div className="text-[10px] text-slate-400">ATR / RSI</div>
-            <div className="font-bold text-[#00f0ff]">${atr.toFixed(1)}</div>
-            <div className="text-[10px] text-slate-300">RSI {rsi.toFixed(1)}</div>
+            <div className="text-[10px] text-slate-400">ATR / RSI (14)</div>
+            <div className="font-bold text-[#00f0ff]">{atr !== null ? `$${atr.toFixed(1)}` : '—'}</div>
+            <div className="text-[10px] text-slate-300">RSI {rsi !== null ? rsi.toFixed(1) : '—'}</div>
           </div>
         </div>
       </section>
@@ -343,6 +358,16 @@ export function RightIntelPanel({
           </div>
         </div>
 
+        {riskCalc.blockReason && !nfpStatus.locked && (
+          <p
+            data-testid="risk-block-reason"
+            role="alert"
+            className="rounded border border-amber-400/50 bg-amber-400/10 px-2.5 py-1.5 font-mono text-[11px] text-amber-300"
+          >
+            {riskCalc.blockReason}
+          </p>
+        )}
+
         {activePosition ? (
           <div
             data-testid="active-position-panel"
@@ -392,8 +417,10 @@ export function RightIntelPanel({
             {nfpStatus.locked
               ? 'Exécution suspendue (NFP_LOCK)'
               : tradePlan.status === 'NO_CHASE_WAIT'
-                ? 'En attente de zone P/D valide'
-                : `Simuler Ordre ${tradePlan.direction} (${riskCalc.lotSize.toFixed(2)} lot)`}
+                ? 'En attente : setup non validé'
+                : !riskCalc.canExecute
+                  ? 'Taille de position impossible'
+                  : `Simuler Ordre ${tradePlan.direction} (${riskCalc.lotSize.toFixed(2)} lot)`}
           </button>
         )}
       </section>

@@ -6,7 +6,14 @@ export type DirectionalBias = 'BULLISH' | 'BEARISH' | 'NEUTRAL';
 
 export type MacroImpact = 'Haussier' | 'Baissier' | 'Neutre';
 
-export type DataFeedMode = 'SIMULATION' | 'LIVE_GROUNDED';
+/**
+ * DEMO: synthetic candles (no market data provider configured or reachable).
+ * LIVE_FEED: OHLC candles fetched from the market data provider.
+ */
+export type DataFeedMode = 'DEMO' | 'LIVE_FEED';
+
+/** Role of a liquidity pool in the active setup. */
+export type LiquidityRole = 'SWEPT' | 'INTERNAL' | 'EXTERNAL';
 
 export interface Candle {
   time: number; // Unix seconds
@@ -24,6 +31,7 @@ export interface LiquidityPool {
   type: 'BSL' | 'SSL';
   label: string;
   price: number;
+  role: LiquidityRole;
   swept: boolean;
   sweepCandleIndex?: number;
 }
@@ -75,10 +83,10 @@ export interface NfpLockStatus {
 
 export interface InterMarketSnapshot {
   dxyPrice: number;
-  dxyChangePct: number;
+  dxyChangePct: number | null;
   dxyBias: DirectionalBias;
   us10yYield: number;
-  us10yChangeBps: number;
+  us10yChangeBps: number | null;
   us10yBias: DirectionalBias;
   xauConfluence: 'ALIGNED_BULLISH' | 'ALIGNED_BEARISH' | 'DIVERGENT';
   summary: string;

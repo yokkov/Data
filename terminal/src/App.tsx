@@ -8,16 +8,17 @@ import {
   calculateXauPositionSize,
   computeAccountMetricsFromTrades,
   computeMacroImpact,
-  computePremiumDiscount,
   evaluateInstitutionalSetup,
   evaluateNfpLock,
   generateDeterministicXauCandles,
   getActiveSession,
   parseTradingViewInput,
 } from './engine/xauQuantitativeEngine';
+import { buildMarketView, toChartCandles } from './engine/marketView';
+import type { RawCandle } from './market/twelveData';
 import type {
+  Candle,
   ClosedTradeRecord,
-  DataFeedMode,
   DirectionalBias,
   InterMarketSnapshot,
   LiveGroundingPayload,
@@ -29,12 +30,55 @@ import type {
   TradingSession,
 } from './types/trading';
 
-const STORAGE_TRADES_KEY = 'xau_institutional_closed_trades_v1';
+// v2: v1 stored seeded fake trades that must not resurface as real statistics.
+const STORAGE_TRADES_KEY = 'xau_institutional_closed_trades_v2';
+const FEED_REFRESH_MS = 60_000;
+/** Anchor of the synthetic DEMO series only. Never shown as a market price in LIVE mode. */
+const DEMO_ANCHOR_PRICE = 2648.5;
+const DEMO_HTF: Record<Timeframe, Timeframe> = { M5: 'H1', M15: 'H4', H1: 'H4', H4: 'H4' };
+
+type FeedState =
+  | { mode: 'DEMO'; reason: string }
+  | {
+      mode: 'LIVE_FEED';
+      timeframe: Timeframe;
+      htfTimeframe: string;
+      candles: Candle[];
+      htfCandles: Candle[];
+      fetchedAtIso: string;
+      staleReason: string | null;
+    };
+
+interface CandlesResponse {
+  candles: RawCandle[];
+  htfCandles: RawCandle[];
+  htfTimeframe: string;
+  fetchedAtIso: string;
+  error?: string;
+}
 
 function formatUtcHms(date: Date): string {
   return [date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds()]
     .map((n) => String(n).padStart(2, '0'))
     .join(':');
+}
+
+function loadClosedTrades(): ClosedTradeRecord[] {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_TRADES_KEY);
+    if (!saved) return [];
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (t): t is ClosedTradeRecord =>
+        Boolean(t) &&
+        typeof t === 'object' &&
+        typeof (t as ClosedTradeRecord).pnlDollars === 'number' &&
+        !String((t as ClosedTradeRecord).id).startsWith('seed-')
+    );
+  } catch {
+    return [];
+  }
 }
 
 function buildDefaultMacroEvents(baseNowMs: number): MacroEvent[] {
@@ -88,31 +132,17 @@ function buildDefaultMacroEvents(baseNowMs: number): MacroEvent[] {
 
 export default function App() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [demoEpochMs] = useState<number>(() => Date.now());
   const [timeframe, setTimeframe] = useState<Timeframe>('M15');
-  const [bias, setBias] = useState<DirectionalBias>('BULLISH');
+  const [scenario, setScenario] = useState<DirectionalBias>('BULLISH');
   const [sessionOverride, setSessionOverride] = useState<'AUTO' | TradingSession>('AUTO');
-  const [anchorPrice, setAnchorPrice] = useState<number>(2648.5);
-  const [dailyChangePct, setDailyChangePct] = useState<number>(0.42);
-  const [dataMode, setDataMode] = useState<DataFeedMode>('SIMULATION');
+  const [demoAnchorPrice, setDemoAnchorPrice] = useState<number>(DEMO_ANCHOR_PRICE);
+  const [feed, setFeed] = useState<FeedState>({ mode: 'DEMO', reason: 'connexion au flux…' });
   const [isRefreshingLive, setIsRefreshingLive] = useState<boolean>(false);
   const [groundingSources, setGroundingSources] = useState<Array<{ title: string; uri: string }>>([]);
 
-  // Indicator & Structure State
-  const [atr, setAtr] = useState<number>(14.6);
-  const [rsi, setRsi] = useState<number>(38.4);
-  const [mssConfirmed, setMssConfirmed] = useState<boolean>(true);
-
-  // Inter-market DXY / US10Y State
-  const [interMarket, setInterMarket] = useState<InterMarketSnapshot>({
-    dxyPrice: 105.42,
-    dxyChangePct: -0.28,
-    dxyBias: 'BEARISH',
-    us10yYield: 4.19,
-    us10yChangeBps: -3.5,
-    us10yBias: 'BEARISH',
-    xauConfluence: 'ALIGNED_BULLISH',
-    summary: 'DXY et US10Y sous pression vendeuse, confluence haussière pour XAU/USD',
-  });
+  // Inter-market DXY / US10Y: unknown until synchronised (never pre-filled with fake values)
+  const [interMarket, setInterMarket] = useState<InterMarketSnapshot | null>(null);
 
   // Macro & NFP Radar State
   const [simulateNfpLock, setSimulateNfpLock] = useState<boolean>(false);
@@ -121,42 +151,17 @@ export default function App() {
   );
   const [selectedEventId, setSelectedEventId] = useState<string>('us-nfp-next');
 
-  // Risk, Active Position & Closed Trade Journal
+  // Risk, Active Position & Closed Trade Journal (simulation only, starts empty)
   const [startingEquity, setStartingEquity] = useState<number>(100000);
   const [riskPercentInput, setRiskPercentInput] = useState<number>(1);
   const [activePosition, setActivePosition] = useState<SimulatedPosition | null>(null);
-  const [closedTrades, setClosedTrades] = useState<ClosedTradeRecord[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_TRADES_KEY);
-      if (saved) return JSON.parse(saved) as ClosedTradeRecord[];
-    } catch {
-      // Ignore storage errors
-    }
-    return [
-      {
-        id: 'seed-1',
-        direction: 'LONG',
-        outcome: 'TP2',
-        pnlDollars: 2450,
-        rrRealized: 2.45,
-        closedAt: '08:42:10',
-      },
-      {
-        id: 'seed-2',
-        direction: 'SHORT',
-        outcome: 'SL',
-        pnlDollars: -1030,
-        rrRealized: -1,
-        closedAt: '13:18:45',
-      },
-    ];
-  });
+  const [closedTrades, setClosedTrades] = useState<ClosedTradeRecord[]>(loadClosedTrades);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_TRADES_KEY, JSON.stringify(closedTrades));
     } catch {
-      // Ignore storage errors
+      // Storage unavailable (private mode): the journal simply is not persisted.
     }
   }, [closedTrades]);
 
@@ -176,14 +181,7 @@ export default function App() {
       timestamp: formatUtcHms(new Date()),
       tag: 'SCAN',
       severity: 'info',
-      message: 'SCAN XAU/USD M15 — Asia Low SSL swept, déplacement haussier actif',
-    },
-    {
-      id: 'init-2',
-      timestamp: formatUtcHms(new Date()),
-      tag: 'SETUP',
-      severity: 'bull',
-      message: 'SETUP VALIDATED — Bullish MSS + FVG Discount détecté, matrice P/D favorable',
+      message: 'Initialisation — récupération des bougies XAU/USD…',
     },
   ]);
 
@@ -209,12 +207,68 @@ export default function App() {
     return () => window.clearInterval(id);
   }, []);
 
+  // Market data feed: real candles from the server, refreshed every minute.
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const res = await fetch(`/api/market/candles?timeframe=${timeframe}`);
+        const data = (await res.json()) as CandlesResponse;
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (cancelled) return;
+        setFeed({
+          mode: 'LIVE_FEED',
+          timeframe,
+          htfTimeframe: data.htfTimeframe,
+          candles: toChartCandles(data.candles),
+          htfCandles: toChartCandles(data.htfCandles),
+          fetchedAtIso: data.fetchedAtIso,
+          staleReason: null,
+        });
+      } catch (err) {
+        if (cancelled) return;
+        const reason = err instanceof Error ? err.message : 'Flux de données indisponible';
+        setFeed((prev) => {
+          // Keep the last real candles on a transient failure rather than switching to synthetic ones.
+          if (prev.mode === 'LIVE_FEED' && prev.timeframe === timeframe) {
+            return prev.staleReason === reason ? prev : { ...prev, staleReason: reason };
+          }
+          return prev.mode === 'DEMO' && prev.reason === reason ? prev : { mode: 'DEMO', reason };
+        });
+      }
+    };
+
+    void load();
+    const id = window.setInterval(() => void load(), FEED_REFRESH_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [timeframe]);
+
+  const feedStatusKey =
+    feed.mode === 'LIVE_FEED' ? `live|${feed.timeframe}|${feed.staleReason ?? ''}` : `demo|${feed.reason}`;
+  useEffect(() => {
+    if (feed.mode === 'LIVE_FEED') {
+      if (feed.staleReason) {
+        appendTape('ALERT', 'warn', `FLUX — rafraîchissement échoué (${feed.staleReason}) : dernières bougies réelles conservées`);
+      } else {
+        appendTape('SCAN', 'info', `FLUX LIVE — ${feed.candles.length} bougies XAU/USD ${feed.timeframe} + ${feed.htfTimeframe} (HTF)`);
+      }
+    } else if (feed.reason !== 'connexion au flux…') {
+      appendTape('ALERT', 'warn', `MODE DÉMO — ${feed.reason} Les bougies affichées sont synthétiques.`);
+    }
+    // Log only when the feed status itself changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [feedStatusKey]);
+
   const currentDate = useMemo(() => new Date(nowMs), [nowMs]);
   const liveSession = useMemo(() => getActiveSession(currentDate), [currentDate]);
   const session = sessionOverride === 'AUTO' ? liveSession : sessionOverride;
   const utcClock = useMemo(() => formatUtcHms(currentDate), [currentDate]);
 
-  // Effective Macro Events (switches selected event inside -12m window when user toggles Simulate NFP_LOCK)
+  // Effective Macro Events (moves the selected event inside the lock window when simulating NFP_LOCK)
   const effectiveEvents = useMemo<MacroEvent[]>(() => {
     return macroEvents.map((ev) => {
       if (simulateNfpLock && ev.id === selectedEventId) {
@@ -232,77 +286,66 @@ export default function App() {
     [effectiveEvents, nowMs]
   );
 
-  const activeInterMarket = useMemo<InterMarketSnapshot>(() => {
-    if (bias === 'BEARISH') {
-      return {
-        ...interMarket,
-        dxyBias: 'BULLISH',
-        dxyChangePct: Math.abs(interMarket.dxyChangePct),
-        us10yBias: 'BULLISH',
-        us10yChangeBps: Math.abs(interMarket.us10yChangeBps),
-        xauConfluence: 'ALIGNED_BEARISH',
-        summary: 'DXY et US10Y en rebond, pression baissière sur XAU/USD',
-      };
-    }
+  const scenarioDirection = scenario === 'BEARISH' ? 'BEARISH' : 'BULLISH';
+
+  const demoSeries = useMemo(() => {
+    const params = { anchorPrice: demoAnchorPrice, bias: scenarioDirection, nowMs: demoEpochMs } as const;
     return {
-      ...interMarket,
-      dxyBias: 'BEARISH',
-      dxyChangePct: -Math.abs(interMarket.dxyChangePct),
-      us10yBias: 'BEARISH',
-      us10yChangeBps: -Math.abs(interMarket.us10yChangeBps),
-      xauConfluence: 'ALIGNED_BULLISH',
-      summary: 'DXY et US10Y sous pression vendeuse, confluence haussière pour XAU/USD',
+      candles: generateDeterministicXauCandles({ ...params, timeframe }).candles,
+      htfCandles: generateDeterministicXauCandles({ ...params, timeframe: DEMO_HTF[timeframe] }).candles,
     };
-  }, [bias, interMarket]);
+  }, [demoAnchorPrice, scenarioDirection, demoEpochMs, timeframe]);
 
-  const structure = useMemo(
-    () =>
-      generateDeterministicXauCandles({
-        timeframe,
-        anchorPrice,
-        bias,
-        nowMs,
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [timeframe, anchorPrice, bias]
+  const series = feed.mode === 'LIVE_FEED' ? feed : demoSeries;
+
+  const view = useMemo(
+    () => buildMarketView(series.candles, series.htfCandles, scenarioDirection),
+    [series.candles, series.htfCandles, scenarioDirection]
   );
-
-  const currentPrice = structure.candles[structure.candles.length - 1]?.close ?? anchorPrice;
-
-  const pdMatrix = useMemo(
-    () => computePremiumDiscount(structure.swingHigh, structure.swingLow, currentPrice),
-    [structure.swingHigh, structure.swingLow, currentPrice]
-  );
+  const { setup, pdMatrix, currentPrice } = view;
 
   const { checklist, tradePlan, briefing } = useMemo(
     () =>
       evaluateInstitutionalSetup({
         currentPrice,
-        bias,
+        bias: scenarioDirection,
+        htfBias: view.htfBias,
         session,
         nfpStatus,
-        interMarket: activeInterMarket,
+        interMarket,
         pdMatrix,
-        pools: structure.pools,
-        zones: structure.zones,
-        mssConfirmed,
-        atr,
-        rsi,
+        pools: setup.pools,
+        zones: setup.zones,
+        mssConfirmed: setup.structureShift !== null,
+        atr: view.atr,
+        rsi: view.rsi,
       }),
-    [
-      currentPrice,
-      bias,
-      session,
-      nfpStatus,
-      activeInterMarket,
-      pdMatrix,
-      structure.pools,
-      structure.zones,
-      mssConfirmed,
-      atr,
-      rsi,
-    ]
+    [currentPrice, scenarioDirection, view, session, nfpStatus, interMarket, pdMatrix, setup]
   );
+
+  // Log detection changes (keyed on candle times so a refresh with the same structure stays quiet).
+  const sweepTime = setup.sweep ? series.candles[setup.sweep.sweepIndex]?.time : null;
+  const shiftTime = setup.structureShift ? series.candles[setup.structureShift.breakIndex]?.time : null;
+  const detectionKey = `${feed.mode}|${timeframe}|${scenarioDirection}|${sweepTime}|${shiftTime}|${view.htfBias}`;
+  useEffect(() => {
+    const parts = [
+      setup.sweep
+        ? `${setup.sweep.side} balayée @ ${setup.sweep.level.toFixed(2)}`
+        : `aucune prise de liquidité ${scenarioDirection === 'BULLISH' ? 'SSL' : 'BSL'} valide`,
+      setup.structureShift
+        ? `${setup.structureShift.kind} @ ${setup.structureShift.level.toFixed(2)}`
+        : 'pas de cassure de structure',
+      `HTF ${view.htfBias}`,
+    ];
+    appendTape(
+      'SCAN',
+      setup.sweep && setup.structureShift ? (scenarioDirection === 'BULLISH' ? 'bull' : 'bear') : 'info',
+      `SCAN XAU/USD ${timeframe} ${scenarioDirection === 'BULLISH' ? 'LONG' : 'SHORT'}${
+        feed.mode === 'DEMO' ? ' (DÉMO)' : ''
+      } — ${parts.join(' · ')}`
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detectionKey]);
 
   const riskCalc = useMemo(
     () =>
@@ -318,15 +361,8 @@ export default function App() {
     [accountMetrics.equity, riskPercentInput, tradePlan, nfpStatus.locked]
   );
 
-  const handleBiasChange = (nextBias: DirectionalBias) => {
-    setBias(nextBias);
-    appendTape(
-      'SCAN',
-      nextBias === 'BULLISH' ? 'bull' : 'bear',
-      `SCAN XAU/USD ${timeframe} — Scénario basculé sur ${
-        nextBias === 'BULLISH' ? 'SSL Sweep + Discount Long' : 'BSL Sweep + Premium Short'
-      }`
-    );
+  const handleScenarioChange = (next: DirectionalBias) => {
+    setScenario(next);
   };
 
   const handleToggleSimulateNfp = () => {
@@ -337,7 +373,7 @@ export default function App() {
         appendTape(
           'ALERT',
           'bear',
-          `ALERT NFP_LOCK — ${selected.title} dans 12 min : exécution automatique suspendue`
+          `ALERT NFP_LOCK (simulé) — ${selected.title} dans 12 min : exécution suspendue`
         );
       } else {
         appendTape('ALERT', 'bull', 'RADAR NOMINAL — Fenêtre NFP_LOCK levée');
@@ -360,17 +396,21 @@ export default function App() {
         const formatted = Number.isInteger(consNum)
           ? `${Math.round(simulatedVal)}${suffix}`
           : `${simulatedVal.toFixed(2)}${suffix}`;
-        const impact = computeMacroImpact(ev.previous, ev.consensus, formatted);
+        const impact = computeMacroImpact(ev.previous, ev.consensus, formatted, ev.title);
         appendTape(
           'ALERT',
           impact === 'Haussier' ? 'bull' : impact === 'Baissier' ? 'bear' : 'info',
-          `MACRO ${ev.category} RÉEL ${formatted} (Cons. ${ev.consensus}) — Impact théorique XAU/USD : ${impact}`
+          `MACRO ${ev.category} RÉEL (simulé) ${formatted} (Cons. ${ev.consensus}) — Impact théorique XAU/USD : ${impact}`
         );
         return { ...ev, actual: formatted, xauImpact: impact };
       })
     );
   };
 
+  /**
+   * External signals (TradingView / chart screenshots) only choose the scenario to evaluate.
+   * Structure, indicators and price always come from the candles, so they are logged for comparison.
+   */
   const handleApplyParsedSignal = useCallback(
     (sig: ParsedTradingViewSignal) => {
       if (!sig.accepted) {
@@ -378,16 +418,19 @@ export default function App() {
         appendTape('PARSER', 'bear', sig.error ?? 'Rejet actif non XAU/USD');
         return;
       }
-      if (sig.price) setAnchorPrice(sig.price);
-      if (sig.atr) setAtr(sig.atr);
-      if (sig.rsi) setRsi(sig.rsi);
-      if (sig.htfBias && sig.htfBias !== 'NEUTRAL') setBias(sig.htfBias);
-      if (sig.mssConfirmed !== undefined) setMssConfirmed(sig.mssConfirmed);
+      if (sig.htfBias === 'BULLISH' || sig.htfBias === 'BEARISH') setScenario(sig.htfBias);
+      if (feed.mode === 'DEMO' && sig.price) setDemoAnchorPrice(sig.price);
 
+      const comparison = [
+        sig.rsi !== undefined ? `RSI TV ${sig.rsi} / calculé ${view.rsi ?? 'n/d'}` : null,
+        sig.atr !== undefined ? `ATR TV ${sig.atr} / calculé ${view.atr ?? 'n/d'}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ');
       setParserFeedback({ ok: true, message: sig.rawSummary });
-      appendTape('PARSER', 'bull', `PARSER XAU/USD — ${sig.rawSummary}`);
+      appendTape('PARSER', 'bull', `PARSER XAU/USD — ${sig.rawSummary}${comparison ? ` (${comparison})` : ''}`);
     },
-    [appendTape]
+    [appendTape, feed.mode, view.rsi, view.atr]
   );
 
   const handleRawParseRequest = (raw: string) => {
@@ -426,14 +469,10 @@ export default function App() {
         return;
       }
 
-      if (typeof data.price === 'number' && data.price > 1000) setAnchorPrice(data.price);
-      if (typeof data.atr === 'number' && data.atr > 0) setAtr(data.atr);
-      if (typeof data.rsi === 'number' && data.rsi > 0) setRsi(data.rsi);
-      if (data.htfBias === 'BULLISH' || data.htfBias === 'BEARISH') setBias(data.htfBias);
-      if (typeof data.mssConfirmed === 'boolean') setMssConfirmed(data.mssConfirmed);
+      if (data.htfBias === 'BULLISH' || data.htfBias === 'BEARISH') setScenario(data.htfBias);
 
       setParserFeedback({ ok: true, message: data.summaryFr || 'Capture XAU/USD analysée.' });
-      appendTape('PARSER', 'bull', `VISION XAU/USD — ${data.summaryFr}`);
+      appendTape('PARSER', 'bull', `VISION XAU/USD (lecture IA, indicative) — ${data.summaryFr}`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erreur d’analyse capture';
       setParserFeedback({ ok: false, message: msg });
@@ -443,61 +482,59 @@ export default function App() {
     }
   };
 
+  /** Web-search grounding: macro context and DXY/US10Y only. Prices come from the candle feed. */
   const handleRefreshLive = async () => {
     setIsRefreshingLive(true);
     try {
       const res = await fetch('/api/market/live-grounding', { method: 'POST' });
       const data = (await res.json()) as LiveGroundingPayload & { error?: string };
       if (!res.ok) {
-        throw new Error(data.error || 'Erreur de synchronisation live');
+        throw new Error(data.error || 'Erreur de synchronisation macro');
       }
 
-      if (typeof data.xauPrice === 'number' && data.xauPrice > 1000) {
-        const deltaPct = ((data.xauPrice - anchorPrice) / anchorPrice) * 100;
-        setAnchorPrice(data.xauPrice);
-        setDailyChangePct(Number(deltaPct.toFixed(2)));
-        setDataMode('LIVE_GROUNDED');
-      }
-      if (typeof data.dxyPrice === 'number' || typeof data.us10yYield === 'number') {
-        setInterMarket((prev) => ({
-          ...prev,
-          dxyPrice: data.dxyPrice ?? prev.dxyPrice,
-          dxyBias: data.dxyBias ?? prev.dxyBias,
-          us10yYield: data.us10yYield ?? prev.us10yYield,
-          summary: data.macroNote || prev.summary,
-        }));
+      if (typeof data.dxyPrice === 'number' && typeof data.us10yYield === 'number') {
+        const dxyBias = data.dxyBias ?? 'NEUTRAL';
+        setInterMarket({
+          dxyPrice: data.dxyPrice,
+          dxyChangePct: null,
+          dxyBias,
+          us10yYield: data.us10yYield,
+          us10yChangeBps: null,
+          us10yBias: 'NEUTRAL',
+          xauConfluence:
+            dxyBias === 'BEARISH' ? 'ALIGNED_BULLISH' : dxyBias === 'BULLISH' ? 'ALIGNED_BEARISH' : 'DIVERGENT',
+          summary: data.macroNote || 'Contexte macro synchronisé',
+        });
+      } else {
+        appendTape('GROUNDING', 'warn', 'DXY / US10Y non fournis par la recherche : inter-marché inchangé');
       }
       if (data.nextHighImpactEvent) {
         const ev = data.nextHighImpactEvent;
         setMacroEvents((prev) =>
-          prev.map((item) =>
-            item.id === selectedEventId
-              ? {
-                  ...item,
-                  title: ev.title || item.title,
-                  previous: ev.previous || item.previous,
-                  consensus: ev.consensus || item.consensus,
-                  actual: ev.actual ?? null,
-                  xauImpact: computeMacroImpact(
-                    ev.previous || item.previous,
-                    ev.consensus || item.consensus,
-                    ev.actual ?? null
-                  ),
-                }
-              : item
-          )
+          prev.map((item) => {
+            if (item.id !== selectedEventId) return item;
+            const title = ev.title || item.title;
+            const previous = ev.previous || item.previous;
+            const consensus = ev.consensus || item.consensus;
+            const actual = ev.actual ?? null;
+            return {
+              ...item,
+              title,
+              previous,
+              consensus,
+              actual,
+              xauImpact: computeMacroImpact(previous, consensus, actual, title),
+            };
+          })
         );
       }
       setGroundingSources(data.sources ?? []);
-      appendTape(
-        'GROUNDING',
-        'bull',
-        `LIVE GROUNDED — XAU/USD @ $${(data.xauPrice ?? anchorPrice).toFixed(2)} | ${data.macroNote}`
-      );
+      const webPrice =
+        typeof data.xauPrice === 'number' ? ` | XAU indicatif (recherche web) ${data.xauPrice.toFixed(2)}` : '';
+      appendTape('GROUNDING', 'info', `MACRO SYNC — ${data.macroNote}${webPrice}`);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Grounding indisponible';
-      setDataMode('SIMULATION');
-      appendTape('GROUNDING', 'warn', `${msg} — Mode SIMULATION actif`);
+      const msg = err instanceof Error ? err.message : 'Synchronisation macro indisponible';
+      appendTape('GROUNDING', 'warn', msg);
     } finally {
       setIsRefreshingLive(false);
     }
@@ -562,7 +599,7 @@ export default function App() {
     appendTape(
       'RISK',
       pnlDollars >= 0 ? 'bull' : 'bear',
-      `POSITION CLÔTURÉE (${outcome}) — ${pnlDollars >= 0 ? '+' : ''}$${pnlDollars.toFixed(2)} (${
+      `POSITION SIMULÉE CLÔTURÉE (${outcome}) — ${pnlDollars >= 0 ? '+' : ''}$${pnlDollars.toFixed(2)} (${
         rrRealized >= 0 ? '+' : ''
       }${rrRealized}R)`
     );
@@ -574,12 +611,20 @@ export default function App() {
     appendTape('RISK', 'info', 'Journal de simulation réinitialisé à 0 trade.');
   };
 
+  const feedDetail =
+    feed.mode === 'LIVE_FEED'
+      ? `TWELVE DATA ${feed.timeframe}/${feed.htfTimeframe} · ${formatUtcHms(new Date(feed.fetchedAtIso))} UTC${
+          feed.staleReason ? ' · ⚠ RAFRAÎCHISSEMENT ÉCHOUÉ' : ''
+        }`
+      : feed.reason;
+
   return (
     <div className="min-h-screen bg-[#080410] text-slate-100 flex flex-col">
       <TopMetricsBar
         spotPrice={currentPrice}
-        dailyChangePct={dailyChangePct}
-        dataMode={dataMode}
+        dailyChangePct={view.changeSinceNyOpenPct}
+        dataMode={feed.mode}
+        feedDetail={feedDetail}
         session={session}
         sessionOverride={sessionOverride}
         onSessionOverrideChange={setSessionOverride}
@@ -597,19 +642,19 @@ export default function App() {
           {/* Center Workspace: Chart + Structured Analysis + Parser */}
           <div className="lg:col-span-8 flex flex-col gap-4">
             <XauChartWorkspace
-              candles={structure.candles}
-              pools={structure.pools}
-              zones={structure.zones}
+              candles={view.candles}
+              pools={setup.pools}
+              zones={setup.zones}
               pdMatrix={pdMatrix}
               tradePlan={tradePlan}
               timeframe={timeframe}
-              bias={bias}
-              midnightNyOpen={structure.midnightNyOpen}
-              londonOpen={structure.londonOpen}
-              midnightNyIndex={structure.midnightNyIndex}
-              londonOpenIndex={structure.londonOpenIndex}
+              bias={scenarioDirection}
+              midnightNyOpen={view.midnightNy?.price ?? null}
+              londonOpen={view.londonOpen?.price ?? null}
+              midnightNyIndex={view.midnightNy?.index ?? null}
+              londonOpenIndex={view.londonOpen?.index ?? null}
               onTimeframeChange={setTimeframe}
-              onBiasChange={handleBiasChange}
+              onBiasChange={handleScenarioChange}
             />
 
             <InstitutionalBriefingAndParser
@@ -633,9 +678,9 @@ export default function App() {
               onSimulateActualOutcome={handleSimulateActualOutcome}
               simulateNfpLock={simulateNfpLock}
               onToggleSimulateNfp={handleToggleSimulateNfp}
-              interMarket={activeInterMarket}
-              atr={atr}
-              rsi={rsi}
+              interMarket={interMarket}
+              atr={view.atr}
+              rsi={view.rsi}
               checklist={checklist}
               tradePlan={tradePlan}
               equityInput={startingEquity}

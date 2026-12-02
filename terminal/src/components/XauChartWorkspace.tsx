@@ -17,10 +17,10 @@ interface XauChartWorkspaceProps {
   tradePlan: TradePlan;
   timeframe: Timeframe;
   bias: DirectionalBias;
-  midnightNyOpen: number;
-  londonOpen: number;
-  midnightNyIndex: number;
-  londonOpenIndex: number;
+  midnightNyOpen: number | null;
+  londonOpen: number | null;
+  midnightNyIndex: number | null;
+  londonOpenIndex: number | null;
   onTimeframeChange: (tf: Timeframe) => void;
   onBiasChange: (bias: DirectionalBias) => void;
 }
@@ -178,9 +178,9 @@ export function XauChartWorkspace({
 
     // Institutional Time Anchors: Midnight NY Open & London Open
     if (showOpens) {
-      const nyLocal = midnightNyIndex - startOffset;
-      const ldnLocal = londonOpenIndex - startOffset;
-      if (nyLocal >= 0 && nyLocal < visibleCandles.length) {
+      const nyLocal = midnightNyIndex !== null ? midnightNyIndex - startOffset : -1;
+      const ldnLocal = londonOpenIndex !== null ? londonOpenIndex - startOffset : -1;
+      if (midnightNyOpen !== null && nyLocal >= 0 && nyLocal < visibleCandles.length) {
         const nx = indexToX(nyLocal);
         ctx.save();
         ctx.setLineDash([3, 3]);
@@ -195,7 +195,7 @@ export function XauChartWorkspace({
         ctx.font = '10px "JetBrains Mono", monospace';
         ctx.fillText(`NY 00:00 (${midnightNyOpen.toFixed(1)})`, nx + 4, padTop + 10);
       }
-      if (ldnLocal >= 0 && ldnLocal < visibleCandles.length) {
+      if (londonOpen !== null && ldnLocal >= 0 && ldnLocal < visibleCandles.length) {
         const lx = indexToX(ldnLocal);
         ctx.save();
         ctx.setLineDash([3, 3]);

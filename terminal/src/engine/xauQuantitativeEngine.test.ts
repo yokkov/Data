@@ -11,7 +11,7 @@ import {
   getActiveSession,
   parseTradingViewInput,
 } from './xauQuantitativeEngine';
-import type { MacroEvent } from '../types/trading';
+import type { InstitutionalZone, LiquidityPool, MacroEvent, NfpLockStatus } from '../types/trading';
 
 test('getActiveSession identifies Asia, London Killzone, NY Killzone, and Off-Hours', () => {
   assert.equal(getActiveSession(new Date('2026-12-02T03:30:00Z')), 'ASIA');
@@ -52,6 +52,13 @@ test('computeMacroImpact derives Haussier/Baissier/Neutre XAU impact correctly',
   assert.equal(computeMacroImpact('185K', '190K', '245K'), 'Baissier');
   assert.equal(computeMacroImpact('185K', '190K', '120K'), 'Haussier');
   assert.equal(computeMacroImpact('190K', '190K', '191K'), 'Neutre');
+});
+
+test('computeMacroImpact flips the sign for inverse indicators (unemployment, jobless claims)', () => {
+  assert.equal(computeMacroImpact('4.1%', '4.1%', '4.4%', 'US Unemployment Rate'), 'Haussier');
+  assert.equal(computeMacroImpact('4.1%', '4.1%', '3.8%', 'US Unemployment Rate'), 'Baissier');
+  assert.equal(computeMacroImpact('220K', '225K', '260K', 'Initial Jobless Claims'), 'Haussier');
+  assert.equal(computeMacroImpact('3.3%', '3.2%', '3.6%', 'US Core CPI (YoY)'), 'Baissier');
 });
 
 test('computePremiumDiscount enforces Discount for Longs and Premium for Shorts', () => {
@@ -95,6 +102,35 @@ test('calculateXauPositionSize computes exact XAU/USD lots and respects NFP lock
   assert.equal(lockedRes.canExecute, false);
 });
 
+test('calculateXauPositionSize refuses to execute when the minimum lot would exceed the allowed risk', () => {
+  const res = calculateXauPositionSize({
+    equity: 1000,
+    riskPercent: 1, // $10 allowed
+    entryPrice: 2650,
+    stopLossPrice: 2630, // $20 stop -> 0.01 lot risks $20
+    tp1Price: 2680,
+    tp2Price: 2700,
+    nfpLocked: false,
+  });
+  assert.equal(res.lotSize, 0);
+  assert.equal(res.canExecute, false);
+  assert.match(res.blockReason ?? '', /Lot minimum/);
+});
+
+test('calculateXauPositionSize rounds lots down so the risk is never exceeded', () => {
+  const res = calculateXauPositionSize({
+    equity: 10000,
+    riskPercent: 1, // $100
+    entryPrice: 2650,
+    stopLossPrice: 2643, // $7 stop -> 0.1428 lots
+    tp1Price: 2660,
+    tp2Price: 2670,
+    nfpLocked: false,
+  });
+  assert.equal(res.lotSize, 0.14);
+  assert.ok(res.lotSize * 7 * 100 <= res.riskDollars);
+});
+
 test('parseTradingViewInput accepts XAU/USD JSON and strictly rejects non-XAU assets', () => {
   const ok = parseTradingViewInput(
     JSON.stringify({
@@ -122,81 +158,124 @@ test('parseTradingViewInput accepts XAU/USD JSON and strictly rejects non-XAU as
   assert.equal(eurusdText.accepted, false);
 });
 
-test('evaluateInstitutionalSetup scores 6/6 on aligned Discount setup and blocks on NFP_LOCK', () => {
-  const { candles, pools, zones, swingHigh, swingLow } = generateDeterministicXauCandles({
-    timeframe: 'M15',
-    anchorPrice: 2648,
+const OPEN_RADAR: NfpLockStatus = {
+  locked: false,
+  modeLabel: 'RADAR NOMINAL',
+  activeEvent: null,
+  minutesDelta: null,
+  reason: 'Clear',
+  recommendation: 'Open',
+};
+
+const LONG_POOLS: LiquidityPool[] = [
+  { id: 's', type: 'SSL', role: 'SWEPT', label: 'SSL balayée', price: 2640, swept: true, sweepCandleIndex: 10 },
+  { id: 'i', type: 'BSL', role: 'INTERNAL', label: 'BSL interne', price: 2666, swept: false },
+  { id: 'e', type: 'BSL', role: 'EXTERNAL', label: 'BSL externe', price: 2675, swept: false },
+];
+
+const LONG_FVG: InstitutionalZone = {
+  id: 'fvg',
+  kind: 'FVG',
+  direction: 'BULLISH',
+  label: 'Bullish FVG',
+  top: 2647,
+  bottom: 2644,
+  startIndex: 12,
+  endIndex: 20,
+  mitigated: false,
+};
+
+function evaluateLong(overrides: Partial<Parameters<typeof evaluateInstitutionalSetup>[0]> = {}) {
+  return evaluateInstitutionalSetup({
+    currentPrice: 2645,
     bias: 'BULLISH',
-  });
-  assert.equal(candles.length, 48);
-  const pdMatrix = computePremiumDiscount(swingHigh, swingLow, 2644);
-  const setupOpen = evaluateInstitutionalSetup({
-    currentPrice: 2644,
-    bias: 'BULLISH',
+    htfBias: 'BULLISH',
     session: 'NY KILLZONE',
-    nfpStatus: {
-      locked: false,
-      modeLabel: 'RADAR NOMINAL',
-      activeEvent: null,
-      minutesDelta: null,
-      reason: 'Clear',
-      recommendation: 'Open',
-    },
-    interMarket: {
-      dxyPrice: 105.4,
-      dxyChangePct: -0.32,
-      dxyBias: 'BEARISH',
-      us10yYield: 4.18,
-      us10yChangeBps: -4,
-      us10yBias: 'BEARISH',
-      xauConfluence: 'ALIGNED_BULLISH',
-      summary: 'DXY et US10Y en repli, soutien haussier pour XAU/USD',
-    },
-    pdMatrix,
-    pools,
-    zones,
+    nfpStatus: OPEN_RADAR,
+    interMarket: null,
+    pdMatrix: computePremiumDiscount(2670, 2638, 2645),
+    pools: LONG_POOLS,
+    zones: [LONG_FVG],
     mssConfirmed: true,
     atr: 14.2,
     rsi: 41.5,
+    ...overrides,
   });
+}
 
-  assert.equal(setupOpen.checklist.score, 6);
-  assert.equal(setupOpen.tradePlan.direction, 'LONG');
-  assert.equal(setupOpen.tradePlan.status, 'VALIDATED');
+test('evaluateInstitutionalSetup validates a long only when every detected input agrees', () => {
+  const res = evaluateLong();
 
-  const setupLocked = evaluateInstitutionalSetup({
-    currentPrice: 2644,
-    bias: 'BULLISH',
-    session: 'NY KILLZONE',
-    nfpStatus: {
-      locked: true,
-      modeLabel: 'NFP_LOCK / VOLATILITÉ EXTRÊME',
-      activeEvent: null,
-      minutesDelta: -10,
-      reason: 'NFP dans 10m',
-      recommendation: 'Attendre M15 + FVG',
-    },
-    interMarket: {
-      dxyPrice: 105.4,
-      dxyChangePct: -0.32,
-      dxyBias: 'BEARISH',
-      us10yYield: 4.18,
-      us10yChangeBps: -4,
-      us10yBias: 'BEARISH',
-      xauConfluence: 'ALIGNED_BULLISH',
-      summary: 'DXY et US10Y en repli',
-    },
-    pdMatrix,
-    pools,
-    zones,
-    mssConfirmed: true,
-    atr: 14.2,
-    rsi: 41.5,
+  assert.equal(res.checklist.score, 6);
+  assert.equal(res.tradePlan.status, 'VALIDATED');
+  assert.equal(res.tradePlan.direction, 'LONG');
+  assert.equal(res.tradePlan.entryLow, 2644);
+  assert.equal(res.tradePlan.entryHigh, 2647);
+  assert.equal(res.tradePlan.tp1, 2666);
+  assert.equal(res.tradePlan.tp2, 2675);
+  assert.ok(res.tradePlan.stopLoss < 2638);
+  assert.match(res.briefing.contexteMacro, /non synchronisé/);
+});
+
+test('evaluateInstitutionalSetup blocks on NFP_LOCK', () => {
+  const res = evaluateLong({ nfpStatus: { ...OPEN_RADAR, locked: true, modeLabel: 'NFP_LOCK / VOLATILITÉ EXTRÊME' } });
+  assert.equal(res.checklist.score, 5);
+  assert.equal(res.tradePlan.status, 'BLOCKED_NFP');
+  assert.equal(res.tradePlan.direction, 'WAIT');
+});
+
+test('evaluateInstitutionalSetup takes HTF alignment from the detected HTF bias, not the scenario', () => {
+  const res = evaluateLong({ htfBias: 'BEARISH' });
+  assert.equal(res.checklist.htfAligned, false);
+  assert.equal(res.checklist.score, 5);
+
+  const neutral = evaluateLong({ htfBias: 'NEUTRAL' });
+  assert.equal(neutral.checklist.htfAligned, false);
+});
+
+test('evaluateInstitutionalSetup ignores mitigated or opposite-direction zones and waits without a POI', () => {
+  const res = evaluateLong({
+    zones: [
+      { ...LONG_FVG, mitigated: true },
+      { ...LONG_FVG, id: 'bear', direction: 'BEARISH' },
+    ],
   });
+  assert.equal(res.checklist.validObOrFvg, false);
+  assert.equal(res.tradePlan.status, 'NO_CHASE_WAIT');
+});
 
-  assert.equal(setupLocked.checklist.score, 5);
-  assert.equal(setupLocked.tradePlan.status, 'BLOCKED_NFP');
-  assert.equal(setupLocked.tradePlan.direction, 'WAIT');
+test('evaluateInstitutionalSetup waits when no sweep or structure shift was detected', () => {
+  const res = evaluateLong({ pools: LONG_POOLS.filter((p) => p.role !== 'SWEPT'), mssConfirmed: false });
+  assert.equal(res.checklist.liquiditySwept, false);
+  assert.equal(res.checklist.mssConfirmed, false);
+  assert.equal(res.checklist.score, 4);
+  assert.equal(res.tradePlan.status, 'NO_CHASE_WAIT');
+});
+
+test('evaluateInstitutionalSetup falls back to R multiples when targets are not beyond the entry', () => {
+  const res = evaluateLong({
+    pools: [
+      LONG_POOLS[0],
+      { ...LONG_POOLS[1], price: 2640 },
+      { ...LONG_POOLS[2], price: 2641 },
+    ],
+  });
+  assert.ok(res.tradePlan.tp1 > res.tradePlan.entryMid);
+  assert.ok(res.tradePlan.tp2 > res.tradePlan.tp1);
+  assert.equal(res.tradePlan.rrTp1, 1.8);
+});
+
+test('evaluateInstitutionalSetup always places TP2 beyond TP1, even with a far internal target', () => {
+  const res = evaluateLong({ pools: [LONG_POOLS[0], { ...LONG_POOLS[1], price: 2700 }] });
+  assert.equal(res.tradePlan.tp1, 2700);
+  assert.ok(res.tradePlan.tp2 > res.tradePlan.tp1, `TP2 ${res.tradePlan.tp2} <= TP1 ${res.tradePlan.tp1}`);
+
+  const short = evaluateLong({
+    bias: 'BEARISH',
+    htfBias: 'BEARISH',
+    pools: [{ id: 'i', type: 'SSL', role: 'INTERNAL', label: 'SSL interne', price: 2600, swept: false }],
+  });
+  assert.ok(short.tradePlan.tp2 < short.tradePlan.tp1);
 });
 
 test('computeAccountMetricsFromTrades computes Equity, Win Rate, Profit Factor, and Max DD accurately', () => {
@@ -213,15 +292,11 @@ test('computeAccountMetricsFromTrades computes Equity, Win Rate, Profit Factor, 
   assert.equal(res.maxDrawdownPercent, 0.99);
 });
 
-test('generateDeterministicXauCandles exposes valid Midnight NY and London Open anchors', () => {
-  const out = generateDeterministicXauCandles({
-    timeframe: 'M15',
-    anchorPrice: 2650,
-    bias: 'BULLISH',
-  });
-  assert.equal(out.midnightNyIndex, 10);
-  assert.equal(out.londonOpenIndex, 18);
-  assert.ok(out.midnightNyOpen > 2000);
-  assert.ok(out.londonOpen > 2000);
+test('generateDeterministicXauCandles returns 48 coherent demo candles', () => {
+  const { candles } = generateDeterministicXauCandles({ timeframe: 'M15', anchorPrice: 2650, bias: 'BULLISH' });
+  assert.equal(candles.length, 48);
+  for (const c of candles) {
+    assert.ok(c.high >= Math.max(c.open, c.close));
+    assert.ok(c.low <= Math.min(c.open, c.close));
+  }
 });
-

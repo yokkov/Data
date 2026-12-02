@@ -17,6 +17,12 @@ import type {
   TradingSession,
 } from '../types/trading';
 
+/** 1.00 standard lot = 100 troy oz -> $1.00 move = $100. Check your broker's contract spec. */
+export const XAU_DOLLARS_PER_POINT_PER_LOT = 100;
+export const MIN_LOT_SIZE = 0.01;
+/** Minimum 6-point confluence score for a VALIDATED plan (matches the radar recommendation text). */
+export const MIN_CONFLUENCE_SCORE = 5;
+
 const ALLOWED_XAU_SYMBOLS = new Set([
   'XAUUSD',
   'XAU/USD',
@@ -94,11 +100,13 @@ export function evaluateNfpLock(events: MacroEvent[], nowMs: number): NfpLockSta
  * Evaluates theoretical XAU/USD impact from US Macro data (Previous vs Consensus vs Actual).
  * Stronger-than-expected US data strengthens USD/Yields -> Baissier XAU/USD.
  * Softer-than-expected US data weakens USD/Yields -> Haussier XAU/USD.
+ * Pass the indicator title so inverse indicators (unemployment rate, jobless claims) are flipped.
  */
 export function computeMacroImpact(
   previousStr: string,
   consensusStr: string,
-  actualStr: string | null
+  actualStr: string | null,
+  indicatorTitle = ''
 ): MacroImpact {
   if (!actualStr) return 'Neutre';
   const parseNum = (v: string) => parseFloat(v.replace(/[^0-9.-]/g, ''));
@@ -110,13 +118,25 @@ export function computeMacroImpact(
   const diff = actual - consensus;
   const threshold = Math.max(Math.abs(consensus) * 0.015, 0.05);
 
+  // For most US releases a higher print = stronger USD = bearish gold.
+  // Labour-slack indicators work the other way round (higher unemployment = weaker USD).
+  const inverse = isInverseUsdIndicator(indicatorTitle);
+  const impactOf = (higher: boolean): MacroImpact => (higher !== inverse ? 'Baissier' : 'Haussier');
+
   if (Math.abs(diff) <= threshold) {
     if (!Number.isNaN(previous) && Math.abs(actual - previous) > threshold * 2) {
-      return actual > previous ? 'Baissier' : 'Haussier';
+      return impactOf(actual > previous);
     }
     return 'Neutre';
   }
-  return diff > 0 ? 'Baissier' : 'Haussier';
+  return impactOf(diff > 0);
+}
+
+const INVERSE_USD_INDICATOR_PATTERN = /unemployment|ch[oô]mage|jobless|claims|inscriptions/i;
+
+/** True for releases where a higher-than-expected print is USD-negative (gold-positive). */
+export function isInverseUsdIndicator(indicatorTitle: string): boolean {
+  return INVERSE_USD_INDICATOR_PATTERN.test(indicatorTitle);
 }
 
 /**
@@ -174,7 +194,7 @@ export function calculateXauPositionSize(params: {
   tp2Price: number;
   nfpLocked: boolean;
 }): RiskCalculation {
-  const equity = Math.max(100, params.equity);
+  const equity = Math.max(0, params.equity);
   const riskPercent = Math.max(0.1, Math.min(10, params.riskPercent));
   const riskDollars = Number(((equity * riskPercent) / 100).toFixed(2));
   const stopDistancePoints = Number(Math.abs(params.entryPrice - params.stopLossPrice).toFixed(2));
@@ -193,14 +213,31 @@ export function calculateXauPositionSize(params: {
     };
   }
 
-  // $100 per $1 move for 1.00 lot
-  const rawLots = riskDollars / (stopDistancePoints * 100);
-  const lotSize = Number(Math.max(0.01, Math.floor(rawLots * 100) / 100).toFixed(2));
+  // $100 per $1 move for 1.00 lot. Round DOWN so the risk is never exceeded.
+  const rawLots = riskDollars / (stopDistancePoints * XAU_DOLLARS_PER_POINT_PER_LOT);
+  const lotSize = Number((Math.floor(rawLots * 100) / 100).toFixed(2));
+
+  if (lotSize < MIN_LOT_SIZE) {
+    const minLotRisk = Number((MIN_LOT_SIZE * stopDistancePoints * XAU_DOLLARS_PER_POINT_PER_LOT).toFixed(2));
+    return {
+      equity,
+      riskPercent,
+      riskDollars,
+      stopDistancePoints,
+      lotSize: 0,
+      potentialProfitTp1: 0,
+      potentialProfitTp2: 0,
+      canExecute: false,
+      blockReason: `Lot minimum (${MIN_LOT_SIZE.toFixed(2)}) = risque de ${minLotRisk.toFixed(
+        2
+      )} $ > risque autorisé ${riskDollars.toFixed(2)} $. Réduire le stop ou augmenter le capital/risque.`,
+    };
+  }
 
   const tp1Dist = Math.abs(params.tp1Price - params.entryPrice);
   const tp2Dist = Math.abs(params.tp2Price - params.entryPrice);
-  const potentialProfitTp1 = Number((lotSize * tp1Dist * 100).toFixed(2));
-  const potentialProfitTp2 = Number((lotSize * tp2Dist * 100).toFixed(2));
+  const potentialProfitTp1 = Number((lotSize * tp1Dist * XAU_DOLLARS_PER_POINT_PER_LOT).toFixed(2));
+  const potentialProfitTp2 = Number((lotSize * tp2Dist * XAU_DOLLARS_PER_POINT_PER_LOT).toFixed(2));
 
   return {
     equity,
@@ -415,25 +452,17 @@ export function parseTradingViewInput(rawText: string): ParsedTradingViewSignal 
 }
 
 /**
- * Generates deterministic, realistic XAU/USD candlestick sequences showing:
- * Asia range -> Liquidity Sweep (SSL or BSL) -> Impulsive MSS -> OB + FVG -> Retracement into Premium/Discount.
+ * DEMO ONLY — synthetic XAU/USD candles used when no market data provider is configured.
+ * The series is shaped like an ICT sequence (Asia range -> sweep -> displacement -> pullback)
+ * so the UI can be explored offline. It must never be presented as market data:
+ * structure, zones and liquidity are detected on these candles like on real ones.
  */
 export function generateDeterministicXauCandles(params: {
   timeframe: Timeframe;
   anchorPrice: number;
   bias: DirectionalBias;
   nowMs?: number;
-}): {
-  candles: Candle[];
-  pools: LiquidityPool[];
-  zones: InstitutionalZone[];
-  swingHigh: number;
-  swingLow: number;
-  midnightNyOpen: number;
-  londonOpen: number;
-  midnightNyIndex: number;
-  londonOpenIndex: number;
-} {
+}): { candles: Candle[] } {
   const { timeframe, anchorPrice, bias } = params;
   const nowSec = Math.floor((params.nowMs ?? Date.now()) / 1000);
   const stepSec =
@@ -533,127 +562,7 @@ export function generateDeterministicXauCandles(params: {
     });
   }
 
-  const asiaCandles = candles.slice(0, 16);
-  const asiaHigh = Math.max(...asiaCandles.map((c) => c.high));
-  const asiaLow = Math.min(...asiaCandles.map((c) => c.low));
-
-  const postSweepCandles = candles.slice(21);
-  const swingHigh = Math.max(...postSweepCandles.map((c) => c.high));
-  const swingLow = Math.min(...postSweepCandles.map((c) => c.low));
-
-  const pools: LiquidityPool[] = isBull
-    ? [
-        {
-          id: 'ssl-asia',
-          type: 'SSL',
-          label: 'Asia Low / SSL (Balayée)',
-          price: Number(asiaLow.toFixed(2)),
-          swept: true,
-          sweepCandleIndex: 22,
-        },
-        {
-          id: 'bsl-internal',
-          type: 'BSL',
-          label: 'Swing High / Liquidité Interne',
-          price: Number(swingHigh.toFixed(2)),
-          swept: false,
-        },
-        {
-          id: 'bsl-external',
-          type: 'BSL',
-          label: 'PDH / Liquidité Externe',
-          price: Number((swingHigh + 6.5 * scale).toFixed(2)),
-          swept: false,
-        },
-      ]
-    : [
-        {
-          id: 'bsl-asia',
-          type: 'BSL',
-          label: 'Asia High / BSL (Balayée)',
-          price: Number(asiaHigh.toFixed(2)),
-          swept: true,
-          sweepCandleIndex: 22,
-        },
-        {
-          id: 'ssl-internal',
-          type: 'SSL',
-          label: 'Swing Low / Liquidité Interne',
-          price: Number(swingLow.toFixed(2)),
-          swept: false,
-        },
-        {
-          id: 'ssl-external',
-          type: 'SSL',
-          label: 'PDL / Liquidité Externe',
-          price: Number((swingLow - 6.5 * scale).toFixed(2)),
-          swept: false,
-        },
-      ];
-
-  const obCandle = candles[23];
-  const fvgBase = candles[26];
-  const zones: InstitutionalZone[] = isBull
-    ? [
-        {
-          id: 'ob-bull',
-          kind: 'OB',
-          direction: 'BULLISH',
-          label: 'Bullish Order Block (M15)',
-          top: Number((Math.max(obCandle.open, obCandle.close) + 0.7 * scale).toFixed(2)),
-          bottom: Number((Math.min(obCandle.low, obCandle.open) - 0.5 * scale).toFixed(2)),
-          startIndex: 22,
-          endIndex: 47,
-          mitigated: false,
-        },
-        {
-          id: 'fvg-bull',
-          kind: 'FVG',
-          direction: 'BULLISH',
-          label: 'Bullish FVG (Imbalance)',
-          top: Number((Math.max(fvgBase.high, base + 1.2 * scale)).toFixed(2)),
-          bottom: Number((Math.min(fvgBase.low, base - 1.8 * scale)).toFixed(2)),
-          startIndex: 25,
-          endIndex: 47,
-          mitigated: false,
-        },
-      ]
-    : [
-        {
-          id: 'ob-bear',
-          kind: 'OB',
-          direction: 'BEARISH',
-          label: 'Bearish Order Block (M15)',
-          top: Number((Math.max(obCandle.high, obCandle.open) + 0.5 * scale).toFixed(2)),
-          bottom: Number((Math.min(obCandle.open, obCandle.close) - 0.7 * scale).toFixed(2)),
-          startIndex: 22,
-          endIndex: 47,
-          mitigated: false,
-        },
-        {
-          id: 'fvg-bear',
-          kind: 'FVG',
-          direction: 'BEARISH',
-          label: 'Bearish FVG (Imbalance)',
-          top: Number((Math.max(fvgBase.high, base + 1.8 * scale)).toFixed(2)),
-          bottom: Number((Math.min(fvgBase.low, base - 1.2 * scale)).toFixed(2)),
-          startIndex: 25,
-          endIndex: 47,
-          mitigated: false,
-        },
-      ];
-
-  return {
-    candles,
-    pools,
-    zones,
-    swingHigh: Number(swingHigh.toFixed(2)),
-    swingLow: Number(swingLow.toFixed(2)),
-    midnightNyOpen: Number(candles[10].open.toFixed(2)),
-    londonOpen: Number(candles[18].open.toFixed(2)),
-    midnightNyIndex: 10,
-    londonOpenIndex: 18,
-  };
+  return { candles };
 }
 
 /**
@@ -712,19 +621,24 @@ export function computeAccountMetricsFromTrades(
 
 /**
  * Evaluates full institutional setup, 6/6 Confluence Checklist, Trade Plan, and 3-part French Analysis.
+ *
+ * `bias` is the scenario being evaluated (long or short). Every checklist item is derived from
+ * detected inputs: `htfBias` from higher-timeframe structure, pools/zones/mssConfirmed from
+ * `detectSetup`. Nothing here assumes the scenario is valid.
  */
 export function evaluateInstitutionalSetup(params: {
   currentPrice: number;
   bias: DirectionalBias;
+  htfBias: DirectionalBias;
   session: TradingSession;
   nfpStatus: NfpLockStatus;
-  interMarket: InterMarketSnapshot;
+  interMarket: InterMarketSnapshot | null;
   pdMatrix: PremiumDiscountMatrix;
   pools: LiquidityPool[];
   zones: InstitutionalZone[];
   mssConfirmed: boolean;
-  atr: number;
-  rsi: number;
+  atr: number | null;
+  rsi: number | null;
 }): {
   checklist: ConfluenceChecklist;
   tradePlan: TradePlan;
@@ -733,6 +647,7 @@ export function evaluateInstitutionalSetup(params: {
   const {
     currentPrice,
     bias,
+    htfBias,
     session,
     nfpStatus,
     interMarket,
@@ -745,17 +660,16 @@ export function evaluateInstitutionalSetup(params: {
   } = params;
 
   const isBull = bias !== 'BEARISH';
-  const htfAligned =
-    (isBull && interMarket.xauConfluence === 'ALIGNED_BULLISH') ||
-    (!isBull && interMarket.xauConfluence === 'ALIGNED_BEARISH');
+  const scenarioDirection: 'BULLISH' | 'BEARISH' = isBull ? 'BULLISH' : 'BEARISH';
+  const htfAligned = htfBias === scenarioDirection;
   const liquiditySwept = pools.some(
-    (p) => p.swept && ((isBull && p.type === 'SSL') || (!isBull && p.type === 'BSL'))
+    (p) => p.role === 'SWEPT' && p.type === (isBull ? 'SSL' : 'BSL')
   );
   const inPremiumDiscount = isBull ? pdMatrix.longAllowed : pdMatrix.shortAllowed;
+  const liveZones = zones.filter((z) => z.direction === scenarioDirection && !z.mitigated);
   const activeZone =
-    zones.find((z) => z.kind === 'FVG' && z.direction === (isBull ? 'BULLISH' : 'BEARISH')) ??
-    zones[0];
-  const validObOrFvg = Boolean(activeZone);
+    liveZones.find((z) => z.kind === 'FVG') ?? liveZones.find((z) => z.kind === 'OB') ?? null;
+  const validObOrFvg = activeZone !== null;
   const noImminentNfp = !nfpStatus.locked;
 
   const checks = [
@@ -772,22 +686,26 @@ export function evaluateInstitutionalSetup(params: {
   const entryHigh = activeZone ? activeZone.top : Number((currentPrice + 1.8).toFixed(2));
   const entryMid = Number(((entryLow + entryHigh) / 2).toFixed(2));
 
-  const sweptPool = pools.find((p) => p.swept);
-  const internalPool = pools.find((p) => !p.swept && p.label.includes('Interne'));
-  const externalPool = pools.find((p) => !p.swept && p.label.includes('Externe'));
+  const sweptPool = pools.find((p) => p.role === 'SWEPT');
+  const internalPool = pools.find((p) => p.role === 'INTERNAL');
+  const externalPool = pools.find((p) => p.role === 'EXTERNAL');
 
-  const stopBuffer = Math.max(2.2, Number((atr * 0.35).toFixed(2)));
+  const stopBuffer = Math.max(2.2, Number(((atr ?? 0) * 0.35).toFixed(2)));
   const stopLoss = isBull
     ? Number(((sweptPool ? Math.min(sweptPool.price, pdMatrix.swingLow) : entryLow) - stopBuffer).toFixed(2))
     : Number(((sweptPool ? Math.max(sweptPool.price, pdMatrix.swingHigh) : entryHigh) + stopBuffer).toFixed(2));
 
   const riskDist = Math.max(1.0, Math.abs(entryMid - stopLoss));
-  const tp1 = internalPool
-    ? internalPool.price
-    : Number((isBull ? entryMid + riskDist * 1.8 : entryMid - riskDist * 1.8).toFixed(2));
-  const tp2 = externalPool
-    ? externalPool.price
-    : Number((isBull ? entryMid + riskDist * 3.2 : entryMid - riskDist * 3.2).toFixed(2));
+  const sign = isBull ? 1 : -1;
+  const isBeyond = (price: number, reference: number) => sign * (price - reference) > 0;
+  const rMultiple = (r: number) => Number((entryMid + sign * riskDist * r).toFixed(2));
+
+  // Liquidity targets are only used if they sit beyond the entry in the trade direction.
+  const tp1 = internalPool && isBeyond(internalPool.price, entryMid) ? internalPool.price : rMultiple(1.8);
+  const fallbackTp2 = isBeyond(rMultiple(3.2), tp1)
+    ? rMultiple(3.2)
+    : Number((tp1 + sign * riskDist * 1.4).toFixed(2));
+  const tp2 = externalPool && isBeyond(externalPool.price, tp1) ? externalPool.price : fallbackTp2;
 
   const rrTp1 = Number((Math.abs(tp1 - entryMid) / riskDist).toFixed(2));
   const rrTp2 = Number((Math.abs(tp2 - entryMid) / riskDist).toFixed(2));
@@ -798,7 +716,7 @@ export function evaluateInstitutionalSetup(params: {
   if (nfpStatus.locked) {
     direction = 'WAIT';
     status = 'BLOCKED_NFP';
-  } else if (!inPremiumDiscount || score < 4) {
+  } else if (!inPremiumDiscount || !validObOrFvg || score < MIN_CONFLUENCE_SCORE) {
     direction = 'WAIT';
     status = 'NO_CHASE_WAIT';
   }
@@ -809,22 +727,22 @@ export function evaluateInstitutionalSetup(params: {
       })`
     : 'Calendrier US dégagé';
 
-  const contexteMacro = `Session active : ${session}. État Radar Macro : ${nfpStatus.modeLabel} (${macroEventLabel}). Corrélations inter-marchés : DXY à ${interMarket.dxyPrice.toFixed(
-    2
-  )} (${interMarket.dxyChangePct >= 0 ? '+' : ''}${interMarket.dxyChangePct.toFixed(
-    2
-  )}%) et US10Y à ${interMarket.us10yYield.toFixed(2)}% (${
-    interMarket.us10yChangeBps >= 0 ? '+' : ''
-  }${interMarket.us10yChangeBps} bps) — ${interMarket.summary}. Volatilité ATR(14) : ${atr.toFixed(
-    2
-  )} $ | RSI(14) : ${rsi.toFixed(1)}.`;
+  const interMarketText = interMarket
+    ? `Corrélations inter-marchés : DXY à ${interMarket.dxyPrice.toFixed(2)} (${interMarket.dxyBias}) et US10Y à ${interMarket.us10yYield.toFixed(
+        2
+      )}% — ${interMarket.summary}.`
+    : 'Inter-marché DXY / US10Y non synchronisé.';
+  const atrText = atr !== null ? `${atr.toFixed(2)} $` : 'n/d';
+  const rsiText = rsi !== null ? rsi.toFixed(1) : 'n/d';
+
+  const contexteMacro = `Session active : ${session}. État Radar Macro : ${nfpStatus.modeLabel} (${macroEventLabel}). Biais HTF détecté : ${htfBias}. ${interMarketText} Volatilité ATR(14) : ${atrText} | RSI(14) : ${rsiText}.`;
 
   const lectureInstitutionnelle = `${
     sweptPool
-      ? `Prise de liquidité confirmée sur ${sweptPool.label} @ ${sweptPool.price.toFixed(2)}`
-      : 'En attente de prise de liquidité (BSL/SSL)'
-  }, suivie d’un ${
-    mssConfirmed ? 'changement de structure impulsif (MSS / CHoCH)' : 'test de structure non encore validé'
+      ? `Prise de liquidité détectée sur ${sweptPool.label} @ ${sweptPool.price.toFixed(2)}`
+      : `Aucune prise de liquidité ${isBull ? 'SSL' : 'BSL'} valide détectée`
+  }, ${
+    mssConfirmed ? 'suivie d’un changement de structure (MSS / BOS)' : 'sans changement de structure confirmé'
   }. Prix actuel (${currentPrice.toFixed(2)}) situé à ${pdMatrix.positionPercent}% du range actif (Zone ${
     pdMatrix.zone
   }, Équilibre 50% @ ${pdMatrix.equilibrium.toFixed(2)}). POI actif : ${
@@ -841,7 +759,7 @@ export function evaluateInstitutionalSetup(params: {
       : status === 'NO_CHASE_WAIT'
         ? `ATTENTE / NO CHASING — Le prix n’est pas dans la matrice ${
             isBull ? 'Discount (<50%)' : 'Premium (>50%)'
-          } ou la confluence est insuffisante (${score}/6). Patienter pour un retracement vers ${entryLow.toFixed(
+          } ou la confluence est insuffisante (${score}/6${validObOrFvg ? "" : ", aucun FVG/OB valide"}). Patienter pour un retracement vers ${entryLow.toFixed(
             2
           )}–${entryHigh.toFixed(2)} (SL ${stopLoss.toFixed(2)}).`
         : `${direction} XAU/USD VALIDÉ (${score}/6) — Zone d’entrée : ${entryLow.toFixed(

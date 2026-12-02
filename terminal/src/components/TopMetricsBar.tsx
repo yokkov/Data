@@ -8,8 +8,9 @@ import type {
 
 interface TopMetricsBarProps {
   spotPrice: number;
-  dailyChangePct: number;
+  dailyChangePct: number | null;
   dataMode: DataFeedMode;
+  feedDetail: string;
   session: TradingSession;
   sessionOverride: 'AUTO' | TradingSession;
   onSessionOverrideChange: (val: 'AUTO' | TradingSession) => void;
@@ -26,6 +27,7 @@ export function TopMetricsBar({
   spotPrice,
   dailyChangePct,
   dataMode,
+  feedDetail,
   session,
   sessionOverride,
   onSessionOverrideChange,
@@ -59,28 +61,33 @@ export function TopMetricsBar({
               <span className="font-mono text-sm font-bold tabular-nums text-white">
                 ${spotPrice.toFixed(2)}
               </span>
-              <span
-                className={`font-mono text-xs font-semibold tabular-nums ${
-                  dailyChangePct >= 0 ? 'text-[#00ff9d]' : 'text-[#ff2a6d]'
-                }`}
-              >
-                {dailyChangePct >= 0 ? '+' : ''}
-                {dailyChangePct.toFixed(2)}%
-              </span>
+              {dailyChangePct !== null && (
+                <span
+                  title="Variation depuis l'ouverture de minuit New York"
+                  className={`font-mono text-xs font-semibold tabular-nums ${
+                    dailyChangePct >= 0 ? 'text-[#00ff9d]' : 'text-[#ff2a6d]'
+                  }`}
+                >
+                  {dailyChangePct >= 0 ? '+' : ''}
+                  {dailyChangePct.toFixed(2)}%
+                </span>
+              )}
             </div>
 
             <div
               className={`flex items-center gap-1.5 border px-2.5 py-1 rounded font-mono text-[11px] font-medium ${
-                dataMode === 'LIVE_GROUNDED'
+                dataMode === 'LIVE_FEED'
                   ? 'border-[#00ff9d]/40 bg-[#00ff9d]/10 text-[#00ff9d]'
-                  : 'border-[#00f0ff]/35 bg-[#00f0ff]/10 text-[#00f0ff]'
+                  : 'border-amber-400/60 bg-amber-400/15 text-amber-300'
               }`}
+              data-testid="feed-mode-badge"
+              title={feedDetail}
             >
               <Radio className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="whitespace-nowrap">
-                {dataMode === 'LIVE_GROUNDED'
-                  ? 'LIVE / RADAR (GROUNDED)'
-                  : 'SIMULATION / ANALYSE SUR DONNÉES DISPONIBLES'}
+                {dataMode === 'LIVE_FEED'
+                  ? `LIVE · ${feedDetail}`
+                  : 'DÉMO — BOUGIES SYNTHÉTIQUES'}
               </span>
             </div>
           </div>
@@ -108,7 +115,7 @@ export function TopMetricsBar({
                 className={`h-3.5 w-3.5 ${isRefreshingLive ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
-              <span>{isRefreshingLive ? 'Sync...' : 'Sync Live XAU'}</span>
+              <span>{isRefreshingLive ? 'Sync...' : 'Sync Macro / DXY'}</span>
             </button>
           </div>
         </div>
@@ -167,19 +174,19 @@ export function TopMetricsBar({
             <div className="flex items-baseline gap-1.5">
               <dt className="font-mono text-[10px] text-slate-400">WIN RATE</dt>
               <dd data-testid="metric-winrate" className="font-mono font-semibold tabular-nums text-[#00f0ff]">
-                {metrics.winRatePercent.toFixed(1)}%
+                {hasClosedTrades ? `${metrics.winRatePercent.toFixed(1)}%` : '—'}
               </dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="font-mono text-[10px] text-slate-400">PROFIT FACTOR</dt>
               <dd data-testid="metric-pf" className="font-mono font-semibold tabular-nums text-white">
-                {metrics.profitFactor.toFixed(2)}
+                {hasClosedTrades ? metrics.profitFactor.toFixed(2) : '—'}
               </dd>
             </div>
             <div className="flex items-baseline gap-1.5">
               <dt className="font-mono text-[10px] text-slate-400">MAX DD</dt>
               <dd className="font-mono font-semibold tabular-nums text-[#ff2a6d]">
-                -{metrics.maxDrawdownPercent.toFixed(2)}%
+                {hasClosedTrades ? `-${metrics.maxDrawdownPercent.toFixed(2)}%` : '—'}
               </dd>
             </div>
             {hasClosedTrades && (

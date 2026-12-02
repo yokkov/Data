@@ -4,11 +4,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, Type } from '@google/genai';
+import {
+  MarketDataError,
+  createCandleCache,
+  fetchXauCandles,
+  higherTimeframeOf,
+  isChartTimeframe,
+} from './src/market/twelveData';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
+/** Candles are re-fetched at most once per minute per timeframe (Twelve Data free tier: 8 req/min). */
+const CANDLE_CACHE_TTL_MS = 60_000;
+const candleCache = createCandleCache(CANDLE_CACHE_TTL_MS);
+
+function getMarketDataApiKey(): string | null {
+  const key = process.env.TWELVE_DATA_API_KEY;
+  return key && key !== 'MY_TWELVE_DATA_API_KEY' ? key : null;
+}
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -46,6 +61,45 @@ async function createApp() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, engine: 'XAU/USD ONLY', timestamp: new Date().toISOString() });
+  });
+
+  app.get('/api/market/candles', async (req, res) => {
+    const timeframe = req.query.timeframe;
+    if (!isChartTimeframe(timeframe)) {
+      res.status(400).json({ error: 'Timeframe invalide (M5, M15, H1 ou H4).' });
+      return;
+    }
+    const apiKey = getMarketDataApiKey();
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'TWELVE_DATA_API_KEY absente côté serveur : aucune donnée de marché réelle disponible.',
+      });
+      return;
+    }
+
+    const htfTimeframe = higherTimeframeOf(timeframe);
+    try {
+      const [candles, htfCandles] = await Promise.all([
+        candleCache(timeframe, () => fetchXauCandles(timeframe, apiKey, fetch)),
+        candleCache(htfTimeframe, () => fetchXauCandles(htfTimeframe, apiKey, fetch)),
+      ]);
+      res.json({
+        source: 'twelvedata',
+        timeframe,
+        htfTimeframe,
+        candles,
+        htfCandles,
+        fetchedAtIso: new Date().toISOString(),
+      });
+    } catch (err) {
+      if (err instanceof MarketDataError) {
+        console.error(`[market-data] ${timeframe}: ${err.message}`);
+        res.status(err.httpStatus).json({ error: err.message });
+        return;
+      }
+      console.error('[market-data] unexpected error', err);
+      res.status(500).json({ error: 'Erreur interne lors de la récupération des bougies.' });
+    }
   });
 
   app.post('/api/market/live-grounding', async (_req, res) => {
