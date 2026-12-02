@@ -156,6 +156,7 @@ textarea { resize: vertical; }
 .tag-setup_validated { color: var(--green); }
 .tag-tv_update { color: #c084fc; }
 .tag-trade { color: var(--gold); }
+.tag-live { color: var(--green); }
 
 .disclaimer { padding-block: 0 18px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--muted); font-size: 11px; max-width: 1100px; }
 

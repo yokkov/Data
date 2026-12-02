@@ -4,7 +4,8 @@
 
   const E = window.XauEngine;
   const F = window.XauFeed;
-  const REFERENCE_PRICE = 4455; // indicative seed only; replace via TradingView payload
+  const L = window.XauLive;
+  const REFERENCE_PRICE = 3665; // SIM seed: XAU spot checked on 2026-12-02 (gold-api.com, Gemini PAXG)
   const HISTORY = 220;
   const TICK_MS = 1500;
   const SCAN_EVERY_TICKS = 20;
@@ -24,6 +25,7 @@
     overrides: {},
     events: E.DEFAULT_EVENTS.map((e) => Object.assign({}, e)),
     account: F.newAccount(10000),
+    live: { spot: null, updatedAt: null, basis: null, raw: null, status: { spot: null, candles: null } },
     lastStatus: null,
     lastPhase: null,
     ticks: 0,
@@ -71,6 +73,27 @@
 
   // ---------- Render ----------
 
+  function ageText(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    if (s < 90) return 'il y a ' + s + ' s';
+    if (s < 5400) return 'il y a ' + Math.round(s / 60) + ' min';
+    return 'il y a ' + Math.round(s / 3600) + ' h';
+  }
+
+  function liveNote() {
+    const st = state.live.status;
+    const errs = [st.spot, st.candles].filter((x) => x && !x.ok).map((x) => x.message);
+    if (state.mode !== 'LIVE') {
+      return errs.length ? 'Flux live indisponible : ' + errs.join(' ') + ' Données simulées en attendant.' : 'Données simulées : le flux live se connecte via vos connecteurs claude.ai (TinyFish, Gemini).';
+    }
+    const parts = ['Prix : XAU spot gold-api.com (via TinyFish, 60 s).'];
+    parts.push(state.live.raw
+      ? 'Bougies H1 : PAXG/USD Gemini recalées sur le spot (écart ' + (state.live.basis >= 0 ? '+' : '') + fmt(state.live.basis) + ' $).'
+      : 'Bougies : en attente de Gemini, historique simulé ancré sur le spot.');
+    if (Object.keys(state.overrides).length) parts.push('EMA/RSI/ATR = valeurs TradingView collées (figées).');
+    return parts.concat(errs).join(' ');
+  }
+
   function renderTop(now, radar) {
     $('clock').textContent = now.toISOString().slice(11, 19);
     $('session').textContent = E.sessionLabel(now);
@@ -87,8 +110,16 @@
     $('st-dd').textContent = (s.maxDD * 100).toFixed(2) + '%';
 
     const fs = $('feed-status');
-    fs.textContent = state.mode === 'TV' ? '● LIVE · TV (manuel)' : '● SIM';
-    fs.className = 'pill ' + (state.mode === 'TV' ? 'pill-ok' : 'pill-warn');
+    const tv = Object.keys(state.overrides).length > 0 ? ' + TV' : '';
+    if (state.mode === 'LIVE') {
+      const age = state.live.updatedAt ? now.getTime() - state.live.updatedAt : null;
+      const stale = age !== null && age > L.STALE_SPOT_MS;
+      fs.textContent = (stale ? '● DERNIER PRIX' : '● LIVE') + ' · XAU spot' + (age !== null ? ' · ' + ageText(age) : '') + tv;
+      fs.className = 'pill ' + (stale ? 'pill-warn' : 'pill-ok');
+    } else {
+      fs.textContent = '● SIM' + tv;
+      fs.className = 'pill pill-warn';
+    }
   }
 
   function renderPrice(m) {
@@ -96,11 +127,11 @@
     const prev = c[c.length - 2].c;
     const chg = m.price - prev;
     $('price').textContent = fmt(m.price);
-    $('price-chg').textContent = (chg >= 0 ? '+' : '') + fmt(chg) + ' (M15)';
+    const tf = state.mode === 'LIVE' && state.live.raw ? 'H1' : 'M15';
+    $('chart-title').textContent = 'XAU/USD · ' + tf + ' · STRUCTURE';
+    $('price-chg').textContent = (chg >= 0 ? '+' : '') + fmt(chg) + ' (' + tf + ')';
     $('price-chg').className = 'mono ' + (chg >= 0 ? 'pos' : 'neg');
-    $('data-note').textContent = state.mode === 'TV'
-      ? 'Prix ancré sur TradingView puis ticks simulés · EMA/RSI/ATR = valeurs collées (figées). Courbes du graphique = flux simulé.'
-      : 'Données simulées : collez vos valeurs TradingView pour ancrer le prix.';
+    $('data-note').textContent = liveNote();
     $('lg-ema20').textContent = fmt(m.ema20);
     $('lg-ema50').textContent = fmt(m.ema50);
     $('lg-rsi').textContent = fmt(m.rsi, 1);
@@ -200,7 +231,7 @@
     if (setup.status !== state.lastStatus) {
       if (setup.status === 'SETUP_VALIDATED') {
         const lv = setup.levels;
-        log('SETUP_VALIDATED', lv.direction + ' zone ' + fmt(lv.entryZone[0]) + '–' + fmt(lv.entryZone[1]) + ' SL ' + fmt(lv.stopLoss) + ' TP1 ' + fmt(lv.tp1) + ' TP2 ' + fmt(lv.tp2));
+        log('SETUP_VALIDATED', (state.mode === 'LIVE' ? '' : '[SIM] ') + lv.direction + ' zone ' + fmt(lv.entryZone[0]) + '–' + fmt(lv.entryZone[1]) + ' SL ' + fmt(lv.stopLoss) + ' TP1 ' + fmt(lv.tp1) + ' TP2 ' + fmt(lv.tp2));
       } else if (state.lastStatus === 'SETUP_VALIDATED') {
         log('SCAN', 'Setup invalidé → ' + setup.status + '.');
       }
@@ -208,18 +239,83 @@
     }
   }
 
+  function evaluateOpenPosition() {
+    const c = state.feed.candles;
+    const res = F.evaluatePosition(state.account, c[c.length - 1].c, E.OZ_PER_LOT);
+    if (!res.event) return;
+    state = Object.assign({}, state, { account: res.account });
+    if (res.event.type === 'TP1') log('TRADE', 'TP1 atteint, SL déplacé au point d’entrée.');
+    else log('TRADE', 'Clôture ' + res.event.reason + ' @ ' + fmt(res.event.exit) + ' · P&L ' + money(res.event.pnl));
+  }
+
+  // ---------- Live connectors ----------
+
+  function rebuildLiveFeed(live) {
+    if (!Number.isFinite(live.spot)) return null;
+    if (live.raw) {
+      const aligned = L.alignToSpot(live.raw, live.spot);
+      return { feed: { candles: aligned.candles, tickCount: 0 }, basis: aligned.basis };
+    }
+    const c = state.feed.candles;
+    return { feed: { candles: F.shiftCandles(c, live.spot - c[c.length - 1].c), tickCount: 0 }, basis: null };
+  }
+
+  function onSpot(spot) {
+    const first = state.mode !== 'LIVE';
+    const prevSpot = state.live.spot;
+    let live = Object.assign({}, state.live, { spot: spot.price, updatedAt: spot.updatedAt || spot.storedAt || Date.now() });
+    let feed = state.feed;
+    if (first) {
+      const built = rebuildLiveFeed(live);
+      feed = built.feed;
+      live = Object.assign({}, live, { basis: built.basis });
+    } else {
+      feed = { candles: L.applySpot(state.feed.candles, spot.price), tickCount: 0 };
+    }
+    state = Object.assign({}, state, { mode: 'LIVE', live, feed });
+    if (first) log('LIVE', 'Flux XAU spot connecté : ' + fmt(spot.price) + ' (gold-api.com via TinyFish).');
+    else if (prevSpot !== spot.price) log('LIVE', 'XAU spot ' + fmt(spot.price) + ' (' + (spot.price - prevSpot >= 0 ? '+' : '') + fmt(spot.price - prevSpot) + ').');
+    evaluateOpenPosition();
+    render();
+  }
+
+  function onCandles(raw) {
+    const hadRaw = !!state.live.raw;
+    let live = Object.assign({}, state.live, { raw });
+    let feed = state.feed;
+    const built = rebuildLiveFeed(live);
+    if (built) {
+      feed = built.feed;
+      live = Object.assign({}, live, { basis: built.basis });
+    }
+    state = Object.assign({}, state, { live, feed });
+    if (!hadRaw) log('LIVE', raw.length + ' bougies H1 PAXG/USD reçues (Gemini).');
+    render();
+  }
+
+  function onLiveStatus(st) {
+    const prev = state.live.status[st.source];
+    const status = Object.assign({}, state.live.status);
+    status[st.source] = st;
+    let patch = { live: Object.assign({}, state.live, { status }) };
+    if (st.denied && st.source === 'spot' && state.mode === 'LIVE') {
+      patch = Object.assign(patch, { mode: 'SIM' });
+      log('ALERT', 'Flux live retiré : ' + st.message);
+    } else if (!st.ok && (!prev || prev.ok || prev.message !== st.message)) {
+      log('ALERT', st.message);
+    }
+    state = Object.assign({}, state, patch);
+    render();
+  }
+
   function step(now) {
     const radar = E.radarStatus(now, state.events);
-    const vol = radar.phase === 'LOCK' ? F.NFP_VOL_MULT : 1;
-    const next = F.tick(state.feed, vol, rand);
-    state = Object.assign({}, state, { feed: { candles: next.candles, tickCount: next.tickCount }, ticks: state.ticks + 1 });
-
-    const price = next.candles[next.candles.length - 1].c;
-    const res = F.evaluatePosition(state.account, price, E.OZ_PER_LOT);
-    if (res.event) {
-      state = Object.assign({}, state, { account: res.account });
-      if (res.event.type === 'TP1') log('TRADE', 'TP1 atteint, SL déplacé au point d’entrée.');
-      else log('TRADE', 'Clôture ' + res.event.reason + ' @ ' + fmt(res.event.exit) + ' · P&L ' + money(res.event.pnl));
+    state = Object.assign({}, state, { ticks: state.ticks + 1 });
+    if (state.mode !== 'LIVE') {
+      const vol = radar.phase === 'LOCK' ? F.NFP_VOL_MULT : 1;
+      const next = F.tick(state.feed, vol, rand);
+      state = Object.assign({}, state, { feed: { candles: next.candles, tickCount: next.tickCount } });
+      evaluateOpenPosition();
     }
     if (state.ticks % SCAN_EVERY_TICKS === 0) {
       const m = state.market;
@@ -253,18 +349,18 @@
     const res = E.parseTradingViewPayload($('tv-input').value);
     if (!res.ok) { log('ALERT', 'Payload rejeté : ' + res.error); return; }
     let feed = state.feed;
-    if (Number.isFinite(res.data.price)) {
+    if (Number.isFinite(res.data.price) && state.mode !== 'LIVE') {
       const last = feed.candles[feed.candles.length - 1].c;
       feed = { candles: F.shiftCandles(feed.candles, res.data.price - last), tickCount: feed.tickCount };
     }
-    state = Object.assign({}, state, { mode: 'TV', feed, overrides: res.data });
+    state = Object.assign({}, state, { feed, overrides: res.data });
     log('TV_UPDATE', 'Payload accepté : ' + Object.keys(res.data).map((k) => k + '=' + res.data[k]).join(' '));
     render();
   });
 
   $('btn-sim').addEventListener('click', () => {
-    state = Object.assign({}, state, { mode: 'SIM', overrides: {} });
-    log('SCAN', 'Retour en mode simulation (indicateurs recalculés sur le flux simulé).');
+    state = Object.assign({}, state, { overrides: {} });
+    log('SCAN', 'Valeurs TradingView effacées : indicateurs recalculés sur les bougies du graphique.');
     render();
   });
 
@@ -303,8 +399,11 @@
 
   // ---------- Boot ----------
 
-  log('SCAN', 'Terminal XAU/USD initialisé · mode SIMULATION (prix de référence indicatif ' + REFERENCE_PRICE + ', non vérifié).');
-  log('ALERT', 'Aucun flux live connecté : collez un payload TradingView pour ancrer prix et indicateurs.');
+  log('SCAN', 'Terminal XAU/USD initialisé · SIM en attendant le flux live (référence ' + REFERENCE_PRICE + ').');
   render();
+  L.connect({ onSpot, onCandles, onStatus: onLiveStatus }).then((ok) => {
+    if (!ok) log('ALERT', 'Connecteurs claude.ai indisponibles dans cette vue : mode SIM. Ouvrez la page sur claude.ai pour le flux live.');
+    else log('SCAN', 'Connexion aux sources live (TinyFish → gold-api.com, Gemini → PAXG/USD H1)…');
+  });
   setInterval(() => { step(new Date()); render(); }, TICK_MS);
 })();

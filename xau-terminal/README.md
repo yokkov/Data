@@ -10,9 +10,12 @@ Terminal d'analyse **XAU/USD uniquement**, style néon/cyberpunk. Statique, sans
 - **Checklist**, **DXY / US10Y**, **calendrier**, **Live Tape** (`SCAN`, `ALERT`, `NFP_LOCK`, `SETUP_VALIDATED`, `TV_UPDATE`, `TRADE`).
 
 ## Données
-- Aucun flux live n'est branché : en mode SIM, les prix sont **générés**, à partir d'un prix de référence indicatif non vérifié.
-- Collez un payload TradingView (JSON) pour ancrer le prix et fixer les indicateurs :
-  `{"symbol":"OANDA:XAUUSD","close":4455.0,"rsi":56,"ema20":4448,"ema50":4436,"atr":7.5,"support":4430,"resistance":4480,"dxy":99.4,"us10y":4.12}`
+- **Flux live** (page publiée sur claude.ai, capability `mcp`) :
+  - Prix : XAU spot `https://api.gold-api.com/price/XAU`, lu via le connecteur **TinyFish** (`fetch_content`), toutes les 60 s.
+  - Structure : bougies H1 **PAXG/USD** (jeton adossé à l'or) via le connecteur **Gemini** (`gemini_list_candles`), toutes les 5 min, recalées sur le spot XAU (l'écart s'affiche).
+  - Sans connecteurs (fichier ouvert en local, connecteur absent ou refusé), la page passe en mode SIM : les prix sont **générés** autour d'une référence de 3 665 $ (spot relevé le 2026-12-02).
+- Collez un payload TradingView (JSON) pour fixer les indicateurs (et ancrer le prix en mode SIM) :
+  `{"symbol":"OANDA:XAUUSD","close":3665.0,"rsi":56,"ema20":3658,"ema50":3646,"atr":9.5,"support":3640,"resistance":3690,"dxy":99.4,"us10y":4.12}`
   Tout symbole autre que XAUUSD est refusé.
 - Événements programmés (UTC) dans `js/engine.js` → `DEFAULT_EVENTS` : NFP du 4 déc. 2026 à 13:30 (calendrier BLS) et FOMC du 9 déc. 2026 à 19:00. Le consensus et le réel ne sont jamais inventés : saisissez-les.
 
