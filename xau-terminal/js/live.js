@@ -14,7 +14,7 @@
   const CANDLE_TOOL = 'gemini_list_candles';
   const CANDLE_SYMBOL = 'PAXGUSD';
   const CANDLE_TF = '1hr';
-  const SPOT_REFRESH_MS = 60 * 1000;
+  const SPOT_REFRESH_MS = 5 * 60 * 1000;
   const CANDLE_REFRESH_MS = 5 * 60 * 1000;
   const MAX_CANDLES = 160;
   const STALE_SPOT_MS = 10 * 60 * 1000;

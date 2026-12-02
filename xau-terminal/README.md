@@ -11,7 +11,7 @@ Terminal d'analyse **XAU/USD uniquement**, style néon/cyberpunk. Statique, sans
 
 ## Données
 - **Flux live** (page publiée sur claude.ai, capability `mcp`) :
-  - Prix : XAU spot `https://api.gold-api.com/price/XAU`, lu via le connecteur **TinyFish** (`fetch_content`), toutes les 60 s.
+  - Prix : XAU spot `https://api.gold-api.com/price/XAU`, lu via le connecteur **TinyFish** (`fetch_content`), toutes les 5 min.
   - Structure : bougies H1 **PAXG/USD** (jeton adossé à l'or) via le connecteur **Gemini** (`gemini_list_candles`), toutes les 5 min, recalées sur le spot XAU (l'écart s'affiche).
   - Sans connecteurs (fichier ouvert en local, connecteur absent ou refusé), la page passe en mode SIM : les prix sont **générés** autour d'une référence de 3 665 $ (spot relevé le 2026-12-02).
 - Collez un payload TradingView (JSON) pour fixer les indicateurs (et ancrer le prix en mode SIM) :

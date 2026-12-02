@@ -86,7 +86,7 @@
     if (state.mode !== 'LIVE') {
       return errs.length ? 'Flux live indisponible : ' + errs.join(' ') + ' Données simulées en attendant.' : 'Données simulées : le flux live se connecte via vos connecteurs claude.ai (TinyFish, Gemini).';
     }
-    const parts = ['Prix : XAU spot gold-api.com (via TinyFish, 60 s).'];
+    const parts = ['Prix : XAU spot gold-api.com (via TinyFish, toutes les 5 min).'];
     parts.push(state.live.raw
       ? 'Bougies H1 : PAXG/USD Gemini recalées sur le spot (écart ' + (state.live.basis >= 0 ? '+' : '') + fmt(state.live.basis) + ' $).'
       : 'Bougies : en attente de Gemini, historique simulé ancré sur le spot.');
