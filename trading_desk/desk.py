@@ -14,12 +14,15 @@ from .models import (
     ScannerView,
     SkepticView,
     TraderPlan,
+    Side,
     Verdict,
 )
 
+TRADE_VERDICTS = {Verdict.ACHETER: Side.ACHAT, Verdict.VENDRE: Side.VENTE}
+
 COMMON = (
     "Tu fais partie d'une petite salle de marché de six bots qui discutent dans un groupe. "
-    "On fait du paper trading (argent fictif), positions acheteuses uniquement, horizon intraday "
+    "On fait du paper trading (argent fictif), à l'achat comme à la vente, horizon intraday "
     "à quelques jours. Réponds en français, court et concret, comme dans un chat d'équipe. "
     "N'invente aucun chiffre : appuie-toi sur les données fournies et le fil."
 )
@@ -31,8 +34,10 @@ ROLES = {
         "pourquoi le prix bouge. Cite tes sources. Si rien n'explique le mouvement, dis-le."
     ),
     "Trader": (
-        "Ton rôle : Trader. Propose un plan précis (entrée, objectif, stop) ou dis que tu ne "
-        "trades pas. L'entrée doit être proche du dernier prix ; stop < entrée < objectif."
+        "Ton rôle : Trader. Choisis le sens (ACHAT si tu paries sur la hausse, VENTE sur la baisse) "
+        "et propose un plan précis (entrée, objectif, stop), ou dis que tu ne trades pas. "
+        "L'entrée doit être proche du dernier prix. ACHAT : stop < entrée < objectif. "
+        "VENTE : objectif < entrée < stop."
     ),
     "Sceptique": (
         "Ton rôle : Sceptique. Tu contestes chaque trade. Trouve la meilleure raison de ne PAS "
@@ -43,8 +48,8 @@ ROLES = {
         "Réduis-la si le stop est large, si l'objection du sceptique est forte ou si la news est floue."
     ),
     "Chef": (
-        "Ton rôle : Chef de desk. Lis tout le fil et tranche : ACHETER, ATTENDRE ou PASSER. "
-        "Dans le doute, n'achète pas."
+        "Ton rôle : Chef de desk. Lis tout le fil et tranche : ACHETER, VENDRE, ATTENDRE ou PASSER. "
+        "Dans le doute, ne trade pas."
     ),
 }
 
@@ -121,30 +126,39 @@ def apply_guardrails(
 ) -> Decision:
     """Règles en code : l'IA peut proposer, mais ne peut pas contourner ces limites."""
     base = Decision(ticker=snapshot.ticker, verdict=chief.verdict, transcript=transcript)
-    if chief.verdict is not Verdict.ACHETER:
+    wanted_side = TRADE_VERDICTS.get(chief.verdict)
+    if wanted_side is None:
         return base
 
-    reason = _blocking_reason(snapshot, plan, skeptic, limits)
+    reason = _blocking_reason(snapshot, plan, skeptic, limits, wanted_side)
     if reason:
         return base.model_copy(update={"verdict": Verdict.ATTENDRE, "override_reason": reason})
 
     size = max(0.0, min(risk.position_pct, limits.max_position_pct))
     return base.model_copy(
-        update={"entry": plan.entry, "target": plan.target, "stop": plan.stop, "position_pct": size}
+        update={"side": plan.side, "entry": plan.entry, "target": plan.target, "stop": plan.stop, "position_pct": size}
     )
 
 
 def _blocking_reason(
-    snapshot: MarketSnapshot, plan: TraderPlan, skeptic: SkepticView, limits: RiskLimits
+    snapshot: MarketSnapshot,
+    plan: TraderPlan,
+    skeptic: SkepticView,
+    limits: RiskLimits,
+    wanted_side: Side,
 ) -> str | None:
     if not plan.wants_trade:
         return "Le trader ne propose pas de trade."
-    if not (plan.stop < plan.entry < plan.target):
-        return "Plan incohérent : il faut stop < entrée < objectif."
+    if plan.side is not wanted_side:
+        return f"Le chef veut {wanted_side.value} mais le plan est dans l'autre sens."
+    if plan.side is Side.ACHAT and not plan.stop < plan.entry < plan.target:
+        return "Plan incohérent : à l'achat il faut stop < entrée < objectif."
+    if plan.side is Side.VENTE and not plan.target < plan.entry < plan.stop:
+        return "Plan incohérent : à la vente il faut objectif < entrée < stop."
     gap = abs(plan.entry / snapshot.last_price - 1) * 100
     if gap > limits.max_entry_gap_pct:
         return f"Entrée trop loin du prix du marché ({gap:.1f} %)."
-    reward_risk = (plan.target - plan.entry) / (plan.entry - plan.stop)
+    reward_risk = abs(plan.target - plan.entry) / abs(plan.entry - plan.stop)
     if reward_risk < limits.min_reward_risk:
         return f"Rapport gain/risque trop faible ({reward_risk:.2f} < {limits.min_reward_risk})."
     if skeptic.objection_strength >= limits.skeptic_veto:

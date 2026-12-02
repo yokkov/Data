@@ -8,16 +8,25 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from .models import ClosedTrade, Decision, Portfolio, Position, Verdict
+from .models import ClosedTrade, Decision, Portfolio, Position, Side, signed_pnl
+
+# Achat comme vente : on bloque `quantité × entrée` (mise ou marge) à l'ouverture,
+# et on rend `mise + P&L` à la clôture.
+
+
+def _position_value(position: Position, price: float) -> float:
+    return position.quantity * position.entry + signed_pnl(
+        position.side, position.entry, price, position.quantity
+    )
 
 
 def equity(portfolio: Portfolio, prices: dict[str, float]) -> float:
-    held = sum(p.quantity * prices.get(p.ticker, p.entry) for p in portfolio.positions)
+    held = sum(_position_value(p, prices.get(p.ticker, p.entry)) for p in portfolio.positions)
     return portfolio.cash + held
 
 
 def open_position(portfolio: Portfolio, decision: Decision, price: float, now: datetime) -> Portfolio:
-    if decision.verdict is not Verdict.ACHETER or decision.stop is None or decision.target is None:
+    if decision.side is None or decision.stop is None or decision.target is None:
         return portfolio
     if any(p.ticker == decision.ticker for p in portfolio.positions):
         return portfolio
@@ -29,6 +38,7 @@ def open_position(portfolio: Portfolio, decision: Decision, price: float, now: d
 
     position = Position(
         ticker=decision.ticker,
+        side=decision.side,
         quantity=budget / price,
         entry=price,
         target=decision.target,
@@ -54,6 +64,7 @@ def mark_to_market(portfolio: Portfolio, prices: dict[str, float], now: datetime
         closed.append(
             ClosedTrade(
                 ticker=position.ticker,
+                side=position.side,
                 quantity=position.quantity,
                 entry=position.entry,
                 exit=level,
@@ -63,7 +74,7 @@ def mark_to_market(portfolio: Portfolio, prices: dict[str, float], now: datetime
         )
     if not closed:
         return portfolio
-    proceeds = sum(t.exit * t.quantity for t in closed)
+    proceeds = sum(t.quantity * t.entry + t.pnl for t in closed)
     return portfolio.model_copy(
         update={
             "cash": portfolio.cash + proceeds,
@@ -76,9 +87,10 @@ def mark_to_market(portfolio: Portfolio, prices: dict[str, float], now: datetime
 def _exit_for(position: Position, price: float | None) -> tuple[float, str] | None:
     if price is None:
         return None
-    if price <= position.stop:
+    direction = 1 if position.side is Side.ACHAT else -1
+    if (price - position.stop) * direction <= 0:
         return position.stop, "stop"
-    if price >= position.target:
+    if (price - position.target) * direction >= 0:
         return position.target, "objectif"
     return None
 

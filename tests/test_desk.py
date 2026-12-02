@@ -1,6 +1,6 @@
 from tests.conftest import FakeLLM, bullish_answers
 from trading_desk.desk import RiskLimits, run_desk
-from trading_desk.models import ChiefDecision, ScannerView, SkepticView, TraderPlan, Verdict
+from trading_desk.models import ChiefDecision, ScannerView, Side, SkepticView, TraderPlan, Verdict
 
 
 def test_full_round_produces_buy_with_plan_and_six_messages(snapshot):
@@ -42,7 +42,7 @@ def test_later_bots_see_earlier_messages(snapshot):
 
 
 def test_guardrail_blocks_buy_with_poor_reward_to_risk(snapshot):
-    bad_plan = TraderPlan(message="x", wants_trade=True, entry=12.40, target=12.50, stop=12.05)
+    bad_plan = TraderPlan(message="x", wants_trade=True, side=Side.ACHAT, entry=12.40, target=12.50, stop=12.05)
     llm = FakeLLM(bullish_answers(bad_plan))
 
     decision = run_desk(snapshot, llm, RiskLimits(min_reward_risk=1.5))
@@ -52,7 +52,7 @@ def test_guardrail_blocks_buy_with_poor_reward_to_risk(snapshot):
 
 
 def test_guardrail_blocks_buy_with_inverted_stop(snapshot):
-    bad_plan = TraderPlan(message="x", wants_trade=True, entry=12.40, target=13.10, stop=12.60)
+    bad_plan = TraderPlan(message="x", wants_trade=True, side=Side.ACHAT, entry=12.40, target=13.10, stop=12.60)
     decision = run_desk(snapshot, FakeLLM(bullish_answers(bad_plan)), RiskLimits())
 
     assert decision.verdict is Verdict.ATTENDRE
@@ -68,14 +68,14 @@ def test_guardrail_blocks_buy_when_skeptic_vetoes(snapshot):
 
 
 def test_guardrail_blocks_buy_when_trader_does_not_want_trade(snapshot):
-    plan = TraderPlan(message="x", wants_trade=False, entry=12.40, target=13.10, stop=12.05)
+    plan = TraderPlan(message="x", wants_trade=False, side=Side.ACHAT, entry=12.40, target=13.10, stop=12.05)
     decision = run_desk(snapshot, FakeLLM(bullish_answers(plan)), RiskLimits())
 
     assert decision.verdict is Verdict.ATTENDRE
 
 
 def test_guardrail_blocks_entry_far_from_market(snapshot):
-    plan = TraderPlan(message="x", wants_trade=True, entry=15.00, target=17.00, stop=14.00)
+    plan = TraderPlan(message="x", wants_trade=True, side=Side.ACHAT, entry=15.00, target=17.00, stop=14.00)
     decision = run_desk(snapshot, FakeLLM(bullish_answers(plan)), RiskLimits())
 
     assert decision.verdict is Verdict.ATTENDRE
@@ -110,3 +110,56 @@ def test_prompt_explains_missing_volume_and_shows_range(snapshot):
 
     assert "x3.0" in text
     assert "non disponible" in text
+
+
+def short_answers(**plan_fields):
+    from trading_desk.models import Side
+
+    fields = dict(message="Vente 2650", wants_trade=True, side=Side.VENTE, entry=2650.0, target=2620.0, stop=2665.0)
+    fields.update(plan_fields)
+    return bullish_answers(
+        TraderPlan(**fields),
+        ChiefDecision(message="On vend.", verdict=Verdict.VENDRE),
+    )
+
+
+def gold_snapshot(snapshot):
+    return snapshot.model_copy(update={"ticker": "XAUUSD", "last_price": 2650.0})
+
+
+def test_short_trade_passes_with_stop_above_entry(snapshot):
+    from trading_desk.models import Side
+
+    decision = run_desk(gold_snapshot(snapshot), FakeLLM(short_answers()), RiskLimits())
+
+    assert decision.verdict is Verdict.VENDRE
+    assert decision.side is Side.VENTE
+    assert (decision.entry, decision.target, decision.stop) == (2650.0, 2620.0, 2665.0)
+
+
+def test_short_trade_blocked_when_stop_below_entry(snapshot):
+    answers = short_answers(stop=2640.0)
+
+    decision = run_desk(gold_snapshot(snapshot), FakeLLM(answers), RiskLimits())
+
+    assert decision.verdict is Verdict.ATTENDRE
+    assert "stop" in decision.override_reason
+
+
+def test_short_trade_blocked_on_poor_reward_to_risk(snapshot):
+    decision = run_desk(gold_snapshot(snapshot), FakeLLM(short_answers(target=2640.0)), RiskLimits())
+
+    assert decision.verdict is Verdict.ATTENDRE
+    assert "risque" in decision.override_reason
+
+
+def test_verdict_must_match_trader_side(snapshot):
+    from trading_desk.models import Side
+
+    answers = short_answers()
+    answers[ChiefDecision] = ChiefDecision(message="On achète.", verdict=Verdict.ACHETER)
+
+    decision = run_desk(gold_snapshot(snapshot), FakeLLM(answers), RiskLimits())
+
+    assert decision.verdict is Verdict.ATTENDRE
+    assert "sens" in decision.override_reason

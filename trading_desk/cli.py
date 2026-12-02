@@ -63,7 +63,9 @@ def run_once(
         sections.append(format_decision(decision))
 
     save_portfolio(portfolio, state_path)
-    held = ", ".join(f"{p.ticker} x{p.quantity:.2f} @ {p.entry:.2f}" for p in portfolio.positions) or "aucune"
+    held = ", ".join(
+        f"{p.ticker} {p.side.value} x{p.quantity:.2f} @ {p.entry:.2f}" for p in portfolio.positions
+    ) or "aucune"
     realized = sum(t.pnl for t in portfolio.history)
     sections.append(
         f"--- Portefeuille : valeur {equity(portfolio, prices):,.2f} $ | cash {portfolio.cash:,.2f} $ "

@@ -11,6 +11,7 @@ from trading_desk.models import (
     NewsView,
     RiskView,
     ScannerView,
+    Side,
     SkepticView,
     TraderPlan,
     Verdict,
@@ -54,7 +55,7 @@ class FakeLLM:
 def bullish_answers(*overrides: object) -> dict[type, object]:
     answers: dict[type, object] = {
         ScannerView: ScannerView(message="Volume x4 sur ABC depuis 10 h.", unusual=True),
-        TraderPlan: TraderPlan(message="Entrée 12,40", wants_trade=True, entry=12.40, target=13.10, stop=12.05),
+        TraderPlan: TraderPlan(message="Entrée 12,40", wants_trade=True, side=Side.ACHAT, entry=12.40, target=13.10, stop=12.05),
         SkepticView: SkepticView(message="Hier même volume, tout rendu.", objection_strength=2),
         RiskView: RiskView(message="2 % du capital.", position_pct=2.0),
         ChiefDecision: ChiefDecision(message="On y va prudemment.", verdict=Verdict.ACHETER),

@@ -1,3 +1,4 @@
+from trading_desk.models import Side
 from pathlib import Path
 
 from tests.conftest import FakeLLM, T0, bullish_answers, make_bars
@@ -44,7 +45,7 @@ def test_format_decision_shows_transcript_and_override(snapshot):
     from trading_desk.desk import run_desk
     from trading_desk.models import TraderPlan
 
-    plan = TraderPlan(message="x", wants_trade=True, entry=12.40, target=12.45, stop=12.05)
+    plan = TraderPlan(message="x", wants_trade=True, side=Side.ACHAT, entry=12.40, target=12.45, stop=12.05)
     decision = run_desk(snapshot, FakeLLM(bullish_answers(plan)), RiskLimits())
 
     text = format_decision(decision)

@@ -2,18 +2,19 @@
 
 ## Trading desk : salle de marché IA (paper trading)
 
-Six agents Claude discutent dans un même fil pour chaque titre, puis tranchent **ACHETER / ATTENDRE / PASSER** :
+Six agents Claude discutent dans un même fil pour chaque titre, puis tranchent **ACHETER / VENDRE / ATTENDRE / PASSER** :
 
 | Bot | Rôle |
 |---|---|
 | Scanner | repère volume/variation anormaux (calcul déterministe + avis IA). Si rien d'anormal, la ronde s'arrête là (économise les appels). |
 | News | cherche l'actualité sur le web (recherche web de Claude, côté serveur) et explique le mouvement |
-| Trader | propose entrée / objectif / stop |
+| Trader | choisit le sens (ACHAT ou VENTE) et propose entrée / objectif / stop |
 | Sceptique | conteste chaque trade, note son objection de 1 à 5 |
 | Risque | fixe la taille de position (% du capital) |
 | Chef | lit tout le fil et décide |
 
-**Garde-fous codés en dur** (l'IA ne peut pas les contourner) : stop < entrée < objectif, entrée à ±2 % du marché,
+**Garde-fous codés en dur** (l'IA ne peut pas les contourner) : à l'achat stop < entrée < objectif, à la vente
+objectif < entrée < stop, décision du chef dans le même sens que le plan du trader, entrée à ±2 % du marché,
 gain/risque ≥ 1,5, veto du sceptique à 5/5, taille plafonnée (5 % par défaut). Sinon → ATTENDRE.
 
 > ⚠️ Pas un conseil financier. **Paper trading seulement** : le courtier est simulé (`desk_state/portfolio.json`),

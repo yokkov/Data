@@ -37,8 +37,14 @@ class MarketSnapshot(Frozen):
     recent_closes: tuple[float, ...]
 
 
+class Side(str, Enum):
+    ACHAT = "ACHAT"
+    VENTE = "VENTE"
+
+
 class Verdict(str, Enum):
     ACHETER = "ACHETER"
+    VENDRE = "VENDRE"
     ATTENDRE = "ATTENDRE"
     PASSER = "PASSER"
 
@@ -59,6 +65,7 @@ class NewsView(BaseModel):
 class TraderPlan(BaseModel):
     message: str
     wants_trade: bool
+    side: Side = Field(description="ACHAT (on parie sur la hausse) ou VENTE (sur la baisse)")
     entry: float
     target: float
     stop: float
@@ -89,6 +96,7 @@ class DeskMessage(Frozen):
 class Decision(Frozen):
     ticker: str
     verdict: Verdict
+    side: Side | None = None
     entry: float | None = None
     target: float | None = None
     stop: float | None = None
@@ -97,8 +105,14 @@ class Decision(Frozen):
     override_reason: str | None = None
 
 
+def signed_pnl(side: Side, entry: float, price: float, quantity: float) -> float:
+    direction = 1 if side is Side.ACHAT else -1
+    return (price - entry) * quantity * direction
+
+
 class Position(Frozen):
     ticker: str
+    side: Side = Side.ACHAT
     quantity: float
     entry: float
     target: float
@@ -108,6 +122,7 @@ class Position(Frozen):
 
 class ClosedTrade(Frozen):
     ticker: str
+    side: Side = Side.ACHAT
     quantity: float
     entry: float
     exit: float
@@ -116,7 +131,7 @@ class ClosedTrade(Frozen):
 
     @property
     def pnl(self) -> float:
-        return (self.exit - self.entry) * self.quantity
+        return signed_pnl(self.side, self.entry, self.exit, self.quantity)
 
 
 class Portfolio(Frozen):
