@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XAU Neon Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/terminal.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆ AU</span>
+      <span id="feed-status" class="pill pill-warn">● SIM</span>
+      <span class="pill pill-cyan">XAU/USD ONLY</span>
+    </div>
+    <div class="top-mid">
+      <span class="kv"><span class="k">SESSION</span><span id="session" class="v mono">--</span></span>
+      <span class="kv"><span class="k">UTC</span><span id="clock" class="v mono">--</span></span>
+      <span id="radar-pill" class="pill">NFP RADAR</span>
+    </div>
+    <div class="stats">
+      <span class="kv"><span class="k">EQUITY</span><span id="st-equity" class="v mono">--</span></span>
+      <span class="kv"><span class="k">P&amp;L SESSION</span><span id="st-pnl" class="v mono">--</span></span>
+      <span class="kv"><span class="k">WIN RATE</span><span id="st-wr" class="v mono">--</span></span>
+      <span class="kv"><span class="k">DD MAX</span><span id="st-dd" class="v mono">--</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chart-panel card">
+      <div class="card-head">
+        <h2>XAU/USD · M15 · STRUCTURE</h2>
+        <div class="legend mono">
+          <span class="lg-ema20">EMA20 <b id="lg-ema20">--</b></span>
+          <span class="lg-ema50">EMA50 <b id="lg-ema50">--</b></span>
+          <span>RSI <b id="lg-rsi">--</b></span>
+          <span>ATR <b id="lg-atr">--</b></span>
+        </div>
+      </div>
+      <div class="price-row">
+        <span id="price" class="price mono">--</span>
+        <span id="price-chg" class="mono">--</span>
+        <span id="data-note" class="note"></span>
+      </div>
+      <div class="chart-wrap"><canvas id="chart" aria-label="Graphique XAU/USD"></canvas></div>
+
+      <div class="setup-grid">
+        <div class="setup-block">
+          <h3>1 · Biais &amp; Contexte</h3>
+          <div id="setup-status" class="status mono">--</div>
+          <p id="setup-context" class="muted"></p>
+        </div>
+        <div class="setup-block">
+          <h3>2 · Niveaux clés</h3>
+          <dl class="levels mono">
+            <dt>Zone d'entrée</dt><dd id="lv-zone">--</dd>
+            <dt>Invalidation / SL</dt><dd id="lv-sl" class="neg">--</dd>
+            <dt>TP1</dt><dd id="lv-tp1" class="pos">--</dd>
+            <dt>TP2</dt><dd id="lv-tp2" class="pos">--</dd>
+          </dl>
+        </div>
+        <div class="setup-block">
+          <h3>3 · Risque &amp; Exécution</h3>
+          <div class="risk-row">
+            <label>Capital <input id="in-equity" type="number" min="100" step="100" value="10000"></label>
+            <label>Risque % <input id="in-risk" type="number" min="0.1" max="2" step="0.1" value="1"></label>
+          </div>
+          <dl class="levels mono">
+            <dt>Risque $</dt><dd id="rk-amount">--</dd>
+            <dt>Taille (lots)</dt><dd id="rk-lots">--</dd>
+            <dt>R:R</dt><dd id="rk-rr">--</dd>
+          </dl>
+          <p id="rk-note" class="muted"></p>
+          <button id="btn-paper" class="btn" disabled>Ouvrir un trade papier</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card radar-card">
+        <div class="card-head"><h2>RADAR NFP &amp; MACRO</h2></div>
+        <div id="radar-phase" class="radar-phase mono">--</div>
+        <div id="radar-event" class="radar-event"></div>
+        <div id="radar-count" class="countdown mono">--</div>
+        <p id="radar-advice" class="muted"></p>
+        <div class="macro-form">
+          <label>Précédent <input id="in-prev" type="number" step="1" placeholder="K"></label>
+          <label>Consensus <input id="in-cons" type="number" step="1" placeholder="K"></label>
+          <label>Réel <input id="in-act" type="number" step="1" placeholder="K"></label>
+        </div>
+        <div id="radar-surprise" class="mono surprise"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>DXY &amp; TAUX US</h2></div>
+        <dl class="levels mono">
+          <dt>DXY</dt><dd id="mk-dxy">N/D</dd>
+          <dt>US 10Y</dt><dd id="mk-10y">N/D</dd>
+        </dl>
+        <p class="muted">Pas de flux connecté : collez <code>dxy</code> / <code>us10y</code> dans le payload TradingView. Lecture usuelle : DXY ↑ et rendements réels ↑ pèsent sur l'or.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>CALENDRIER</h2></div>
+        <ul id="events" class="events mono"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>CHECKLIST SETUP</h2></div>
+        <ul id="checklist" class="checklist"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>TRADINGVIEW · PAYLOAD</h2></div>
+        <textarea id="tv-input" class="mono" rows="5" spellcheck="false">{"symbol":"OANDA:XAUUSD","close":4455.0,"rsi":56,"ema20":4448,"ema50":4436,"atr":7.5,"dxy":99.4,"us10y":4.12}</textarea>
+        <div class="row">
+          <button id="btn-tv" class="btn">Injecter</button>
+          <button id="btn-sim" class="btn btn-ghost">Revenir en SIM</button>
+        </div>
+        <p class="muted">Exemple fictif à remplacer par vos valeurs. Un webhook TradingView exige un serveur : cette page statique accepte le collage JSON uniquement.</p>
+      </section>
+    </aside>
+
+    <section class="console card">
+      <div class="card-head">
+        <h2>LIVE TAPE · SIGNAL LOG</h2>
+        <span class="muted mono" id="log-count">0</span>
+      </div>
+      <ol id="log" class="log mono"></ol>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    Outil d'analyse et de simulation. Les prix affichés en mode SIM sont générés et ne reflètent pas le marché. Aucune promesse de gain ; ceci n'est pas un conseil financier et ne remplace pas une exécution vérifiée chez votre courtier.
+  </footer>
+
+  <script src="js/engine.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
