@@ -63,3 +63,20 @@ test('a setup already valid one H1 candle earlier is reported as still valid, no
   assert.equal(r.setup.isNew, false);
   assert.doesNotMatch(r.message, /✅/);
 });
+
+test('holes in the candle history suppress setup alerts and say why', () => {
+  const start = Date.parse('2026-11-23T00:00:00Z');
+  const full = Array.from({ length: 24 * 9 + 14 }, (_, i) => {
+    const base = 3500 + i * 0.15 + Math.sin(i / 2) * 4;
+    return { t: start + i * H, o: base - 0.3, h: base + 2, l: base - 2, c: base };
+  });
+  // Drop 8 hourly candles from yesterday (like the Gemini feed did).
+  const cut = Date.parse('2026-12-01T08:00:00Z');
+  const candles = full.filter((c) => c.t < cut || c.t >= cut + 8 * H);
+  const now = new Date('2026-12-02T14:10:00Z');
+  const r = scan({ price: candles[candles.length - 1].c, updatedAt: now.getTime() }, candles, now);
+  assert.equal(r.data.ok, false);
+  assert.equal(r.data.missingCandles72h, 8);
+  assert.doesNotMatch(r.message, /✅/);
+  assert.match(r.message, /Bougies incomplètes/);
+});

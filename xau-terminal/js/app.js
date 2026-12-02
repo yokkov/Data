@@ -381,6 +381,11 @@
     }
     state = Object.assign({}, state, { live, feed });
     if (!hadRaw) log('LIVE', raw.length + ' bougies H1 PAXG/USD reçues (Gemini).');
+    const gaps = E.countGaps(raw, E.DATA_QUALITY.WINDOW_MS);
+    if (gaps.missing > E.DATA_QUALITY.MAX_MISSING && gaps.missing !== state.live.gapWarned) {
+      log('ALERT', 'Historique Gemini incomplet : ' + gaps.missing + ' bougies H1 manquantes sur 72 h. EMA/ATR et niveaux de liquidité moins fiables.');
+      state = Object.assign({}, state, { live: Object.assign({}, state.live, { gapWarned: gaps.missing }) });
+    }
     render();
   }
 

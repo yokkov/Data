@@ -172,3 +172,43 @@ test('detectSweeps: a close beyond the level is a breakout, not a sweep', () => 
   const levels = [{ id: 'PDH', label: 'x', price: 100, partial: false }];
   assert.equal(E.detectSweeps([{ t: 1, o: 99, h: 103, l: 98, c: 102 }], levels, 1).length, 0);
 });
+
+test('countGaps counts missing hourly slots in the recent window', () => {
+  const E = require('../js/engine.js');
+  const H = 3600 * 1000;
+  const t0 = Date.parse('2026-12-01T00:00:00Z');
+  const candles = [0, 1, 2, 6, 7].map((k) => ({ t: t0 + k * H, o: 1, h: 1, l: 1, c: 1 }));
+  assert.equal(E.countGaps(candles, 72 * H).missing, 3);
+});
+
+test('previous-day liquidity is dropped when that day is mostly missing', () => {
+  const E = require('../js/engine.js');
+  const H = 3600 * 1000;
+  const t0 = Date.parse('2026-11-30T00:00:00Z'); // Monday
+  const candles = [];
+  for (let i = 0; i < 24 * 2 + 10; i++) {
+    const t = t0 + i * H;
+    const onTuesday = t >= t0 + 24 * H && t < t0 + 48 * H;
+    if (onTuesday && i % 24 > 4) continue; // Tuesday keeps only 5 of 24 candles
+    candles.push({ t, o: 100, h: 101, l: 99, c: 100 });
+  }
+  const lv = E.liquidityLevels(candles, Date.parse('2026-12-02T10:00:00Z'));
+  assert.ok(!lv.some((l) => l.id === 'PDH'));
+});
+
+test('setup is not validated when the candle history has holes', () => {
+  const H = 3600 * 1000;
+  const t0 = Date.parse('2026-11-30T00:00:00Z');
+  const all = Array.from({ length: 80 }, (_, i) => {
+    const base = 3500 + i * 0.15 + Math.sin(i / 2) * 4;
+    return { t: t0 + i * H, o: base - 0.3, h: base + 2, l: base - 2, c: base };
+  });
+  const holed = all.filter((c, i) => i < 40 || i >= 48);
+  const m = E.snapshotFromCandles(holed);
+  assert.equal(m.missingCandles, 8);
+  const radar = { phase: 'CLEAR' };
+  const sessions = [{ id: 'LONDON' }];
+  const s = E.buildSetup(m, radar, sessions);
+  assert.notEqual(s.status, 'SETUP_VALIDATED');
+  assert.equal(s.checklist.find((c) => c.id === 'data').ok, false);
+});

@@ -34,6 +34,7 @@ Terminal d'analyse **XAU/USD uniquement**, style néon/cyberpunk. Statique, sans
 ## Règles du setup (`buildSetup`)
 - Biais HAUSSIER si Prix > EMA20 > EMA50, BAISSIER si l'ordre est inverse, sinon NEUTRE.
 - Zone = EMA20 ± 0,25 ATR · SL = bord de zone ∓ 1 ATR · TP1 = 1,5 R · TP2 = 3 R.
+- **Qualité des données** : l'historique Gemini PAXG/USD revient parfois avec des heures manquantes (constaté le 2026-12-02 : 1 440 ou 1 456 bougies selon l'appel, trou du 2 déc. 08:00–16:00 UTC). Au-delà de 3 bougies H1 manquantes sur 72 h, la checklist échoue (« Historique complet »), le terminal affiche une alerte et le scan n'envoie ni setup ni prise de liquidité. La tâche programmée télécharge l'historique 3 fois et garde le plus complet.
 - `SETUP_VALIDATED` seulement si toute la checklist est verte. `NO_TRADE` pendant le verrou macro.
 
 ## Tests

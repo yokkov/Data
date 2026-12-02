@@ -51,6 +51,9 @@ function scan(spot, rawCandles, now) {
   const liquidity = E.liquidityLevels(aligned, nowMs);
   const sweeps = E.detectSweeps(aligned.slice(0, -1), liquidity, SWEEP_LOOKBACK);
   const spotAgeMs = Number.isFinite(spot.updatedAt) ? nowMs - spot.updatedAt : null;
+  // Holes in the history: the setup checklist already fails; sweeps are suppressed here.
+  const gaps = E.countGaps(aligned, E.DATA_QUALITY.WINDOW_MS);
+  const dataOk = gaps.missing <= E.DATA_QUALITY.MAX_MISSING;
 
   // Stateless de-duplication: a setup is new only if it was not already valid one H1 candle earlier.
   const prevNow = new Date(nowMs - HOUR_MS);
@@ -67,8 +70,8 @@ function scan(spot, rawCandles, now) {
     if (radar.phase === 'LOCK') reasons.push('⛔ NFP_LOCK : ' + radar.event.name + ' ' + E.formatCountdown(radar.deltaMs) + ' — NO-TRADE.');
     else if (radar.phase === 'POST') reasons.push('⚠️ Post-annonce ' + radar.event.name + ' : attendre la clôture M5/M15 et un retest.');
     else if (radar.phase === 'PRE_ALERT' && radar.deltaMs <= PRE_ALERT_NOTIFY_MS) reasons.push('⏱ ' + radar.event.name + ' dans ' + E.formatCountdown(radar.deltaMs).slice(2) + ' : réduire ou couper l’exposition.');
-    if (setupIsNew) reasons.push('✅ SETUP_VALIDATED ' + setup.bias + ' : ' + describeSetup(setup) + '.');
-    sweeps.forEach((s) => reasons.push('💧 Prise de liquidité ' + s.side + ' ' + s.id + ' (' + f2(s.price) + '), clôture en retour → lecture ' + s.reading + '.'));
+    if (setupIsNew && dataOk) reasons.push('✅ SETUP_VALIDATED ' + setup.bias + ' : ' + describeSetup(setup) + '.');
+    if (dataOk) sweeps.forEach((s) => reasons.push('💧 Prise de liquidité ' + s.side + ' ' + s.id + ' (' + f2(s.price) + '), clôture en retour → lecture ' + s.reading + '.'));
   }
   const stale = spotAgeMs !== null && spotAgeMs > STALE_SPOT_MS;
   const notify = reasons.length > 0 && !stale;
@@ -76,7 +79,7 @@ function scan(spot, rawCandles, now) {
   return {
     notify,
     title: notify ? 'XAU/USD ' + f2(spot.price) + ' — ' + (reasons.length > 1 ? reasons.length + ' alertes' : 'alerte') : 'XAU/USD ' + f2(spot.price) + ' — RAS',
-    message: notify ? reasons.join('\n') : (closedMarket ? 'Marché fermé.' : stale ? 'Prix spot trop ancien (' + Math.round(spotAgeMs / 60000) + ' min) : pas d’alerte.' : setup.status === 'SETUP_VALIDATED' ? 'Setup ' + setup.bias + ' toujours valide (déjà signalé) : ' + describeSetup(setup) + '.' : 'Aucun signal : ' + (setup.status === 'WAIT' ? 'setup en attente (' + setup.checklist.filter((c) => !c.ok).map((c) => c.label).join(', ') + ')' : setup.status) + '.'),
+    message: notify ? reasons.join('\n') + (dataOk ? '' : '\n⚠️ Bougies incomplètes (' + gaps.missing + ' h manquantes sur 72 h) : setup et liquidité ignorés.') : (closedMarket ? 'Marché fermé.' : !dataOk ? 'Bougies incomplètes (' + gaps.missing + ' h manquantes sur 72 h) : aucun signal de setup fiable.' : stale ? 'Prix spot trop ancien (' + Math.round(spotAgeMs / 60000) + ' min) : pas d’alerte.' : setup.status === 'SETUP_VALIDATED' ? 'Setup ' + setup.bias + ' toujours valide (déjà signalé) : ' + describeSetup(setup) + '.' : 'Aucun signal : ' + (setup.status === 'WAIT' ? 'setup en attente (' + setup.checklist.filter((c) => !c.ok).map((c) => c.label).join(', ') + ')' : setup.status) + '.'),
     price: spot.price,
     spotAgeMin: spotAgeMs === null ? null : Math.round(spotAgeMs / 60000),
     session: E.sessionLabel(now),
@@ -85,6 +88,7 @@ function scan(spot, rawCandles, now) {
     indicators: { ema20: market.ema20, ema50: market.ema50, rsi: market.rsi, atr: market.atr },
     liquidity,
     sweeps,
+    data: { ok: dataOk, missingCandles72h: gaps.missing },
   };
 }
 

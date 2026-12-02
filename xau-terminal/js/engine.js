@@ -205,7 +205,9 @@
     const e20 = ema(closes, 20);
     const e50 = ema(closes, 50);
     const levels = swingLevels(candles, 48);
+    const timed = candles.length > 1 && candles.every((c) => Number.isFinite(c.t));
     return {
+      missingCandles: timed ? countGaps(candles, DATA_QUALITY.WINDOW_MS).missing : null,
       price: closes[closes.length - 1],
       ema20: e20[e20.length - 1],
       ema50: e50[e50.length - 1],
@@ -215,6 +217,9 @@
       resistance: levels.resistance,
     };
   }
+
+  // Candle feeds can drop hours: too many holes in the recent window and the setup is not trusted.
+  const DATA_QUALITY = Object.freeze({ WINDOW_MS: 72 * 3600 * 1000, MAX_MISSING: 3 });
 
   // ---------- Setup builder ----------
 
@@ -254,7 +259,11 @@
       { id: 'session', label: 'Session liquide (Londres / NY)', ok: liquidSession },
       { id: 'macro', label: 'Aucun verrou macro (NFP/FOMC)', ok: radar.phase !== 'LOCK' && radar.phase !== 'POST' },
       { id: 'rr', label: 'R:R TP2 ≥ ' + SETUP.MIN_RR, ok: SETUP.TP2_R >= SETUP.MIN_RR },
-    ];
+    ].concat(isFiniteNumber(m.missingCandles) ? [{
+      id: 'data',
+      label: 'Historique complet (' + m.missingCandles + ' h manquantes / 72 h)',
+      ok: m.missingCandles <= DATA_QUALITY.MAX_MISSING,
+    }] : []);
   }
 
   /**
@@ -344,15 +353,45 @@
     };
   }
 
-  function previousTradingDay(candles, todayStart) {
+  // Minimum share of expected candles before a range is trusted (data feeds can drop whole days).
+  const MIN_COVERAGE = 0.75;
+
+  function candleInterval(candles) {
+    const steps = [];
+    for (let i = 1; i < candles.length; i++) {
+      const d = candles[i].t - candles[i - 1].t;
+      if (Number.isFinite(d) && d > 0) steps.push(d);
+    }
+    if (steps.length === 0) return null;
+    steps.sort((a, b) => a - b);
+    return steps[Math.floor(steps.length / 2)];
+  }
+
+  function covered(range, from, to, interval) {
+    return !!range && !!interval && range.count >= MIN_COVERAGE * ((to - from) / interval);
+  }
+
+  /** The weekday right before today; null when its candles are missing (never falls back further). */
+  function previousTradingDay(candles, todayStart, interval) {
     for (let k = 1; k <= 7; k++) {
       const from = todayStart - k * DAY_MS;
       const dow = new Date(from).getUTCDay();
       if (dow === 0 || dow === 6) continue;
       const r = rangeOf(candles, from, from + DAY_MS);
-      if (r) return r;
+      return covered(r, from, from + DAY_MS, interval) ? r : null;
     }
     return null;
+  }
+
+  /** Missing candle slots between the first and last candle of the most recent `windowMs`. */
+  function countGaps(candles, windowMs) {
+    const interval = candleInterval(candles);
+    if (!interval || candles.length < 2) return { missing: 0, interval };
+    const end = candles[candles.length - 1].t;
+    const recent = candles.filter((c) => c.t >= end - windowMs);
+    let missing = 0;
+    for (let i = 1; i < recent.length; i++) missing += Math.max(0, Math.round((recent[i].t - recent[i - 1].t) / interval) - 1);
+    return { missing, interval };
   }
 
   /**
@@ -362,8 +401,9 @@
   function liquidityLevels(candles, nowMs) {
     if (!Array.isArray(candles) || candles.length === 0) return [];
     const today = utcDayStart(nowMs);
+    const interval = candleInterval(candles);
     const levels = [];
-    const pd = previousTradingDay(candles, today);
+    const pd = previousTradingDay(candles, today, interval);
     if (pd) {
       levels.push({ id: 'PDH', label: 'Plus haut veille', price: pd.high, partial: false });
       levels.push({ id: 'PDL', label: 'Plus bas veille', price: pd.low, partial: false });
@@ -380,7 +420,8 @@
     }
     const week = utcWeekStart(nowMs);
     const pw = rangeOf(candles, week - 7 * DAY_MS, week);
-    if (pw) {
+    // Gold trades ~5 of 7 days: expect at least MIN_COVERAGE of the 5 trading days.
+    if (pw && interval && pw.count >= MIN_COVERAGE * (5 * DAY_MS / interval)) {
       levels.push({ id: 'PWH', label: 'Plus haut sem. préc.', price: pw.high, partial: false });
       levels.push({ id: 'PWL', label: 'Plus bas sem. préc.', price: pw.low, partial: false });
     }
@@ -408,7 +449,7 @@
     activeSessions, isWeekendClosed, sessionLabel, radarStatus, surprise, formatCountdown,
     ema, rsi, atr, swingLevels, snapshotFromCandles,
     determineBias, buildSetup, positionSize, parseTradingViewPayload, round,
-    liquidityLevels, detectSweeps, utcDayStart, utcWeekStart,
+    liquidityLevels, detectSweeps, utcDayStart, utcWeekStart, countGaps, DATA_QUALITY,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
