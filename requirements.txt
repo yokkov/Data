@@ -1,0 +1,9 @@
+# Python 3.8-3.12 (pyqlib has no wheel for 3.13 yet)
+pyqlib==0.9.7
+lightgbm>=4.0
+yfinance>=0.2.40
+lxml>=5.0
+requests>=2.31
+matplotlib>=3.8
+pytest>=8.0
+pytest-cov>=5.0
