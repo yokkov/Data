@@ -33,6 +33,21 @@ Rejoue bougie par bougie les règles exactes du terminal et du compte papier, sa
 
 Résultat du 2026-12-02 (Coinbase PAXG-USD H1, mai 2025 → déc. 2026, coûts 0,40 $/oz) : 302 trades, réussite 21 %, **espérance −0,03 R par trade**, profit factor 0,94, drawdown max 30 R, pire série 17 pertes. Sans le verrou macro : −0,02 R. Première moitié +0,04 R, seconde −0,15 R. **Aucun avantage démontré.**
 
+## Laboratoire de stratégies V3 (`lab/`, `scripts/lab.js`)
+```
+node xau-terminal/scripts/lab.js --candles history.json --out xau-terminal/LAB.md
+```
+Teste 72 configurations en achat **et** en vente : 3 stratégies (pullback EMA actuelle, prise de liquidité PDH/PDL/ASH/ASL, cassure du range asiatique entre 08:00 et 12:00 UTC) × filtre de tendance H4 × filtre de volatilité (rang de l'ATR sur 30 jours) × 3 sorties (point mort à TP1, 50 % à TP1, 50 % à TP1 puis stop suiveur à 2 ATR) × stop temps de 24 h. Les indicateurs sont calculés sans regarder l'avenir (testé). Le protocole de validation a été fixé avant les résultats (`lab/evaluate.js`), et le rapport complet est dans `LAB.md`.
+
+**Résultat du 2026-12-02** : 1 configuration sur 72 passe le protocole. Il s'agit de la **prise de liquidité + tendance H4 + filtre ATR, sortie stop suiveur** : 114 trades, +0,25 R par trade, profit factor 1,44, 1re moitié +0,17 R, 2e moitié +0,32 R, achats +0,29 R, ventes +0,20 R, drawdown au 95e centile de 16,5 R.
+
+Robustesse : l'espérance reste positive avec des coûts de 0,80 $/oz (+0,22 R) ou de 1,20 $/oz (+0,18 R), un stop suiveur de 1,5 à 3 ATR (+0,12 à +0,33 R), une marge de stop de 0,1 à 0,5 ATR et une autre bande de volatilité. **Limites** :
+- premier tiers de l'historique négatif (−0,24 R) ;
+- gains concentrés sur déc. 2025–mars 2026 et août 2026 ;
+- t = 1,5, intervalle de confiance à 90 % de −0,06 à +0,50 R, soit environ 10 % de chances d'un avantage nul ou négatif, et ce avant même de tenir compte des 72 essais.
+
+C'est une **candidate à suivre en papier**, pas une stratégie prouvée. Le terminal et les alertes gardent pour l'instant la règle pullback.
+
 ## Compte papier
 - **Ordres limites** : « Placer un ordre limite » pose un ordre dans la zone d'entrée. Il est exécuté quand le prix spot entre dans la zone, au meilleur entre ce prix et le bord de la zone. Il est annulé à expiration (4 h), si le SL est touché avant l'exécution, en cas de verrou macro ou si le biais s'inverse.
 - Ordres et positions ne suivent que les prix **LIVE**. Les prix simulés ne touchent jamais le compte enregistré.
