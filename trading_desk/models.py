@@ -93,6 +93,14 @@ class DeskMessage(Frozen):
     text: str
 
 
+class Check(Frozen):
+    """Un garde-fou évalué sur le plan du trader."""
+
+    label: str
+    ok: bool
+    detail: str = ""
+
+
 class Decision(Frozen):
     ticker: str
     verdict: Verdict
@@ -103,6 +111,7 @@ class Decision(Frozen):
     position_pct: float = 0.0
     transcript: tuple[DeskMessage, ...] = ()
     override_reason: str | None = None
+    checks: tuple[Check, ...] = ()
 
 
 def signed_pnl(side: Side, entry: float, price: float, quantity: float) -> float:

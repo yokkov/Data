@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurum Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout : une colonne de « modules de terminal » sur téléphone, deux colonnes dès 900 px.
+   Monde visuel unique (néon synthwave) assumé : pas de thème clair. */
+:root {
+  --void: #0b0610;
+  --panel: #150b1c;
+  --panel-2: #1d1027;
+  --line: #3a1f47;
+  --ink: #f6e9fb;
+  --muted: #a98bb8;
+  --neon: #ff3fb4;
+  --neon-soft: #ff3fb433;
+  --cyan: #46f0ff;
+  --gold: #ffc94a;
+  --up: #3dffa8;
+  --down: #ff5a6e;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #3b0d3a 0%, transparent 60%),
+    var(--void);
+  color: var(--ink);
+  font: 14px/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+}
+body::after { /* lignes CRT, très discrètes */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, #00000026 2px 3px);
+}
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px;
+}
+.grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+.col { display: grid; gap: 14px; min-width: 0; }
+
+.panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px #ff3fb412, 0 18px 40px -24px #ff3fb466;
+  min-width: 0; overflow: hidden;
+}
+.bar {
+  display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+  border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px;
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: var(--down); } .dots i:nth-child(2) { background: var(--gold); } .dots i:nth-child(3) { background: var(--up); }
+.path { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path b { color: var(--ink); font-weight: 500; }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--up); font-weight: 700; letter-spacing: .08em; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; animation: pulse 1.6s infinite; }
+.live.demo { color: var(--gold); }
+.live.off { color: var(--down); }
+.body { padding: 14px; }
+.label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* Bandeau défilant */
+.tape { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line); padding: 7px 0; font-size: 12px; color: var(--muted); }
+.tape-track { display: inline-block; padding-left: 100%; animation: marquee 38s linear infinite; }
+.tape-track span { margin-right: 28px; }
+.tape-track b { color: var(--ink); }
+
+/* Hero : valeur, P&L, jauge */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.equity { font: 700 clamp(26px, 6vw, 34px)/1.1 var(--font-display); display: flex; align-items: baseline; gap: 4px; }
+.equity .cur { color: var(--neon); }
+.pnl {
+  font: 700 clamp(44px, 13vw, 72px)/1 var(--font-display); letter-spacing: -.01em; margin: 6px 0 10px;
+  color: var(--up); text-shadow: 0 0 18px #3dffa880, 0 0 2px #3dffa8;
+}
+.pnl.neg { color: var(--down); text-shadow: 0 0 18px #ff5a6e80; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid currentColor; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.chip.up { color: var(--up); } .chip.down { color: var(--down); } .chip.gold { color: var(--gold); }
+.gauge { width: 128px; max-width: 100%; text-align: center; }
+.gauge svg { width: 100%; height: auto; display: block; }
+.gauge .roi { font: 700 26px var(--font-display); fill: var(--ink); }
+.gauge .cap { font-size: 10px; fill: var(--muted); letter-spacing: .14em; }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+@media (min-width: 520px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #0b061066; }
+.stat .v { font: 700 20px var(--font-display); margin-top: 4px; }
+.meter { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+/* Graphique synthwave */
+.chart { position: relative; margin-top: 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(180deg, #12061a 0%, #1f0a26 58%, #0b0610 100%); }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .axis { fill: var(--muted); font: 11px var(--font-mono); }
+
+/* Terminal du groupe */
+.thread { display: grid; gap: 10px; }
+.msg { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; text-align: center; }
+.msg p { margin: 0; overflow-wrap: anywhere; }
+.verdict-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); flex-wrap: wrap; }
+.stamp { font: 700 28px/1 var(--font-display); letter-spacing: .08em; padding: 6px 14px; border: 2px solid currentColor; border-radius: 8px; transform: rotate(-2deg); text-shadow: 0 0 14px currentColor; }
+.v-ACHETER { color: var(--up); } .v-VENDRE { color: var(--neon); } .v-ATTENDRE { color: var(--gold); } .v-PASSER { color: var(--muted); }
+.override { color: var(--gold); font-size: 12px; margin-top: 8px; }
+.caret::after { content: "▌"; color: var(--neon); animation: blink 1s steps(1) infinite; }
+
+/* Intel */
+.intel-head { display: flex; align-items: center; gap: 12px; }
+.coin { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 700 13px var(--font-display); color: #1b1200; background: radial-gradient(circle at 35% 30%, #fff3c4, var(--gold) 55%, #b07a12); box-shadow: 0 0 22px #ffc94a77; }
+.intel-head h2 { margin: 0; font: 700 22px var(--font-display); }
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.kv div { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.kv b { display: block; font-size: 15px; }
+.ladder { margin-top: 14px; }
+.ladder svg { width: 100%; height: auto; display: block; }
+.checks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+.checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; align-items: baseline; font-size: 13px; }
+.checks .ok { color: var(--up); } .checks .ko { color: var(--down); }
+.checks small { grid-column: 2; color: var(--muted); font-size: 11.5px; }
+.checks li:has(.ko) small { color: var(--down); }
+
+/* Tableaux */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 8px; border-bottom: 1px solid #3a1f4766; vertical-align: top; }
+td.num { text-align: right; white-space: nowrap; }
+.empty { color: var(--muted); padding: 12px 0; }
+.up { color: var(--up); } .down { color: var(--down); }
+.k { font-weight: 700; font-size: 11px; letter-spacing: .06em; }
+
+footer { color: var(--muted); font-size: 12px; text-align: center; padding-top: 6px; }
+.err { color: var(--down); }
+
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tape-track, .live::before, .caret::after { animation: none; }
+  .tape-track { padding-left: 0; }
+}
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="panel">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="path">aurum@desk: <b>~/salle-de-marche</b> · paper trading</span>
+      <span id="live" class="live">LIVE</span>
+    </div>
+    <div class="tape" aria-hidden="true"><div class="tape-track" id="tape">Chargement…</div></div>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel" aria-label="Performance">
+        <div class="body">
+          <div class="hero">
+            <div>
+              <div class="label">Valeur du portefeuille</div>
+              <div class="equity"><span class="cur">$</span><span id="equity">—</span></div>
+              <div class="label" id="since">P&amp;L</div>
+              <div class="pnl" id="pnl">—</div>
+              <div class="chips" id="chips"></div>
+            </div>
+            <div class="gauge" id="gauge"></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="label">Meilleur trade</div><div class="v" id="best">—</div></div>
+            <div class="stat"><div class="label">Pire trade</div><div class="v" id="worst">—</div></div>
+            <div class="stat"><div class="label">Réussite</div><div class="v" id="winrate">—</div><div class="meter"><i id="winbar" style="width:0"></i></div></div>
+            <div class="stat"><div class="label">Trades clos</div><div class="v" id="trades">—</div></div>
+          </div>
+          <div class="chart" id="chart"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Discussion des bots">
+        <div class="bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="path" id="thread-path">desk@groupe: <b>~/ronde</b></span>
+        </div>
+        <div class="body">
+          <div class="thread" id="thread"><div class="empty">Aucune ronde pour l'instant. Lance <b>python -m trading_desk XAUUSD</b>.</div></div>
+          <div id="verdict"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-label="Analyse du titre">
+        <div class="bar"><span class="label">Intel</span></div>
+        <div class="body" id="intel"><div class="empty">En attente de la première ronde.</div></div>
+      </section>
+
+      <section class="panel" aria-label="Positions ouvertes">
+        <div class="bar"><span class="label">Positions ouvertes</span></div>
+        <div class="body scroll" id="positions"></div>
+      </section>
+
+      <section class="panel" aria-label="Journal">
+        <div class="bar"><span class="label">Journal des trades</span></div>
+        <div class="body scroll" id="log"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>Paper trading uniquement · aucun ordre réel · pas un conseil financier · <span id="updated"></span></footer>
+</div>
+
+<script>
+"use strict";
+const POLL_MS = 5000;
+const BOT_COLORS = { Scanner: "var(--cyan)", News: "var(--gold)", Trader: "var(--neon)", Sceptique: "var(--down)", Risque: "#b18cff", Chef: "var(--up)" };
+const KIND_COLORS = { ACHETER: "var(--up)", VENDRE: "var(--neon)", ATTENDRE: "var(--gold)", PASSER: "var(--muted)", objectif: "var(--up)", stop: "var(--down)", ERREUR: "var(--down)" };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n, sign = false) => n == null ? "—" : (sign && n > 0 ? "+" : n < 0 ? "−" : "") + "$" + Math.abs(n).toLocaleString("fr-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n, d = 2) => n == null ? "—" : Number(n).toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
+const hhmm = (iso) => iso ? new Date(iso).toLocaleTimeString("fr-CA", { hour: "2-digit", minute: "2-digit" }) : "";
+
+/* ---------- Données d'exemple (affichées quand le serveur du desk ne répond pas) ---------- */
+function demoState() {
+  const start = new Date(); start.setHours(start.getHours() - 6, 0, 0, 0);
+  const at = (min) => new Date(start.getTime() + min * 60000).toISOString();
+  const curve = [];
+  let v = 10000;
+  const steps = [0, 4, -3, 6, 9, 2, 12, 8, 15, 11, 18, 26, 21, 30, 27, 35, 41, 38, 46, 52, 49, 57, 63, 60, 68.48];
+  steps.forEach((s, i) => curve.push({ t: at(i * 15), v: 10000 + s }));
+  v = curve.at(-1).v;
+  const transcript = [
+    ["Scanner", "XAUUSD : bougie x3,1 plus large que la moyenne, cassure sous 2 655. Ça sort de l'ordinaire."],
+    ["News", "Le dollar se renforce après des chiffres d'emploi US meilleurs que prévu ; les rendements montent, ce qui pèse sur l'or. (Reuters, Bloomberg)"],
+    ["Trader", "Je propose une VENTE à 2 650, objectif 2 620, stop 2 665. Gain/risque 2,0."],
+    ["Sceptique", "La semaine passée, même cassure et rachat dans l'heure. Le support à 2 640 est proche. Objection 3/5."],
+    ["Risque", "Objection moyenne : 3 % du capital, pas plus."],
+    ["Chef", "On vend petit, le stop est clair. Si 2 640 tient, on sort au stop sans discuter."],
+  ].map(([bot, text]) => ({ bot, text }));
+  const checks = [
+    ["Plan du trader", true, "Trade proposé."], ["Sens cohérent", true, "Chef et trader : VENTE."],
+    ["Stop et objectif", true, "Niveaux cohérents."], ["Entrée proche du marché", true, "Écart 0,1 %."],
+    ["Gain/risque", true, "2.00 (min 1.5)."], ["Avis du sceptique", true, "Objection 3/5."],
+  ].map(([label, ok, detail]) => ({ label, ok, detail }));
+  const decision = { ticker: "XAUUSD", verdict: "VENDRE", side: "VENTE", entry: 2650, target: 2620, stop: 2665, position_pct: 3, transcript, checks, override_reason: null };
+  const snapshot = { ticker: "XAUUSD", last_price: 2648.6, change_pct: -0.42, volume_ratio: 2.4, range_ratio: 3.1, has_volume: true, high_20: 2671.2, low_20: 2641.8 };
+  return {
+    demo: true, initial_cash: 10000, equity: v, cash: 9631.2, pnl: v - 10000, roi: v / 10000, since: curve[0].t,
+    realized: 61.3, win_rate: 2 / 3, best_trade: 46, worst_trade: -9.7, trades_closed: 3, curve,
+    positions: [{ ticker: "XAUUSD", side: "VENTE", quantity: 0.1136, entry: 2650, target: 2620, stop: 2665, last_price: 2648.6, unrealized: 0.16 }],
+    latest: { time: at(360), ticker: "XAUUSD", price: 2648.6, snapshot, decision },
+    tape: [
+      { t: at(360), ticker: "XAUUSD", kind: "VENDRE", text: "On vend petit, le stop est clair.", price: 2648.6 },
+      { t: at(300), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 2 618,00 → 2 640,00", pnl: 46 },
+      { t: at(225), ticker: "XAUUSD", kind: "ATTENDRE", text: "Rapport gain/risque trop faible (1.12 < 1.5).", price: 2631.4 },
+      { t: at(150), ticker: "XAUUSD", kind: "stop", text: "VENTE 2 612,40 → 2 619,00", pnl: -9.7 },
+      { t: at(90), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 2 598,50 → 2 612,00", pnl: 25 },
+      { t: at(30), ticker: "XAUUSD", kind: "PASSER", text: "Marché calme, rien d'anormal.", price: 2601.2 },
+    ],
+  };
+}
+
+/* ---------- Rendu ---------- */
+function renderHero(s) {
+  $("equity").textContent = num(s.equity);
+  const pnl = $("pnl");
+  pnl.textContent = money(s.pnl, true);
+  pnl.classList.toggle("neg", s.pnl < 0);
+  $("since").textContent = s.since ? `P&L · depuis ${hhmm(s.since)}` : "P&L";
+  const pct = s.initial_cash ? (s.pnl / s.initial_cash) * 100 : 0;
+  const ath = s.curve.length > 1 && s.equity >= Math.max(...s.curve.map((p) => p.v));
+  $("chips").innerHTML = [
+    `<span class="chip ${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "▲" : "▼"} ${num(Math.abs(pct))} %</span>`,
+    ath ? `<span class="chip gold">▲ NOUVEAU RECORD</span>` : "",
+    `<span class="chip">Cash ${money(s.cash)}</span>`,
+  ].join("");
+  $("gauge").innerHTML = gauge(s.roi ?? 1);
+  $("best").innerHTML = s.best_trade == null ? "—" : `<span class="${s.best_trade >= 0 ? "up" : "down"}">${money(s.best_trade, true)}</span>`;
+  $("worst").innerHTML = s.worst_trade == null ? "—" : `<span class="${s.worst_trade >= 0 ? "up" : "down"}">${money(s.worst_trade, true)}</span>`;
+  $("winrate").textContent = s.win_rate == null ? "—" : `${Math.round(s.win_rate * 100)} %`;
+  $("winbar").style.width = `${Math.round((s.win_rate ?? 0) * 100)}%`;
+  $("trades").textContent = s.trades_closed;
+}
+
+function gauge(roi) {
+  // Arc de 270° : 0,9x à gauche, 1,1x à droite, 1,0x en haut.
+  const r = 46, cx = 60, cy = 60, start = 135, sweep = 270;
+  const t = Math.max(0, Math.min(1, (roi - 0.9) / 0.2));
+  const pt = (deg) => [cx + r * Math.cos((deg * Math.PI) / 180), cy + r * Math.sin((deg * Math.PI) / 180)];
+  const arc = (a0, a1) => { const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const color = roi >= 1 ? "var(--up)" : "var(--down)";
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="Rendement ${num(roi, 4)} fois le capital">
+    <path d="${arc(start, start + sweep)}" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>
+    <path d="${arc(start, start + Math.max(0.5, sweep * t))}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ${color})"/>
+    <text x="60" y="62" text-anchor="middle" class="roi">${num(roi, 3)}x</text>
+    <text x="60" y="80" text-anchor="middle" class="cap">ROI</text>
+    <text x="22" y="112" text-anchor="middle" class="cap">0,9x</text>
+    <text x="98" y="112" text-anchor="middle" class="cap">1,1x</text>
+  </svg>`;
+}
+
+function renderChart(s) {
+  const W = 600, H = 230, padL = 54, padR = 16, padT = 16, padB = 26;
+  const pts = s.curve;
+  if (pts.length < 2) { $("chart").innerHTML = `<div class="body empty">La courbe apparaît après deux rondes.</div>`; return; }
+  const vals = pts.map((p) => p.v);
+  let lo = Math.min(...vals, s.initial_cash), hi = Math.max(...vals, s.initial_cash);
+  const pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
+  const t0 = Date.parse(pts[0].t), t1 = Date.parse(pts.at(-1).t) || t0 + 1;
+  const x = (t) => padL + ((Date.parse(t) - t0) / Math.max(1, t1 - t0)) * (W - padL - padR);
+  const y = (v) => padT + (1 - (v - lo) / (hi - lo)) * (H - padT - padB);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+  const area = `${line} L${x(pts.at(-1).t).toFixed(1)} ${H - padB} L${x(pts[0].t).toFixed(1)} ${H - padB} Z`;
+  const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
+  const last = pts.at(-1);
+  // Soleil rayé + sol en perspective, dessinés sous la courbe.
+  const sunR = 62, sunX = W * 0.58, sunY = H - padB;
+  const stripes = [0, 1, 2, 3, 4].map((i) => `<rect x="${sunX - sunR}" y="${sunY - 10 - i * 11}" width="${sunR * 2}" height="${2 + i}" fill="#12061a"/>`).join("");
+  const grid = Array.from({ length: 9 }, (_, i) => { const gx = padL + (i / 8) * (W - padL - padR); return `<line x1="${gx}" y1="${H - padB}" x2="${W / 2 + (gx - W / 2) * 2.2}" y2="${H}" stroke="#ff3fb455"/>`; }).join("");
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valeur du portefeuille de ${money(pts[0].v)} à ${money(last.v)}">
+    <defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff3fb4"/></linearGradient>
+      <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46f0ff" stop-opacity=".28"/><stop offset="1" stop-color="#46f0ff" stop-opacity="0"/></linearGradient>
+      <clipPath id="half"><rect x="0" y="0" width="${W}" height="${sunY}"/></clipPath>
+    </defs>
+    <g clip-path="url(#half)" opacity=".55"><circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="url(#sun)"/>${stripes}</g>
+    ${grid}
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#ff3fb4" stroke-opacity=".6"/>
+    ${ticks.map((v) => `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#a98bb8" stroke-opacity=".15" stroke-dasharray="3 5"/><text class="axis" x="${padL - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v).toLocaleString("fr-CA")}</text>`).join("")}
+    <line x1="${padL}" x2="${W - padR}" y1="${y(s.initial_cash)}" y2="${y(s.initial_cash)}" stroke="#ffc94a" stroke-opacity=".5" stroke-dasharray="2 4"/>
+    <path d="${area}" fill="url(#fill)"/>
+    <path d="${line}" fill="none" stroke="#46f0ff" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #46f0ff)"/>
+    <circle cx="${x(last.t)}" cy="${y(last.v)}" r="5" fill="#f6e9fb" style="filter:drop-shadow(0 0 8px #46f0ff)"/>
+    <text class="axis" x="${padL}" y="${H - 8}">${hhmm(pts[0].t)}</text>
+    <text class="axis" x="${W - padR}" y="${H - 8}" text-anchor="end">${hhmm(last.t)}</text>
+  </svg>`;
+}
+
+let lastThreadKey = "";
+function renderThread(s) {
+  const latest = s.latest;
+  if (!latest) return;
+  const d = latest.decision;
+  const key = `${latest.time}|${d.verdict}`;
+  $("thread-path").innerHTML = `desk@${esc(latest.ticker.toLowerCase())}: <b>~/ronde</b> · ${hhmm(latest.time)}`;
+  if (key === lastThreadKey) return;
+  lastThreadKey = key;
+  const thread = $("thread");
+  thread.innerHTML = "";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.transcript.forEach((m, i) => {
+    const row = document.createElement("div");
+    row.className = "msg";
+    row.innerHTML = `<span class="tag" style="color:${BOT_COLORS[m.bot] || "var(--ink)"}">${esc(m.bot)}</span><p></p>`;
+    thread.appendChild(row);
+    const p = row.querySelector("p");
+    if (reduce) { p.textContent = m.text; return; }
+    setTimeout(() => typeInto(p, m.text), i * 450);
+  });
+  const plan = d.entry == null ? "" : `<span>${esc(d.side)} · entrée ${num(d.entry)} · objectif ${num(d.target)} · stop ${num(d.stop)} · ${num(d.position_pct, 1)} %</span>`;
+  $("verdict").innerHTML = `<div class="verdict-row"><span class="stamp v-${esc(d.verdict)}">${esc(d.verdict)}</span>${plan}</div>` +
+    (d.override_reason ? `<div class="override">Garde-fou : ${esc(d.override_reason)}</div>` : "");
+}
+
+function typeInto(el, text) {
+  el.classList.add("caret");
+  let i = 0;
+  const step = () => { i = Math.min(text.length, i + 3); el.textContent = text.slice(0, i); if (i < text.length) requestAnimationFrame(step); else el.classList.remove("caret"); };
+  step();
+}
+
+function renderIntel(s) {
+  const latest = s.latest;
+  if (!latest) return;
+  const snap = latest.snapshot || {}, d = latest.decision;
+  const short = (latest.ticker || "").replace("USD", "").slice(0, 3);
+  const change = snap.change_pct;
+  $("intel").innerHTML = `
+    <div class="intel-head"><div class="coin">${esc(short)}</div>
+      <div><h2>${esc(latest.ticker)}</h2><span class="${change >= 0 ? "up" : "down"}">${num(latest.price)} · ${change >= 0 ? "+" : ""}${num(change)} %</span></div></div>
+    <div class="kv">
+      <div><span class="label">Volume / moy.</span><b>${snap.has_volume === false ? "n/d" : "x" + num(snap.volume_ratio, 1)}</b></div>
+      <div><span class="label">Amplitude / moy.</span><b>x${num(snap.range_ratio, 1)}</b></div>
+      <div><span class="label">Plus haut récent</span><b>${num(snap.high_20)}</b></div>
+      <div><span class="label">Plus bas récent</span><b>${num(snap.low_20)}</b></div>
+    </div>
+    ${d.entry != null ? ladder(d, latest.price) : ""}
+    ${d.checks && d.checks.length ? `<ul class="checks">${d.checks.map((c) => `<li><span class="${c.ok ? "ok" : "ko"}">${c.ok ? "✓" : "✗"}</span><span>${esc(c.label)}</span><small>${esc(c.detail)}</small></li>`).join("")}</ul>` : ""}`;
+}
+
+function ladder(d, price) {
+  // Échelle horizontale : stop, entrée, prix, objectif sur une même règle.
+  const W = 320, H = 64, pad = 30;
+  const levels = [d.stop, d.entry, d.target, price];
+  const lo = Math.min(...levels), hi = Math.max(...levels), span = hi - lo || 1;
+  const x = (v) => pad + ((v - lo) / span) * (W - 2 * pad);
+  const mark = (v, label, color, up) => `<line x1="${x(v)}" x2="${x(v)}" y1="24" y2="40" stroke="${color}" stroke-width="2"/><text x="${x(v)}" y="${up ? 16 : 56}" text-anchor="middle" fill="${color}" font-size="10" font-family="JetBrains Mono, monospace">${label} ${num(v)}</text>`;
+  return `<div class="ladder"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Plan : stop ${num(d.stop)}, entrée ${num(d.entry)}, objectif ${num(d.target)}">
+    <rect x="${Math.min(x(d.entry), x(d.target))}" y="28" width="${Math.abs(x(d.target) - x(d.entry))}" height="8" fill="#3dffa8" fill-opacity=".35"/>
+    <rect x="${Math.min(x(d.entry), x(d.stop))}" y="28" width="${Math.abs(x(d.stop) - x(d.entry))}" height="8" fill="#ff5a6e" fill-opacity=".35"/>
+    ${mark(d.stop, "stop", "#ff5a6e", true)}${mark(d.target, "obj.", "#3dffa8", true)}${mark(d.entry, "entrée", "#f6e9fb", false)}
+    <circle cx="${x(price)}" cy="32" r="4" fill="#46f0ff"/>
+  </svg></div>`;
+}
+
+function renderPositions(s) {
+  if (!s.positions.length) { $("positions").innerHTML = `<div class="empty">Aucune position ouverte.</div>`; return; }
+  $("positions").innerHTML = `<table><thead><tr><th>Titre</th><th>Sens</th><th class="num">Entrée</th><th class="num">Dernier</th><th class="num">Latent</th></tr></thead><tbody>` +
+    s.positions.map((p) => `<tr><td>${esc(p.ticker)}</td><td class="${p.side === "VENTE" ? "" : "up"}" style="${p.side === "VENTE" ? "color:var(--neon)" : ""}">${esc(p.side)}</td><td class="num">${num(p.entry)}</td><td class="num">${num(p.last_price)}</td><td class="num ${p.unrealized >= 0 ? "up" : "down"}">${money(p.unrealized, true)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function renderLog(s) {
+  if (!s.tape.length) { $("log").innerHTML = `<div class="empty">Rien encore.</div>`; return; }
+  $("log").innerHTML = `<table><tbody>` + s.tape.map((e) => `<tr>
+      <td class="num">${hhmm(e.t)}</td>
+      <td><span class="k" style="color:${KIND_COLORS[e.kind] || "var(--ink)"}">${esc(e.kind.toUpperCase())}</span></td>
+      <td>${esc(e.text)}</td>
+      <td class="num ${e.pnl == null ? "" : e.pnl >= 0 ? "up" : "down"}">${e.pnl == null ? (e.price ? num(e.price) : "") : money(e.pnl, true)}</td>
+    </tr>`).join("") + `</tbody></table>`;
+  const items = s.tape.slice(0, 8).map((e) => `<span><b>${esc(e.ticker)}</b> ${esc(e.kind.toUpperCase())} ${e.pnl != null ? money(e.pnl, true) : e.price ? num(e.price) : ""}</span>`);
+  $("tape").innerHTML = [`<span><b>VALEUR</b> ${money(s.equity)}</span>`, `<span><b>P&amp;L</b> ${money(s.pnl, true)}</span>`, ...items].join("");
+}
+
+function render(s) {
+  renderHero(s); renderChart(s); renderThread(s); renderIntel(s); renderPositions(s); renderLog(s);
+  const live = $("live");
+  live.className = "live" + (s.demo ? " demo" : "");
+  live.textContent = s.demo ? "DÉMO" : "LIVE";
+  $("updated").textContent = s.demo ? "données d'exemple : lance le serveur du desk pour voir les tiennes" : `mis à jour ${hhmm(s.updated_at)}`;
+}
+
+/* ---------- Boucle ---------- */
+let demoShown = false;
+async function refresh() {
+  if (location.search.includes("demo")) { if (!demoShown) { render(demoState()); demoShown = true; } return; }
+  try {
+    const res = await fetch("api/state", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    render(await res.json());
+    demoShown = false;
+  } catch (err) {
+    if (!demoShown) { render(demoState()); demoShown = true; }
+  }
+}
+refresh();
+setInterval(refresh, POLL_MS);
+</script>
+</body>
+</html>

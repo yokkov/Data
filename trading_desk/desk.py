@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from .llm import LLM
 from .models import (
+    Check,
     ChiefDecision,
     Decision,
     DeskMessage,
@@ -130,9 +131,11 @@ def apply_guardrails(
     if wanted_side is None:
         return base
 
-    reason = _blocking_reason(snapshot, plan, skeptic, limits, wanted_side)
-    if reason:
-        return base.model_copy(update={"verdict": Verdict.ATTENDRE, "override_reason": reason})
+    checks = evaluate_checks(snapshot, plan, skeptic, limits, wanted_side)
+    base = base.model_copy(update={"checks": checks})
+    failed = next((c for c in checks if not c.ok), None)
+    if failed:
+        return base.model_copy(update={"verdict": Verdict.ATTENDRE, "override_reason": failed.detail})
 
     size = max(0.0, min(risk.position_pct, limits.max_position_pct))
     return base.model_copy(
@@ -140,27 +143,39 @@ def apply_guardrails(
     )
 
 
-def _blocking_reason(
+def evaluate_checks(
     snapshot: MarketSnapshot,
     plan: TraderPlan,
     skeptic: SkepticView,
     limits: RiskLimits,
     wanted_side: Side,
-) -> str | None:
-    if not plan.wants_trade:
-        return "Le trader ne propose pas de trade."
-    if plan.side is not wanted_side:
-        return f"Le chef veut {wanted_side.value} mais le plan est dans l'autre sens."
-    if plan.side is Side.ACHAT and not plan.stop < plan.entry < plan.target:
-        return "Plan incohérent : à l'achat il faut stop < entrée < objectif."
-    if plan.side is Side.VENTE and not plan.target < plan.entry < plan.stop:
-        return "Plan incohérent : à la vente il faut objectif < entrée < stop."
+) -> tuple[Check, ...]:
+    """Évalue chaque garde-fou. Tous doivent passer pour qu'un trade soit pris."""
+    if plan.side is Side.ACHAT:
+        levels_ok = plan.stop < plan.entry < plan.target
+        levels_rule = "à l'achat il faut stop < entrée < objectif"
+    else:
+        levels_ok = plan.target < plan.entry < plan.stop
+        levels_rule = "à la vente il faut objectif < entrée < stop"
     gap = abs(plan.entry / snapshot.last_price - 1) * 100
-    if gap > limits.max_entry_gap_pct:
-        return f"Entrée trop loin du prix du marché ({gap:.1f} %)."
-    reward_risk = abs(plan.target - plan.entry) / abs(plan.entry - plan.stop)
-    if reward_risk < limits.min_reward_risk:
-        return f"Rapport gain/risque trop faible ({reward_risk:.2f} < {limits.min_reward_risk})."
-    if skeptic.objection_strength >= limits.skeptic_veto:
-        return "Veto du sceptique."
-    return None
+    risk = abs(plan.entry - plan.stop)
+    reward_risk = abs(plan.target - plan.entry) / risk if risk else 0.0
+    veto = skeptic.objection_strength >= limits.skeptic_veto
+
+    return (
+        Check(label="Plan du trader", ok=plan.wants_trade,
+              detail="Trade proposé." if plan.wants_trade else "Le trader ne propose pas de trade."),
+        Check(label="Sens cohérent", ok=plan.side is wanted_side,
+              detail=f"Chef et trader : {plan.side.value}." if plan.side is wanted_side
+              else f"Le chef veut {wanted_side.value} mais le plan est dans l'autre sens."),
+        Check(label="Stop et objectif", ok=levels_ok,
+              detail="Niveaux cohérents." if levels_ok else f"Plan incohérent : {levels_rule}."),
+        Check(label="Entrée proche du marché", ok=gap <= limits.max_entry_gap_pct,
+              detail=f"Écart {gap:.1f} %." if gap <= limits.max_entry_gap_pct
+              else f"Entrée trop loin du prix du marché ({gap:.1f} %)."),
+        Check(label="Gain/risque", ok=reward_risk >= limits.min_reward_risk,
+              detail=f"{reward_risk:.2f} (min {limits.min_reward_risk})." if reward_risk >= limits.min_reward_risk
+              else f"Rapport gain/risque trop faible ({reward_risk:.2f} < {limits.min_reward_risk})."),
+        Check(label="Avis du sceptique", ok=not veto,
+              detail=f"Objection {skeptic.objection_strength}/5." if not veto else "Veto du sceptique."),
+    )

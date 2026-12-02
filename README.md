@@ -49,6 +49,19 @@ Options utiles : `--cash 10000` (capital fictif), `--max-position 5`, `--effort 
 
 Coût : jusqu'à 6 appels Claude par titre et par ronde (1 seul si le marché est calme). Avec `--loop`, surveille ta facture.
 
+### Tableau de bord (style néon)
+
+Dans un 2ᵉ terminal, pendant que le desk tourne :
+
+```bash
+python -m trading_desk.dashboard            # puis ouvre http://127.0.0.1:8765
+python -m trading_desk.dashboard --host 0.0.0.0   # pour l'ouvrir depuis ton téléphone (même Wi-Fi)
+```
+
+Affiche la valeur du portefeuille, le P&L, le ROI, la courbe, le fil des six bots de la dernière
+ronde, les garde-fous ✓/✗, les positions ouvertes et le journal. Rafraîchi toutes les 5 s, en lecture
+seule (les fichiers de `desk_state/`). Sans serveur, la page affiche des données d'exemple marquées DÉMO.
+
 ### Tests
 
 ```bash

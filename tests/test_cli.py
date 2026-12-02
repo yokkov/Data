@@ -52,3 +52,19 @@ def test_format_decision_shows_transcript_and_override(snapshot):
 
     assert "[Scanner]" in text and "[Chef]" in text
     assert "ATTENDRE" in text and "garde-fou" in text
+
+
+def test_run_once_writes_journal_next_to_portfolio(tmp_path: Path):
+    from trading_desk.journal import load_journal
+
+    provider = StaticProvider({"ABC": spike_bars()})
+
+    run_once(["ABC", "ZZZ"], provider, FakeLLM(bullish_answers()), tmp_path / "portfolio.json", RiskLimits(), 10_000, now=T0)
+
+    journal = load_journal(tmp_path / "journal.json", initial_cash=0)
+    assert journal.initial_cash == 10_000
+    assert [e.ticker for e in journal.entries] == ["ABC", "ZZZ"]
+    assert journal.entries[0].decision.verdict.value == "ACHETER"
+    assert journal.entries[0].snapshot.ticker == "ABC"
+    assert journal.entries[1].error
+    assert len(journal.equity_curve) == 1

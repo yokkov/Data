@@ -11,9 +11,13 @@ dev = ["pytest>=8", "pytest-cov>=5"]
 
 [project.scripts]
 trading-desk = "trading_desk.cli:main"
+trading-desk-dashboard = "trading_desk.dashboard:main"
 
 [tool.setuptools]
 packages = ["trading_desk"]
+
+[tool.setuptools.package-data]
+trading_desk = ["static/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

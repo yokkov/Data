@@ -13,6 +13,7 @@ from .desk import RiskLimits, run_desk
 from .llm import LLM, LLMError
 from .market_data import MarketDataProvider, compute_snapshot
 from .models import Decision
+from .journal import EquityPoint, JournalEntry, load_journal, record_round, save_journal
 from .paper_broker import equity, load_portfolio, mark_to_market, open_position, save_portfolio
 
 logger = logging.getLogger("trading_desk")
@@ -46,6 +47,9 @@ def run_once(
 ) -> str:
     now = now or datetime.now(timezone.utc)
     portfolio = load_portfolio(state_path, initial_cash)
+    journal_path = state_path.with_name("journal.json")
+    journal = load_journal(journal_path, initial_cash)
+    entries: list[JournalEntry] = []
     prices: dict[str, float] = {}
     sections: list[str] = []
 
@@ -58,11 +62,17 @@ def run_once(
         except (FileNotFoundError, ValueError, LLMError) as exc:
             logger.warning("%s ignoré : %s", ticker, exc)
             sections.append(f"=== {ticker} ===\n  Erreur : {exc}")
+            entries.append(JournalEntry(time=now, ticker=ticker, error=str(exc)))
             continue
         portfolio = open_position(portfolio, decision, snapshot.last_price, now)
         sections.append(format_decision(decision))
+        entries.append(
+            JournalEntry(time=now, ticker=snapshot.ticker, price=snapshot.last_price, snapshot=snapshot, decision=decision)
+        )
 
     save_portfolio(portfolio, state_path)
+    point = EquityPoint(time=now, equity=equity(portfolio, prices))
+    save_journal(record_round(journal, entries, point), journal_path)
     held = ", ".join(
         f"{p.ticker} {p.side.value} x{p.quantity:.2f} @ {p.entry:.2f}" for p in portfolio.positions
     ) or "aucune"

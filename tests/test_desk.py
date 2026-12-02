@@ -163,3 +163,22 @@ def test_verdict_must_match_trader_side(snapshot):
 
     assert decision.verdict is Verdict.ATTENDRE
     assert "sens" in decision.override_reason
+
+
+def test_decision_lists_every_guardrail_check(snapshot):
+    decision = run_desk(snapshot, FakeLLM(bullish_answers()), RiskLimits())
+
+    labels = [c.label for c in decision.checks]
+    assert labels == ["Plan du trader", "Sens cohérent", "Stop et objectif", "Entrée proche du marché", "Gain/risque", "Avis du sceptique"]
+    assert all(c.ok for c in decision.checks)
+    assert "2.00" in decision.checks[4].detail
+
+
+def test_failed_check_is_marked_and_becomes_reason(snapshot):
+    bad = TraderPlan(message="x", wants_trade=True, side=Side.ACHAT, entry=12.40, target=12.50, stop=12.05)
+
+    decision = run_desk(snapshot, FakeLLM(bullish_answers(bad)), RiskLimits())
+
+    failed = [c for c in decision.checks if not c.ok]
+    assert [c.label for c in failed] == ["Gain/risque"]
+    assert decision.override_reason == failed[0].detail

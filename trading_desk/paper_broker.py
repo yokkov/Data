@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import json
-import os
-import tempfile
 from datetime import datetime
 from pathlib import Path
 
+from .storage import atomic_write_text
 from .models import ClosedTrade, Decision, Portfolio, Position, Side, signed_pnl
 
 # Achat comme vente : on bloque `quantité × entrée` (mise ou marge) à l'ouverture,
@@ -102,9 +100,4 @@ def load_portfolio(path: Path, initial_cash: float) -> Portfolio:
 
 
 def save_portfolio(portfolio: Portfolio, path: Path) -> None:
-    """Écriture atomique pour ne jamais laisser un fichier à moitié écrit."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    with os.fdopen(fd, "w") as handle:
-        json.dump(json.loads(portfolio.model_dump_json()), handle, indent=2)
-    os.replace(tmp, path)
+    atomic_write_text(path, portfolio.model_dump_json(indent=2))
