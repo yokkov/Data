@@ -35,6 +35,10 @@ python -m trading_desk AAPL NVDA BTC-USD
 # En continu, une ronde toutes les 15 minutes (le « 24 h/24 » de la vidéo)
 python -m trading_desk AAPL NVDA --loop 900
 
+# Or (XAUUSD) : lu via le contrat à terme GC=F chez Yahoo (le spot n'a pas de volume).
+# Le scanner regarde aussi l'amplitude des bougies, utile quand le volume manque.
+python -m trading_desk XAUUSD --loop 900
+
 # Hors ligne, avec un CSV (time,open,high,low,close,volume) dans data/
 python -m trading_desk DEMO --data csv
 ```

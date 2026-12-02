@@ -30,6 +30,8 @@ class MarketSnapshot(Frozen):
     last_price: float
     change_pct: float = Field(description="Variation vs clôture précédente, en %")
     volume_ratio: float = Field(description="Volume récent / volume moyen")
+    range_ratio: float = Field(default=0.0, description="Amplitude de la dernière bougie / amplitude moyenne")
+    has_volume: bool = Field(default=True, description="Faux pour le forex/or au comptant (pas de volume)")
     high_20: float
     low_20: float
     recent_closes: tuple[float, ...]

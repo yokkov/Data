@@ -58,3 +58,32 @@ def test_csv_provider_reports_missing_file(tmp_path: Path):
 def test_csv_provider_rejects_bad_ticker(tmp_path: Path):
     with pytest.raises(ValueError):
         CsvProvider(tmp_path).get_bars("../secret")
+
+
+def test_snapshot_measures_range_expansion_without_volume():
+    from tests.conftest import T0
+    from trading_desk.models import Bar
+    from datetime import timedelta
+
+    quiet = [Bar(time=T0 + timedelta(minutes=i), open=2000, high=2001, low=1999, close=2000, volume=0) for i in range(20)]
+    burst = Bar(time=T0 + timedelta(minutes=20), open=2000, high=2012, low=1998, close=2010, volume=0)
+
+    snap = compute_snapshot("XAUUSD", [*quiet, burst])
+
+    assert snap.volume_ratio == 0.0
+    assert snap.range_ratio == pytest.approx(7.0)
+    assert snap.has_volume is False
+
+
+def test_snapshot_has_volume_when_bars_report_it():
+    snap = compute_snapshot("ABC", make_bars([10.0, 10.5], volumes=[100.0, 200.0]))
+
+    assert snap.has_volume is True
+
+
+def test_yahoo_symbol_maps_gold_aliases():
+    from trading_desk.market_data import yahoo_symbol
+
+    assert yahoo_symbol("xauusd") == "GC=F"
+    assert yahoo_symbol("GOLD") == "GC=F"
+    assert yahoo_symbol("AAPL") == "AAPL"

@@ -63,11 +63,17 @@ def _system(role: str) -> str:
 
 def _describe(snapshot: MarketSnapshot) -> str:
     closes = ", ".join(f"{c:.2f}" for c in snapshot.recent_closes)
+    volume = (
+        f"x{snapshot.volume_ratio:.1f}"
+        if snapshot.has_volume
+        else "non disponible (marché au comptant), fie-toi à l'amplitude"
+    )
     return (
         f"Titre : {snapshot.ticker}\n"
         f"Dernier prix : {snapshot.last_price:.2f}\n"
         f"Variation : {snapshot.change_pct:+.2f} %\n"
-        f"Volume vs moyenne : x{snapshot.volume_ratio:.1f}\n"
+        f"Volume vs moyenne : {volume}\n"
+        f"Amplitude de la bougie vs moyenne : x{snapshot.range_ratio:.1f}\n"
         f"Plus haut / bas récents : {snapshot.high_20:.2f} / {snapshot.low_20:.2f}\n"
         f"Dernières clôtures : {closes}"
     )

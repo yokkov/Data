@@ -99,3 +99,14 @@ def test_wait_verdict_keeps_no_position(snapshot):
     assert decision.verdict is Verdict.ATTENDRE
     assert decision.position_pct == 0.0
     assert decision.override_reason is None
+
+
+def test_prompt_explains_missing_volume_and_shows_range(snapshot):
+    from trading_desk.desk import _describe
+
+    no_volume = snapshot.model_copy(update={"ticker": "XAUUSD", "volume_ratio": 0.0, "range_ratio": 3.0, "has_volume": False})
+
+    text = _describe(no_volume)
+
+    assert "x3.0" in text
+    assert "non disponible" in text
