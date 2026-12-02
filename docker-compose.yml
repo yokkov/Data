@@ -1,0 +1,26 @@
+# OmniRoute — passerelle IA (une seule URL compatible OpenAI pour tous les fournisseurs)
+# https://github.com/cheaper-inference/OmniRoute
+#
+# Démarrer :  docker compose up -d
+# Dashboard : http://localhost:20128
+# API :       http://localhost:20128/v1
+services:
+  omniroute:
+    # Version épinglée ; changer le tag pour mettre à jour.
+    image: cheaperinference/omniroute:3.8.54
+    container_name: omniroute
+    restart: unless-stopped
+    stop_grace_period: 40s
+    ports:
+      # Accessible uniquement depuis la machine locale.
+      - "127.0.0.1:20128:20128"
+    environment:
+      # 1024 suffit pour le dashboard et du chat léger ;
+      # passer à 8192 (et mem_limit à 10g) pour un agent de code.
+      OMNIROUTE_MEMORY_MB: "1024"
+    mem_limit: 2g
+    volumes:
+      - omniroute-data:/app/data
+
+volumes:
+  omniroute-data:
