@@ -137,18 +137,85 @@ class OandaBroker:
         instrument = to_instrument(decision.ticker)
         spec = self.client.instrument_spec(instrument)
         nav = float(self.client.summary()["NAV"])
-        units = units_for_risk(
-            nav, price, decision.stop, self.limits.risk_per_trade_pct, decision.position_pct,
-            int(spec.get("tradeUnitsPrecision", 0)), float(spec.get("minimumTradeSize", 0)),
-        )
+        units = plan_units(nav, price, decision.stop, decision.position_pct, spec, self.limits)
         if units <= 0:
+            risk = abs(price - decision.stop) * float(spec.get("minimumTradeSize", 1) or 1)
             return ExecutionResult(status="ignoré", detail=(
-                f"Taille trop petite pour {instrument} avec ce capital et ce stop "
-                f"(min {spec.get('minimumTradeSize')} unité)."))
+                f"Taille trop petite : 1 unité minimum de {instrument} risquerait {risk:.2f} $ avec ce stop, "
+                f"au-delà de la limite (--risk {self.limits.risk_per_trade_pct} %, "
+                f"--max-exposure {self.limits.max_exposure}x)."))
         order = build_market_order(instrument, decision, units, price, int(spec.get("displayPrecision", 3)),
                                    int(spec.get("tradeUnitsPrecision", 0)), self.limits.max_slippage_pct)
         status, payload = self.client.market_order(order)
         return read_order_response(status, payload)
+
+
+RISK_BOT_SCALE = 5.0  # le bot Risque propose 0 à 5 : 5 = risque plein, 2 = 40 % du risque
+
+
+def plan_units(nav: float, price: float, stop: float, bot_size: float, spec: dict, limits: SafetyLimits) -> float:
+    """Taille CFD : la perte au stop ≤ --risk (modulée par le bot Risque), la valeur ≤ capital × --max-exposure."""
+    conviction = max(0.0, min(1.0, bot_size / RISK_BOT_SCALE))
+    return units_for_risk(
+        nav, price, stop, limits.risk_per_trade_pct * conviction, limits.max_exposure * 100,
+        int(spec.get("tradeUnitsPrecision", 0)), float(spec.get("minimumTradeSize", 0) or 0),
+    )
+
+
+def _fr(amount: float) -> str:
+    return f"{amount:,.2f}".replace(",", " ").replace(".", ",")
+
+
+def account_check(client: OandaClient, ticker: str, limits: SafetyLimits) -> str:
+    """Vérification en lecture seule : compte, instrument, tailles possibles. Ne passe aucun ordre."""
+    account = client.summary()
+    instrument = to_instrument(ticker)
+    spec = client.instrument_spec(instrument)
+    candles = client.candles(instrument, "M1", 1)
+    price = float(candles[-1]["mid"]["c"]) if candles else 0.0
+    nav = float(account["NAV"])
+    currency = account.get("currency", "?")
+    minimum = spec.get("minimumTradeSize", "?")
+    lines = [
+        f"Compte OANDA {'RÉEL' if client.live else 'DÉMO'} {client.account_id}",
+        f"Valeur : {_fr(nav)} {currency} (solde {_fr(float(account['balance']))}, "
+        f"marge disponible {_fr(float(account.get('marginAvailable', 0)))})",
+        f"{instrument} : dernier prix {price:.{int(spec.get('displayPrecision', 3))}f} · taille minimum {minimum} unité"
+        f" · marge {float(spec.get('marginRate', 0)) * 100:g} %",
+        f"Avec --risk {limits.risk_per_trade_pct} % et --max-exposure {limits.max_exposure}x :",
+    ]
+    for distance in (5, 10, 20, 40):
+        units = plan_units(nav, price, price - distance, RISK_BOT_SCALE, spec, limits) if price else 0
+        lines.append(f"  stop à {distance} $ du prix → {units:g} unité(s)" + ("  (pas de trade possible)" if not units else ""))
+    lines.append("Aucun ordre n'a été passé.")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:  # pragma: no cover - câblage
+    import argparse
+    import os
+
+    from .http_client import UrllibClient
+
+    parser = argparse.ArgumentParser(prog="trading-desk-oanda", description="Vérifie la connexion OANDA (lecture seule).")
+    parser.add_argument("ticker", nargs="?", default="XAUUSD")
+    parser.add_argument("--reel", action="store_true", help="vérifier le compte réel au lieu du démo")
+    parser.add_argument("--risk", type=float, default=0.5)
+    parser.add_argument("--max-exposure", type=float, default=1.0)
+    args = parser.parse_args(argv)
+    token, account = os.environ.get("OANDA_API_TOKEN"), os.environ.get("OANDA_ACCOUNT_ID")
+    if not token or not account:
+        print("Définis d'abord OANDA_API_TOKEN et OANDA_ACCOUNT_ID.")
+        return 2
+    client = OandaClient(UrllibClient(), token=token, account_id=account, live=args.reel)
+    try:
+        print(account_check(client, args.ticker, SafetyLimits(risk_per_trade_pct=args.risk, max_exposure=args.max_exposure)))
+    except HttpError as exc:
+        print(f"Échec : {exc}")
+        if exc.status == 401:
+            print("Jeton refusé : vérifie qu'il correspond bien à ce type de compte (démo ou réel).")
+        return 1
+    return 0
 
 
 def build_market_order(
@@ -216,3 +283,7 @@ def _closed(t: dict) -> ClosedTrade:
         reason="objectif" if realized > 0 else "stop",
         closed_at=parse_time(t.get("closeTime", t["openTime"])),
     )
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

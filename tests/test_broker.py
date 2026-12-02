@@ -136,7 +136,7 @@ def test_oanda_broker_sizes_and_sends_order():
     http = oanda_http()
     broker = OandaBroker(OandaClient(http, token="secret", account_id="001-1", live=False), SafetyLimits())
 
-    result = broker.execute(SELL.model_copy(update={"position_pct": 100}), 2650.0, T0)
+    result = broker.execute(SELL, 2650.0, T0)
 
     assert result.status == "exécuté" and result.units == 3
     order_call = http.calls[2]
@@ -200,3 +200,38 @@ def test_oanda_broker_requires_full_plan():
     broker = OandaBroker(OandaClient(FakeHttp(), token="t", account_id="a", live=False), SafetyLimits())
 
     assert broker.execute(Decision(ticker="XAUUSD", verdict=Verdict.ATTENDRE), 1, T0).status == "ignoré"
+
+
+def test_oanda_size_follows_risk_not_capital_committed():
+    from trading_desk.oanda import plan_units
+
+    spec = {"tradeUnitsPrecision": 0, "minimumTradeSize": "1"}
+    limits = SafetyLimits(risk_per_trade_pct=0.5, max_exposure=1.0)
+
+    # 5 000 $ de capital, or à 3 628 $, stop à 15 $ : 1 once risque 15 $ (0,3 %) et vaut 0,73x le capital.
+    assert plan_units(5_000, 3628.0, 3613.0, 5.0, spec, limits) == 1
+    # Le bot Risque à 2/5 réduit le risque à 0,2 % : 10 $ < 15 $, on ne trade pas.
+    assert plan_units(5_000, 3628.0, 3613.0, 2.0, spec, limits) == 0
+    # Exposition plafonnée à 1x le capital : 3 000 $ ne suffisent pas pour 1 once à 3 628 $.
+    assert plan_units(3_000, 3628.0, 3613.0, 5.0, spec, limits) == 0
+    assert plan_units(3_000, 3628.0, 3613.0, 5.0, spec, SafetyLimits(max_exposure=2.0)) == 1
+
+
+def test_account_check_reports_what_is_possible():
+    from trading_desk.oanda import account_check
+
+    http = FakeHttp(
+        (200, {"account": {"balance": "5000.0", "NAV": "5000.0", "currency": "EUR", "marginAvailable": "5000.0"}}),
+        (200, {"instruments": [{"name": "XAU_USD", "displayPrecision": 3, "tradeUnitsPrecision": 0,
+                                "minimumTradeSize": "1", "marginRate": "0.05"}]}),
+        (200, {"candles": [{"time": "2026-12-02T11:00:00Z", "volume": 10, "complete": False,
+                            "mid": {"o": "3620", "h": "3630", "l": "3615", "c": "3628.0"}}]}),
+    )
+    client = OandaClient(http, token="t", account_id="101-004-1-001", live=False)
+
+    text = account_check(client, "XAUUSD", SafetyLimits())
+
+    assert "DÉMO" in text and "5 000,00 EUR" in text
+    assert "3628.000" in text and "minimum 1" in text
+    assert "1 once" in text or "1 unité" in text
+    assert all(c["method"] == "GET" for c in http.calls)

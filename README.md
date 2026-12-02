@@ -38,14 +38,25 @@ Ajoute `--loop 900` pour une ronde toutes les 15 minutes, en continu.
 
 ### Brancher OANDA (démo d'abord)
 
-1. Ouvre un compte **démo** (fxTrade Practice) sur oanda.com.
+Si ton compte OANDA est connecté à TradingView, les ordres du desk apparaissent sur ton graphique TradingView
+(TradingView n'a pas d'API d'ordres : le desk parle directement à OANDA).
+
+1. Ouvre un compte **démo** (fxTrade Practice) sur oanda.com, ou utilise le démo déjà lié à TradingView.
 2. Dans le portail du compte (*Account Management Portal*) : **Manage API Access** → génère ton jeton personnel.
-3. Note l'identifiant du compte (format `101-004-1234567-001`).
-4. Lance :
+   Si cette option n'existe pas, ta filiale OANDA ne donne pas accès à l'API (OANDA l'indique pour
+   OANDA TMS Brokers et OANDA Global Markets).
+3. Note l'identifiant du compte (démo : commence par `101-`).
+4. Vérifie la connexion, **en lecture seule** (aucun ordre) :
 
 ```bash
 export OANDA_API_TOKEN=ton_jeton        # jamais dans le code ni sur GitHub
 export OANDA_ACCOUNT_ID=101-004-1234567-001
+python -m trading_desk.oanda XAUUSD     # compte, prix, taille minimum, tailles possibles selon le stop
+```
+
+5. Lance le desk en démo :
+
+```bash
 python -m trading_desk XAUUSD --broker oanda-demo --loop 900
 ```
 
@@ -69,7 +80,8 @@ python -m trading_desk XAUUSD --broker oanda-reel --risk 0.25 --loop 900
 | Veto du sceptique | objection 5/5 | — |
 | Pas de nouveau trade 30 min avant/après une annonce US majeure (NFP, CPI, Fed…) | 30 min | — |
 | Perte maximale si le stop saute | 0,5 % du capital | `--risk` |
-| Valeur engagée max par trade | 5 % | `--max-position` |
+| Taille modulée par le bot Risque (5/5 = risque plein) | — | — |
+| Valeur des positions ≤ capital × levier max | 1x (sans levier) | `--max-exposure` |
 | Perte du jour qui coupe les nouveaux trades | 2 % | `--daily-loss` |
 | Une seule position à la fois par instrument | — | — |
 | Chez OANDA : stop et objectif posés **avec** l'ordre, ordre annulé si le prix a glissé de plus de 0,15 % | — | — |

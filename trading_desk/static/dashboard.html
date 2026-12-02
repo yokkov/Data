@@ -273,20 +273,20 @@ function demoState() {
   steps.forEach((s, i) => curve.push({ t: at(i * 15), v: 10000 + s }));
   v = curve.at(-1).v;
   const transcript = [
-    ["Scanner", "XAUUSD : bougie x3,1 plus large que la moyenne, cassure sous 2 655. Ça sort de l'ordinaire."],
+    ["Scanner", "XAUUSD : bougie x3,1 plus large que la moyenne, cassure sous 3 635. Ça sort de l'ordinaire."],
     ["News", "Le dollar se renforce après des chiffres d'emploi US meilleurs que prévu ; les rendements montent, ce qui pèse sur l'or. (Reuters, Bloomberg)"],
-    ["Trader", "Je propose une VENTE à 2 650, objectif 2 620, stop 2 665. Gain/risque 2,0."],
-    ["Sceptique", "La semaine passée, même cassure et rachat dans l'heure. Le support à 2 640 est proche. Objection 3/5."],
+    ["Trader", "Je propose une VENTE à 3 630, objectif 3 600, stop 3 645. Gain/risque 2,0."],
+    ["Sceptique", "La semaine passée, même cassure et rachat dans l'heure. Le support à 3 620 est proche. Objection 3/5."],
     ["Risque", "Objection moyenne : 3 % du capital, pas plus."],
-    ["Chef", "On vend petit, le stop est clair. Si 2 640 tient, on sort au stop sans discuter."],
+    ["Chef", "On vend petit, le stop est clair. Si 3 620 tient, on sort au stop sans discuter."],
   ].map(([bot, text]) => ({ bot, text }));
   const checks = [
     ["Plan du trader", true, "Trade proposé."], ["Sens cohérent", true, "Chef et trader : VENTE."],
     ["Stop et objectif", true, "Niveaux cohérents."], ["Entrée proche du marché", true, "Écart 0,1 %."],
     ["Gain/risque", true, "2.00 (min 1.5)."], ["Avis du sceptique", true, "Objection 3/5."],
   ].map(([label, ok, detail]) => ({ label, ok, detail }));
-  const decision = { ticker: "XAUUSD", verdict: "VENDRE", side: "VENTE", entry: 2650, target: 2620, stop: 2665, position_pct: 3, transcript, checks, override_reason: null };
-  const snapshot = { ticker: "XAUUSD", last_price: 2648.6, change_pct: -0.42, volume_ratio: 2.4, range_ratio: 3.1, has_volume: true, high_20: 2671.2, low_20: 2641.8 };
+  const decision = { ticker: "XAUUSD", verdict: "VENDRE", side: "VENTE", entry: 3630, target: 3600, stop: 3645, position_pct: 3, transcript, checks, override_reason: null };
+  const snapshot = { ticker: "XAUUSD", last_price: 3627.9, change_pct: -0.42, volume_ratio: 2.4, range_ratio: 3.1, has_volume: true, high_20: 3651.2, low_20: 3621.8 };
   const intel = {
     macro: [
       { label: "Emplois non agricoles (NFP, milliers)", value: 159293, previous: 159128, period: "2026-10", source: "BLS", change: "+165 k emplois sur le mois" },
@@ -303,15 +303,15 @@ function demoState() {
   return {
     demo: true, broker_mode: "paper", currency: "USD", intel, initial_cash: 10000, equity: v, cash: 9631.2, pnl: v - 10000, roi: v / 10000, since: curve[0].t,
     realized: 61.3, win_rate: 2 / 3, best_trade: 46, worst_trade: -9.7, trades_closed: 3, curve,
-    positions: [{ ticker: "XAUUSD", side: "VENTE", quantity: 0.1136, entry: 2650, target: 2620, stop: 2665, last_price: 2648.6, unrealized: 0.16 }],
-    latest: { time: at(360), ticker: "XAUUSD", price: 2648.6, snapshot, decision },
+    positions: [{ ticker: "XAUUSD", side: "VENTE", quantity: 0.1136, entry: 3630, target: 3600, stop: 3645, last_price: 3627.9, unrealized: 0.16 }],
+    latest: { time: at(360), ticker: "XAUUSD", price: 3627.9, snapshot, decision },
     tape: [
-      { t: at(360), ticker: "XAUUSD", kind: "VENDRE", text: "On vend petit, le stop est clair.", price: 2648.6 },
-      { t: at(300), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 2 618,00 → 2 640,00", pnl: 46 },
-      { t: at(225), ticker: "XAUUSD", kind: "ATTENDRE", text: "Rapport gain/risque trop faible (1.12 < 1.5).", price: 2631.4 },
-      { t: at(150), ticker: "XAUUSD", kind: "stop", text: "VENTE 2 612,40 → 2 619,00", pnl: -9.7 },
-      { t: at(90), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 2 598,50 → 2 612,00", pnl: 25 },
-      { t: at(30), ticker: "XAUUSD", kind: "PASSER", text: "Marché calme, rien d'anormal.", price: 2601.2 },
+      { t: at(360), ticker: "XAUUSD", kind: "VENDRE", text: "On vend petit, le stop est clair.", price: 3627.9 },
+      { t: at(300), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 3 598,00 → 3 620,00", pnl: 46 },
+      { t: at(225), ticker: "XAUUSD", kind: "ATTENDRE", text: "Rapport gain/risque trop faible (1.12 < 1.5).", price: 3611.4 },
+      { t: at(150), ticker: "XAUUSD", kind: "stop", text: "VENTE 3 592,40 → 3 599,00", pnl: -9.7 },
+      { t: at(90), ticker: "XAUUSD", kind: "objectif", text: "ACHAT 3 578,50 → 3 592,00", pnl: 25 },
+      { t: at(30), ticker: "XAUUSD", kind: "PASSER", text: "Marché calme, rien d'anormal.", price: 3581.2 },
     ],
   };
 }

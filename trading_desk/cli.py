@@ -144,6 +144,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
     parser.add_argument("--max-position", type=float, default=5.0, help="%% max du capital engagé par trade")
     parser.add_argument("--risk", type=float, default=0.5, help="%% du capital perdu au maximum si le stop saute")
+    parser.add_argument("--max-exposure", type=float, default=1.0,
+                        help="valeur max des positions en multiple du capital (1 = sans effet de levier)")
     parser.add_argument("--daily-loss", type=float, default=2.0, help="%% de perte du jour qui stoppe les trades")
     parser.add_argument("--no-intel", action="store_true", help="sans base macro (emploi US, calendrier, news)")
     parser.add_argument("--intel-every", type=float, default=6.0, help="heures entre deux mises à jour de la base")
@@ -163,7 +165,7 @@ def main(argv: Sequence[str] | None = None) -> int:  # pragma: no cover - câbla
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     state_dir: Path = args.state_dir
     safety = SafetyLimits(risk_per_trade_pct=args.risk, daily_loss_limit_pct=args.daily_loss,
-                          kill_switch=state_dir / "STOP")
+                          max_exposure=args.max_exposure, kill_switch=state_dir / "STOP")
     try:
         broker = make_broker(args.broker, state_dir / "portfolio.json", args.cash, safety)
     except (PermissionError, ValueError) as exc:

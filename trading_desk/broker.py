@@ -28,6 +28,7 @@ class SafetyLimits:
     risk_per_trade_pct: float = 0.5
     daily_loss_limit_pct: float = 2.0
     max_slippage_pct: float = 0.15
+    max_exposure: float = 1.0  # valeur des positions ≤ capital × ce multiple (effet de levier max)
     kill_switch: Path = Path("desk_state/STOP")
 
 
