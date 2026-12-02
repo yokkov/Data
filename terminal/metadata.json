@@ -1,0 +1,6 @@
+{
+  "name": "XAU/USD Institutional Terminal",
+  "description": "Terminal de trading quantitatif institutionnel dédié exclusivement à XAU/USD (Or/USD) — Smart Money Concepts, flux de liquidité et Radar NFP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
