@@ -9,6 +9,16 @@ uv sync                 # create .venv and install dependencies
 cp .env.example .env    # local settings (never commit .env)
 ```
 
+## Run the API
+
+```bash
+uv run uvicorn data_service.api:create_app --factory --reload
+```
+
+Then open http://localhost:8000/health or the interactive docs at http://localhost:8000/docs.
+
+Every response uses the same envelope: `{"success": bool, "data": ..., "error": str | null}`.
+
 ## Development
 
 ```bash
@@ -21,6 +31,8 @@ uv run ruff format .    # format
 
 ```
 src/data_service/   application package
+  api.py            FastAPI app factory (create_app) and routes
   config.py         settings loaded and validated from environment variables
+  responses.py      response envelope helpers (ok / fail)
 tests/              pytest tests
 ```
