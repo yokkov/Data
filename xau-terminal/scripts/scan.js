@@ -5,7 +5,8 @@
  * Usage:
  *   node xau-terminal/scripts/scan.js --spot <file> --candles <file> [--now <ISO date>]
  *     --spot     gold-api.com XAU JSON, or the TinyFish fetch_content result that wraps it
- *     --candles  Gemini gemini_list_candles PAXGUSD 1hr result (raw tool text is fine)
+ *     --candles  Kraken OHLC JSON (https://api.kraken.com/0/public/OHLC?pair=PAXGUSD&interval=60),
+ *                or the TinyFish fetch_content result that wraps it
  *
  * Prints one JSON object: { notify, title, message, ... }. Exit code 0 on success, 2 on bad input.
  */

@@ -6,7 +6,7 @@
   const F = window.XauFeed;
   const L = window.XauLive;
   const S = window.XauStore;
-  const REFERENCE_PRICE = 3665; // SIM seed: XAU spot checked on 2026-12-02 (gold-api.com, Gemini PAXG)
+  const REFERENCE_PRICE = 3665; // SIM seed: XAU spot checked on 2026-12-02 (gold-api.com, PAXG)
   const HISTORY = 220;
   const TICK_MS = 1500;
   const SCAN_EVERY_TICKS = 20;
@@ -90,12 +90,12 @@
     const st = state.live.status;
     const errs = [st.spot, st.candles].filter((x) => x && !x.ok).map((x) => x.message);
     if (state.mode !== 'LIVE') {
-      return errs.length ? 'Flux live indisponible : ' + errs.join(' ') + ' Données simulées en attendant.' : 'Données simulées : le flux live se connecte via vos connecteurs claude.ai (TinyFish, Gemini).';
+      return errs.length ? 'Flux live indisponible : ' + errs.join(' ') + ' Données simulées en attendant.' : 'Données simulées : le flux live se connecte via votre connecteur claude.ai TinyFish.';
     }
     const parts = ['Prix : XAU spot gold-api.com (via TinyFish, toutes les 5 min).'];
     parts.push(state.live.raw
-      ? 'Bougies H1 : PAXG/USD Gemini recalées sur le spot (écart ' + (state.live.basis >= 0 ? '+' : '') + fmt(state.live.basis) + ' $).'
-      : 'Bougies : en attente de Gemini, historique simulé ancré sur le spot.');
+      ? 'Bougies H1 : PAXG/USD Kraken recalées sur le spot (écart ' + (state.live.basis >= 0 ? '+' : '') + fmt(state.live.basis) + ' $).'
+      : 'Bougies : en attente de Kraken, historique simulé ancré sur le spot.');
     if (Object.keys(state.overrides).length) parts.push('EMA/RSI/ATR = valeurs TradingView collées (figées).');
     return parts.concat(errs).join(' ');
   }
@@ -380,10 +380,10 @@
       live = Object.assign({}, live, { basis: built.basis });
     }
     state = Object.assign({}, state, { live, feed });
-    if (!hadRaw) log('LIVE', raw.length + ' bougies H1 PAXG/USD reçues (Gemini).');
+    if (!hadRaw) log('LIVE', raw.length + ' bougies H1 PAXG/USD reçues (Kraken).');
     const gaps = E.countGaps(raw, E.DATA_QUALITY.WINDOW_MS);
     if (gaps.missing > E.DATA_QUALITY.MAX_MISSING && gaps.missing !== state.live.gapWarned) {
-      log('ALERT', 'Historique Gemini incomplet : ' + gaps.missing + ' bougies H1 manquantes sur 72 h. EMA/ATR et niveaux de liquidité moins fiables.');
+      log('ALERT', 'Historique Kraken incomplet : ' + gaps.missing + ' bougies H1 manquantes sur 72 h. EMA/ATR et niveaux de liquidité moins fiables.');
       state = Object.assign({}, state, { live: Object.assign({}, state.live, { gapWarned: gaps.missing }) });
     }
     render();
@@ -531,7 +531,7 @@
   });
   L.connect({ onSpot, onCandles, onStatus: onLiveStatus }).then((ok) => {
     if (!ok) log('ALERT', 'Connecteurs claude.ai indisponibles dans cette vue : mode SIM. Ouvrez la page sur claude.ai pour le flux live.');
-    else log('SCAN', 'Connexion aux sources live (TinyFish → gold-api.com, Gemini → PAXG/USD H1)…');
+    else log('SCAN', 'Connexion aux sources live (TinyFish → gold-api.com et Kraken PAXG/USD H1)…');
   });
   setInterval(() => { step(new Date()); render(); }, TICK_MS);
 })();

@@ -1,7 +1,9 @@
 /*
  * Live XAU/USD data through the viewer's claude.ai connectors (artifact `mcp` capability).
  * - Spot price: gold-api.com XAU endpoint, read through the TinyFish connector (fetch_content).
- * - Structure: Gemini PAXGUSD H1 candles (gold-backed token), shifted onto the XAU spot level.
+ * - Structure: Kraken PAXGUSD H1 OHLC (gold-backed token, ~720 contiguous hours), read through the
+ *   TinyFish connector too and shifted onto the XAU spot level. Gemini's PAXG history was dropped:
+ *   on 2026-12-02 it came back with missing hours and drifted 10–140 $ from the Kraken/Coinbase books.
  * Parsing helpers are pure and exported for tests; `connect` runs only in the artifact viewer.
  */
 (function (root) {
@@ -10,10 +12,11 @@
   const SPOT_URL = 'https://api.gold-api.com/price/XAU';
   const SPOT_SERVER = 'TinyFish';
   const SPOT_TOOL = 'fetch_content';
-  const CANDLE_SERVER = 'Gemini';
-  const CANDLE_TOOL = 'gemini_list_candles';
+  const CANDLE_URL = 'https://api.kraken.com/0/public/OHLC?pair=PAXGUSD&interval=60';
+  const CANDLE_SERVER = 'TinyFish';
+  const CANDLE_TOOL = 'fetch_content';
   const CANDLE_SYMBOL = 'PAXGUSD';
-  const CANDLE_TF = '1hr';
+  const CANDLE_TF = '1h';
   const SPOT_REFRESH_MS = 5 * 60 * 1000;
   const CANDLE_REFRESH_MS = 5 * 60 * 1000;
   const MAX_CANDLES = 400; // ~16 days of H1: covers the previous week for PWH/PWL
@@ -57,13 +60,31 @@
     return { price, updatedAt: Number.isFinite(ts) ? ts : null };
   }
 
-  /** Gemini candles ([ts,o,h,l,c,v], newest first) → oldest-first {t,o,h,l,c}. */
+  /**
+   * Candle rows → { rows, tsScale }. Accepts Kraken OHLC JSON ({error, result: {PAXGUSD: [[sec, o, h, l, c, …]]}}),
+   * that JSON wrapped by TinyFish ({results: [{text}]}), or a bare [[ms, o, h, l, c, …]] array.
+   */
+  function candleRows(data) {
+    if (!data || typeof data !== 'object') return null;
+    if (Array.isArray(data)) return { rows: data, tsScale: 1 };
+    if (Array.isArray(data.results)) {
+      const first = data.results[0];
+      return first ? candleRows(extractJson(first.text)) : null;
+    }
+    if (Array.isArray(data.error) && data.error.length > 0) return null;
+    const result = data.result;
+    if (!result || typeof result !== 'object') return null;
+    const key = Object.keys(result).find((k) => Array.isArray(result[k]));
+    return key ? { rows: result[key], tsScale: 1000 } : null;
+  }
+
+  /** Candles → oldest-first {t (ms), o, h, l, c}, at most `limit`. */
   function parseCandles(payload, limit) {
-    const rows = extractJson(payload);
-    if (!Array.isArray(rows)) return null;
-    const candles = rows
+    const found = candleRows(extractJson(payload));
+    if (!found) return null;
+    const candles = found.rows
       .filter((r) => Array.isArray(r) && r.length >= 5 && r.slice(0, 5).every((v) => Number.isFinite(Number(v))))
-      .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]) }))
+      .map((r) => ({ t: Number(r[0]) * found.tsScale, o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]) }))
       .sort((a, b) => a.t - b.t);
     if (candles.length === 0) return null;
     return candles.slice(-(limit || MAX_CANDLES));
@@ -141,7 +162,7 @@
       handlers.onStatus({ source: 'spot', ok: true, message: '' });
     }, { cache: { staleTime: SPOT_REFRESH_MS / 2, gcTime: 5 * 60 * 1000 }, refetchInterval: SPOT_REFRESH_MS });
 
-    mcp.watchTool(CANDLE_SERVER, CANDLE_TOOL, { symbol: CANDLE_SYMBOL, time_frame: CANDLE_TF }, (ev) => {
+    mcp.watchTool(CANDLE_SERVER, CANDLE_TOOL, { urls: [CANDLE_URL], format: 'markdown', ttl: 0 }, (ev) => {
       if (ev.type === 'error') return report('candles', CANDLE_SERVER, ev.error);
       const candles = parseCandles(payloadOf(ev.result), MAX_CANDLES);
       if (!candles) return handlers.onStatus({ source: 'candles', ok: false, message: 'Bougies illisibles.', denied: false });
@@ -153,7 +174,7 @@
   }
 
   const api = {
-    SPOT_URL, CANDLE_SYMBOL, CANDLE_TF, STALE_SPOT_MS,
+    SPOT_URL, CANDLE_URL, CANDLE_SYMBOL, CANDLE_TF, STALE_SPOT_MS,
     extractJson, payloadOf, parseSpot, parseCandles, alignToSpot, applySpot, errorText, connect,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

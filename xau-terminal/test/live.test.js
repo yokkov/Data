@@ -24,6 +24,24 @@ test('parseCandles strips tool-output markers and sorts oldest first', () => {
   assert.deepEqual(c[1], { t: 2000, o: 3, h: 4, l: 2, c: 3.5 });
 });
 
+const KRAKEN_TEXT = '{"error":[],"result":{"PAXGUSD":[[1796238000,"3643.33","3654.75","3640.10","3650.85","3648.0","12.5",40],' +
+  '[1796241600,"3650.85","3657.50","3650.00","3656.88","3654.1","8.2",31]],"last":1796238000}}';
+
+test('parseCandles reads Kraken OHLC (seconds → ms, string prices)', () => {
+  const c = L.parseCandles(KRAKEN_TEXT);
+  assert.equal(c.length, 2);
+  assert.deepEqual(c[1], { t: 1796241600000, o: 3650.85, h: 3657.5, l: 3650, c: 3656.88 });
+});
+
+test('parseCandles reads Kraken OHLC wrapped by TinyFish fetch_content', () => {
+  const wrapped = { results: [{ url: L.CANDLE_URL, text: '```json\n' + KRAKEN_TEXT + '\n```' }], errors: [] };
+  assert.equal(L.parseCandles(wrapped).length, 2);
+});
+
+test('parseCandles rejects a Kraken error response', () => {
+  assert.equal(L.parseCandles('{"error":["EQuery:Unknown asset pair"]}'), null);
+});
+
 test('parseCandles returns null on garbage', () => {
   assert.equal(L.parseCandles('nope'), null);
   assert.equal(L.parseCandles('[]'), null);

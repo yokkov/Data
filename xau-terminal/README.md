@@ -12,7 +12,7 @@ Terminal d'analyse **XAU/USD uniquement**, style néon/cyberpunk. Statique, sans
 ## Données
 - **Flux live** (page publiée sur claude.ai, capability `mcp`) :
   - Prix : XAU spot `https://api.gold-api.com/price/XAU`, lu via le connecteur **TinyFish** (`fetch_content`), toutes les 5 min.
-  - Structure : bougies H1 **PAXG/USD** (jeton adossé à l'or) via le connecteur **Gemini** (`gemini_list_candles`), toutes les 5 min, recalées sur le spot XAU (l'écart s'affiche).
+  - Structure : bougies H1 **PAXG/USD** (jeton adossé à l'or) de **Kraken** (`https://api.kraken.com/0/public/OHLC?pair=PAXGUSD&interval=60`, ~720 heures consécutives), lues elles aussi via **TinyFish**, toutes les 5 min, recalées sur le spot XAU (l'écart s'affiche).
   - Sans connecteurs (fichier ouvert en local, connecteur absent ou refusé), la page passe en mode SIM : les prix sont **générés** autour d'une référence de 3 665 $ (spot relevé le 2026-12-02).
 - Collez un payload TradingView (JSON) pour fixer les indicateurs (et ancrer le prix en mode SIM) :
   `{"symbol":"OANDA:XAUUSD","close":3665.0,"rsi":56,"ema20":3658,"ema50":3646,"atr":9.5,"support":3640,"resistance":3690,"dxy":99.4,"us10y":4.12}`
@@ -34,7 +34,7 @@ Terminal d'analyse **XAU/USD uniquement**, style néon/cyberpunk. Statique, sans
 ## Règles du setup (`buildSetup`)
 - Biais HAUSSIER si Prix > EMA20 > EMA50, BAISSIER si l'ordre est inverse, sinon NEUTRE.
 - Zone = EMA20 ± 0,25 ATR · SL = bord de zone ∓ 1 ATR · TP1 = 1,5 R · TP2 = 3 R.
-- **Qualité des données** : l'historique Gemini PAXG/USD revient parfois avec des heures manquantes (constaté le 2026-12-02 : 1 440 ou 1 456 bougies selon l'appel, trou du 2 déc. 08:00–16:00 UTC). Au-delà de 3 bougies H1 manquantes sur 72 h, la checklist échoue (« Historique complet »), le terminal affiche une alerte et le scan n'envoie ni setup ni prise de liquidité. La tâche programmée télécharge l'historique 3 fois et garde le plus complet.
+- **Qualité des données** : au-delà de 3 bougies H1 manquantes sur 72 h, la checklist échoue (« Historique complet »), le terminal affiche une alerte et le scan n'envoie ni setup ni prise de liquidité. Pourquoi Kraken : le 2026-12-02, l'historique Gemini PAXG/USD revenait incomplet selon l'appel (1 440 ou 1 456 bougies, trou du 2 déc. 08:00–16:00 UTC) et s'écartait de 10 à 140 $ des carnets Kraken et Coinbase. Kraken (721 bougies) et Coinbase (350 bougies) étaient complets sur des appels répétés et concordaient à 0,87 $ près en moyenne.
 - `SETUP_VALIDATED` seulement si toute la checklist est verte. `NO_TRADE` pendant le verrou macro.
 
 ## Tests

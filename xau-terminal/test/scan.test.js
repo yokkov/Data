@@ -70,7 +70,7 @@ test('holes in the candle history suppress setup alerts and say why', () => {
     const base = 3500 + i * 0.15 + Math.sin(i / 2) * 4;
     return { t: start + i * H, o: base - 0.3, h: base + 2, l: base - 2, c: base };
   });
-  // Drop 8 hourly candles from yesterday (like the Gemini feed did).
+  // Drop 8 hourly candles from yesterday (like the old Gemini feed did).
   const cut = Date.parse('2026-12-01T08:00:00Z');
   const candles = full.filter((c) => c.t < cut || c.t >= cut + 8 * H);
   const now = new Date('2026-12-02T14:10:00Z');
