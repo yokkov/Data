@@ -27,17 +27,26 @@ log = logging.getLogger(__name__)
 DEFAULT_DATA_DIR = "data/us_live"
 DEFAULT_MODEL = "models/lgb_alpha158.pkl"
 DEFAULT_CONFIG = "config/workflow_lightgbm_alpha158_sp500.yaml"
-LABEL_HORIZON_DAYS = 2      # Alpha158 label uses close(t+2)/close(t+1)
+DEFAULT_LABEL_HORIZON = 1   # days predicted; config key `label_horizon_days`
 FEATURE_LOOKBACK_DAYS = 120  # calendar days; covers Alpha158's 60-trading-day windows
 UNIVERSE = "sp500"
 
 
-def rolling_segments(calendar: pd.DatetimeIndex, train_start: str, valid_days: int) -> dict:
+def label_lookahead(config: dict) -> int:
+    """Trading days after t needed to know t's label: close(t+1+h)/close(t+1)."""
+    horizon = int(config.get("label_horizon_days", DEFAULT_LABEL_HORIZON))
+    if horizon < 1:
+        raise ValueError("label_horizon_days must be >= 1")
+    return horizon + 1
+
+
+def rolling_segments(calendar: pd.DatetimeIndex, train_start: str, valid_days: int,
+                     lookahead: int = DEFAULT_LABEL_HORIZON + 1) -> dict:
     """Train on [train_start, valid_start), validate on the last ``valid_days``.
 
-    The last ``LABEL_HORIZON_DAYS`` dates have no label yet and are excluded.
+    The last ``lookahead`` dates have no label yet and are excluded.
     """
-    last_labelled = calendar[-1 - LABEL_HORIZON_DAYS]
+    last_labelled = calendar[-1 - lookahead]
     valid_start = last_labelled - pd.Timedelta(days=valid_days)
     train_end = calendar[calendar < valid_start][-1]
     if pd.Timestamp(train_start) >= train_end:
@@ -87,7 +96,7 @@ def cmd_train(args) -> None:
 
     calendar = _init(args.data_dir)
     config = load_config(args.config)
-    segments = rolling_segments(calendar, args.train_start, args.valid_days)
+    segments = rolling_segments(calendar, args.train_start, args.valid_days, label_lookahead(config))
     ds_cfg = dataset_config(config["task"]["dataset"], args.train_start, segments["valid"][1],
                             segments, fit_end=segments["train"][1])
     log.info("Segments: %s", segments)

@@ -2,7 +2,7 @@ import pandas as pd
 import pytest
 
 from qlib_bot.broker import DryRunBroker
-from qlib_bot.live import build_parser, dataset_config, rebalance, rolling_segments
+from qlib_bot.live import build_parser, dataset_config, label_lookahead, rebalance, rolling_segments
 from qlib_bot.portfolio import Order
 
 CALENDAR = pd.bdate_range("2015-01-01", "2020-12-31")
@@ -60,3 +60,15 @@ def test_trade_defaults_to_dry_run():
     args = build_parser().parse_args(["trade"])
     assert args.execute is False
     assert args.live_money is False
+
+
+def test_rolling_segments_respects_longer_label_horizon():
+    seg = rolling_segments(CALENDAR, "2015-06-01", valid_days=365, lookahead=6)
+    assert seg["valid"][1] == CALENDAR[-7]
+
+
+def test_label_lookahead_reads_config():
+    assert label_lookahead({}) == 2
+    assert label_lookahead({"label_horizon_days": 5}) == 6
+    with pytest.raises(ValueError):
+        label_lookahead({"label_horizon_days": 0})
