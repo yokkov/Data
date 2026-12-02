@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getTutorialCards } from '../../lib/catalog';
+import { sortTutorials } from '../../lib/filters';
+import { CATEGORIES } from '../../data/categories';
+import { BRANDS } from '../../data/brands';
+import { DIFFICULTY_LEVELS } from '../../lib/format';
+
+const tutorials = sortTutorials(await getTutorialCards(), 'difficulty');
+---
+
+<BaseLayout title="Tous les tutoriels" description="Tous nos tutoriels de réparation de téléphone, filtrables par marque, panne et difficulté.">
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: 'Tutoriels' }]} />
+      <h1 class="mt-5 text-4xl font-bold sm:text-5xl">Tous les tutoriels</h1>
+      <p class="mt-3 max-w-2xl text-lg text-muted">Filtrez par marque, type de panne ou niveau. Commencez par un tutoriel « Très facile » si c'est votre première réparation.</p>
+    </div>
+  </section>
+
+  <div class="container-x py-10" data-filters>
+    <div class="card space-y-4 p-4 sm:p-5">
+      <label class="flex h-12 items-center gap-3 rounded-xl border border-line bg-bg px-4 focus-within:border-accent">
+        <Icon name="search" class="text-muted" />
+        <input type="search" data-filter-query maxlength="80" placeholder="Filtrer : « batterie », « Pixel »…" class="w-full bg-transparent outline-none placeholder:text-muted" aria-label="Filtrer les tutoriels" />
+      </label>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Marque">
+        <span class="w-20 text-xs font-semibold tracking-wider text-muted uppercase">Marque</span>
+        <button type="button" class="chip" data-filter="brand" data-value="" aria-pressed="true">Toutes</button>
+        {BRANDS.map((b) => <button type="button" class="chip" data-filter="brand" data-value={b.id} aria-pressed="false">{b.name}</button>)}
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Panne">
+        <span class="w-20 text-xs font-semibold tracking-wider text-muted uppercase">Panne</span>
+        <button type="button" class="chip" data-filter="category" data-value="" aria-pressed="true">Toutes</button>
+        {CATEGORIES.map((c) => <button type="button" class="chip" data-filter="category" data-value={c.id} aria-pressed="false">{c.label}</button>)}
+      </div>
+      <div class="flex flex-wrap items-center gap-4 border-t border-line pt-4">
+        <label class="flex items-center gap-2 text-sm text-muted">Difficulté max.
+          <select data-filter-difficulty class="rounded-lg border border-line bg-bg px-2 py-1.5 text-ink">
+            <option value="">Toutes</option>
+            {DIFFICULTY_LEVELS.map((label, i) => <option value={i + 1}>{label}</option>)}
+          </select>
+        </label>
+        <label class="flex items-center gap-2 text-sm text-muted">Trier par
+          <select data-filter-sort class="rounded-lg border border-line bg-bg px-2 py-1.5 text-ink">
+            <option value="difficulty">Difficulté</option>
+            <option value="duration">Durée</option>
+            <option value="title">Titre</option>
+          </select>
+        </label>
+        <p class="ml-auto font-mono text-sm text-muted" aria-live="polite"><span data-result-count>{tutorials.length}</span> résultat(s)</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-results>
+      {tutorials.map((t) => <TutorialCard tutorial={t} />)}
+    </div>
+    <div data-empty hidden class="mt-8 rounded-2xl border border-dashed border-line p-12 text-center">
+      <p class="font-display text-xl font-bold">Aucun tutoriel ne correspond.</p>
+      <p class="mt-2 text-muted">Élargissez les filtres ou essayez le <a href="/diagnostic/" class="text-accent underline">diagnostic guidé</a>.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { filterTutorials, sortTutorials, type SortKey, type TutorialSummary } from '../../lib/filters';
+
+  const root = document.querySelector<HTMLElement>('[data-filters]')!;
+  const results = root.querySelector<HTMLElement>('[data-results]')!;
+  const cards = [...results.querySelectorAll<HTMLElement>('[data-tutorial]')];
+  const items = cards.map((el) => ({
+    el,
+    slug: el.dataset.title ?? '',
+    title: el.dataset.title ?? '',
+    deviceName: el.dataset.device ?? '',
+    brand: el.dataset.brand || null,
+    category: el.dataset.category ?? '',
+    difficulty: Number(el.dataset.difficulty),
+    durationMinutes: Number(el.dataset.duration),
+  })) satisfies (TutorialSummary & { el: HTMLElement })[];
+
+  const query = root.querySelector<HTMLInputElement>('[data-filter-query]')!;
+  const difficulty = root.querySelector<HTMLSelectElement>('[data-filter-difficulty]')!;
+  const sort = root.querySelector<HTMLSelectElement>('[data-filter-sort]')!;
+  const state = { brand: '', category: '' };
+
+  function apply() {
+    const filtered = filterTutorials(items, {
+      brand: state.brand || undefined,
+      category: state.category || undefined,
+      maxDifficulty: difficulty.value ? Number(difficulty.value) : undefined,
+      query: query.value,
+    });
+    const sorted = sortTutorials(filtered, sort.value as SortKey);
+    results.replaceChildren(...sorted.map((i) => i.el));
+    root.querySelector('[data-result-count]')!.textContent = String(sorted.length);
+    root.querySelector<HTMLElement>('[data-empty]')!.hidden = sorted.length > 0;
+    root.querySelectorAll<HTMLElement>('[data-filter]').forEach((chip) => {
+      chip.setAttribute('aria-pressed', String(state[chip.dataset.filter as 'brand' | 'category'] === chip.dataset.value));
+    });
+    const params = new URLSearchParams();
+    if (state.brand) params.set('marque', state.brand);
+    if (state.category) params.set('panne', state.category);
+    if (query.value.trim()) params.set('q', query.value.trim());
+    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+  }
+
+  const initial = new URLSearchParams(location.search);
+  state.brand = initial.get('marque') ?? '';
+  state.category = initial.get('panne') ?? '';
+  query.value = (initial.get('q') ?? '').slice(0, 80);
+
+  root.querySelectorAll<HTMLElement>('[data-filter]').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      state[chip.dataset.filter as 'brand' | 'category'] = chip.dataset.value ?? '';
+      apply();
+    }),
+  );
+  [query, difficulty, sort].forEach((el) => el.addEventListener('input', apply));
+  apply();
+</script>

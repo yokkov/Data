@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { getTutorialCards } from '../lib/catalog';
+import { safeJson } from '../lib/content';
 
 const index = (await getTutorialCards()).map(({ url, title, deviceName, brand, category, difficulty, durationMinutes, slug }) => ({
   url, title, deviceName, brand, category, difficulty, durationMinutes, slug,
@@ -14,7 +15,7 @@ const index = (await getTutorialCards()).map(({ url, title, deviceName, brand, c
     <button type="button" data-close-search class="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted">Échap</button>
   </form>
   <ul id="search-results" class="max-h-[60vh] overflow-y-auto p-2" aria-live="polite"></ul>
-  <script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+  <script type="application/json" id="search-index" set:html={safeJson(index)} />
 </dialog>
 
 <script>

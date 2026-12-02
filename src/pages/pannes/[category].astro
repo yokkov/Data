@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIES, type Category } from '../../data/categories';
+import { getTutorialCards } from '../../lib/catalog';
+import { sortTutorials } from '../../lib/filters';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { category: category.id }, props: { category } }));
+}
+
+interface Props { category: Category }
+const { category } = Astro.props;
+const tutorials = sortTutorials((await getTutorialCards()).filter((t) => t.category === category.id), 'difficulty');
+---
+
+<BaseLayout title={`Réparer : ${category.label}`} description={category.description}>
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: 'Pannes', href: '/tutoriels/' }, { label: category.label }]} />
+      <div class="mt-6 flex items-center gap-5">
+        <span class="grid size-16 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent"><Icon name={category.icon} size={32} /></span>
+        <div>
+          <h1 class="text-4xl font-bold sm:text-5xl">{category.label}</h1>
+          <p class="mt-2 max-w-2xl text-lg text-muted">{category.description}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    {tutorials.length > 0 ? (
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tutorials.map((t) => <TutorialCard tutorial={t} />)}</div>
+    ) : (
+      <div class="rounded-2xl border border-dashed border-line p-12 text-center">
+        <p class="font-display text-xl font-bold">Tutoriels en préparation</p>
+        <p class="mt-2 text-muted">Aucun guide « {category.label} » pour l'instant. En attendant, essayez le <a class="text-accent underline" href="/diagnostic/">diagnostic</a>.</p>
+      </div>
+    )}
+  </div>
+</BaseLayout>

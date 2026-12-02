@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import { brandById } from '../../data/brands';
+import { getDevices, getTutorialCards, type DeviceEntry } from '../../lib/catalog';
+
+export async function getStaticPaths() {
+  return (await getDevices()).map((device) => ({ params: { device: device.id }, props: { device } }));
+}
+
+interface Props { device: DeviceEntry }
+const { device } = Astro.props;
+const brand = brandById(device.data.brand);
+const all = await getTutorialCards();
+const tutorials = all.filter((t) => t.deviceName === device.data.name);
+const universal = all.filter((t) => t.brand === null);
+---
+
+<BaseLayout title={`Réparer un ${device.data.name}`} description={`Tous les tutoriels de réparation du ${brand.name} ${device.data.name}.`}>
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: brand.name, href: `/marques/${brand.id}/` }, { label: device.data.name }]} />
+      <h1 class="mt-5 text-4xl font-bold sm:text-5xl">{device.data.name}</h1>
+      <dl class="mt-6 grid max-w-3xl gap-3 sm:grid-cols-3">
+        <div class="card p-4"><dt class="eyebrow text-muted!">Sortie</dt><dd class="mt-1 font-semibold">{device.data.year}</dd></div>
+        <div class="card p-4"><dt class="eyebrow text-muted!">Vis externes</dt><dd class="mt-1 font-semibold">{device.data.screw}</dd></div>
+        <div class="card p-4"><dt class="eyebrow text-muted!">Ouverture</dt><dd class="mt-1 text-sm font-semibold">{device.data.opening}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    {tutorials.length > 0 ? (
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tutorials.map((t) => <TutorialCard tutorial={t} />)}</div>
+    ) : (
+      <p class="rounded-2xl border border-dashed border-line p-10 text-center text-muted">Les tutoriels spécifiques au {device.data.name} arrivent bientôt.</p>
+    )}
+    <h2 class="mt-14 text-2xl font-bold">Valables pour tous les téléphones</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{universal.map((t) => <TutorialCard tutorial={t} />)}</div>
+  </div>
+</BaseLayout>

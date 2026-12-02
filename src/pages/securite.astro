@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Danger from '../components/Danger.astro';
+import Tip from '../components/Tip.astro';
+
+const rules = [
+  { icon: 'battery', title: 'Déchargez sous 25 %', text: 'Moins la batterie est chargée, moins elle libère d’énergie si elle est endommagée.' },
+  { icon: 'plug', title: 'Batterie déconnectée en premier', text: 'Avant de toucher la moindre nappe, déconnectez la batterie. Reconnectez-la en dernier.' },
+  { icon: 'thermo', title: 'Chaleur douce', text: 'Ramollissez la colle vers 80 °C, jamais au-delà, et jamais directement sur la batterie.' },
+  { icon: 'screw', title: 'Rangez chaque vis', text: 'Une vis trop longue au mauvais endroit peut percer la carte mère. Un tapis magnétique évite ce piège.' },
+  { icon: 'shield', title: 'Pas d’outil métallique près de la batterie', text: 'Plastique ou bois uniquement pour faire levier : le métal peut percer une cellule lithium.' },
+  { icon: 'recycle', title: 'Recyclez l’ancienne pièce', text: 'Les batteries vont dans les bacs de collecte dédiés (magasins, déchèteries), jamais à la poubelle.' },
+] as const;
+---
+
+<BaseLayout title="Sécurité & batteries lithium" description="Les règles de sécurité essentielles avant de réparer un smartphone, en particulier avec les batteries lithium-ion.">
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: 'Sécurité' }]} />
+      <h1 class="mt-5 text-4xl font-bold sm:text-5xl">Sécurité d'abord</h1>
+      <p class="mt-3 max-w-2xl text-lg text-muted">Les six règles à connaître avant d'ouvrir un téléphone. Lisez-les une fois : elles vous éviteront 95 % des accidents.</p>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    <Danger title="Batterie percée, fumée ou odeur sucrée ?">
+      <p>Éloignez-vous de votre visage, posez le téléphone sur une surface ininflammable (carrelage, bac de sable), idéalement à l'extérieur. N'utilisez pas d'eau sur une batterie lithium en feu : étouffez avec du sable et appelez le 18 ou le 112 si le feu se propage.</p>
+    </Danger>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {rules.map((r, i) => (
+        <article class="card p-6">
+          <div class="flex items-center justify-between">
+            <span class="grid size-11 place-items-center rounded-xl bg-warn-soft text-warn"><Icon name={r.icon} /></span>
+            <span class="font-mono text-3xl font-bold text-line">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h2 class="mt-4 text-lg font-bold">{r.title}</h2>
+          <p class="mt-1.5 text-sm text-muted">{r.text}</p>
+        </article>
+      ))}
+    </div>
+    <Tip title="Préparez votre poste">Travaillez sur une table dégagée et bien éclairée, sur un tapis antistatique ou une surface en bois, loin de tout liquide et hors de portée des enfants et animaux.</Tip>
+  </div>
+</BaseLayout>

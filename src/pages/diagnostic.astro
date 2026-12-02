@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { diagnosticTree } from '../data/diagnostic';
+import { getTutorialCards } from '../lib/catalog';
+import { sortTutorials } from '../lib/filters';
+import { safeJson } from '../lib/content';
+
+const tutorials = sortTutorials(await getTutorialCards(), 'difficulty').map(({ url, title, deviceName, category, difficulty }) => ({ url, title, deviceName, category, difficulty }));
+---
+
+<BaseLayout title="Diagnostic guidé" description="Répondez à quelques questions pour identifier la panne de votre téléphone et trouver le bon tutoriel.">
+  <section class="blueprint min-h-[70vh] border-b border-line">
+    <div class="container-x max-w-3xl! py-12">
+      <Breadcrumbs items={[{ label: 'Diagnostic' }]} />
+      <p class="eyebrow mt-8 text-teal!">Assistant de diagnostic</p>
+      <h1 class="mt-2 text-4xl font-bold sm:text-5xl">Trouvons la panne ensemble</h1>
+
+      <div class="mt-8 flex items-center gap-2" aria-hidden="true" data-diag-dots></div>
+      <div data-diag class="card mt-4 p-6 sm:p-8" aria-live="polite">
+        <noscript><p class="text-muted">Le diagnostic nécessite JavaScript. Parcourez plutôt les <a class="text-accent underline" href="/tutoriels/">tutoriels</a>.</p></noscript>
+      </div>
+      <button type="button" data-diag-restart class="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink" hidden><Icon name="arrowLeft" size={16} /> Recommencer</button>
+    </div>
+  </section>
+  <script type="application/json" id="diag-tree" set:html={safeJson(diagnosticTree)} />
+  <script type="application/json" id="diag-tutorials" set:html={safeJson(tutorials)} />
+</BaseLayout>
+
+<script>
+  import { getNode, type DiagnosticTree } from '../lib/diagnostic';
+  import { difficultyLabel } from '../lib/format';
+
+  interface Tuto { url: string; title: string; deviceName: string; category: string; difficulty: number }
+
+  const tree: DiagnosticTree = JSON.parse(document.getElementById('diag-tree')!.textContent!);
+  const tutorials: Tuto[] = JSON.parse(document.getElementById('diag-tutorials')!.textContent!);
+  const box = document.querySelector<HTMLElement>('[data-diag]')!;
+  const dots = document.querySelector<HTMLElement>('[data-diag-dots]')!;
+  const restart = document.querySelector<HTMLButtonElement>('[data-diag-restart]')!;
+  let history: string[] = [];
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function show(id: string) {
+    history = [...history, id];
+    const node = getNode(tree, id);
+    box.replaceChildren();
+    box.classList.remove('animate-rise');
+    void box.offsetWidth;
+    box.classList.add('animate-rise');
+    dots.replaceChildren(...history.map((_, i) => el('span', `h-1.5 rounded-full transition-all ${i === history.length - 1 ? 'w-8 bg-accent' : 'w-4 bg-line'}`)));
+    restart.hidden = history.length <= 1;
+
+    if (node.kind === 'question') {
+      box.append(el('p', 'font-mono text-xs text-muted', `Question ${history.length}`));
+      box.append(el('h2', 'mt-2 text-2xl font-bold sm:text-3xl', node.text));
+      if (node.hint) box.append(el('p', 'mt-2 text-muted', node.hint));
+      const list = el('div', 'mt-6 grid gap-3');
+      for (const answer of node.answers) {
+        const button = el('button', 'group flex items-center justify-between rounded-xl border border-line bg-bg px-5 py-4 text-left font-medium transition hover:border-accent hover:bg-accent-soft', answer.label);
+        button.type = 'button';
+        button.dataset.answer = answer.next;
+        const arrow = el('span', 'text-accent opacity-0 transition group-hover:opacity-100', '→');
+        button.append(arrow);
+        button.addEventListener('click', () => show(answer.next));
+        list.append(button);
+      }
+      box.append(list);
+      return;
+    }
+
+    box.append(el('p', 'eyebrow text-teal!', 'Diagnostic probable'));
+    box.append(el('h2', 'mt-2 text-3xl font-bold', node.title));
+    box.append(el('p', 'mt-3 text-lg text-muted', node.text));
+    const matches = tutorials.filter((t) => t.category === node.category);
+    const list = el('div', 'mt-6 grid gap-3');
+    for (const t of matches) {
+      const a = el('a', 'flex items-center justify-between gap-4 rounded-xl border border-line bg-bg p-4 transition hover:border-accent');
+      a.href = t.url;
+      const text = el('span', '');
+      text.append(el('span', 'block font-semibold', t.title), el('span', 'text-sm text-muted', `${t.deviceName} · ${difficultyLabel(t.difficulty)}`));
+      a.append(text, el('span', 'text-accent', '→'));
+      list.append(a);
+    }
+    if (matches.length === 0) list.append(el('p', 'text-muted', 'Aucun tutoriel pour cette panne pour le moment.'));
+    box.append(list);
+    const all = el('a', 'btn-ghost mt-6', 'Voir toute la catégorie');
+    all.href = `/pannes/${node.category}/`;
+    box.append(all);
+  }
+
+  restart.addEventListener('click', () => { history = []; show(tree.start); });
+  show(tree.start);
+</script>

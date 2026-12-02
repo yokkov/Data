@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page introuvable" description="Cette page n'existe pas.">
+  <section class="blueprint grid min-h-[70vh] place-items-center border-b border-line">
+    <div class="container-x text-center">
+      <p class="font-mono text-8xl font-bold text-accent">404</p>
+      <h1 class="mt-4 text-3xl font-bold">Cette pièce est introuvable</h1>
+      <p class="mt-2 text-muted">La page a peut-être été déplacée. Cherchez votre tutoriel :</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button type="button" class="btn-primary" data-open-search><Icon name="search" size={18} /> Rechercher</button>
+        <a href="/" class="btn-ghost">Retour à l'accueil</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

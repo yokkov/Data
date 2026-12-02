@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import Icon from '../../components/Icon.astro';
+import { BRANDS, type Brand } from '../../data/brands';
+import { getDevices, getTutorialCards } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({ params: { brand: brand.id }, props: { brand } }));
+}
+
+interface Props { brand: Brand }
+const { brand } = Astro.props;
+const devices = (await getDevices()).filter((d) => d.data.brand === brand.id);
+const tutorials = (await getTutorialCards()).filter((t) => t.brand === brand.id);
+---
+
+<BaseLayout title={`Réparer un téléphone ${brand.name}`} description={`Tutoriels de réparation pour les smartphones ${brand.name} : écran, batterie, port de charge et plus.`}>
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: 'Marques', href: '/tutoriels/' }, { label: brand.name }]} />
+      <h1 class="mt-5 text-4xl font-bold sm:text-5xl">{brand.name}</h1>
+      <p class="mt-2 text-lg text-muted">{devices.length} modèle(s) · {tutorials.length} tutoriel(s)</p>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    <h2 class="text-2xl font-bold">Choisissez votre modèle</h2>
+    <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {devices.map((d) => (
+        <a href={`/appareils/${d.id}/`} class="card-link flex items-center gap-3 p-4">
+          <span class="grid size-10 place-items-center rounded-lg bg-surface-2 text-muted"><Icon name="phone" /></span>
+          <span><span class="block font-semibold">{d.data.name}</span><span class="font-mono text-xs text-muted">{d.data.year}</span></span>
+        </a>
+      ))}
+    </div>
+    {tutorials.length > 0 && (
+      <>
+        <h2 class="mt-14 text-2xl font-bold">Tutoriels {brand.name}</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tutorials.map((t) => <TutorialCard tutorial={t} />)}</div>
+      </>
+    )}
+  </div>
+</BaseLayout>

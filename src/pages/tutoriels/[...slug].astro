@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 
 interface Props { entry: TutorialEntry }
 const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content } = await render(entry);
 const data = entry.data;
 const device = data.device ? await getEntry(data.device) : undefined;
 const brand = device ? brandById(device.data.brand) : undefined;
@@ -54,7 +54,6 @@ const jsonLd = {
   supply: data.parts.map((p) => ({ '@type': 'HowToSupply', name: p.name })),
   step: stepTitles.map((title, i) => ({ '@type': 'HowToStep', position: i + 1, name: title, url: `${Astro.url.href}#etape-${i + 1}` })),
 };
-void headings;
 ---
 
 <BaseLayout title={`${data.title} — ${deviceLabel}`} description={data.summary} jsonLd={jsonLd}>

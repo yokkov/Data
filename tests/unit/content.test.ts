@@ -36,3 +36,16 @@ describe('reference data lookups', () => {
     expect(BRANDS.map((b) => b.id)).toEqual([...BRAND_IDS]);
   });
 });
+
+import { safeJson } from '../../src/lib/content';
+
+describe('safeJson', () => {
+  test('escapes characters that could close a script tag', () => {
+    const out = safeJson({ title: '</script><script>alert(1)</script>' });
+    expect(out).not.toContain('<');
+    expect(JSON.parse(out)).toEqual({ title: '</script><script>alert(1)</script>' });
+  });
+  test('escapes line separators and ampersands', () => {
+    expect(safeJson('a\u2028b&c')).toBe('"a\\u2028b\\u0026c"');
+  });
+});

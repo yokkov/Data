@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import Tip from '../components/Tip.astro';
+
+const tools = await getCollection('tools');
+const groups = [
+  { title: 'Le kit de base', text: 'Indispensable pour presque toutes les réparations.', items: tools.filter((t) => t.data.essential) },
+  { title: 'Pour aller plus loin', text: 'Confort, propreté et finitions dignes d’un pro.', items: tools.filter((t) => !t.data.essential) },
+];
+---
+
+<BaseLayout title="Outils de réparation" description="La liste des outils indispensables pour réparer un smartphone, avec leur usage et leur prix.">
+  <section class="blueprint border-b border-line">
+    <div class="container-x py-12">
+      <Breadcrumbs items={[{ label: 'Outils' }]} />
+      <h1 class="mt-5 text-4xl font-bold sm:text-5xl">La trousse à outils</h1>
+      <p class="mt-3 max-w-2xl text-lg text-muted">Avec environ 50 € de matériel, vous pouvez réaliser l'immense majorité des réparations de ce site.</p>
+    </div>
+  </section>
+  <div class="container-x py-10">
+    <Tip title="Le bon réflexe">Un kit tout-en-un (tournevis + ventouse + médiators + spudger) revient souvent moins cher que les outils achetés séparément.</Tip>
+    {groups.map((g) => (
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">{g.title}</h2>
+        <p class="mt-1 text-muted">{g.text}</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((tool) => (
+            <article id={tool.id} class="card scroll-mt-24 p-5 target:border-accent target:shadow-[0_0_0_3px_var(--accent-soft)]">
+              <div class="flex items-start justify-between gap-3">
+                <span class="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent"><Icon name="wrench" /></span>
+                <span class="font-mono text-xs text-muted">{tool.data.price}</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold">{tool.data.name}</h3>
+              <p class="mt-1.5 text-sm text-muted">{tool.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
