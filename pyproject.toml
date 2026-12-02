@@ -1,0 +1,19 @@
+[project]
+name = "trading-desk"
+version = "0.1.0"
+description = "Salle de marché multi-agents (Claude) en paper trading"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.16", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+yahoo = ["yfinance>=0.2"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+trading-desk = "trading_desk.cli:main"
+
+[tool.setuptools]
+packages = ["trading_desk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

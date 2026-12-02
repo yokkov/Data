@@ -1,0 +1,146 @@
+"""La salle de marché : six bots qui parlent dans un même fil, puis des garde-fous codés en dur."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .llm import LLM
+from .models import (
+    ChiefDecision,
+    Decision,
+    DeskMessage,
+    MarketSnapshot,
+    RiskView,
+    ScannerView,
+    SkepticView,
+    TraderPlan,
+    Verdict,
+)
+
+COMMON = (
+    "Tu fais partie d'une petite salle de marché de six bots qui discutent dans un groupe. "
+    "On fait du paper trading (argent fictif), positions acheteuses uniquement, horizon intraday "
+    "à quelques jours. Réponds en français, court et concret, comme dans un chat d'équipe. "
+    "N'invente aucun chiffre : appuie-toi sur les données fournies et le fil."
+)
+
+ROLES = {
+    "Scanner": "Ton rôle : Scanner. Tu repères ce qui sort de l'ordinaire (volume, variation, cassure).",
+    "News": (
+        "Ton rôle : News. Cherche sur le web l'actualité récente (24-48 h) du titre et explique "
+        "pourquoi le prix bouge. Cite tes sources. Si rien n'explique le mouvement, dis-le."
+    ),
+    "Trader": (
+        "Ton rôle : Trader. Propose un plan précis (entrée, objectif, stop) ou dis que tu ne "
+        "trades pas. L'entrée doit être proche du dernier prix ; stop < entrée < objectif."
+    ),
+    "Sceptique": (
+        "Ton rôle : Sceptique. Tu contestes chaque trade. Trouve la meilleure raison de ne PAS "
+        "y aller et note sa force de 1 à 5 (5 = on ne doit pas trader)."
+    ),
+    "Risque": (
+        "Ton rôle : Gestion du risque. Décide la taille de position en % du capital (0 à 5). "
+        "Réduis-la si le stop est large, si l'objection du sceptique est forte ou si la news est floue."
+    ),
+    "Chef": (
+        "Ton rôle : Chef de desk. Lis tout le fil et tranche : ACHETER, ATTENDRE ou PASSER. "
+        "Dans le doute, n'achète pas."
+    ),
+}
+
+
+@dataclass(frozen=True)
+class RiskLimits:
+    max_position_pct: float = 5.0
+    min_reward_risk: float = 1.5
+    max_entry_gap_pct: float = 2.0
+    skeptic_veto: int = 5
+
+
+def _system(role: str) -> str:
+    return f"{COMMON}\n\n{ROLES[role]}"
+
+
+def _describe(snapshot: MarketSnapshot) -> str:
+    closes = ", ".join(f"{c:.2f}" for c in snapshot.recent_closes)
+    return (
+        f"Titre : {snapshot.ticker}\n"
+        f"Dernier prix : {snapshot.last_price:.2f}\n"
+        f"Variation : {snapshot.change_pct:+.2f} %\n"
+        f"Volume vs moyenne : x{snapshot.volume_ratio:.1f}\n"
+        f"Plus haut / bas récents : {snapshot.high_20:.2f} / {snapshot.low_20:.2f}\n"
+        f"Dernières clôtures : {closes}"
+    )
+
+
+def _prompt(snapshot: MarketSnapshot, transcript: tuple[DeskMessage, ...]) -> str:
+    thread = "\n".join(f"[{m.bot}] {m.text}" for m in transcript) or "(vide)"
+    return f"Données de marché :\n{_describe(snapshot)}\n\nFil du groupe :\n{thread}"
+
+
+def run_desk(snapshot: MarketSnapshot, llm: LLM, limits: RiskLimits) -> Decision:
+    """Fait tourner une ronde de discussion sur un titre et renvoie la décision finale."""
+    transcript: tuple[DeskMessage, ...] = ()
+
+    def say(bot: str, text: str) -> None:
+        nonlocal transcript
+        transcript = (*transcript, DeskMessage(bot=bot, text=text))
+
+    scan = llm.structured(_system("Scanner"), _prompt(snapshot, transcript), ScannerView)
+    say("Scanner", scan.message)
+    if not scan.unusual:
+        return Decision(ticker=snapshot.ticker, verdict=Verdict.PASSER, transcript=transcript)
+
+    say("News", llm.research(_system("News"), _prompt(snapshot, transcript)))
+    plan = llm.structured(_system("Trader"), _prompt(snapshot, transcript), TraderPlan)
+    say("Trader", plan.message)
+    skeptic = llm.structured(_system("Sceptique"), _prompt(snapshot, transcript), SkepticView)
+    say("Sceptique", skeptic.message)
+    risk = llm.structured(_system("Risque"), _prompt(snapshot, transcript), RiskView)
+    say("Risque", risk.message)
+    chief = llm.structured(_system("Chef"), _prompt(snapshot, transcript), ChiefDecision)
+    say("Chef", chief.message)
+
+    return apply_guardrails(snapshot, plan, skeptic, risk, chief, transcript, limits)
+
+
+def apply_guardrails(
+    snapshot: MarketSnapshot,
+    plan: TraderPlan,
+    skeptic: SkepticView,
+    risk: RiskView,
+    chief: ChiefDecision,
+    transcript: tuple[DeskMessage, ...],
+    limits: RiskLimits,
+) -> Decision:
+    """Règles en code : l'IA peut proposer, mais ne peut pas contourner ces limites."""
+    base = Decision(ticker=snapshot.ticker, verdict=chief.verdict, transcript=transcript)
+    if chief.verdict is not Verdict.ACHETER:
+        return base
+
+    reason = _blocking_reason(snapshot, plan, skeptic, limits)
+    if reason:
+        return base.model_copy(update={"verdict": Verdict.ATTENDRE, "override_reason": reason})
+
+    size = max(0.0, min(risk.position_pct, limits.max_position_pct))
+    return base.model_copy(
+        update={"entry": plan.entry, "target": plan.target, "stop": plan.stop, "position_pct": size}
+    )
+
+
+def _blocking_reason(
+    snapshot: MarketSnapshot, plan: TraderPlan, skeptic: SkepticView, limits: RiskLimits
+) -> str | None:
+    if not plan.wants_trade:
+        return "Le trader ne propose pas de trade."
+    if not (plan.stop < plan.entry < plan.target):
+        return "Plan incohérent : il faut stop < entrée < objectif."
+    gap = abs(plan.entry / snapshot.last_price - 1) * 100
+    if gap > limits.max_entry_gap_pct:
+        return f"Entrée trop loin du prix du marché ({gap:.1f} %)."
+    reward_risk = (plan.target - plan.entry) / (plan.entry - plan.stop)
+    if reward_risk < limits.min_reward_risk:
+        return f"Rapport gain/risque trop faible ({reward_risk:.2f} < {limits.min_reward_risk})."
+    if skeptic.objection_strength >= limits.skeptic_veto:
+        return "Veto du sceptique."
+    return None
