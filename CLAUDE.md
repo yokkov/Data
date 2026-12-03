@@ -13,3 +13,7 @@ Data service. The project purpose and stack are still to be defined; update this
 - Work on a feature branch and open a pull request into `main`.
 - Never commit secrets: `.env` files are ignored by `.gitignore`.
 - Add tests alongside new code once a stack is chosen.
+
+## Vendored references
+
+- `vendor/public-apis/` — git submodule of [public-apis/public-apis](https://github.com/public-apis/public-apis), a curated list of free public APIs (see its `README.md`). After cloning, run `git submodule update --init` to fetch it; update with `git submodule update --remote vendor/public-apis`.
