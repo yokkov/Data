@@ -1,4 +1,4 @@
-# Page Instagram anonyme — « L'Argent Clair »
+# Page Instagram anonyme — « Le 25 du Mois »
 
 Niche : finances personnelles (budget, épargne, dettes, premiers investissements), public francophone en France.
 Format « faceless » : aucun visage, aucune voix obligatoire. Uniquement des carrousels, des visuels texte et des Reels en texte animé.
@@ -9,8 +9,8 @@ Format « faceless » : aucun visage, aucune voix obligatoire. Uniquement des ca
 
 1. Crée une **adresse e-mail dédiée** (ex. Gmail ou Proton) que tu n'utilises nulle part ailleurs. C'est la clé de l'anonymat.
 2. Dans Instagram : *Ajouter un compte → Créer un compte* avec cette adresse (pas ton numéro perso si tu veux rester anonyme).
-3. Nom d'utilisateur : **@largent.clair** (variantes si pris : `@argent.clair`, `@largentclair.fr`, `@clair.argent`).
-4. Nom affiché : **L'Argent Clair | Budget & Épargne** (le nom affiché est indexé dans la recherche, d'où les mots-clés).
+3. Nom d'utilisateur : **@le25dumois** (variantes si pris : `@le.25.du.mois`, `@le25dumois.fr`, `@25dumois`).
+4. Nom affiché : **Le 25 du Mois | Budget & Épargne** (le nom affiché est indexé dans la recherche, d'où les mots-clés).
 5. Photo de profil : `visuels/profil.png`.
 6. Passe en **compte professionnel** (*Paramètres → Type de compte → Créateur*, catégorie « Éducation » ou « Finance »). Tu auras les statistiques et le lien en bio.
 7. Active la double authentification.
@@ -20,7 +20,7 @@ Format « faceless » : aucun visage, aucune voix obligatoire. Uniquement des ca
 ## 2. Bio (copier-coller)
 
 ```
-💸 Reprends le contrôle de ton argent
+📅 Pour que le 25 du mois ne soit plus la galère
 📊 Budget · Épargne · Zéro dette
 🌱 1 astuce concrète par jour, sans jargon
 👇 Le Plan 90 Jours (ebook)
@@ -45,6 +45,7 @@ Alterne une slide foncée (accroche) et des slides claires (contenu). Le modèle
 ## 4. Stratégie
 
 - **Rythme** : 4 à 5 posts par semaine (3 carrousels + 1 à 2 Reels) et 3 stories par jour (sondages, quiz, « vrai ou faux »).
+- **Le rendez-vous signature : « le 25 »**. Chaque 25 du mois, publie un post « Check du 25 » : *combien il te reste sur ton compte ?* (sondage en story) et une astuce pour tenir jusqu'à la paie. Ce rituel mensuel donne du sens au nom et fidélise les abonnés.
 - **Les 3 piliers** :
   1. **Éduquer** (60 %) : méthodes, explications, checklists.
   2. **Faire réagir** (25 %) : questions, « vrai ou faux », débats (« Livret A ou rembourser son crédit ? »).
@@ -60,7 +61,7 @@ Les posts 1 et 2 sont déjà réalisés (`visuels/carrousel-a-*.png`, `visuels/c
 
 | # | Format | Accroche (slide 1 / texte à l'écran) | Contenu |
 |---|---|---|---|
-| 1 | Carrousel | Ton salaire disparaît le 10 du mois ? | Règle 50/30/20 ✅ fait |
+| 1 | Carrousel | Plus rien sur ton compte le 25 du mois ? | Règle 50/30/20 ✅ fait |
 | 2 | Carrousel | 5 appels qui peuvent te rapporter gros | Révision des contrats ✅ fait |
 | 3 | Reel | « POV : tu fais enfin tes comptes » | 3 dépenses invisibles : abonnements, café, livraisons |
 | 4 | Carrousel | Combien garder de côté « au cas où » ? | Épargne de précaution : 1 000 € → 3 mois → 6 mois |

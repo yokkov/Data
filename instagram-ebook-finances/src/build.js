@@ -32,7 +32,7 @@ async function main() {
       path: path.join(ROOT, 'ebook', 'Le-Plan-90-Jours.pdf'),
       format: 'A5', printBackground: true, preferCSSPageSize: true,
       displayHeaderFooter: true, headerTemplate: '<span></span>',
-      footerTemplate: '<div style="font-size:7px;width:100%;text-align:center;color:#888;font-family:Arial">L\'Argent Clair · Le Plan 90 Jours · <span class="pageNumber"></span></div>',
+      footerTemplate: '<div style="font-size:7px;width:100%;text-align:center;color:#888;font-family:Arial">Le 25 du Mois · Le Plan 90 Jours · <span class="pageNumber"></span></div>',
     });
 
     const vis = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });

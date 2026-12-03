@@ -10,7 +10,7 @@ let graph: ReturnType<typeof fakeClient>;
 
 beforeEach(async () => {
   graph = fakeClient({
-    get: (path) => (path === "me" ? { username: "largent.clair", followers_count: 42 } : { status_code: "FINISHED" }),
+    get: (path) => (path === "me" ? { username: "le25dumois", followers_count: 42 } : { status_code: "FINISHED" }),
     post: () => {
       throw new Error("Erreur API Instagram : quota dépassé");
     },
@@ -52,7 +52,7 @@ describe("MCP server", () => {
   it("returns the profile as JSON text", async () => {
     const res = await client.callTool({ name: "get_profile", arguments: {} });
     const text = (res.content as { text: string }[])[0].text;
-    expect(JSON.parse(text)).toMatchObject({ username: "largent.clair" });
+    expect(JSON.parse(text)).toMatchObject({ username: "le25dumois" });
     expect(res.isError).toBeFalsy();
   });
 
