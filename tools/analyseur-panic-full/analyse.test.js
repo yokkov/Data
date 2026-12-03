@@ -57,7 +57,7 @@ test('reads SMC codes, including OCR mistakes', () => {
 
 test('decodes direct and combined SMC codes', () => {
   assert.deepEqual(A.decode(0x500000, 'g14'), { parts: ['Batterie'], rest: 0, exact: true });
-  const c = A.decode(0x10800, 'g13');
+  const c = A.decode(0x4800, 'g13');
   assert.equal(c.exact, false);
   assert.equal(c.parts.length, 2);
   assert.equal(c.rest, 0);
@@ -86,4 +86,24 @@ test('report is plain text with the hits numbered', () => {
 
 test('reads hex codes written without 0x when they contain letters', () => {
   assert.deepEqual(A.smcValues('S.sensor array 2 is a1').map(v => v.value), [0xa1]);
+});
+
+test('iPhone 13: 0x1800 = charge port + front sensors (iFixit example)', () => {
+  const r = A.analyse('S.sensor array 0 is 0x1800', 'g13', []);
+  assert.deepEqual(r.hits.map(h => h.title).sort(), ['Connecteur de charge (nappe)', 'Nappe capteurs avant']);
+  assert.ok(r.hits.find(h => h.title === 'Nappe capteurs avant').note);
+});
+
+test('iPhone 13: 0x4000 is the battery', () => {
+  assert.deepEqual(A.decode(0x4000, 'g13').parts, ['Batterie']);
+});
+
+test('iPhone 16 Pro: decimal code 3145728 = charge port', () => {
+  const r = A.analyse('sensor array 0 is 3145728', 'p16', []);
+  assert.equal(r.hits[0].title, 'Connecteur de charge (nappe)');
+  assert.equal(r.hits[0].level, 'Correspondance directe');
+});
+
+test('iPhone 14 Pro: 0xC0000 = charge port + front sensors (iFixit example)', () => {
+  assert.equal(A.decode(0xc0000, 'p14').parts.length, 2);
 });

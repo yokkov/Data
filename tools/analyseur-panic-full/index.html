@@ -80,8 +80,11 @@ const IDS={'14,5':'g13','14,2':'g13','14,3':'g13','14,4':'m13','14,7':'g14','14,
 // Nom exact de l'appareil, affiché même quand il n'a pas de table de codes SMC.
 const NAMES={'12,1':'iPhone 11','12,3':'iPhone 11 Pro','12,5':'iPhone 11 Pro Max','12,8':'iPhone SE (2e gén.)','13,1':'iPhone 12 mini','13,2':'iPhone 12','13,3':'iPhone 12 Pro','13,4':'iPhone 12 Pro Max','14,6':'iPhone SE (3e gén.)','14,4':'iPhone 13 mini','14,5':'iPhone 13','14,2':'iPhone 13 Pro','14,3':'iPhone 13 Pro Max','14,7':'iPhone 14','14,8':'iPhone 14 Plus','15,2':'iPhone 14 Pro','15,3':'iPhone 14 Pro Max','15,4':'iPhone 15','15,5':'iPhone 15 Plus','16,1':'iPhone 15 Pro','16,2':'iPhone 15 Pro Max','17,1':'iPhone 16 Pro','17,2':'iPhone 16 Pro Max','17,3':'iPhone 16','17,4':'iPhone 16 Plus','17,5':'iPhone 16e'};
 const CH='Connecteur de charge (nappe)',BAT='Batterie',FR='Nappe capteurs avant',WL='Bobine de charge sans fil',GY='Gyroscope (carte inférieure)';
-const CODES={g13:{0x10000:FR,0x800:CH,0x40000:BAT},m13:{0x400:GY},g14:{0x100000:CH,0x200000:FR,0x400000:WL,0x500000:BAT},p14:{0x41:BAT,0x20000:GY,0x40000:CH,0x80000:FR,0x100000:'Nappe bouton power'},g15:{0xa1:BAT,0x80000:CH,0x100000:FR,0x200000:WL},p15:{0xa1:BAT,0x300000:CH,0x400000:WL},p16:{0x300000:CH}};
-const CHECKS=['Inspecter la pièce, sa nappe et son connecteur (corrosion, liquide, broches tordues).','Rebrancher puis tester avec une pièce connue bonne.','Si la panne reste : contrôler la ligne sur la carte avec le schéma.'];
+// Table iFixit « Sensor Reference » (vérifiée le 03/12/2026). Pas de données iFixit pour iPhone 11, 12, 16, 16 Plus, 16e.
+const CODES={g13:{0x1000:FR,0x800:CH,0x4000:BAT},m13:{0x400:GY},g14:{0x100000:CH,0x200000:FR,0x400000:WL,0x500000:BAT},p14:{0x41:BAT,0x20000:GY,0x40000:CH,0x80000:FR,0x100000:'Nappe bouton power'},g15:{0xa1:BAT,0x80000:CH,0x100000:FR,0x200000:WL},p15:{0xa1:BAT,0x300000:CH,0x400000:WL},p16:{0x300000:CH}};
+// Conséquences d'un remplacement, d'après les notes iFixit.
+const NOTES={[FR]:'Pièce appairée : après remplacement, True Tone et luminosité auto sont perdus (Face ID aussi avant iOS 15.2).',[BAT]:'Batterie non Apple ou non appairée : message « pièce non authentique ». Pièce Apple + Repair Assistant (iOS 18) pour l\'éviter.',[WL]:'Bobine appairée à l\'appareil : une autre bobine ou vitre arrière reproduit souvent la panne. Pièce Apple + Repair Assistant.'};
+const CHECKS=['Inspecter la pièce, sa nappe et son connecteur (corrosion, liquide, broches tordues).','Rebrancher puis tester avec une pièce connue bonne.','Si la panne reste : contrôler la ligne sur la carte avec le schéma (mesures en mode diode), surtout après oxydation.'];
 // sensor:true = ne chercher que dans la liste « Missing sensor(s) ».
 const RULES=[
   {re:/PRS0/i,name:'Capteur PRS0 absent (baromètre)',part:'Connecteur de charge ou son connecteur sur la carte',sensor:true},
@@ -176,7 +179,7 @@ function analyse(t,model,custom){
 
   for(const {value,index} of smcValues(t)){
     const hex='0x'+value.toString(16),d=decode(value,model),p=around(t,index);
-    for(const part of d.parts)push({title:part,why:'Code SMC '+hex,level:d.exact?'Correspondance directe':'Code combiné, à confirmer',strong:d.exact,proof:p,src:SMC,q:hex});
+    for(const part of d.parts)push({title:part,note:NOTES[part]||'',why:'Code SMC '+hex+' ('+value+' en décimal)',level:d.exact?'Correspondance directe':'Code combiné, à confirmer',strong:d.exact,proof:p,src:SMC,q:hex});
     if(d.rest){
       const rh='0x'+d.rest.toString(16);
       push({title:'Code non reconnu : '+rh,why:known?'Aucune correspondance pour ce modèle':'Pas de table de codes pour ce modèle',level:known?'Inconnu':'Choisis le modèle',proof:p,src:SMC,q:rh});
@@ -236,7 +239,7 @@ if(typeof document!=='undefined'){
     if(!r.hits.length)h+='<p><b>Log non reconnu.</b> Aucun composant proposé. Vérifie le texte (« panicString ») et le modèle, ou ajoute une règle d\'atelier.</p>';
     for(const x of r.hits){
       const q=encodeURIComponent('iPhone panic '+x.q+' '+(name||MODELS[model]||''));
-      h+=`<div class="hit${x.strong?'':' weak'}"><b>${esc(x.title)}</b><span class="tag">${esc(x.level)}</span><br>${esc(x.why)}${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}<br>${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div>`;
+      h+=`<div class="hit${x.strong?'':' weak'}"><b>${esc(x.title)}</b><span class="tag">${esc(x.level)}</span><br>${esc(x.why)}${x.note?'<br><span class="mut">⚠️ '+esc(x.note)+'</span>':''}${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}<br>${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div>`;
     }
     if(r.hits.length)h+='<h2>Vérifications conseillées</h2><ul>'+CHECKS.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>';
     h+='<button id="copy" type="button">Copier le rapport (fiche client)</button>';
