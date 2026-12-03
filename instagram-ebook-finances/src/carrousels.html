@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; background: #ccc; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; padding: 110px 100px; background: #F6F1E7; color: #1F3D2B; }
+  .slide.fonce { background: #1F3D2B; color: #fff; }
+  .marque { position: absolute; top: 60px; left: 100px; font-size: 26px; letter-spacing: 6px; text-transform: uppercase; color: #B8901C; font-weight: 700; }
+  .fonce .marque { color: #f0d77a; }
+  .page { position: absolute; top: 60px; right: 100px; font-size: 26px; opacity: .6; }
+  .grand { font-size: 112px; font-weight: 800; line-height: 1.0; margin-top: 200px; }
+  .grand span { color: #B8901C; }
+  .fonce .grand span { color: #f0d77a; }
+  .sous { font-size: 44px; line-height: 1.35; margin-top: 60px; opacity: .9; }
+  .n { font-size: 200px; font-weight: 800; color: #B8901C; line-height: 1; margin-top: 120px; }
+  h2 { font-size: 72px; line-height: 1.1; margin-top: 30px; font-weight: 800; }
+  p { font-size: 42px; line-height: 1.45; margin-top: 40px; }
+  .swipe { position: absolute; bottom: 70px; right: 100px; font-size: 32px; font-weight: 700; }
+  .pied { position: absolute; bottom: 70px; left: 100px; font-size: 28px; opacity: .7; }
+  .barre { display: flex; height: 120px; margin-top: 70px; border-radius: 20px; overflow: hidden; font-size: 40px; font-weight: 800; color: #fff; }
+  .barre div { display: flex; align-items: center; justify-content: center; }
+  .cercle { position: absolute; right: -260px; bottom: -260px; width: 800px; height: 800px; border-radius: 50%; border: 90px solid rgba(240,215,122,.16); }
+  .profil { width: 1080px; height: 1080px; background: #1F3D2B; display: flex; align-items: center; justify-content: center; }
+  .profil div { width: 620px; height: 620px; border-radius: 50%; border: 34px solid #f0d77a; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 250px; font-weight: 800; letter-spacing: -10px; }
+  .couv { width: 1080px; height: 1350px; background: #F6F1E7; display: flex; align-items: center; justify-content: center; }
+  .couv .livre { width: 640px; height: 905px; background: #1F3D2B; color: #fff; padding: 80px 64px; position: relative; overflow: hidden; box-shadow: 40px 40px 0 rgba(31,61,43,.18); }
+  .couv .livre .m { font-size: 22px; letter-spacing: 6px; color: #f0d77a; text-transform: uppercase; }
+  .couv .livre .t { font-size: 120px; font-weight: 800; line-height: .98; margin-top: 150px; }
+  .couv .livre .t span { color: #f0d77a; }
+  .couv .livre .s { font-size: 34px; line-height: 1.35; margin-top: 40px; }
+  .couv .livre .c { position: absolute; right: -170px; bottom: -170px; width: 520px; height: 520px; border-radius: 50%; border: 60px solid rgba(240,215,122,.18); }
+</style>
+</head>
+<body>
+
+<!-- Photo de profil -->
+<div class="profil" id="profil"><div>AC</div></div>
+
+<!-- Mockup couverture ebook -->
+<div class="couv" id="couverture-ebook"><div class="livre">
+  <div class="m">L'Argent Clair</div>
+  <div class="t">Le Plan<br><span>90 Jours</span></div>
+  <div class="s">Reprendre le contrôle de son argent, sans se priver de tout.</div>
+  <div class="c"></div>
+</div></div>
+
+<!-- Carrousel A : 50/30/20 -->
+<div class="slide fonce" id="carrousel-a-1"><div class="marque">L'Argent Clair</div><div class="page">1/5</div>
+  <div class="grand">Ton salaire<br>disparaît<br><span>le 10 du mois ?</span></div>
+  <div class="sous">La règle simple qui change tout.</div>
+  <div class="swipe">Glisse →</div><div class="cercle"></div></div>
+
+<div class="slide" id="carrousel-a-2"><div class="marque">L'Argent Clair</div><div class="page">2/5</div>
+  <h2 style="margin-top:200px">La règle<br>50 / 30 / 20</h2>
+  <div class="barre"><div style="width:50%;background:#1F3D2B">50 %</div><div style="width:30%;background:#B8901C">30 %</div><div style="width:20%;background:#7a9a6d">20 %</div></div>
+  <p><b>50 %</b> pour les besoins<br><b>30 %</b> pour les envies<br><b>20 %</b> pour ton avenir</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide" id="carrousel-a-3"><div class="marque">L'Argent Clair</div><div class="page">3/5</div>
+  <div class="n">2 000 €</div>
+  <h2>net par mois, ça donne :</h2>
+  <p>🏠 1 000 € — loyer, factures, courses<br>🎉 600 € — sorties, shopping, loisirs<br>🌱 400 € — épargne et dettes</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide" id="carrousel-a-4"><div class="marque">L'Argent Clair</div><div class="page">4/5</div>
+  <h2 style="margin-top:200px">Le secret :<br>inverser l'ordre.</h2>
+  <p>N'épargne pas « ce qui reste ».<br>Il ne reste jamais rien.</p>
+  <p><b>Le jour de la paie</b>, programme un virement automatique de tes 20 %. Vis avec le reste.</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide fonce" id="carrousel-a-5"><div class="marque">L'Argent Clair</div><div class="page">5/5</div>
+  <div class="grand" style="font-size:96px">Loyer trop<br>élevé pour<br><span>50 % ?</span></div>
+  <p>Commence en 70 / 20 / 10.<br>L'important, c'est de commencer.</p>
+  <p style="font-size:36px;opacity:.85">📌 Enregistre ce post · Plan complet en 90 jours : lien en bio</p>
+  <div class="cercle"></div></div>
+
+<!-- Carrousel B : checklist contrats -->
+<div class="slide fonce" id="carrousel-b-1"><div class="marque">L'Argent Clair</div><div class="page">1/6</div>
+  <div class="grand" style="font-size:100px">5 appels<br>qui peuvent te<br><span>rapporter gros</span></div>
+  <div class="sous">Un samedi matin. Une seule fois. Économies chaque mois.</div>
+  <div class="swipe">Glisse →</div><div class="cercle"></div></div>
+
+<div class="slide" id="carrousel-b-2"><div class="marque">L'Argent Clair</div><div class="page">2/6</div>
+  <div class="n">01</div><h2>Ton forfait mobile</h2>
+  <p>Les forfaits sans engagement ont beaucoup baissé. Si tu paies le même prix depuis 4 ans, compare.</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide" id="carrousel-b-3"><div class="marque">L'Argent Clair</div><div class="page">3/6</div>
+  <div class="n">02</div><h2>Ta box internet</h2>
+  <p>Le prix promo augmente souvent après 12 mois. Un appel au service client peut suffire à le faire baisser.</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide" id="carrousel-b-4"><div class="marque">L'Argent Clair</div><div class="page">4/6</div>
+  <div class="n">03</div><h2>Tes assurances auto & habitation</h2>
+  <p>Après un an de contrat, tu peux en général résilier à tout moment (loi Hamon). Fais jouer la concurrence.</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide" id="carrousel-b-5"><div class="marque">L'Argent Clair</div><div class="page">5/6</div>
+  <div class="n">04 · 05</div><h2>Assurance de prêt & banque</h2>
+  <p>Assurance emprunteur : changeable à tout moment (loi Lemoine).<br>Frais bancaires : vérifie carte, tenue de compte, commissions.</p>
+  <div class="swipe">→</div></div>
+
+<div class="slide fonce" id="carrousel-b-6"><div class="marque">L'Argent Clair</div><div class="page">6/6</div>
+  <div class="grand" style="font-size:96px">Et l'argent<br>économisé ?<br><span>Vire-le tout de suite.</span></div>
+  <p>Sinon, il disparaît dans le quotidien.</p>
+  <p style="font-size:36px;opacity:.85">📌 Enregistre · Partage à quelqu'un qui paie trop cher sa box</p>
+  <div class="cercle"></div></div>
+
+</body>
+</html>
