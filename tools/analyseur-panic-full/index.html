@@ -24,8 +24,10 @@ label.btn{position:relative;overflow:hidden}
 label.btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;font-size:200px;cursor:pointer}
 .mut{color:var(--mut);font-size:.9rem}a{color:var(--acc)}
 .hit{border-left:4px solid var(--acc);padding-left:10px;margin:14px 0}
-.hit.weak{border-left-color:var(--line)}
+.hit.medium{border-left-color:var(--warn)}.hit.low{border-left-color:var(--line)}
 .warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+.blk{margin:6px 0}.lbl{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+ol{margin:4px 0;padding-left:20px}
 .tag{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-left:4px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:.9rem}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 code,pre{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
@@ -84,6 +86,9 @@ const CH='Connecteur de charge (nappe)',BAT='Batterie',FR='Nappe capteurs avant'
 const CODES={g13:{0x1000:FR,0x800:CH,0x4000:BAT},m13:{0x400:GY},g14:{0x100000:CH,0x200000:FR,0x400000:WL,0x500000:BAT},p14:{0x41:BAT,0x20000:GY,0x40000:CH,0x80000:FR,0x100000:'Nappe bouton power'},g15:{0xa1:BAT,0x80000:CH,0x100000:FR,0x200000:WL},p15:{0xa1:BAT,0x300000:CH,0x400000:WL},p16:{0x300000:CH}};
 // Conséquences d'un remplacement, d'après les notes iFixit.
 const NOTES={[FR]:'Pièce appairée : après remplacement, True Tone et luminosité auto sont perdus (Face ID aussi avant iOS 15.2).',[BAT]:'Batterie non Apple ou non appairée : message « pièce non authentique ». Pièce Apple + Repair Assistant (iOS 18) pour l\'éviter.',[WL]:'Bobine appairée à l\'appareil : une autre bobine ou vitre arrière reproduit souvent la panne. Pièce Apple + Repair Assistant.'};
+const SOFT_CHECKS=['Sauvegarder les données.','Mettre à jour iOS, ou restaurer avec un ordinateur (DFU si besoin).','Si le même panic revient après une restauration propre : chercher une cause matérielle.'];
+const UNKNOWN_CHECKS=['Vérifier le modèle choisi.','Relire le code sur le log (erreur de lecture possible sur une photo).','Une fois la pièce confirmée à l\'atelier, l\'ajouter dans « Mes règles ».'];
+const CONF={high:'élevée',medium:'moyenne',low:'faible'},RANK={high:0,medium:1,low:2};
 const CHECKS=['Inspecter la pièce, sa nappe et son connecteur (corrosion, liquide, broches tordues).','Rebrancher puis tester avec une pièce connue bonne.','Si la panne reste : contrôler la ligne sur la carte avec le schéma (mesures en mode diode), surtout après oxydation.'];
 // sensor:true = ne chercher que dans la liste « Missing sensor(s) ».
 const RULES=[
@@ -144,12 +149,13 @@ function parseCode(v){
 }
 
 function smcValues(t){
-  const out=[],seen=new Set(),re=/(?:S\.?\s*)?sensor\s+array\s+\d+(?:\s*-\s*\d+)?\s+is\s+([0-9a-fxoil|,\s]+)/gi;let m;
+  const out=[],seen=new Set(),re=/(?:S\.?\s*)?sensor\s+array\s+(\d+(?:\s*-\s*\d+)?)\s+is\s+([0-9a-fxoil|,\s]+)/gi;let m;
   while((m=re.exec(t))){
-    for(const raw of m[1].split(',')){
+    const array=m[1].replace(/\s/g,''),words=m[2].split(',');
+    words.forEach((raw,i)=>{
       const n=parseCode(cleanHex(raw));
-      if(n>0&&!seen.has(n)){seen.add(n);out.push({value:n,index:m.index})}
-    }
+      if(n>0&&!seen.has(n)){seen.add(n);out.push({value:n,index:m.index,array,word:i+1,words:words.length})}
+    });
   }
   return out;
 }
@@ -166,6 +172,8 @@ function decode(v,model){
 
 function around(t,i){return t.slice(Math.max(0,i-50),i+110).replace(/\s+/g,' ').trim()}
 
+// Chaque piste = signature détectée (why, pos, proof) → pièce candidate (title) → test de confirmation (tests).
+// conf porte sur la signature, pas sur la panne de la pièce.
 function analyse(t,model,custom){
   const hits=[],keys=new Set();
   const push=h=>{const k=h.title+'|'+h.why;if(keys.has(k))return;keys.add(k);hits.push(h)};
@@ -174,15 +182,19 @@ function analyse(t,model,custom){
 
   const low=t.toLowerCase();
   const mineHits=(custom||[]).filter(r=>r&&r.k&&low.includes(String(r.k).toLowerCase()))
-    .map(r=>({title:r.c,why:'Ma règle : '+r.k,level:'Mon atelier',strong:true,proof:proof(new RegExp(r.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')),src:'',q:r.k}));
-  mineHits.forEach(push); // mes règles en tête, dans l'ordre de saisie
+    .map(r=>({title:r.c,why:'Ma règle : '+r.k,mine:true,conf:'medium',basis:'Mot-clé de ta règle d\'atelier trouvé dans le log',tests:CHECKS,proof:proof(new RegExp(r.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')),src:'',q:r.k}));
+  mineHits.forEach(push);
 
-  for(const {value,index} of smcValues(t)){
-    const hex='0x'+value.toString(16),d=decode(value,model),p=around(t,index);
-    for(const part of d.parts)push({title:part,note:NOTES[part]||'',why:'Code SMC '+hex+' ('+value+' en décimal)',level:d.exact?'Correspondance directe':'Code combiné, à confirmer',strong:d.exact,proof:p,src:SMC,q:hex});
+  for(const c of smcValues(t)){
+    const hex='0x'+c.value.toString(16),d=decode(c.value,model),p=around(t,c.index);
+    const pos='sensor array '+c.array+(c.words>1?', mot '+c.word+'/'+c.words:'');
+    const why='Code SMC '+hex+' ('+c.value+' en décimal)';
+    for(const part of d.parts)push({title:part,note:NOTES[part]||'',why,pos,proof:p,src:SMC,q:hex,tests:CHECKS,
+      conf:d.exact?'high':'medium',basis:d.exact?'Code exact de la table iFixit pour ce modèle':'Code décomposé en plusieurs pièces : chacune est à vérifier'});
     if(d.rest){
       const rh='0x'+d.rest.toString(16);
-      push({title:'Code non reconnu : '+rh,why:known?'Aucune correspondance pour ce modèle':'Pas de table de codes pour ce modèle',level:known?'Inconnu':'Choisis le modèle',proof:p,src:SMC,q:rh});
+      push({title:'Code non reconnu : '+rh,why,pos,proof:p,src:SMC,q:rh,tests:UNKNOWN_CHECKS,conf:'low',
+        basis:known?'Aucune correspondance pour ce modèle':'Pas de table de codes pour ce modèle : choisis le modèle ou ajoute une règle'});
     }
   }
 
@@ -190,9 +202,15 @@ function analyse(t,model,custom){
   const watch=missing?missing[1]:'';
   for(const r of RULES){
     if(missing&&r.software)continue; // capteur absent : le watchdog n'est qu'une conséquence
-    if(r.re.test(r.sensor?watch:t))push({title:r.part,why:r.name,level:r.software?'Piste logicielle':'Piste',strong:!!r.sensor,proof:proof(r.re),src:IFX,q:r.name});
+    if(!r.re.test(r.sensor?watch:t))continue;
+    push({title:r.part,why:r.name,proof:proof(r.re),src:IFX,q:r.name,
+      tests:r.software?SOFT_CHECKS:CHECKS,
+      conf:r.sensor?'high':r.software?'low':'medium',
+      basis:r.sensor?'Capteur nommé dans « Missing sensor(s) »':r.software?'Signature souvent logicielle':'Mot-clé connu trouvé dans le log'});
   }
 
+  // Mes règles d'abord (ordre de saisie), puis par confiance ; sort est stable.
+  hits.sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||RANK[a.conf]-RANK[b.conf]);
   return{hits,missing:watch.trim()};
 }
 
@@ -205,7 +223,11 @@ function report(p,model,r,name){
   if(r.missing)L.push('Capteur(s) absent(s) : '+r.missing);
   L.push('');
   if(!r.hits.length)L.push('Aucun composant proposé.');
-  r.hits.forEach((h,i)=>L.push((i+1)+'. '+h.title+' ('+h.why+', '+h.level+')'));
+  r.hits.forEach((h,i)=>{
+    L.push((i+1)+'. '+h.title+' (confiance '+CONF[h.conf]+')');
+    L.push('   Signature : '+h.why+(h.pos?' — '+h.pos:''));
+    L.push('   Test : '+h.tests.join(' / '));
+  });
   L.push('','Indice seulement : à confirmer par des mesures.');
   return L.join('\n');
 }
@@ -237,16 +259,22 @@ if(typeof document!=='undefined'){
     if(sel.value&&auto&&auto!=='other'&&sel.value!==auto)h+='<p class="warn">Le log indique '+esc(name)+' mais le modèle choisi est « '+esc(MODELS[sel.value])+' ». Les codes SMC dépendent du modèle : vérifie.</p>';
     if(p.head)h+='<p class="mut">Message du panic :</p><pre>'+esc(p.head)+'</pre>';
     if(!r.hits.length)h+='<p><b>Log non reconnu.</b> Aucun composant proposé. Vérifie le texte (« panicString ») et le modèle, ou ajoute une règle d\'atelier.</p>';
-    for(const x of r.hits){
-      const q=encodeURIComponent('iPhone panic '+x.q+' '+(name||MODELS[model]||''));
-      h+=`<div class="hit${x.strong?'':' weak'}"><b>${esc(x.title)}</b><span class="tag">${esc(x.level)}</span><br>${esc(x.why)}${x.note?'<br><span class="mut">⚠️ '+esc(x.note)+'</span>':''}${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}<br>${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div>`;
-    }
-    if(r.hits.length)h+='<h2>Vérifications conseillées</h2><ul>'+CHECKS.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>';
+    if(r.hits.length)h+='<p class="mut">La confiance porte sur la signature trouvée dans le log, pas sur la panne de la pièce.</p>';
+    for(const x of r.hits)h+=hitHTML(x,name||MODELS[model]||'');
     h+='<button id="copy" type="button">Copier le rapport (fiche client)</button>';
     lastReport=report(p,model,r,name);
     o.innerHTML=h;
     $('copy').onclick=()=>copy(lastReport);
     o.scrollIntoView({behavior:'smooth'});
+  }
+
+  function hitHTML(x,device){
+    const q=encodeURIComponent('iPhone panic '+x.q+' '+device);
+    return `<div class="hit ${x.conf}">
+<div class="blk"><span class="lbl">1. Signature détectée</span>${esc(x.why)}${x.pos?' <span class="mut">('+esc(x.pos)+')</span>':''}${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}</div>
+<div class="blk"><span class="lbl">2. Pièce candidate</span><b>${esc(x.title)}</b><span class="tag">Confiance ${CONF[x.conf]}</span>${x.mine?'<span class="tag">Mon atelier</span>':''}<br><span class="mut">${esc(x.basis)}</span>${x.note?'<br><span class="mut">⚠️ '+esc(x.note)+'</span>':''}</div>
+<div class="blk"><span class="lbl">3. Test de confirmation</span><ol>${x.tests.map(c=>'<li>'+esc(c)+'</li>').join('')}</ol></div>
+<div class="mut">${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div></div>`;
   }
 
   async function copy(text){

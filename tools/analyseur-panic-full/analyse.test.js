@@ -66,14 +66,15 @@ test('decodes direct and combined SMC codes', () => {
 test('unknown model flags the code instead of guessing', () => {
   const r = A.analyse('sensor array 1 is 0x800', '', []);
   assert.equal(r.hits.length, 1);
-  assert.equal(r.hits[0].level, 'Choisis le modèle');
+  assert.equal(r.hits[0].conf, 'low');
+  assert.match(r.hits[0].basis, /choisis le modèle/);
 });
 
 test('workshop rules come first, in order, without duplicates', () => {
   const rules = [{ k: 'ans2', c: 'NAND' }, { k: 'Recoverable', c: 'Carte mère' }, { k: 'ans2', c: 'NAND' }];
   const r = A.analyse('ANS2 Recoverable Panic', 'g13', rules);
   assert.deepEqual(r.hits.slice(0, 2).map(h => h.title), ['NAND', 'Carte mère']);
-  assert.equal(r.hits.filter(h => h.level === 'Mon atelier').length, 2);
+  assert.equal(r.hits.filter(h => h.mine).length, 2);
 });
 
 test('report is plain text with the hits numbered', () => {
@@ -101,9 +102,43 @@ test('iPhone 13: 0x4000 is the battery', () => {
 test('iPhone 16 Pro: decimal code 3145728 = charge port', () => {
   const r = A.analyse('sensor array 0 is 3145728', 'p16', []);
   assert.equal(r.hits[0].title, 'Connecteur de charge (nappe)');
-  assert.equal(r.hits[0].level, 'Correspondance directe');
+  assert.equal(r.hits[0].conf, 'high');
 });
 
 test('iPhone 14 Pro: 0xC0000 = charge port + front sensors (iFixit example)', () => {
   assert.equal(A.decode(0xc0000, 'p14').parts.length, 2);
+});
+
+test('SMC codes keep their position in the log', () => {
+  const v = A.smcValues('S.sensor array 0-1 is 0x0, 0x800\nS.sensor array 2 is 0x41');
+  assert.deepEqual(v.map(c => [c.array, c.word, c.words]), [['0-1', 2, 2], ['2', 1, 1]]);
+  const r = A.analyse('S.sensor array 0-1 is 0x0, 0x800', 'g13', []);
+  assert.equal(r.hits[0].pos, 'sensor array 0-1, mot 2/2');
+});
+
+test('each hit has signature, candidate part and confirmation tests', () => {
+  const r = A.analyse(A.parseLog(A.EXAMPLE).text, 'g13', []);
+  const h = r.hits[0];
+  assert.ok(h.why && h.title && h.tests.length && h.basis);
+  assert.equal(h.conf, 'high');
+});
+
+test('hits are sorted: workshop rules, then confidence high → low', () => {
+  const t = 'ANS2 panic, no successful checkins, S.sensor array 0 is 0x800';
+  const r = A.analyse(t, 'g13', [{ k: 'checkins', c: 'Ma pièce' }]);
+  assert.deepEqual(r.hits.map(h => h.mine ? 'mine' : h.conf), ['mine', 'high', 'medium', 'low']);
+});
+
+test('software signatures propose software tests', () => {
+  const r = A.analyse('Undefined Kernel Instruction', 'g13', []);
+  assert.equal(r.hits[0].conf, 'low');
+  assert.match(r.hits[0].tests[1], /restaurer/);
+});
+
+test('report lists confidence, signature and test for each hit', () => {
+  const p = A.parseLog(A.EXAMPLE);
+  const txt = A.report(p, 'g13', A.analyse(p.text, 'g13', []), 'iPhone 13');
+  assert.match(txt, /confiance élevée/);
+  assert.match(txt, /Signature : Capteur PRS0 absent/);
+  assert.match(txt, /Test : Inspecter/);
 });
