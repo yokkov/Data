@@ -21,8 +21,29 @@ function rows52() {
   return rows.join('\n');
 }
 
+const VISUAL_SOURCES = [
+  { source: 'carrousels.html', dir: 'visuels' },
+  { source: 'posts.html', dir: 'visuels/serie-2' },
+];
+
+/** Capture chaque élément à id d'un fichier HTML en PNG + JPEG (Instagram n'accepte que le JPEG via l'API). */
+async function renderVisuals(page, source, outDir) {
+  fs.mkdirSync(path.join(outDir, 'jpg'), { recursive: true });
+  await page.goto('file://' + path.join(__dirname, source));
+  await page.$$eval('.grille', grids => grids.forEach(g => {
+    g.innerHTML = Array.from({ length: 52 }, (_, i) => '<div>' + (i + 1) + '</div>').join('');
+  }));
+  const ids = await page.$$eval('[id]', els => els.map(e => e.id));
+  for (const id of ids) {
+    await page.$$eval('[id]', (els, keep) => els.forEach(e => { e.style.display = e.id === keep ? '' : 'none'; }), id);
+    const el = page.locator('[id="' + id + '"]');
+    await el.screenshot({ path: path.join(outDir, id + '.png') });
+    await el.screenshot({ path: path.join(outDir, 'jpg', id + '.jpg'), type: 'jpeg', quality: 92 });
+  }
+  return ids.length;
+}
+
 async function main() {
-  fs.mkdirSync(path.join(ROOT, 'instagram', 'visuels', 'jpg'), { recursive: true });
   const browser = await chromium.launch();
   try {
     const html = fs.readFileSync(path.join(__dirname, 'ebook.html'), 'utf8').replace('ROWS52', rows52());
@@ -36,16 +57,11 @@ async function main() {
     });
 
     const vis = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
-    await vis.goto('file://' + path.join(__dirname, 'carrousels.html'));
-    const ids = await vis.$$eval('[id]', els => els.map(e => e.id));
-    for (const id of ids) {
-      await vis.$$eval('[id]', (els, keep) => els.forEach(e => { e.style.display = e.id === keep ? '' : 'none'; }), id);
-      const el = vis.locator('#' + id);
-      await el.screenshot({ path: path.join(ROOT, 'instagram', 'visuels', id + '.png') });
-      // Instagram (API) n'accepte que le JPEG pour les images.
-      await el.screenshot({ path: path.join(ROOT, 'instagram', 'visuels', 'jpg', id + '.jpg'), type: 'jpeg', quality: 92 });
+    let total = 0;
+    for (const { source, dir } of VISUAL_SOURCES) {
+      total += await renderVisuals(vis, source, path.join(ROOT, 'instagram', dir));
     }
-    console.log('PDF + ' + ids.length + ' visuels générés');
+    console.log('PDF + ' + total + ' visuels générés');
   } finally {
     await browser.close();
   }
