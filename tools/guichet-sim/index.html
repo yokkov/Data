@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guichet SIM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: comptoir de boutique — formulaire de saisie à gauche, fiche prête à copier épinglée à droite */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --sunken:#f5f7fb; --ink:#0f1b33; --muted:#5b6782; --line:#d6dce8;
+  --accent:#1747d1; --accent-ink:#ffffff; --accent-soft:#e3eafc; --signal:#f2b705;
+  --ok:#12805c; --warn:#a9500b; --err:#c0262d;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Manrope","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1220; --surface:#121b2e; --sunken:#0e1626; --ink:#e6ebf5; --muted:#93a0bb; --line:#26334d;
+  --accent:#7b97ff; --accent-ink:#0b1220; --accent-soft:#1b2747; --signal:#ffd23f;
+  --ok:#3cc795; --warn:#f0a050; --err:#ff7272; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --surface:#121b2e; --sunken:#0e1626; --ink:#e6ebf5; --muted:#93a0bb; --line:#26334d;
+  --accent:#7b97ff; --accent-ink:#0b1220; --accent-soft:#1b2747; --signal:#ffd23f;
+  --ok:#3cc795; --warn:#f0a050; --err:#ff7272; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font:700 1.45rem/1 var(--f-display);margin:0;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:.85rem}
+.counter{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem}
+.counter b{font:700 1.05rem var(--f-display);font-variant-numeric:tabular-nums;color:var(--accent)}
+a.btn,button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:600;text-decoration:none;font-size:.9rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg label:focus-within,.row:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+kbd{font:500 .72rem var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--sunken);color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
+@media (max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+form.card{padding:6px 0}
+fieldset{border:0;margin:0;padding:16px 20px 18px;border-top:1px solid var(--line)}
+fieldset:first-of-type{border-top:0}
+legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font:600 .76rem var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+legend .step{font:700 .8rem var(--f-display);color:var(--accent);letter-spacing:0}
+.fields{clear:both;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0;grid-column:span 3}
+.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}.f.s6{grid-column:span 6}
+@media (max-width:560px){.f,.f.s2,.f.s4{grid-column:span 6}}
+.f>label,.f>.lbl{font-weight:600;font-size:.83rem}
+.f>label i,.f>.lbl i{font-style:normal;color:var(--err)}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+input.mono{font-family:var(--f-mono);letter-spacing:.02em}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+input[data-st="ok"]{border-color:var(--ok)}
+input[data-st="err"]{border-color:var(--err)}
+input[data-st="warn"]{border-color:var(--warn)}
+.hint{font-size:.76rem;color:var(--muted);min-height:1.1em}
+.hint[data-st="ok"]{color:var(--ok)}.hint[data-st="err"]{color:var(--err)}.hint[data-st="warn"]{color:var(--warn)}
+.hint button{border:0;background:none;color:var(--accent);font-weight:700;padding:0;text-decoration:underline}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;border:1px solid var(--line);background:var(--sunken);border-radius:8px;padding:8px 12px;font-weight:600;font-size:.88rem;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mrz{clear:both;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start;background:var(--accent-soft);border-radius:8px;padding:12px;margin-bottom:14px}
+.mrz textarea{font:500 .82rem/1.35 var(--f-mono);min-height:64px;resize:vertical;background:var(--surface);text-transform:uppercase}
+.mrz p{margin:0;font-size:.8rem;color:var(--muted);grid-column:1/-1}
+@media (max-width:560px){.mrz{grid-template-columns:minmax(0,1fr)}}
+aside{position:sticky;top:max(16px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:14px}
+@media (max-width:920px){aside{position:static}}
+.sheet{padding:16px}
+.sheet h2{font:700 1.05rem var(--f-display);margin:0}
+.progress{display:flex;align-items:center;gap:10px;margin:10px 0 12px;font-size:.82rem;color:var(--muted)}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .2s}
+.bar.done>div{background:var(--ok)}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;border:0;border-top:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;font-size:.86rem}
+.row:first-child{border-top:0}
+.row:hover{background:var(--accent-soft)}
+.row .k{color:var(--muted);font-size:.76rem}
+.row .v{font-family:var(--f-mono);font-size:.82rem;overflow-wrap:anywhere}
+.row .v.empty{color:var(--muted);font-family:var(--f-body);font-style:italic}
+.row .c{font-size:.72rem;color:var(--accent);font-weight:700}
+.actions{display:grid;gap:8px;margin-top:12px}
+.actions .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions .btn{width:100%}
+.small{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+details.card{padding:0}
+details summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details summary::after{content:"+";font:700 1.1rem var(--f-display);color:var(--accent)}
+details[open] summary::after{content:"–"}
+details .in{padding:0 16px 16px;font-size:.86rem}
+details ol{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.bm{display:inline-block;padding:8px 14px;border-radius:8px;border:2px dashed var(--accent);color:var(--accent);font-weight:700;text-decoration:none;margin:4px 0 8px;cursor:grab}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.84rem;max-height:220px;overflow:auto}
+.hist li{display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.hist time{color:var(--muted);font-family:var(--f-mono);font-size:.78rem}
+.switch{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:8px 0}
+.switch input{width:auto}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--accent-soft);border:1px solid var(--accent);color:var(--ink);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:.88rem}
+.banner b{color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.88rem;transition:.18s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Guichet SIM</h1><span>Enregistrement rapide des clients Lycamobile</span></div>
+    <div class="counter" title="Clients terminés aujourd'hui sur cet appareil">Aujourd'hui <b id="todayCount">0</b></div>
+    <a class="btn" href="https://www.lycamobile.fr/fr/registration/" target="_blank" rel="noopener">Ouvrir la page Lyca ↗</a>
+  </header>
+
+  <div class="banner" id="exampleBanner" hidden><span><b>Fiche d'exemple.</b> Ces données sont fictives et montrent le fonctionnement.</span><button class="btn" type="button" id="clearExample">Commencer avec un vrai client</button></div>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off" novalidate>
+      <fieldset>
+        <legend><span class="step">1</span> Ligne SIM</legend>
+        <div class="fields">
+          <div class="f s2"><label for="numero">Numéro Lyca <i>*</i></label><input id="numero" class="mono" inputmode="tel" placeholder="07 51 23 45 67"><span class="hint" id="h-numero"></span></div>
+          <div class="f s4"><label for="iccid">N° de carte SIM (ICCID)</label><input id="iccid" class="mono" inputmode="numeric" placeholder="8933 15.. .... .... ..."><span class="hint" id="h-iccid">19 ou 20 chiffres au dos de la carte. Une douchette marche aussi.</span></div>
+          <div class="f s2"><label for="puk">Code PUK</label><input id="puk" class="mono" inputmode="numeric" maxlength="8" placeholder="8 chiffres"><span class="hint" id="h-puk"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">2</span> Identité</legend>
+        <div class="mrz">
+          <textarea id="mrz" spellcheck="false" placeholder="IDFRADUPONT<<<<<<<<<<<<<<<<<<<<<<<<<<&#10;...  Collez ici les lignes MRZ de la pièce (bande avec des <<<)"></textarea>
+          <button class="btn" type="button" id="mrzBtn">Lire la MRZ</button>
+          <p>Passeport, nouvelle CNI, ancienne CNI ou titre de séjour : nom, prénom, date de naissance, sexe, nationalité, n° et expiration se remplissent seuls.</p>
+        </div>
+        <div class="fields">
+          <div class="f s6"><span class="lbl">Civilité</span>
+            <div class="seg" role="radiogroup" aria-label="Civilité">
+              <label><input type="radio" name="civilite" value="M"> M.</label>
+              <label><input type="radio" name="civilite" value="Mme"> Mme</label>
+            </div></div>
+          <div class="f"><label for="nom">Nom <i>*</i></label><input id="nom" autocapitalize="characters" placeholder="DUPONT"><span class="hint" id="h-nom"></span></div>
+          <div class="f"><label for="prenom">Prénom <i>*</i></label><input id="prenom" autocapitalize="words" placeholder="Jean"><span class="hint" id="h-prenom"></span></div>
+          <div class="f s2"><label for="dateNaissance">Date de naissance <i>*</i></label><input id="dateNaissance" class="mono" inputmode="numeric" placeholder="jj/mm/aaaa" maxlength="10"><span class="hint" id="h-dateNaissance"></span></div>
+          <div class="f s2"><label for="lieuNaissance">Lieu de naissance</label><input id="lieuNaissance" placeholder="Ville"><span class="hint" id="h-lieuNaissance"></span></div>
+          <div class="f s2"><label for="nationalite">Nationalité</label><input id="nationalite" list="pays" placeholder="France"><span class="hint" id="h-nationalite"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">3</span> Pièce d'identité</legend>
+        <div class="fields">
+          <div class="f s6"><span class="lbl">Type de pièce <i>*</i></span>
+            <div class="seg" role="radiogroup" aria-label="Type de pièce">
+              <label><input type="radio" name="typePiece" value="Carte d'identité"> Carte d'identité</label>
+              <label><input type="radio" name="typePiece" value="Passeport"> Passeport</label>
+              <label><input type="radio" name="typePiece" value="Titre de séjour"> Titre de séjour</label>
+              <label><input type="radio" name="typePiece" value="Permis de conduire"> Permis</label>
+            </div></div>
+          <div class="f s4"><label for="numPiece">Numéro de la pièce <i>*</i></label><input id="numPiece" class="mono" autocapitalize="characters" placeholder="X4RTBPFW4"><span class="hint" id="h-numPiece"></span></div>
+          <div class="f s2"><label for="expiration">Expire le</label><input id="expiration" class="mono" inputmode="numeric" placeholder="jj/mm/aaaa" maxlength="10"><span class="hint" id="h-expiration"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">4</span> Coordonnées</legend>
+        <div class="fields">
+          <div class="f s6"><label for="email">E-mail</label><input id="email" type="email" inputmode="email" autocapitalize="none" placeholder="client@gmail.com"><span class="hint" id="h-email"></span></div>
+          <div class="f s6"><label for="adresse">Adresse</label><input id="adresse" placeholder="12 rue de la République"><span class="hint" id="h-adresse"></span></div>
+          <div class="f s2"><label for="codePostal">Code postal</label><input id="codePostal" class="mono" inputmode="numeric" maxlength="5" placeholder="75018"><span class="hint" id="h-codePostal"></span></div>
+          <div class="f s4"><label for="ville">Ville</label><input id="ville" list="villes" placeholder="Paris"><datalist id="villes"></datalist><span class="hint" id="h-ville"></span></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside>
+      <section class="card sheet" aria-labelledby="sheetTitle">
+        <h2 id="sheetTitle">Fiche prête</h2>
+        <div class="progress"><div class="bar" id="bar"><div></div></div><span id="progressTxt">0/6 obligatoires</span></div>
+        <div class="rows" id="rows"></div>
+        <p class="small">Cliquez une ligne pour copier la valeur, puis collez-la sur le site.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" id="copyAll">Copier pour remplissage auto <kbd>Ctrl</kbd><kbd>Entrée</kbd></button>
+          <div class="pair">
+            <button class="btn" type="button" id="done">Client terminé <kbd>Alt</kbd><kbd>N</kbd></button>
+            <button class="btn ghost" type="button" id="reset">Effacer</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="card" id="installBox">
+        <summary>Installer le remplissage auto (une fois)</summary>
+        <div class="in">
+          <ol>
+            <li>Affichez la barre de favoris (<kbd>Ctrl</kbd><kbd>Maj</kbd><kbd>B</kbd>).</li>
+            <li>Glissez ce bouton dans la barre : <a class="bm" id="bmLink" href="#" draggable="true">⚡ Remplir Lyca</a><br>Si le glisser ne marche pas : créez un favori, et collez ce code comme adresse <button class="btn" type="button" id="copyBm" style="padding:4px 10px;font-size:.8rem">Copier le code</button></li>
+            <li>Au comptoir : <b>Copier pour remplissage auto</b> ici, puis sur la page Lyca, cliquez le favori <b>⚡ Remplir Lyca</b>. Les champs remplis passent en vert.</li>
+          </ol>
+          <p class="small" style="margin:0">Le site peut demander l'autorisation de lire le presse-papiers : acceptez. Sinon, une fenêtre vous demande de coller (<kbd>Ctrl</kbd><kbd>V</kbd>). Vérifiez toujours la fiche avant de valider.</p>
+        </div>
+      </details>
+
+      <section class="card sheet" aria-labelledby="histTitle">
+        <h2 id="histTitle" style="font-size:.95rem">Clients du jour</h2>
+        <label class="switch"><input type="checkbox" id="keepHist" checked> Garder la liste sur cet appareil (nom + 4 derniers chiffres)</label>
+        <ul class="hist" id="hist"></ul>
+        <button class="btn ghost" type="button" id="clearHist" style="margin-top:8px;font-size:.8rem;padding:6px 10px">Vider la liste</button>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<datalist id="pays"></datalist>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Données de référence ---------- */
+const COUNTRIES = {FRA:'France',DZA:'Algérie',MAR:'Maroc',TUN:'Tunisie',SEN:'Sénégal',MLI:'Mali',CIV:"Côte d'Ivoire",CMR:'Cameroun',COD:'RD Congo',COG:'Congo',GIN:'Guinée',MRT:'Mauritanie',BFA:'Burkina Faso',NER:'Niger',TCD:'Tchad',GAB:'Gabon',BEN:'Bénin',TGO:'Togo',COM:'Comores',MDG:'Madagascar',EGY:'Égypte',NGA:'Nigeria',GHA:'Ghana',ERI:'Érythrée',ETH:'Éthiopie',SDN:'Soudan',SOM:'Somalie',PRT:'Portugal',ESP:'Espagne',ITA:'Italie',ROU:'Roumanie',BGR:'Bulgarie',POL:'Pologne',DEU:'Allemagne',BEL:'Belgique',GBR:'Royaume-Uni',UKR:'Ukraine',RUS:'Russie',MDA:'Moldavie',GEO:'Géorgie',ARM:'Arménie',TUR:'Turquie',SYR:'Syrie',LBN:'Liban',IRQ:'Irak',IRN:'Iran',AFG:'Afghanistan',PAK:'Pakistan',IND:'Inde',BGD:'Bangladesh',LKA:'Sri Lanka',NPL:'Népal',CHN:'Chine',VNM:'Viêt Nam',PHL:'Philippines',HTI:'Haïti',BRA:'Brésil',COL:'Colombie',PER:'Pérou',USA:'États-Unis',CAN:'Canada'};
+const FIELDS = [
+  {k:'numero',l:'Numéro',req:true},{k:'iccid',l:'ICCID'},{k:'puk',l:'PUK'},
+  {k:'civilite',l:'Civilité',radio:true},{k:'nom',l:'Nom',req:true},{k:'prenom',l:'Prénom',req:true},
+  {k:'dateNaissance',l:'Né(e) le',req:true},{k:'lieuNaissance',l:'Lieu naiss.'},{k:'nationalite',l:'Nationalité'},
+  {k:'typePiece',l:'Pièce',radio:true,req:true},{k:'numPiece',l:'N° pièce',req:true},{k:'expiration',l:'Expiration'},
+  {k:'email',l:'E-mail'},{k:'adresse',l:'Adresse'},{k:'codePostal',l:'Code postal'},{k:'ville',l:'Ville'}
+];
+const EXAMPLE = {numero:'0751234567',iccid:'8933150123456789012',puk:'',civilite:'M',nom:'EXEMPLE',prenom:'Karim',dateNaissance:'14/03/1991',lieuNaissance:'Oran',nationalite:'Algérie',typePiece:'Passeport',numPiece:'23AB45678',expiration:'02/09/2031',email:'karim.exemple@gmail.com',adresse:'12 rue de la République',codePostal:'93200',ville:'Saint-Denis'};
+const MARK = 'LYCAFILL:';
+const $ = id => document.getElementById(id);
+
+/* ---------- Stockage local, toujours protégé ---------- */
+const store = {
+  get(k, d, session){ try{ const v = (session ? sessionStorage : localStorage).getItem(k); return v == null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v, session){ try{ (session ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); }catch{} }
+};
+const sess = { get:(k, d) => store.get(k, d, true), set:(k, v) => store.set(k, v, true) };
+
+/* ---------- Utilitaires ---------- */
+const digits = s => (s || '').replace(/\D/g, '');
+const stripAccents = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); }
+async function copyText(text, label){
+  try{ await navigator.clipboard.writeText(text); toast(label ? 'Copié : ' + label : 'Copié'); return true; }
+  catch{
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand('copy'); }catch{}
+    ta.remove(); toast(ok ? 'Copié : ' + (label || '') : 'Copie bloquée : sélectionnez et copiez à la main'); return ok;
+  }
+}
+function parseDate(s){
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); if(!m) return null;
+  const d = new Date(+m[3], +m[2] - 1, +m[1]);
+  return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null;
+}
+function fmtDateInput(v){ const d = digits(v).slice(0, 8); return d.length > 4 ? d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4) : d.length > 2 ? d.slice(0,2)+'/'+d.slice(2) : d; }
+function luhn(num){ let s = 0; for(let i = 0; i < num.length; i++){ let n = +num[num.length - 1 - i]; if(i % 2){ n *= 2; if(n > 9) n -= 9; } s += n; } return s % 10 === 0; }
+const capWords = s => s.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+function normPhone(v){ let d = digits(v); if(d.startsWith('0033')) d = '0' + d.slice(4); else if(d.startsWith('33') && d.length === 11) d = '0' + d.slice(2); return d.slice(0, 10); }
+const groupPhone = d => d.replace(/(\d{2})(?=\d)/g, '$1 ');
+const groupIccid = d => d.replace(/(\d{4})(?=\d)/g, '$1 ');
+
+/* ---------- Lecture / écriture du formulaire ---------- */
+function readForm(){
+  const o = {};
+  for(const f of FIELDS){
+    if(f.radio){ const r = document.querySelector(`input[name="${f.k}"]:checked`); o[f.k] = r ? r.value : ''; }
+    else o[f.k] = $(f.k).value.trim();
+  }
+  o.numero = normPhone(o.numero); o.iccid = digits(o.iccid); o.puk = digits(o.puk);
+  o.email = o.email.toLowerCase(); o.nom = o.nom.toUpperCase(); o.numPiece = o.numPiece.toUpperCase().replace(/\s/g, '');
+  return o;
+}
+function writeForm(o){
+  for(const f of FIELDS){
+    const v = o[f.k] || '';
+    if(f.radio){ document.querySelectorAll(`input[name="${f.k}"]`).forEach(r => r.checked = r.value === v); }
+    else $(f.k).value = f.k === 'numero' ? groupPhone(v) : f.k === 'iccid' ? groupIccid(v) : v;
+  }
+  refresh();
+}
+
+/* ---------- Validation ---------- */
+const EMAIL_FIX = {'gmial.com':'gmail.com','gmal.com':'gmail.com','gmail.fr':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','hotmial.com':'hotmail.com','hotmail.con':'hotmail.com','hotmal.fr':'hotmail.fr','yahou.fr':'yahoo.fr','yaho.fr':'yahoo.fr','outlok.fr':'outlook.fr','outlok.com':'outlook.com','orage.fr':'orange.fr','orange.com':'orange.fr'};
+function check(k, o){
+  const v = o[k];
+  if(!v) return FIELDS.find(f => f.k === k)?.req ? {st:'', msg:''} : null;
+  switch(k){
+    case 'numero': return /^0[67]\d{8}$/.test(v) ? {st:'ok', msg:'Numéro mobile valide'} : {st:'err', msg:'10 chiffres commençant par 06 ou 07'};
+    case 'iccid':
+      if(!/^89\d{17,18}$/.test(v)) return {st:'err', msg:`${v.length} chiffres : il en faut 19 ou 20, commençant par 89`};
+      return luhn(v) ? {st:'ok', msg:'ICCID valide'} : {st:'warn', msg:'Chiffre de contrôle inattendu : relisez la carte'};
+    case 'puk': return /^\d{8}$/.test(v) ? {st:'ok', msg:''} : {st:'err', msg:'Le PUK fait 8 chiffres'};
+    case 'dateNaissance': {
+      const d = parseDate(v); if(!d) return {st:'err', msg:'Format jj/mm/aaaa'};
+      const age = (Date.now() - d) / 31557600000;
+      if(age < 0 || age > 110) return {st:'err', msg:'Date improbable'};
+      if(age < 18) return {st:'warn', msg:`Mineur (${Math.floor(age)} ans) : vérifiez les conditions`};
+      return {st:'ok', msg:`${Math.floor(age)} ans`};
+    }
+    case 'expiration': {
+      const d = parseDate(v); if(!d) return {st:'err', msg:'Format jj/mm/aaaa'};
+      return d < new Date() ? {st:'err', msg:'Pièce expirée'} : {st:'ok', msg:'Pièce valide'};
+    }
+    case 'email': {
+      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return {st:'err', msg:'Adresse e-mail incomplète'};
+      const dom = v.split('@')[1];
+      if(EMAIL_FIX[dom]) return {st:'warn', msg:'', fix: v.replace(/@.*/, '@' + EMAIL_FIX[dom])};
+      return {st:'ok', msg:''};
+    }
+    case 'codePostal': return /^\d{5}$/.test(v) ? {st:'ok', msg:''} : {st:'err', msg:'5 chiffres'};
+    case 'numPiece': return v.length >= 6 ? {st:'ok', msg:''} : {st:'warn', msg:'Numéro court : vérifiez'};
+    default: return {st:'ok', msg:''};
+  }
+}
+function showCheck(k, o){
+  const el = $(k), h = $('h-' + k); if(!el || !h) return;
+  const r = check(k, o);
+  if(!h.dataset.base) h.dataset.base = h.textContent;
+  el.dataset.st = r ? r.st : ''; h.dataset.st = r ? r.st : '';
+  if(r && r.fix){
+    h.textContent = 'Vous vouliez dire ';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = r.fix + ' ?';
+    b.onclick = () => { $('email').value = r.fix; refresh(); };
+    h.appendChild(b);
+  } else h.textContent = r && r.msg ? r.msg : h.dataset.base;
+}
+
+/* ---------- Fiche de droite ---------- */
+function display(k, v){ return k === 'numero' ? groupPhone(v) : k === 'iccid' ? groupIccid(v) : v; }
+function renderSheet(o){
+  const rows = $('rows'); rows.textContent = '';
+  for(const f of FIELDS){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+    const v = o[f.k];
+    b.innerHTML = '<span class="k"></span><span class="v"></span><span class="c">Copier</span>';
+    b.children[0].textContent = f.l;
+    b.children[1].textContent = v ? display(f.k, v) : (f.req ? 'à remplir' : '—');
+    if(!v){ b.children[1].classList.add('empty'); b.children[2].textContent = ''; }
+    b.onclick = () => v && copyText(v, f.l);
+    rows.appendChild(b);
+  }
+  const req = FIELDS.filter(f => f.req), done = req.filter(f => o[f.k]).length;
+  $('progressTxt').textContent = `${done}/${req.length} obligatoires`;
+  $('bar').firstElementChild.style.width = (done / req.length * 100) + '%';
+  $('bar').classList.toggle('done', done === req.length);
+}
+function refresh(){
+  const o = readForm();
+  for(const f of FIELDS) if(!f.radio) showCheck(f.k, o);
+  renderSheet(o);
+  sess.set('gs_draft', o);
+  return o;
+}
+
+/* ---------- MRZ ---------- */
+const mrzDate = (s, future) => { if(!/^\d{6}$/.test(s)) return ''; let y = +s.slice(0, 2); const now = new Date().getFullYear() % 100; y += future ? 2000 : (y > now ? 1900 : 2000); return `${s.slice(4,6)}/${s.slice(2,4)}/${y}`; };
+const mrzName = s => s.replace(/<+$/, '').split('<<');
+const clean = s => s.replace(/</g, ' ').replace(/\s+/g, ' ').trim();
+function parseMRZ(text){
+  const lines = text.toUpperCase().replace(/[«‹]/g, '<').split(/\n+/).map(l => l.replace(/\s/g, '')).filter(Boolean);
+  const r = {};
+  const nat = c => COUNTRIES[c.replace(/</g, '')] || c.replace(/</g, '');
+  if(lines.length >= 3 && lines[0].length >= 28){                // TD1 : nouvelle CNI, titre de séjour
+    const [a, b, c] = lines;
+    r.typePiece = a[0] === 'I' && a.slice(2, 5) === 'FRA' ? "Carte d'identité" : a[0] === 'I' || a[0] === 'A' || a[0] === 'C' ? (a.startsWith('IR') || a.startsWith('RE') ? 'Titre de séjour' : "Carte d'identité") : 'Titre de séjour';
+    r.numPiece = a.slice(5, 14).replace(/</g, '');
+    r.dateNaissance = mrzDate(b.slice(0, 6)); r.civilite = b[7] === 'F' ? 'Mme' : b[7] === 'M' ? 'M' : '';
+    r.expiration = mrzDate(b.slice(8, 14), true); r.nationalite = nat(b.slice(15, 18));
+    const [n, p] = mrzName(c); r.nom = clean(n); r.prenom = capWords(clean(p || ''));
+  } else if(lines.length >= 2 && lines[0].startsWith('P') && lines[1].length >= 40){   // TD3 : passeport
+    const [a, b] = lines; const [n, p] = mrzName(a.slice(5));
+    r.typePiece = 'Passeport'; r.nom = clean(n); r.prenom = capWords(clean(p || ''));
+    r.numPiece = b.slice(0, 9).replace(/</g, ''); r.nationalite = nat(b.slice(10, 13));
+    r.dateNaissance = mrzDate(b.slice(13, 19)); r.civilite = b[20] === 'F' ? 'Mme' : b[20] === 'M' ? 'M' : '';
+    r.expiration = mrzDate(b.slice(21, 27), true);
+  } else if(lines.length >= 2 && lines[0].startsWith('IDFRA') && lines[1].length >= 34){ // ancienne CNI française
+    const [a, b] = lines;
+    r.typePiece = "Carte d'identité"; r.nationalite = 'France'; r.nom = clean(a.slice(5, 30));
+    r.numPiece = b.slice(0, 12).replace(/</g, ''); r.prenom = capWords(clean(b.slice(13, 27).replace(/<<+/g, ' ')));
+    r.dateNaissance = mrzDate(b.slice(27, 33)); r.civilite = b[34] === 'F' ? 'Mme' : b[34] === 'M' ? 'M' : '';
+    const issued = b.slice(0, 4);                                  // AAMM de délivrance : valable 15 ans
+    if(/^\d{4}$/.test(issued)) r.expiration = `01/${issued.slice(2, 4)}/${2000 + +issued.slice(0, 2) + 15}`;
+  } else return null;
+  return r;
+}
+
+/* ---------- Auto-remplissage (favori) : s'exécute sur le site Lyca ---------- */
+function lycaFill(){
+  var MARK = 'LYCAFILL:';
+  function say(msg, bad){
+    var t = document.createElement('div'); t.textContent = msg;
+    t.style.cssText = 'position:fixed;z-index:2147483647;top:16px;right:16px;max-width:360px;padding:12px 16px;border-radius:8px;font:600 14px/1.4 system-ui,sans-serif;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);background:' + (bad ? '#c0262d' : '#12805c');
+    document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 6000);
+  }
+  function n(s){ return (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function describe(el){
+    var parts = [el.name, el.id, el.placeholder, el.getAttribute('aria-label'), el.getAttribute('autocomplete'), el.getAttribute('formcontrolname'), el.getAttribute('data-testid')];
+    if(el.id){ var l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]'); if(l) parts.push(l.textContent); }
+    var lab = el.closest('label'); if(lab) parts.push(lab.textContent);
+    var fs = el.closest('fieldset'); if(fs && fs.querySelector('legend')) parts.push(fs.querySelector('legend').textContent);
+    var p = el.parentElement; for(var i = 0; i < 2 && p; i++, p = p.parentElement){ var t = (p.textContent || '').trim(); if(t.length < 80) parts.push(t); }
+    return n(parts.join(' | '));
+  }
+  var RULES = [
+    ['puk', /puk/], ['iccid', /iccid|\bsim\b|sim.?(num|card|number)|carte.?sim/],
+    ['email', /e.?mail|courriel/],
+    ['lieuNaissance', /(lieu|place|ville|city|town|pays|country).{0,14}(naiss|birth)|birth.?(place|city|town|country)/],
+    ['dobDay', /\b(jour|day|dd|jj)\b/, 'part'], ['dobMonth', /\b(mois|month|mm)\b/, 'part'], ['dobYear', /\b(annee|year|yyyy|aaaa)\b/, 'part'],
+    ['expiration', /expir|validit|date.?de.?fin/],
+    ['dateNaissance', /naiss|birth|bday|\bdob\b/],
+    ['typePiece', /type.{0,16}(piece|doc|ident|id\b)|(doc|ident|id).{0,10}type/],
+    ['numPiece', /(num|no\b|n°|number|nr).{0,16}(piece|doc|passport|passeport|ident|carte|id\b)|(doc|passport|passeport|ident|id).{0,12}(num|no\b|number)/],
+    ['nationalite', /nationalit/],
+    ['prenom', /prenom|first.?name|given/],
+    ['nom', /last.?name|surname|family|\bnom\b/],
+    ['civilite', /civilit|\btitle\b|gender|\bsexe?\b|salutation|genre/],
+    ['codePostal', /post.?code|postal|\bzip|\bcp\b|code.?post/],
+    ['ville', /\bcity\b|\bville\b|\btown\b|localit|address.?level2|commune/],
+    ['adresse', /adress|address|street|\brue\b|voie/],
+    ['numero', /msisdn|mobile|phone|\btel|lyca.?(num|number)|numero|number/]
+  ];
+  var CHOICES = {
+    M: ['m', 'm.', 'mr', 'mr.', 'monsieur', 'homme', 'male', 'masculin', 'h'],
+    Mme: ['mme', 'mrs', 'ms', 'madame', 'femme', 'female', 'feminin', 'f', 'mlle', 'miss'],
+    "carte d'identite": ['carte d\'identite', 'carte nationale', 'cni', 'id card', 'identity card', 'national id', 'carte identite', 'identite'],
+    'passeport': ['passeport', 'passport'],
+    'titre de sejour': ['titre de sejour', 'residence', 'sejour', 'resident'],
+    'permis de conduire': ['permis', 'driving', 'conduire']
+  };
+  function wanted(v){ var key = n(v); return (CHOICES[v] || CHOICES[key] || [key]).map(n); }
+  function setNative(el, v){
+    var proto = el.tagName === 'SELECT' ? HTMLSelectElement.prototype : el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, v);
+    ['input', 'change', 'blur'].forEach(function(t){ el.dispatchEvent(new Event(t, {bubbles: true})); });
+  }
+  function pickOption(sel, v, key){
+    var w = wanted(v), opts = Array.prototype.slice.call(sel.options), best = null;
+    opts.forEach(function(o){ var t = n(o.textContent).trim(), val = n(o.value).trim(); if(!best && (w.indexOf(t) >= 0 || w.indexOf(val) >= 0)) best = o; });
+    if(!best) opts.forEach(function(o){ var t = n(o.textContent).trim(); if(!best && t && w.some(function(x){ return x.length > 2 && (t.indexOf(x) >= 0 || x.indexOf(t) >= 0); })) best = o; });
+    if(!best && key === 'nationalite'){ var pre = n(v).slice(0, 4); opts.forEach(function(o){ if(!best && n(o.textContent).trim().indexOf(pre) === 0) best = o; }); }
+    if(!best) return false;
+    setNative(sel, best.value); return true;
+  }
+  function valueFor(key, el, d){
+    var v = d[key];
+    if(key === 'dateNaissance' || key === 'expiration'){
+      if(!v) return '';
+      var p = v.split('/'); var hint = n(el.placeholder + ' ' + el.getAttribute('pattern'));
+      if(el.type === 'date' || /yyyy-mm|aaaa-mm/.test(hint)) return p[2] + '-' + p[1] + '-' + p[0];
+      return v;
+    }
+    if(key === 'numero' && v){ if(el.maxLength === 9 || /^\+?33/.test(el.placeholder || '')) return v.slice(1); }
+    return v;
+  }
+  function done(el){ el.style.outline = '3px solid #12805c'; el.style.outlineOffset = '1px'; }
+
+  function run(raw){
+    raw = (raw || '').trim();
+    if(raw.indexOf(MARK) !== 0){ say('Aucune fiche trouvée. Dans Guichet SIM, cliquez « Copier pour remplissage auto », puis relancez.', true); return; }
+    var d; try{ d = JSON.parse(raw.slice(MARK.length)); }catch(e){ say('Fiche illisible : recopiez-la depuis Guichet SIM.', true); return; }
+    if(d.dateNaissance){ var q = d.dateNaissance.split('/'); d.dobDay = q[0]; d.dobMonth = q[1]; d.dobYear = q[2]; }
+    var els = Array.prototype.slice.call(document.querySelectorAll('input, select, textarea')).filter(function(el){
+      return !/^(hidden|submit|button|checkbox|file|image|reset|password|search)$/.test(el.type) && !el.disabled && !el.readOnly && (el.type === 'radio' || el.offsetParent !== null);
+    });
+    var filled = 0, seenRadio = {};
+    els.forEach(function(el){
+      var desc = describe(el), key = null;
+      for(var i = 0; i < RULES.length; i++){
+        var r = RULES[i];
+        if(r[2] === 'part' && !(el.tagName === 'SELECT' || (el.maxLength > 0 && el.maxLength <= 4)) ) continue;
+        if(r[2] === 'part' && /expir/.test(desc)) continue;
+        if(r[1].test(desc)){ key = r[0]; break; }
+      }
+      if(!key || !d[key]) return;
+      var v = valueFor(key, el, d);
+      if(el.type === 'radio'){
+        if(seenRadio[el.name]) return;
+        var group = document.querySelectorAll('input[type=radio][name="' + CSS.escape(el.name) + '"]'), w = wanted(v);
+        for(var j = 0; j < group.length; j++){
+          var g = group[j], gl = n(g.value + ' ' + (g.labels && g.labels[0] ? g.labels[0].textContent : '')).trim();
+          if(w.some(function(x){ return gl === x || gl.split(/\s+/).indexOf(x) >= 0; })){ g.click(); done(g.labels && g.labels[0] || g); filled++; seenRadio[el.name] = 1; break; }
+        }
+        return;
+      }
+      if(el.tagName === 'SELECT'){ if(pickOption(el, v, key)){ done(el); filled++; } return; }
+      if(el.value === v){ done(el); return; }
+      el.focus(); setNative(el, v); done(el); filled++;
+    });
+    say(filled ? filled + ' champ(s) rempli(s) — vérifiez avant de valider. Relancez à chaque étape du formulaire.' : 'Aucun champ reconnu sur cette page. Utilisez les boutons Copier de la fiche.', !filled);
+  }
+  var ask = function(){ run(window.prompt('Collez la fiche Guichet SIM (Ctrl+V) :')); };
+  if(navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(run, ask); else ask();
+}
+const BOOKMARKLET = 'javascript:' + encodeURIComponent('(' + lycaFill.toString() + ')()');
+
+/* ---------- Historique ---------- */
+const todayKey = () => new Date().toISOString().slice(0, 10);
+function renderHist(){
+  const h = store.get('gs_hist', {}); const list = (h.day === todayKey() ? h.items : []) || [];
+  $('todayCount').textContent = store.get('gs_count', {}).day === todayKey() ? store.get('gs_count', {}).n : 0;
+  const ul = $('hist'); ul.textContent = '';
+  if(!list.length){ const li = document.createElement('li'); li.style.color = 'var(--muted)'; li.textContent = 'Aucun client terminé aujourd\'hui.'; ul.appendChild(li); }
+  list.slice().reverse().forEach(it => { const li = document.createElement('li'); const t = document.createElement('time'); t.textContent = it.t; const s = document.createElement('span'); s.textContent = it.label; li.append(t, s); ul.appendChild(li); });
+}
+function finishClient(){
+  const o = readForm();
+  if(!o.nom && !o.numero && !o.iccid){ toast('Fiche vide'); return; }
+  const c = store.get('gs_count', {}); store.set('gs_count', {day: todayKey(), n: (c.day === todayKey() ? c.n : 0) + 1});
+  if($('keepHist').checked){
+    const h = store.get('gs_hist', {}); const items = h.day === todayKey() ? h.items : [];
+    const tail = (o.numero || o.iccid).slice(-4);
+    items.push({t: new Date().toTimeString().slice(0, 5), label: `${o.nom} ${o.prenom ? o.prenom[0] + '.' : ''} · ••${tail.slice(0,2)} ${tail.slice(2)}`});
+    store.set('gs_hist', {day: todayKey(), items: items.slice(-60)});
+  }
+  clearForm(); renderHist(); toast('Client enregistré · fiche vidée');
+}
+function clearForm(){ writeForm({}); $('mrz').value = ''; $('exampleBanner').hidden = true; store.set('gs_seen', true); $('numero').focus(); }
+
+/* ---------- Événements ---------- */
+const form = $('form');
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', e => {
+  const el = e.target;
+  if(el.id === 'nom' || el.id === 'numPiece'){ const p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p); }
+  if(el.id === 'dateNaissance' || el.id === 'expiration') el.value = fmtDateInput(el.value);
+  if(el.id === 'puk' || el.id === 'codePostal') el.value = digits(el.value);
+  if(el.id === 'iccid') el.value = el.value.replace(/[^\d ]/g, '');
+  if(el.id === 'codePostal' && el.value.length === 5) lookupCity(el.value);
+  refresh();
+});
+form.addEventListener('focusout', e => {
+  const el = e.target;
+  if(el.id === 'prenom' || el.id === 'lieuNaissance' || el.id === 'ville' || el.id === 'nationalite') el.value = el.value.trim() ? capWords(el.value.trim()) : '';
+  if(el.id === 'numero') el.value = groupPhone(normPhone(el.value));
+  if(el.id === 'iccid') el.value = groupIccid(digits(el.value));
+  if(el.id === 'email') el.value = el.value.trim().toLowerCase();
+  refresh();
+});
+// Douchette : l'ICCID scanné finit par Entrée → passer au champ suivant au lieu de valider.
+form.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.ctrlKey && e.target.tagName === 'INPUT'){
+    e.preventDefault();
+    const list = [...form.querySelectorAll('input:not([type=radio]), textarea')]; const i = list.indexOf(e.target);
+    if(list[i + 1]) list[i + 1].focus();
+  }
+});
+async function lookupCity(cp){
+  try{
+    const r = await fetch(`https://geo.api.gouv.fr/communes?codePostal=${cp}&fields=nom`);
+    const list = await r.json(); const dl = $('villes'); dl.textContent = '';
+    list.forEach(c => { const o = document.createElement('option'); o.value = c.nom; dl.appendChild(o); });
+    if(list.length === 1 && !$('ville').value){ $('ville').value = list[0].nom; refresh(); }
+  }catch{ /* hors ligne ou bloqué : saisie manuelle */ }
+}
+$('mrzBtn').onclick = () => {
+  const r = parseMRZ($('mrz').value);
+  if(!r){ toast('MRZ non reconnue : vérifiez les lignes collées'); return; }
+  const cur = readForm(); writeForm({...cur, ...Object.fromEntries(Object.entries(r).filter(([, v]) => v))});
+  toast('Identité remplie depuis la MRZ'); $('email').focus();
+};
+$('copyAll').onclick = () => { const o = readForm(); copyText(MARK + JSON.stringify(o), 'fiche complète — cliquez « ⚡ Remplir Lyca » sur le site'); };
+$('done').onclick = finishClient;
+$('reset').onclick = () => { clearForm(); toast('Fiche vidée'); };
+$('clearExample').onclick = clearForm;
+$('clearHist').onclick = () => { store.set('gs_hist', {}); renderHist(); toast('Liste vidée'); };
+$('keepHist').checked = store.get('gs_keep', true);
+$('keepHist').onchange = e => store.set('gs_keep', e.target.checked);
+$('bmLink').href = BOOKMARKLET;
+$('bmLink').onclick = e => { e.preventDefault(); toast('Glissez ce bouton dans la barre de favoris'); };
+$('copyBm').onclick = () => copyText(BOOKMARKLET, 'code du favori');
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); $('copyAll').click(); }
+  if(e.altKey && (e.key === 'n' || e.key === 'N')){ e.preventDefault(); finishClient(); }
+});
+$('pays').append(...Object.values(COUNTRIES).map(v => Object.assign(document.createElement('option'), {value: v})));
+
+/* ---------- Démarrage ---------- */
+const draft = sess.get('gs_draft', null);
+if(draft && Object.values(draft).some(Boolean)) writeForm(draft);
+else if(!store.get('gs_seen', false)){ writeForm(EXAMPLE); $('exampleBanner').hidden = false; }
+else writeForm({});
+if(!store.get('gs_seen', false) && !draft) $('installBox').open = true;
+renderHist();
+</script>
+
+</html>
