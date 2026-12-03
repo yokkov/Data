@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyseur panic-full</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#15181d;--mut:#5d6675;--line:#dde1e7;--acc:#0a62d0;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101216;--card:#191d23;--fg:#eceef2;--mut:#9aa3b2;--line:#2c323c;--acc:#5aa2ff;--on:#07121f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.05rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+textarea,select,input{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 10px}
+textarea{min-height:160px;font:13px/1.4 ui-monospace,monospace}
+button,.btn{display:block;width:100%;font:inherit;font-weight:600;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;margin:6px 0}
+button.main{background:var(--acc);color:var(--on)}
+label.btn{position:relative;overflow:hidden}
+label.btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;font-size:200px;cursor:pointer}
+.mut{color:var(--mut);font-size:.9rem}a{color:var(--acc)}
+.hit{border-left:4px solid var(--acc);padding-left:10px;margin:14px 0}
+code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Analyseur panic-full</h1>
+<p class="mut">Le résultat oriente le diagnostic. Un log n'est qu'un indice : confirme par des mesures.</p>
+
+<section class="card">
+<h2>1. Le log</h2>
+<label class="btn">📷 Prendre une photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="btn">🖼️ Choisir des photos<input id="gal" type="file" accept="image/*" multiple></label>
+<label class="btn">📄 Importer un fichier .ips / .txt<input id="file" type="file"></label>
+<p id="status" class="mut" role="status"></p>
+<textarea id="log" placeholder="Colle ici le panic-full. Le texte lu sur la photo apparaît aussi ici : vérifie-le avant d'analyser."></textarea>
+<label for="model">Modèle d'iPhone</label>
+<select id="model"></select>
+<button class="main" id="go">Analyser</button>
+</section>
+
+<section class="card" id="out" hidden></section>
+
+<details class="card">
+<summary>Mes règles (ajouter mes cas d'atelier)</summary>
+<input id="rk" placeholder="Mot-clé présent dans le log">
+<input id="rc" placeholder="Composant à vérifier">
+<button id="add">Ajouter la règle</button>
+<ul id="rules"></ul>
+<p class="mut">Les règles restent dans ce navigateur.</p>
+</details>
+</main>
+
+<script>
+const IFX='https://www.ifixit.com/Wiki/iPhone_Kernel_Panics';
+const SMC='https://www.ifixit.com/Wiki/iPhone_SMC_Panic_Assertion_Failed';
+const MODELS={g13:'iPhone 13 / 13 Pro / 13 Pro Max',m13:'iPhone 13 mini',g14:'iPhone 14 / 14 Plus',p14:'iPhone 14 Pro / Pro Max',g15:'iPhone 15 / 15 Plus',p15:'iPhone 15 Pro / Pro Max',p16:'iPhone 16 Pro / Pro Max',other:'Autre modèle'};
+const IDS={'14,5':'g13','14,2':'g13','14,3':'g13','14,4':'m13','14,7':'g14','14,8':'g14','15,2':'p14','15,3':'p14','15,4':'g15','15,5':'g15','16,1':'p15','16,2':'p15','17,1':'p16','17,2':'p16'};
+const CH='Connecteur de charge (nappe)',BAT='Batterie',FR='Nappe capteurs avant',WL='Bobine de charge sans fil',GY='Gyroscope (carte inférieure)';
+const CODES={g13:{0x10000:FR,0x800:CH,0x40000:BAT},m13:{0x400:GY},g14:{0x100000:CH,0x200000:FR,0x400000:WL,0x500000:BAT},p14:{0x41:BAT,0x20000:GY,0x40000:CH,0x80000:FR,0x100000:'Nappe bouton power'},g15:{0xa1:BAT,0x80000:CH,0x100000:FR,0x200000:WL},p15:{0xa1:BAT,0x300000:CH,0x400000:WL},p16:{0x300000:CH}};
+const CHECKS=['Inspecter la pièce, sa nappe et son connecteur (corrosion, liquide, broches tordues).','Rebrancher puis tester avec une pièce connue bonne.','Si la panne reste : contrôler la ligne sur la carte avec le schéma.'];
+const RULES=[
+[/PRS0/i,'Capteur PRS0 absent (baromètre)','Connecteur de charge ou son connecteur sur la carte'],
+[/\bMic2\b/i,'Capteur Mic2 absent','Nappe bouton power ou nappe flash'],
+[/TG0V/i,'Capteur TG0V absent (batterie)','Batterie, son connecteur, connecteur de charge (11 Pro / Pro Max) ou circuit de charge'],
+[/\bi2c\d?\b/i,'Erreur i2c','Périphérique ou nappe du bus indiqué (schéma du modèle nécessaire)'],
+[/AOP NMI POWER/i,'AOP NMI POWER','Nappe bouton power ou ensemble caméra avant'],
+[/Bosch/i,'AOP / capteur Bosch','Nappe du connecteur de charge, chercher une trace de liquide'],
+[/ANS2/i,'ANS2 Recoverable Panic','NAND ou lignes NAND (microsoudure)'],
+[/AppleSocHot/i,'AppleSocHot','Surchauffe CPU ou défaut carte mère'],
+[/SEP ROM/i,'SEP ROM Boot Panic','SEP ROM ou liaison avec le CPU. Données irremplaçables : prudence'],
+[/no successful check.?ins/i,'Watchdog sans check-in','Plutôt logiciel : sauvegarder, puis mettre à jour ou restaurer'],
+[/Undefined Kernel Instruction/i,'Instruction noyau indéfinie','Plutôt logiciel ; sinon RAM ou NAND']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mine=[];try{mine=JSON.parse(localStorage.getItem('rules')||'[]')}catch(e){}
+
+function detectModel(t){const m=t.match(/iPhone(\d{2},\d)/);return m?(IDS[m[1]]||'other'):''}
+
+function smcValues(t){
+  const out=[],re=/S\.?\s*sensor\s+array\s+\d+(?:\s*-\s*\d+)?\s+is\s+([0-9a-fxo,\s]+)/gi;let m;
+  while((m=re.exec(t)))for(let v of m[1].split(',')){
+    v=v.trim().split(/\s/)[0].toLowerCase().replace(/o/g,'0');
+    const n=v.startsWith('0x')?parseInt(v,16):parseInt(v,10);
+    if(n>0&&!out.includes(n))out.push(n);
+  }
+  return out;
+}
+
+function decode(v,model){
+  const table=CODES[model]||{};
+  if(table[v])return{parts:[table[v]],rest:0,exact:true};
+  let rest=v;const parts=[];
+  Object.keys(table).map(Number).sort((a,b)=>b-a).forEach(c=>{if((rest&c)===c){parts.push(table[c]);rest-=c}});
+  return{parts,rest,exact:false};
+}
+
+function analyse(t,model,custom){
+  const hits=[],line=re=>{const m=t.match(re);if(!m)return'';const i=m.index;return t.slice(Math.max(0,i-50),i+110).replace(/\s+/g,' ')};
+  for(const v of smcValues(t)){
+    const hex='0x'+v.toString(16),d=decode(v,model),proof=line(/sensor\s+array/i);
+    for(const p of d.parts)hits.push({title:p,why:'Code '+hex,level:d.exact?'Correspondance directe':'Code combiné, à confirmer',proof,src:SMC,q:hex});
+    if(d.rest)hits.push({title:'Code non reconnu : 0x'+d.rest.toString(16),why:'Aucune correspondance pour ce modèle',level:model&&model!=='other'?'Inconnu':'Choisis le modèle',proof,src:SMC,q:'0x'+d.rest.toString(16)});
+  }
+  const missing=t.match(/missing sensor\(s\):\s*([^\n\\"]+)/i);
+  const watch=missing?missing[1]:'';
+  for(const [re,name,part] of RULES){
+    const sensor=/PRS0|Mic2|TG0V/.test(re.source);
+    const hay=sensor?watch:t;
+    if(missing&&/Watchdog sans/.test(name))continue;
+    if(re.test(hay))hits.push({title:part,why:name,level:'Piste',proof:line(re),src:IFX,q:name});
+  }
+  for(const r of custom||[])if(t.toLowerCase().includes(r.k.toLowerCase()))hits.unshift({title:r.c,why:'Ma règle : '+r.k,level:'Mon atelier',proof:'',src:'',q:r.k});
+  return{hits,missing:watch.trim()};
+}
+
+if(typeof document!=='undefined'){
+  const sel=$('model');
+  sel.innerHTML='<option value="">Détection automatique</option>'+Object.entries(MODELS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+
+  $('go').onclick=()=>{
+    const t=$('log').value.trim(),o=$('out');o.hidden=false;
+    if(!t){o.innerHTML='<p>Ajoute d\'abord un log (photo, fichier ou texte).</p>';return}
+    const model=sel.value||detectModel(t),r=analyse(t,model,mine);
+    let h='<h2>2. Résultat</h2><p class="mut">Modèle : '+(MODELS[model]||'non détecté, choisis-le ci-dessus')+(r.missing?'<br>Capteur(s) absent(s) : '+esc(r.missing):'')+'</p>';
+    if(!r.hits.length)h+='<p><b>Log non reconnu.</b> Aucun composant proposé. Vérifie le texte (« panicString ») et le modèle.</p>';
+    for(const x of r.hits){
+      const q=encodeURIComponent('iPhone panic '+x.q+' '+(MODELS[model]||''));
+      h+=`<div class="hit"><b>${esc(x.title)}</b><br>${esc(x.why)} · <span class="mut">${x.level}</span>${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}<br>${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div>`;
+    }
+    if(r.hits.length)h+='<h2>Vérifications conseillées</h2><ul>'+CHECKS.map(c=>'<li>'+c+'</li>').join('')+'</ul>';
+    o.innerHTML=h;o.scrollIntoView({behavior:'smooth'});
+  };
+
+  $('file').onchange=async e=>{const f=e.target.files[0];if(f){$('log').value=await f.text();$('status').textContent='Fichier importé.'}e.target.value=''};
+
+  const loadOCR=()=>window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.appendChild(s)});
+  const limit=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(ko,ms))]);
+  async function photos(e){
+    const files=[...e.target.files];e.target.value='';if(!files.length)return;
+    const st=$('status');st.textContent='Préparation de la lecture…';
+    try{
+      await limit(loadOCR(),15000);
+      const w=await limit(Tesseract.createWorker('eng'),60000);
+      let text='';
+      for(let i=0;i<files.length;i++){st.textContent=`Lecture de la photo ${i+1}/${files.length}…`;text+=(await w.recognize(files[i])).data.text+'\n'}
+      await w.terminate();
+      $('log').value=text;
+      st.textContent=text.trim()?'Texte lu. Corrige-le si besoin, puis analyse.':'Aucun texte lu : reprends la photo.';
+    }catch(err){
+      st.textContent='Lecture photo impossible ici. Sur iPhone : ouvre la photo, copie le texte (Texte en direct) et colle-le ci-dessous.';
+    }
+  }
+  $('cam').onchange=photos;$('gal').onchange=photos;
+
+  const draw=()=>{$('rules').innerHTML=mine.map((r,i)=>`<li>${esc(r.k)} → ${esc(r.c)} <a href="#" data-i="${i}">supprimer</a></li>`).join('')};
+  const save=()=>{try{localStorage.setItem('rules',JSON.stringify(mine))}catch(e){}draw()};
+  $('add').onclick=()=>{const k=$('rk').value.trim(),c=$('rc').value.trim();if(k&&c){mine.push({k,c});$('rk').value=$('rc').value='';save()}};
+  $('rules').onclick=e=>{if(e.target.dataset.i!==undefined){e.preventDefault();mine.splice(+e.target.dataset.i,1);save()}};
+  draw();
+}
+</script>
+</body>
+</html>
