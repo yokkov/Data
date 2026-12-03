@@ -22,6 +22,7 @@ function rows52() {
 }
 
 async function main() {
+  fs.mkdirSync(path.join(ROOT, 'instagram', 'visuels', 'jpg'), { recursive: true });
   const browser = await chromium.launch();
   try {
     const html = fs.readFileSync(path.join(__dirname, 'ebook.html'), 'utf8').replace('ROWS52', rows52());
@@ -39,7 +40,10 @@ async function main() {
     const ids = await vis.$$eval('[id]', els => els.map(e => e.id));
     for (const id of ids) {
       await vis.$$eval('[id]', (els, keep) => els.forEach(e => { e.style.display = e.id === keep ? '' : 'none'; }), id);
-      await vis.locator('#' + id).screenshot({ path: path.join(ROOT, 'instagram', 'visuels', id + '.png') });
+      const el = vis.locator('#' + id);
+      await el.screenshot({ path: path.join(ROOT, 'instagram', 'visuels', id + '.png') });
+      // Instagram (API) n'accepte que le JPEG pour les images.
+      await el.screenshot({ path: path.join(ROOT, 'instagram', 'visuels', 'jpg', id + '.jpg'), type: 'jpeg', quality: 92 });
     }
     console.log('PDF + ' + ids.length + ' visuels générés');
   } finally {
