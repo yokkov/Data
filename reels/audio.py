@@ -96,7 +96,17 @@ def crackle(n):
     return lowpass(out, 3000) + lowpass(RNG.standard_normal(n), 400) * 0.01
 
 
-LEADS = {"pluck": pluck, "bell": bell, "marimba": marimba, "epiano": epiano, "musicbox": musicbox}
+def piano(f, dur=2.6):
+    t = t_axis(dur)
+    sig = np.zeros_like(t)
+    for n in range(1, 9):
+        fn = n * f * np.sqrt(1 + 0.0004 * n * n)
+        sig += np.sin(2 * np.pi * fn * t) * (1 / n ** 1.3) * np.exp(-t * (0.9 + 0.55 * n))
+    att = np.minimum(1, t / 0.004)
+    return sig * att * 0.8
+
+
+LEADS = {"piano": piano, "pluck": pluck, "bell": bell, "marimba": marimba, "epiano": epiano, "musicbox": musicbox}
 
 # Une ambiance par Reel : même style (doux, lo-fi), mais accords, tempo et instrument différents.
 VARIANTS = [
@@ -108,6 +118,14 @@ VARIANTS = [
     {"bpm": 76, "chords": [[57, 60, 64, 67], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]], "lead": "musicbox", "pat": [3, 2, 1, 2], "step": 1, "kick": [0], "hats": 2, "late": 2},
     {"bpm": 82, "chords": [[47, 50, 54], [43, 47, 50], [50, 54, 57], [45, 49, 52]], "lead": "marimba", "pat": [0, 1, 2, 1], "kick": [0, 2], "hats": 2, "crackle": True},
     {"bpm": 74, "chords": [[55, 58, 62], [51, 55, 58], [58, 62, 65], [53, 57, 60]], "lead": "bell", "pat": [0, 2, 1, 2], "step": 1, "kick": [0, 2], "hats": 2, "snare": [2]},
+    # 8 à 14 : piano émotion (doux, mélancolique, sans batterie)
+    {"bpm": 66, "chords": [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], "lead": "piano", "pat": [0, 1, 2, 1], "piano": True},
+    {"bpm": 62, "chords": [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]], "lead": "piano", "pat": [0, 2, 1, 2], "piano": True},
+    {"bpm": 70, "chords": [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]], "lead": "piano", "pat": [2, 1, 0, 1], "piano": True},
+    {"bpm": 60, "chords": [[53, 57, 60], [55, 59, 62], [52, 55, 59], [57, 60, 64]], "lead": "piano", "pat": [0, 1, 2, 3], "piano": True},
+    {"bpm": 64, "chords": [[57, 60, 64, 67], [52, 55, 59, 62], [53, 57, 60, 64], [48, 52, 55, 59]], "lead": "piano", "pat": [0, 2, 3, 1], "piano": True},
+    {"bpm": 68, "chords": [[48, 51, 55], [44, 48, 51], [51, 55, 58], [46, 50, 53]], "lead": "piano", "pat": [0, 1, 2, 1], "piano": True},
+    {"bpm": 58, "chords": [[53, 56, 60], [49, 53, 56], [56, 60, 63], [51, 55, 58]], "lead": "piano", "pat": [2, 0, 1, 0], "piano": True},
 ]
 
 
@@ -121,9 +139,18 @@ def music(total, variant=0):
     for b in range(int(total / bar) + 2):
         start = b * bar
         ch = v["chords"][b % 4]
+        notes = [m + 12 for m in ch]
+        if v.get("piano"):
+            add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.10, start)
+            add(out, piano(note_hz(ch[0] - 12), bar + 1.5) * 0.30, start)
+            add(out, piano(note_hz(ch[0]), 3.0) * 0.12 + piano(note_hz(ch[1]), 3.0) * 0.12, start + 2 * beat)
+            for i in range(int(4 / step)):
+                add(out, piano(note_hz(notes[v["pat"][i % 4] % len(notes)])) * 0.16 * (1.0 if i % 2 == 0 else 0.75), start + i * step * beat)
+            if b % 2 == 1:
+                add(out, piano(note_hz(notes[-1] + 12), 3.5) * 0.09, start + 3 * beat)
+            continue
         add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.30, start)
         add(out, np.sin(2 * np.pi * note_hz(ch[0] - 12) * t_axis(bar)) * env(int(bar * SR), 0.05, 0.3) * 0.22, start)
-        notes = [m + 12 for m in ch]
         for i in range(int(4 / step)):
             add(out, lead(note_hz(notes[v["pat"][i % 4] % len(notes)])) * 0.11, start + i * step * beat)
         if b >= v.get("late", 1):

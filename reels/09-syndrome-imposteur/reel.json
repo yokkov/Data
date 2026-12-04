@@ -1,0 +1,261 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TU TE SENS",
+    "COMME UN",
+    [
+     "IMPOSTEUR ?",
+     "o"
+    ]
+   ],
+   "voice": "Tu as l'impression de ne pas mériter ta place… et qu'un jour, on va te démasquer ?",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1330,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "char": "🎭",
+     "x": 830,
+     "y": 760,
+     "size": 130,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 5.49
+  },
+  {
+   "title": [
+    [
+     "« J'AI EU",
+     "w"
+    ],
+    [
+     "DE LA CHANCE. »",
+     "o"
+    ]
+   ],
+   "voice": "Tu réussis quelque chose, et tu te dis : « j'ai eu de la chance », « c'était facile », « ils vont voir que je ne suis pas si bon ».",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "bubble",
+     "text": "J'ai eu de la chance…",
+     "x": 540,
+     "y": 640,
+     "size": 42,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "C'était facile…",
+     "x": 280,
+     "y": 800,
+     "size": 42,
+     "at": 0.38,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ils vont voir…",
+     "x": 800,
+     "y": 880,
+     "size": 42,
+     "color": "r",
+     "at": 0.62,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.89
+  },
+  {
+   "title": [
+    "LE SYNDROME",
+    [
+     "DE L'IMPOSTEUR.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le syndrome de l'imposteur. Tu attribues tes réussites à la chance… et tes échecs à toi.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 920,
+     "pop": false,
+     "items": [
+      {
+       "t": "✅ Réussite → « la chance »",
+       "at": 0.25
+      },
+      {
+       "t": "❌ Échec → « c'est ma faute »",
+       "at": 0.6,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.85
+  },
+  {
+   "title": [
+    "TU N'ES",
+    [
+     "PAS SEUL.",
+     "o"
+    ]
+   ],
+   "voice": "Et tu n'es pas seul : beaucoup de gens le ressentent, même des personnes très compétentes.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "🎭",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.67
+  },
+  {
+   "title": [
+    "LE PARADOXE :",
+    [
+     "PLUS TU SAIS…",
+     "o"
+    ]
+   ],
+   "voice": "Le paradoxe : souvent, plus on est compétent, plus on voit tout ce qu'on ne sait pas encore.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Tu sais",
+       "value": 0.4,
+       "color": "g",
+       "top": "🧠",
+       "at": 0.15
+      },
+      {
+       "label": "Tu vois",
+       "value": 0.8,
+       "color": "o",
+       "top": "🔭",
+       "at": 0.45
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.48
+  },
+  {
+   "title": [
+    "ÉCRIS",
+    [
+     "TES RÉUSSITES.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : garde une liste de tes réussites, avec des faits. Ton cerveau aura du mal à les contester. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "checklist",
+     "x": 540,
+     "y": 860,
+     "items": [
+      "🏆 Projet terminé",
+      "💬 Compliment reçu",
+      "📈 Objectif atteint"
+     ],
+     "checks": [
+      0.15,
+      0.27,
+      0.39
+     ]
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.27,
+     "type": "pop"
+    },
+    {
+     "at": 0.39,
+     "type": "ding"
+    }
+   ],
+   "dur": 9.88
+  }
+ ],
+ "music": 9
+}

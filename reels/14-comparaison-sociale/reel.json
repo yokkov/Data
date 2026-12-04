@@ -1,0 +1,265 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU TE SENS",
+    "NUL APRÈS",
+    [
+     "LES RÉSEAUX ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu te sens nul… après dix minutes sur les réseaux ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone",
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "cycle": [
+      "🏖️",
+      "💪",
+      "🏆",
+      "✨"
+     ],
+     "every": 0.5,
+     "x": 840,
+     "y": 800,
+     "size": 120,
+     "at": 0.2
+    }
+   ],
+   "dur": 4.24
+  },
+  {
+   "title": [
+    "EUX : LE MEILLEUR.",
+    [
+     "TOI : TOUT LE RESTE.",
+     "o"
+    ]
+   ],
+   "voice": "Tu vois les vacances, les réussites, les corps parfaits des autres. Et tu compares avec ta vie… de tous les jours.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Eux : 🏖️ 🏆 ✨",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 760,
+     "size": 54,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Toi : 🛋️ 🧺 😴",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 960,
+     "size": 54,
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.29
+  },
+  {
+   "title": [
+    "LA COMPARAISON",
+    [
+     "SOCIALE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est la comparaison sociale : ton cerveau se compare aux autres pour savoir où il en est. C'est naturel.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Et moi, j'en suis où ? 📏",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.35
+  },
+  {
+   "title": [
+    "MAIS LE MATCH",
+    [
+     "EST TRUQUÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Le problème : tu compares tes coulisses… avec leur meilleur moment, choisi, retouché et filtré.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 920,
+     "pop": false,
+     "items": [
+      {
+       "t": "📸 1 photo postée ✨",
+       "at": 0.2
+      },
+      {
+       "t": "🗑️ 47 photos ratées",
+       "at": 0.5,
+       "bad": true
+      },
+      {
+       "t": "🎨 + 3 filtres",
+       "at": 0.7,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    },
+    {
+     "at": 0.7,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.11
+  },
+  {
+   "title": [
+    "PERSONNE NE POSTE",
+    [
+     "SES MAUVAIS JOURS.",
+     "o"
+    ]
+   ],
+   "voice": "Personne ne poste ses mauvais jours, ses doutes ou son linge sale. Mais tout le monde en a.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 230,
+     "think": "😮‍💨",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.4,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.28
+  },
+  {
+   "title": [
+    "COMPARE-TOI",
+    [
+     "À TOI D'HIER.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : compare-toi à toi d'hier, pas aux autres. C'est le seul match équitable. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1170,
+     "s": 0.8,
+     "pop": false,
+     "color": "#6E6E82"
+    },
+    {
+     "type": "text",
+     "text": "Hier",
+     "color": "#9A9AAE",
+     "size": 46,
+     "x": 320,
+     "y": 1230,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1170,
+     "s": 0.8,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.25
+    },
+    {
+     "type": "text",
+     "text": "Aujourd'hui",
+     "color": "o",
+     "size": 46,
+     "x": 760,
+     "y": 1230,
+     "at": 0.25,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "➡️",
+     "x": 540,
+     "y": 1000,
+     "size": 90,
+     "at": 0.15
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.02
+  }
+ ],
+ "music": 14
+}

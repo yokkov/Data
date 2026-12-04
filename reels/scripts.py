@@ -261,8 +261,8 @@ REELS = [
 ]
 
 
-def main():
-    for r in REELS:
+def write(reels):
+    for r in reels:
         d = DIR / r["slug"]
         d.mkdir(exist_ok=True)
         old = d / "reel.json"
@@ -272,9 +272,16 @@ def main():
             s = dict(s)
             s["dur"] = durs[i] if i < len(durs) and durs[i] else max(3.0, len(s["voice"]) / 14 + 0.5)
             scenes.append(s)
-        old.write_text(json.dumps({"scenes": scenes}, ensure_ascii=False, indent=1))
+        data = {"scenes": scenes}
+        if "music" in r:
+            data["music"] = r["music"]
+        old.write_text(json.dumps(data, ensure_ascii=False, indent=1))
         (d / "legende.txt").write_text(r["caption"] + "\n\n" + TAGS + "\n")
-    print(len(REELS), "reels écrits")
+    print(len(reels), "reels écrits")
+
+
+def main():
+    write(REELS)
 
 
 if __name__ == "__main__":

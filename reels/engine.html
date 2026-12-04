@@ -145,7 +145,7 @@ function drawBlob(e, t) {
   ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-20, -10, 9, 0, Math.PI * 2); ctx.arc(20, -10, 9, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#111'; ctx.lineWidth = 7; ctx.lineCap = 'round';
   if (e.angry) { line([-34, -32], [-10, -22]); line([34, -32], [10, -22]); ctx.beginPath(); ctx.ellipse(0, 22, 16, 12, 0, 0, Math.PI * 2); ctx.fill(); }
-  else { ctx.beginPath(); ctx.arc(0, 30, 14, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(0, 12, 18, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
 }
 
 function drawBrain(e, t) {

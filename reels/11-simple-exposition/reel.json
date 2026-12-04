@@ -1,0 +1,251 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU FINIS",
+    "PAR AIMER",
+    [
+     "CETTE CHANSON ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu finis par adorer une chanson… que tu détestais au début ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎧",
+     "x": 540,
+     "y": 780,
+     "size": 170,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.85,
+     "pop": false,
+     "mood": 0
+    }
+   ],
+   "dur": 4.94
+  },
+  {
+   "title": [
+    "1RE ÉCOUTE : 😒",
+    [
+     "10E ÉCOUTE : 😍",
+     "o"
+    ]
+   ],
+   "voice": "La première fois, bof. Puis tu l'entends à la radio, dans les magasins, partout… et un jour, tu la chantes.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "😒 1re écoute : bof…",
+       "at": 0.05,
+       "bad": true
+      },
+      {
+       "t": "📻 À la radio…",
+       "at": 0.25
+      },
+      {
+       "t": "🛒 Au supermarché…",
+       "at": 0.38
+      },
+      {
+       "t": "🎤 Toi : tu la chantes !",
+       "at": 0.7
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.05,
+     "type": "pop"
+    },
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.38,
+     "type": "pop"
+    },
+    {
+     "at": 0.7,
+     "type": "ding"
+    }
+   ],
+   "dur": 8.6
+  },
+  {
+   "title": [
+    "L'EFFET DE",
+    [
+     "SIMPLE EXPOSITION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet de simple exposition : plus on voit ou entend quelque chose, plus on a tendance à l'apprécier.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "1 écoute",
+       "value": 0.2,
+       "color": "#55556A",
+       "top": "😒",
+       "at": 0.25
+      },
+      {
+       "label": "10 écoutes",
+       "value": 0.75,
+       "color": "o",
+       "top": "😍",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.22
+  },
+  {
+   "title": [
+    "FAMILIER",
+    [
+     "= RASSURANT.",
+     "o"
+    ]
+   ],
+   "voice": "Pour ton cerveau, ce qui est familier est rassurant : il l'a déjà rencontré, et rien de grave n'est arrivé.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je connais, ça va 😌",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.98
+  },
+  {
+   "title": [
+    "LES PUBS",
+    [
+     "LE SAVENT.",
+     "o"
+    ]
+   ],
+   "voice": "C'est aussi pour ça que les publicités se répètent autant : elles veulent te devenir familières.",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 930,
+     "text": "PUB 📢",
+     "color": "o",
+     "size": 80,
+     "blink": true,
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "🔁",
+     "x": 860,
+     "y": 660,
+     "size": 110,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 5.99
+  },
+  {
+   "title": [
+    "DONNE UNE",
+    [
+     "2E CHANCE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant de rejeter une nouveauté, donne-lui quelques essais. Ton avis peut changer. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "emoji",
+     "char": "🎶",
+     "x": 260,
+     "y": 800,
+     "size": 100,
+     "at": 0.2,
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.07
+  }
+ ],
+ "music": 11
+}
