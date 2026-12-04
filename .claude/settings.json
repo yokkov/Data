@@ -5,16 +5,9 @@
         "source": "github",
         "repo": "affaan-m/ECC"
       }
-    },
-    "trader-skill": {
-      "source": {
-        "source": "github",
-        "repo": "Jakeschincariol/trader-skill"
-      }
     }
   },
   "enabledPlugins": {
-    "ecc@ecc": true,
-    "trader-skill@trader-skill": true
+    "ecc@ecc": true
   }
 }
