@@ -39,7 +39,14 @@ Comprendre ton cerveau en 60 secondes, pour mieux vivre avec.
 - Couleur secondaire : ambre #ffc36b
 - Texte : blanc cassé #f4f1ec
 - Police : Inter / Inter Display (titres en gras serré)
-- Illustrations : 3D éditoriales, lumière chaude sur fond sombre
+- Illustrations : 3D éditoriales, lumière chaude sur fond sombre (générées avec Gemini via Composio)
+
+## Voix off des Reels
+- ElevenLabs via Composio, modèle Multilingual v2
+- Voix masculine « George » (voice_id `JBFqnCBsd6RMkjVDRZzb`)
+- Réglages : stability 0.5, similarity_boost 0.75, seed 42
+- Au montage : vitesse ×1,12, volume normalisé
+- Une phrase par scène, pour caler chaque plan sur sa phrase
 
 ## Ton
 Tutoiement, phrases courtes, curiosité. On surprend d'abord, on explique ensuite,
