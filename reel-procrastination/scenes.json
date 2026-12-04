@@ -1,12 +1,40 @@
 {
   "fps": 30,
   "scenes": [
-    { "id": 1, "dur": 3.0,  "voice": "Tu ne procrastines pas par flemme." },
-    { "id": 2, "dur": 5.6,  "voice": "Tu as un truc important à faire. Tu le sais. Et pourtant… tu scrolles." },
-    { "id": 3, "dur": 9.8,  "voice": "En réalité, ce n'est pas la tâche que tu fuis. C'est l'émotion qu'elle te donne : le stress, la peur de mal faire, ou juste l'ennui." },
-    { "id": 4, "dur": 10.2, "voice": "Ton cerveau veut se sentir mieux, tout de suite. Alors il choisit la solution la plus rapide : éviter. Tu te sens soulagé… cinq minutes." },
-    { "id": 5, "dur": 6.2,  "voice": "Mais la tâche est toujours là. Et plus tu repousses, plus elle devient lourde." },
-    { "id": 6, "dur": 10.4, "voice": "L'astuce : ne te dis pas « je dois tout finir ». Dis-toi : « juste cinq minutes ». Commencer, c'est le plus dur. Après, ton cerveau suit." },
-    { "id": 7, "dur": 7.0,  "voice": "Envoie cette vidéo à quelqu'un qui en a besoin. Et abonne-toi, pour comprendre ton cerveau." }
+    {
+      "id": 1,
+      "dur": 2.62,
+      "voice": "Tu ne procrastines pas par flemme."
+    },
+    {
+      "id": 2,
+      "dur": 5.62,
+      "voice": "Tu as un truc important à faire. Tu le sais. Et pourtant… tu scrolles."
+    },
+    {
+      "id": 3,
+      "dur": 9.54,
+      "voice": "En réalité, ce n'est pas la tâche que tu fuis. C'est l'émotion qu'elle te donne : le stress, la peur de mal faire, ou juste l'ennui."
+    },
+    {
+      "id": 4,
+      "dur": 9.8,
+      "voice": "Ton cerveau veut se sentir mieux, tout de suite. Alors il choisit la solution la plus rapide : éviter. Tu te sens soulagé… cinq minutes."
+    },
+    {
+      "id": 5,
+      "dur": 5.13,
+      "voice": "Mais la tâche est toujours là. Et plus tu repousses, plus elle devient lourde."
+    },
+    {
+      "id": 6,
+      "dur": 10.45,
+      "voice": "L'astuce : ne te dis pas « je dois tout finir ». Dis-toi : « juste cinq minutes ». Commencer, c'est le plus dur. Après, ton cerveau suit."
+    },
+    {
+      "id": 7,
+      "dur": 6.17,
+      "voice": "Envoie cette vidéo à quelqu'un qui en a besoin. Et abonne-toi, pour comprendre ton cerveau."
+    }
   ]
 }
