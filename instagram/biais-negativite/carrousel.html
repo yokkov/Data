@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Une critique efface 10 compliments</title>
+<style>
+  :root {
+    --navy: #0b1226;
+    --coral: #ff7a59;
+    --amber: #ffc36b;
+    --ink: #f4f1ec;
+    --muted: #b7bccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--navy); margin: 40px auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,38,0) 0%, rgba(11,18,38,0) 36%, rgba(11,18,38,.82) 50%, var(--navy) 58%); }
+  .top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font: 600 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,236,.85); z-index: 3; }
+  .content { position: absolute; left: 72px; right: 72px; bottom: 64px; z-index: 2; }
+  em { font-style: normal; color: var(--coral); }
+
+  /* Cover */
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.2) 0%, rgba(11,18,38,0) 30%, rgba(11,18,38,.9) 60%, var(--navy) 74%); }
+  .kicker { display: inline-block; font: 700 26px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 36px; }
+  .cover h1 { font: 800 112px/0.98 "Inter Display"; letter-spacing: -.035em; }
+  .cover p { margin-top: 32px; font: 500 38px/1.3 "Inter"; color: var(--muted); }
+  .swipe { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; font: 700 30px/1 "Inter"; }
+  .swipe span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: var(--navy); font-size: 34px; }
+
+  /* Shared text blocks */
+  .label { font: 700 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h2 { margin-top: 14px; font: 800 70px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  .def { margin-top: 22px; font: 500 33px/1.38 "Inter"; }
+  .ex { margin-top: 24px; padding: 22px 28px; border-left: 6px solid var(--amber); background: rgba(255,255,255,.06);
+    border-radius: 0 18px 18px 0; font: 400 29px/1.42 "Inter"; color: var(--muted); }
+  .ex b { color: var(--amber); font-weight: 700; }
+  .tip { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 22px 28px; border-radius: 22px;
+    background: var(--coral); color: var(--navy); font: 600 29px/1.36 "Inter"; }
+  .tip .ic { font-size: 34px; line-height: 1.1; }
+
+  /* Graphic slides (no photo) */
+  .graphic { background: radial-gradient(90% 60% at 50% 28%, #24305a 0%, var(--navy) 70%); }
+  .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
+  .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
+
+  /* Square photo at the top of a slide */
+  .sq { position: absolute; left: 0; width: 1080px; height: 1080px; object-fit: cover; }
+
+  /* Loop diagram */
+  .loop { position: relative; width: 900px; height: 640px; }
+  .loop svg { position: absolute; inset: 0; }
+  .node { position: absolute; transform: translate(-50%, -50%); width: 330px; padding: 20px 22px; text-align: center;
+    border-radius: 22px; background: rgba(11,18,38,.92); border: 2px solid rgba(255,122,89,.65); }
+  .node b { display: block; font: 800 32px/1.15 "Inter Display"; }
+  .node span { display: block; margin-top: 6px; font: 400 24px/1.3 "Inter"; color: var(--muted); }
+  .node.hot { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+  .node.hot span { color: rgba(11,18,38,.8); }
+
+  /* List slides */
+  .list .content { top: 150px; bottom: auto; }
+  .list h2 { font-size: 84px; margin-top: 18px; }
+  .causes { margin-top: 52px; display: grid; gap: 26px; }
+  .cause { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 38px 34px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .cause .e { font-size: 64px; line-height: 1; }
+  .cause .t { font: 800 40px/1.15 "Inter Display"; }
+  .cause .d { margin-top: 10px; font: 400 29px/1.4 "Inter"; color: var(--muted); }
+  .cause .d i { font-style: normal; color: var(--amber); }
+
+  .recap ol { list-style: none; margin-top: 52px; }
+  .recap li { display: grid; grid-template-columns: 96px 1fr; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .recap li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .recap .n { font: 800 44px/1.1 "Inter Display"; color: var(--coral); }
+  .recap .t { font: 700 38px/1.2 "Inter Display"; }
+  .recap .d { margin-top: 8px; font: 400 29px/1.35 "Inter"; color: var(--muted); }
+
+  /* CTA */
+  .cta .bg { filter: blur(6px) brightness(.4); transform: scale(1.06); }
+  .cta .content { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+  .cta h2 { font: 800 84px/1.04 "Inter Display"; letter-spacing: -.03em; }
+  .cta .q { margin-top: 28px; font: 500 38px/1.35 "Inter"; color: var(--muted); }
+  .actions { margin-top: 60px; display: grid; gap: 22px; }
+  .act { display: flex; align-items: center; gap: 26px; text-align: left; padding: 30px 36px; border-radius: 24px;
+    background: rgba(11,18,38,.72); border: 1px solid rgba(255,255,255,.16); font: 600 36px/1.25 "Inter"; }
+  .act .ic { font-size: 46px; }
+  .act small { display: block; font: 400 27px/1.3 "Inter"; color: var(--muted); margin-top: 4px; }
+  .handle { margin-top: 56px; font: 700 34px/1 "Inter"; color: var(--amber); }
+  /* Comment feed (slide 2) */
+  .feed { position: absolute; left: 90px; right: 90px; top: 170px; display: grid; gap: 22px; z-index: 1; }
+  .c { display: flex; align-items: center; gap: 18px; padding: 26px 30px; border-radius: 24px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); font: 500 34px/1.25 "Inter"; color: var(--muted); }
+  .c .av { flex: none; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #3a4778, #24305a); }
+  .c .h { margin-left: auto; color: #ff8fa3; font-size: 34px; }
+  .c.more { justify-content: center; font-weight: 600; color: rgba(195,200,214,.7); }
+  .c.bad { background: rgba(255,59,59,.16); border: 2px solid #ff4d4d; color: var(--ink); font-weight: 700;
+    box-shadow: 0 0 40px rgba(255,77,77,.45); transform: scale(1.04); }
+  .c.bad .av { background: #ff4d4d; }
+  .c.bad .h { color: #ff4d4d; }
+
+  /* Big ratio (slide 6) */
+  .ratio { font: 900 300px/1 "Inter Display"; letter-spacing: -.04em; color: var(--ink); }
+  .ratio em { color: var(--coral); }
+  .ratio-legend { display: flex; gap: 120px; justify-content: center; margin-top: 14px; font: 700 30px/1 "Inter";
+    letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover">
+  <img class="sq" src="img/1-telephone.jpg" alt="" style="top:-40px">
+  <div class="fade"></div>
+  <div class="top"><span>Psychologie</span><span>1/10</span></div>
+  <div class="content">
+    <div class="kicker">🧠 Ce que ton cerveau te cache</div>
+    <h1>1 critique efface <em>10&nbsp;compliments</em></h1>
+    <p>Et non, ce n'est pas parce que tu es «&nbsp;trop sensible&nbsp;».</p>
+    <div class="swipe">Swipe pour comprendre <span>→</span></div>
+  </div>
+</section>
+
+<!-- 2. SITUATION -->
+<section class="slide graphic">
+  <div class="top"><span>La situation</span><span>2/10</span></div>
+  <div class="feed">
+    <div class="c"><span class="av"></span>Trop bien ce post 🔥<span class="h">♥</span></div>
+    <div class="c"><span class="av"></span>Merci, ça m'a vraiment aidé<span class="h">♥</span></div>
+    <div class="c"><span class="av"></span>Tellement vrai 😂<span class="h">♥</span></div>
+    <div class="c"><span class="av"></span>Je l'envoie à ma sœur<span class="h">♥</span></div>
+    <div class="c more">+ 5 autres commentaires gentils</div>
+    <div class="c bad"><span class="av"></span>Franchement, c'est nul.<span class="h">✖</span></div>
+  </div>
+  <div class="content">
+    <div class="label">10 commentaires. 9 gentils. 1 méchant.</div>
+    <h2>Devine lequel tu relis <em>à 23 h</em>&nbsp;?</h2>
+    <p class="def">Tu peux recevoir dix compliments dans la journée : c'est la seule remarque désagréable qui tourne en boucle le soir.</p>
+  </div>
+</section>
+
+<!-- 3. NAME -->
+<section class="slide">
+  <img class="sq" src="img/2-balance.jpg" alt="" style="top:-90px">
+  <div class="fade"></div>
+  <div class="top"><span>Le nom</span><span>3/10</span></div>
+  <div class="content">
+    <div class="label">Le biais de négativité</div>
+    <h2>Le négatif <em>pèse plus lourd</em> que le positif</h2>
+    <p class="def">À intensité égale, un événement négatif te marque davantage, et plus longtemps, qu'un événement positif.</p>
+    <div class="ex"><b>La science :</b> « Bad is stronger than good », la conclusion d'une grande synthèse de centaines d'études (Baumeister et al., 2001).</div>
+  </div>
+</section>
+
+<!-- 4. WHY: SURVIVAL -->
+<section class="slide">
+  <img class="sq" src="img/3-savane.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
+  <div class="top"><span>Pourquoi ?</span><span>4/10</span></div>
+  <div class="content">
+    <div class="label">L'explication la plus courante</div>
+    <h2>Un vieux réflexe <em>de survie</em></h2>
+    <p class="def">Pour nos ancêtres, rater un fruit n'était pas grave. Rater un prédateur caché dans les herbes, si.</p>
+    <div class="ex"><b>Résultat :</b> ceux qui repéraient le danger en priorité survivaient plus souvent… et nous ont transmis ce réflexe.</div>
+  </div>
+</section>
+
+<!-- 5. BRAIN -->
+<section class="slide">
+  <img class="bg" src="../biais-cognitifs/img/1.jpg" alt="" style="object-position:50% 30%">
+  <div class="fade"></div>
+  <div class="top"><span>Dans ton cerveau</span><span>5/10</span></div>
+  <div class="content">
+    <div class="label">Ce que montrent les mesures</div>
+    <h2>Ton cerveau réagit <em>plus fort</em> au négatif</h2>
+    <p class="def">Face à des images négatives, l'activité électrique du cerveau est plus forte que face à des images positives (Ito et al., 1998).</p>
+    <div class="tip"><span class="ic">💡</span><span>Tu n'es pas « trop sensible » : ton cerveau fait le travail pour lequel il a évolué.</span></div>
+  </div>
+</section>
+
+<!-- 6. RATIO 5:1 -->
+<section class="slide graphic">
+  <div class="top"><span>Le chiffre à retenir</span><span>6/10</span></div>
+  <div class="art" style="top:170px; height:560px">
+    <div style="text-align:center">
+      <div class="ratio glow"><em>5</em>:1</div>
+      <div class="ratio-legend"><span>positifs</span><span>négatif</span></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="label">Gottman &amp; Levenson, 1992</div>
+    <h2>Il faut <em>5 positifs</em> pour compenser 1 négatif</h2>
+    <p class="def">Chez les couples qui durent, les chercheurs observent environ 5 échanges positifs pour 1 négatif, même pendant les disputes.</p>
+    <div class="tip"><span class="ic">💡</span><span>Tu fais un reproche ? Pense aussi à dire ce qui va bien.</span></div>
+  </div>
+</section>
+
+<!-- 7. TIP 1: NAME IT -->
+<section class="slide graphic list">
+  <div class="top"><span>Astuce n°1</span><span>7/10</span></div>
+  <div class="content">
+    <div class="label">Astuce n°1</div>
+    <h2>Mets un <em>mot</em> sur ce que tu ressens</h2>
+    <p class="def" style="margin-top:34px">Nommer une émotion diminue l'activité de l'amygdale, la zone d'alerte du cerveau (Lieberman et al., 2007).</p>
+    <div class="causes">
+      <div class="cause"><span class="e">❌</span><div><div class="t">Ruminer</div><div class="d"><i>« C'est nul, je suis nul, tout le monde le pense. »</i></div></div></div>
+      <div class="cause"><span class="e">✅</span><div><div class="t">Nommer</div><div class="d"><i>« Je me sens blessé par ce commentaire. »</i></div></div></div>
+    </div>
+    <div class="tip" style="margin-top:34px"><span class="ic">💡</span><span>Une seule phrase suffit : « Là, je ressens… »</span></div>
+  </div>
+</section>
+
+<!-- 8. TIPS 2 & 3 -->
+<section class="slide">
+  <img class="sq" src="img/4-carnet.jpg" alt="" style="top:-100px">
+  <div class="fade"></div>
+  <div class="top"><span>Astuces n°2 et n°3</span><span>8/10</span></div>
+  <div class="content">
+    <div class="label">Astuce n°2</div>
+    <h2>Le soir, note <em>3 bonnes choses</em></h2>
+    <p class="def">Pendant une semaine, écris 3 choses qui se sont bien passées. Effet mesuré sur le bonheur jusqu'à 6 mois plus tard (Seligman et al., 2005).</p>
+    <div class="tip"><span class="ic">🔭</span><span><b>Astuce n°3 :</b> demande-toi « Est-ce que ce sera important dans un an ? ». Prendre du recul dans le temps apaise (Bruehlman-Senecal &amp; Ayduk, 2015).</span></div>
+  </div>
+</section>
+
+<!-- 9. RECAP -->
+<section class="slide graphic list recap">
+  <div class="top"><span>À retenir</span><span>9/10</span></div>
+  <div class="content">
+    <h2 style="font-size:74px">Le résumé <em>à enregistrer</em>&nbsp;📌</h2>
+    <ol>
+      <li><span class="n">01</span><div><div class="t">Le négatif pèse plus lourd</div><div class="d">C'est le biais de négativité.</div></div></li>
+      <li><span class="n">02</span><div><div class="t">C'est un réflexe de survie</div><div class="d">Ton cerveau guette le danger.</div></div></li>
+      <li><span class="n">03</span><div><div class="t">Nomme l'émotion</div><div class="d">« Là, je me sens blessé. »</div></div></li>
+      <li><span class="n">04</span><div><div class="t">3 bonnes choses le soir</div><div class="d">Pour rééquilibrer la balance.</div></div></li>
+      <li><span class="n">05</span><div><div class="t">Et dans un an ?</div><div class="d">Le recul dégonfle la critique.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="slide cta">
+  <img class="bg" src="img/2-balance.jpg" alt="" style="object-position:50% 50%">
+  <div class="top"><span>Psychologie</span><span>10/10</span></div>
+  <div class="content">
+    <h2>Et toi, quelle critique t'est restée <em>en tête</em>&nbsp;?</h2>
+    <p class="q">Raconte en commentaire : on va la remettre à sa juste place 👇</p>
+    <div class="actions">
+      <div class="act"><span class="ic">📌</span><div>Enregistre ce post<small>pour le prochain commentaire qui te touche</small></div></div>
+      <div class="act"><span class="ic">📤</span><div>Envoie-le à quelqu'un<small>qui ne retient que les reproches</small></div></div>
+      <div class="act"><span class="ic">🧠</span><div>Abonne-toi<small>pour comprendre pourquoi tu fais ce que tu fais</small></div></div>
+    </div>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</section>
+
+</body>
+</html>
