@@ -15,6 +15,7 @@ Résultat : le soir, tout ce que tu n'as pas terminé tourne en boucle.
 ---
 
 ## Avant de publier
-- **Musique :** ajoute un son tendance calme (lo-fi, piano, ambiance) dans l'éditeur Instagram, volume bas. La vidéo a une piste audio silencieuse pour ça.
+- **Version :** `reel-effet-zeigarnik-voix-feminine.mp4` ou `reel-effet-zeigarnik-voix-masculine.mp4` (voix off ElevenLabs, environ 50 s), ou `reel-effet-zeigarnik.mp4` (sans voix, environ 32 s).
+- **Musique :** ajoute un son tendance calme (lo-fi, piano, ambiance) dans l'éditeur Instagram. Avec la voix off, mets la musique autour de 10 à 15 % pour que la voix reste claire.
 - **Couverture :** choisis l'image de la scène 1 (la télévision et la question).
 - **Partager aussi dans le fil :** active cette option pour que le Reel apparaisse sur ta grille.
