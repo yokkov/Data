@@ -64,29 +64,80 @@ def hat():
     return RNG.standard_normal(len(t)) * np.exp(-t * 70) * 0.25
 
 
-def music(total):
-    bpm = 80
-    beat = 60 / bpm
+def bell(f, dur=1.2):
+    t = t_axis(dur)
+    return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 6)) * np.exp(-t * 3)
+
+
+def marimba(f, dur=0.5):
+    t = t_axis(dur)
+    return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t * 30)) * np.exp(-t * 10)
+
+
+def epiano(f, dur=0.9):
+    t = t_axis(dur)
+    trem = 1 + 0.15 * np.sin(2 * np.pi * 5 * t)
+    return (np.sin(2 * np.pi * f * t) + 0.2 * np.sin(2 * np.pi * 2 * f * t)) * np.exp(-t * 4) * trem
+
+
+def musicbox(f, dur=1.0):
+    return bell(f * 2, dur) * 0.7
+
+
+def snare():
+    t = t_axis(0.18)
+    return lowpass(RNG.standard_normal(len(t)), 3500) * np.exp(-t * 22) * 0.35
+
+
+def crackle(n):
+    out = np.zeros(n)
+    idx = RNG.integers(0, n, size=n // 2500)
+    out[idx] = RNG.uniform(-0.25, 0.25, size=len(idx))
+    return lowpass(out, 3000) + lowpass(RNG.standard_normal(n), 400) * 0.01
+
+
+LEADS = {"pluck": pluck, "bell": bell, "marimba": marimba, "epiano": epiano, "musicbox": musicbox}
+
+# Une ambiance par Reel : même style (doux, lo-fi), mais accords, tempo et instrument différents.
+VARIANTS = [
+    {"bpm": 80, "chords": [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], "lead": "pluck", "pat": [0, 1, 2, 1], "kick": [0, 2], "hats": 2},
+    {"bpm": 72, "chords": [[50, 53, 57], [46, 50, 53], [53, 57, 60], [48, 52, 55]], "lead": "bell", "pat": [2, 1, 0, 1], "step": 1, "kick": [0], "hats": 2, "crackle": True},
+    {"bpm": 86, "chords": [[52, 55, 59], [48, 52, 55], [55, 59, 62], [50, 54, 57]], "lead": "marimba", "pat": [0, 2, 1, 2], "kick": [0, 2], "hats": 4, "snare": [1, 3]},
+    {"bpm": 70, "chords": [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], "lead": "epiano", "pat": [0, 2, 3, 1], "step": 1, "kick": [0, 2], "hats": 2, "snare": [1, 3], "crackle": True},
+    {"bpm": 88, "chords": [[48, 51, 55], [44, 48, 51], [51, 55, 58], [46, 50, 53]], "lead": "pluck", "pat": [0, 1, 2, 3], "kick": [0, 2], "hats": 4, "snare": [1, 3]},
+    {"bpm": 76, "chords": [[57, 60, 64, 67], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]], "lead": "musicbox", "pat": [3, 2, 1, 2], "step": 1, "kick": [0], "hats": 2, "late": 2},
+    {"bpm": 82, "chords": [[47, 50, 54], [43, 47, 50], [50, 54, 57], [45, 49, 52]], "lead": "marimba", "pat": [0, 1, 2, 1], "kick": [0, 2], "hats": 2, "crackle": True},
+    {"bpm": 74, "chords": [[55, 58, 62], [51, 55, 58], [58, 62, 65], [53, 57, 60]], "lead": "bell", "pat": [0, 2, 1, 2], "step": 1, "kick": [0, 2], "hats": 2, "snare": [2]},
+]
+
+
+def music(total, variant=0):
+    v = VARIANTS[variant % len(VARIANTS)]
+    beat = 60 / v["bpm"]
     bar = beat * 4
-    # Am  F  C  G (doux, un peu mystérieux)
-    chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
-    arps = [[69, 72, 76, 72], [65, 69, 72, 69], [64, 67, 72, 67], [67, 71, 74, 71]]
+    lead = LEADS[v["lead"]]
+    step = v.get("step", 0.5)
     out = np.zeros(int((total + 2) * SR))
-    n_bars = int(total / bar) + 2
-    for b in range(n_bars):
+    for b in range(int(total / bar) + 2):
         start = b * bar
-        k = b % 4
-        add(out, pad([note_hz(m) for m in chords[k]], bar + 0.6) * 0.32, start)
-        add(out, np.sin(2 * np.pi * note_hz(chords[k][0] - 12) * t_axis(bar)) * env(int(bar * SR), 0.05, 0.3) * 0.22, start)
-        for i in range(8):
-            add(out, pluck(note_hz(arps[k][i % 4])) * 0.10, start + i * beat / 2)
-        if b >= 1:  # rythme lo-fi après la première mesure
+        ch = v["chords"][b % 4]
+        add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.30, start)
+        add(out, np.sin(2 * np.pi * note_hz(ch[0] - 12) * t_axis(bar)) * env(int(bar * SR), 0.05, 0.3) * 0.22, start)
+        notes = [m + 12 for m in ch]
+        for i in range(int(4 / step)):
+            add(out, lead(note_hz(notes[v["pat"][i % 4] % len(notes)])) * 0.11, start + i * step * beat)
+        if b >= v.get("late", 1):
             for i in range(4):
-                if i % 2 == 0:
+                if i in v["kick"]:
                     add(out, kick() * 0.45, start + i * beat)
-                add(out, hat(), start + i * beat + beat / 2)
-    out = lowpass(out, 5000)
-    return out[: int(total * SR)]
+                if i in v.get("snare", []):
+                    add(out, snare(), start + i * beat)
+                for h in range(1, v["hats"], 1) if v["hats"] > 2 else [1]:
+                    add(out, hat() * (0.7 if v["hats"] > 2 else 1), start + i * beat + h * beat / max(2, v["hats"]))
+    out = lowpass(out, 5000)[: int(total * SR)]
+    if v.get("crackle"):
+        out = out / (np.abs(out).max() + 1e-9) + crackle(len(out))
+    return out
 
 
 # ---------- bruitages ----------
@@ -196,7 +247,8 @@ def main():
                 add(fx, sfx_rumble(max(0.5, (ev.get("to", 0.95) - ev["at"]) * s["dur"])), at)
             else:
                 add(fx, FX[ev["type"]](ev), at)
-    mus = music(total)
+    variant = reel.get("music", int(d.name[:2]) if d.name[:2].isdigit() else 0)
+    mus = music(total, variant)
     mus /= np.abs(mus).max() + 1e-9
     mix = mus * 0.16 * env(n, 0.3, 1.2) + fx * 0.55 + voice * 0.95
     mix /= max(1.0, np.abs(mix).max() / 0.95)
