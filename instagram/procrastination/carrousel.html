@@ -47,6 +47,9 @@
   .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
   .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
 
+  /* Square photo at the top of a slide */
+  .sq { position: absolute; left: 0; width: 1080px; height: 1080px; object-fit: cover; }
+
   /* Loop diagram */
   .loop { position: relative; width: 900px; height: 640px; }
   .loop svg { position: absolute; inset: 0; }
@@ -153,15 +156,8 @@
 <!-- 5. TIP 1 : 2 MINUTES -->
 <section class="slide graphic">
   <div class="top"><span>Astuce n°1</span><span>5/9</span></div>
-  <div class="art">
-    <svg class="glow" width="520" height="520" viewBox="0 0 520 520">
-      <circle cx="260" cy="260" r="210" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="26"/>
-      <circle cx="260" cy="260" r="210" fill="none" stroke="#ff7a59" stroke-width="26" stroke-linecap="round"
-              stroke-dasharray="1319" stroke-dashoffset="1055" transform="rotate(-90 260 260)"/>
-      <text x="260" y="285" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="150" fill="#f4f1ec" letter-spacing="-6">2:00</text>
-      <text x="260" y="345" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" fill="#ffc36b" letter-spacing="6">MINUTES</text>
-    </svg>
-  </div>
+  <img class="sq" src="img/5-sablier.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
   <div class="content">
     <div class="label">Astuce n°1</div>
     <h2>La règle des <em>2 minutes</em></h2>
@@ -173,19 +169,8 @@
 <!-- 6. TIP 2 : FIRST STEP -->
 <section class="slide graphic">
   <div class="top"><span>Astuce n°2</span><span>6/9</span></div>
-  <div class="art">
-    <svg width="760" height="520" viewBox="0 0 760 520">
-      <defs>
-        <linearGradient id="fadeStep" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
-        </linearGradient>
-      </defs>
-      <path d="M140 400 H280 V310 H420 V220 H560 V130 H700 V40" fill="none" stroke="url(#fadeStep)" stroke-width="16" stroke-linejoin="round"/>
-      <g class="glow"><rect x="0" y="400" width="280" height="90" rx="12" fill="#ff7a59"/></g>
-      <text x="140" y="458" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#0b1226">ÉTAPE 1</text>
-    </svg>
-  </div>
+  <img class="sq" src="img/6-escalier.jpg" alt="" style="top:-230px">
+  <div class="fade"></div>
   <div class="content">
     <div class="label">Astuce n°2</div>
     <h2>Rends la 1<sup style="font-size:.5em">re</sup> étape <em>ridiculement petite</em></h2>
@@ -197,12 +182,8 @@
 <!-- 7. TIP 3 : SELF-FORGIVENESS -->
 <section class="slide graphic">
   <div class="top"><span>Astuce n°3</span><span>7/9</span></div>
-  <div class="art">
-    <svg class="glow" width="460" height="420" viewBox="0 0 460 420">
-      <path d="M230 390 C 90 290, 20 210, 20 130 C 20 60, 75 20, 135 20 C 180 20, 212 45, 230 80 C 248 45, 280 20, 325 20 C 385 20, 440 60, 440 130 C 440 210, 370 290, 230 390 Z" fill="#ff7a59"/>
-      <path d="M95 135 C 95 95, 120 72, 150 70" fill="none" stroke="#ffc36b" stroke-width="14" stroke-linecap="round" opacity=".85"/>
-    </svg>
-  </div>
+  <img class="sq" src="img/7-mains.jpg" alt="" style="top:-20px">
+  <div class="fade"></div>
   <div class="content">
     <div class="label">Astuce n°3 · la plus surprenante</div>
     <h2><em>Pardonne-toi</em> au lieu de culpabiliser</h2>
