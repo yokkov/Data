@@ -24,6 +24,7 @@ function rows52() {
 const VISUAL_SOURCES = [
   { source: 'carrousels.html', dir: 'visuels' },
   { source: 'posts.html', dir: 'visuels/serie-2' },
+  { source: 'decembre.html', dir: 'visuels/decembre' },
 ];
 
 /** Capture chaque élément à id d'un fichier HTML en PNG + JPEG (Instagram n'accepte que le JPEG via l'API). */
