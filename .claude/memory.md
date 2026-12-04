@@ -11,3 +11,5 @@ Durable notes and decisions for this repository. Add an entry when a decision is
   accélérée x1.12). **Aucun bruitage sur les transitions/fondus entre scènes** ; les autres bruitages restent.
 - 2026-12-04: Composio Instagram : `instagram_ruer-sence` = @le_25_du_mois (ig 29333763639608452),
   `instagram_ozonic-sprang` = @pourquoitufaisca2026 (ig 29039940242352105). Toujours préciser `account`.
+- 2026-12-04: Musique des Reels psycho validée : une musique différente par Reel. Style préféré si on
+  en ajoute : « piano émotion » (piano doux, un peu mélancolique).
