@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pourquoi tu redeviens ado chez tes parents</title>
+<style>
+  :root {
+    --navy: #0b1226;
+    --coral: #ff7a59;
+    --amber: #ffc36b;
+    --ink: #f4f1ec;
+    --muted: #b7bccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--navy); margin: 40px auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,38,0) 0%, rgba(11,18,38,0) 36%, rgba(11,18,38,.82) 50%, var(--navy) 58%); }
+  .top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font: 600 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,236,.85); z-index: 3; }
+  .content { position: absolute; left: 72px; right: 72px; bottom: 64px; z-index: 2; }
+  em { font-style: normal; color: var(--coral); }
+
+  /* Cover */
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.2) 0%, rgba(11,18,38,0) 30%, rgba(11,18,38,.9) 60%, var(--navy) 74%); }
+  .kicker { display: inline-block; font: 700 26px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 36px; }
+  .cover h1 { font: 800 112px/0.98 "Inter Display"; letter-spacing: -.035em; }
+  .cover p { margin-top: 32px; font: 500 38px/1.3 "Inter"; color: var(--muted); }
+  .swipe { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; font: 700 30px/1 "Inter"; }
+  .swipe span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: var(--navy); font-size: 34px; }
+
+  /* Shared text blocks */
+  .label { font: 700 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h2 { margin-top: 14px; font: 800 70px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  .def { margin-top: 22px; font: 500 33px/1.38 "Inter"; }
+  .ex { margin-top: 24px; padding: 22px 28px; border-left: 6px solid var(--amber); background: rgba(255,255,255,.06);
+    border-radius: 0 18px 18px 0; font: 400 29px/1.42 "Inter"; color: var(--muted); }
+  .ex b { color: var(--amber); font-weight: 700; }
+  .tip { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 22px 28px; border-radius: 22px;
+    background: var(--coral); color: var(--navy); font: 600 29px/1.36 "Inter"; }
+  .tip .ic { font-size: 34px; line-height: 1.1; }
+
+  /* Graphic slides (no photo) */
+  .graphic { background: radial-gradient(90% 60% at 50% 28%, #24305a 0%, var(--navy) 70%); }
+  .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
+  .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
+
+  /* Square photo at the top of a slide */
+  .sq { position: absolute; left: 0; width: 1080px; height: 1080px; object-fit: cover; }
+
+  /* Loop diagram */
+  .loop { position: relative; width: 900px; height: 640px; }
+  .loop svg { position: absolute; inset: 0; }
+  .node { position: absolute; transform: translate(-50%, -50%); width: 330px; padding: 20px 22px; text-align: center;
+    border-radius: 22px; background: rgba(11,18,38,.92); border: 2px solid rgba(255,122,89,.65); }
+  .node b { display: block; font: 800 32px/1.15 "Inter Display"; }
+  .node span { display: block; margin-top: 6px; font: 400 24px/1.3 "Inter"; color: var(--muted); }
+  .node.hot { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+  .node.hot span { color: rgba(11,18,38,.8); }
+
+  /* List slides */
+  .list .content { top: 150px; bottom: auto; }
+  .list h2 { font-size: 84px; margin-top: 18px; }
+  .causes { margin-top: 52px; display: grid; gap: 26px; }
+  .cause { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 38px 34px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .cause .e { font-size: 64px; line-height: 1; }
+  .cause .t { font: 800 40px/1.15 "Inter Display"; }
+  .cause .d { margin-top: 10px; font: 400 29px/1.4 "Inter"; color: var(--muted); }
+  .cause .d i { font-style: normal; color: var(--amber); }
+
+  .recap ol { list-style: none; margin-top: 52px; }
+  .recap li { display: grid; grid-template-columns: 96px 1fr; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .recap li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .recap .n { font: 800 44px/1.1 "Inter Display"; color: var(--coral); }
+  .recap .t { font: 700 38px/1.2 "Inter Display"; }
+  .recap .d { margin-top: 8px; font: 400 29px/1.35 "Inter"; color: var(--muted); }
+
+  /* CTA */
+  .cta .bg { filter: blur(6px) brightness(.4); transform: scale(1.06); }
+  .cta .content { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+  .cta h2 { font: 800 84px/1.04 "Inter Display"; letter-spacing: -.03em; }
+  .cta .q { margin-top: 28px; font: 500 38px/1.35 "Inter"; color: var(--muted); }
+  .actions { margin-top: 60px; display: grid; gap: 22px; }
+  .act { display: flex; align-items: center; gap: 26px; text-align: left; padding: 30px 36px; border-radius: 24px;
+    background: rgba(11,18,38,.72); border: 1px solid rgba(255,255,255,.16); font: 600 36px/1.25 "Inter"; }
+  .act .ic { font-size: 46px; }
+  .act small { display: block; font: 400 27px/1.3 "Inter"; color: var(--muted); margin-top: 4px; }
+  .handle { margin-top: 56px; font: 700 34px/1 "Inter"; color: var(--amber); }
+  /* Family role cards (slide 4) */
+  .roles { position: absolute; left: 72px; right: 72px; top: 150px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; z-index: 1; }
+  .role { padding: 28px 26px; border-radius: 24px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13); }
+  .role .e { font-size: 54px; line-height: 1; }
+  .role .t { margin-top: 14px; font: 800 36px/1.1 "Inter Display"; }
+  .role .d { margin-top: 8px; font: 400 26px/1.35 "Inter"; color: var(--muted); }
+  .role.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; }
+  .role.wide .t { margin-top: 0; }
+  .top { text-shadow: 0 2px 14px rgba(11,18,38,.95), 0 0 4px rgba(11,18,38,.8); }
+  .cta-emojis { margin-top: 26px; font-size: 64px; letter-spacing: .18em; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover">
+  <img class="sq" src="img/1-chambre.jpg" alt="" style="top:-20px">
+  <div class="fade"></div>
+  <div class="top"><span>Psychologie · Spécial Noël</span><span>1/10</span></div>
+  <div class="content">
+    <div class="kicker">🎄 Ce que ton cerveau te cache</div>
+    <h1 style="font-size:100px">Pourquoi tu redeviens <em>ado</em> chez tes parents</h1>
+    <p>Tu as 30 ans, mais à Noël, tu en as 15.</p>
+    <div class="swipe">Swipe pour comprendre <span>→</span></div>
+  </div>
+</section>
+
+<!-- 2. SITUATION -->
+<section class="slide">
+  <img class="sq" src="img/2-repas.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
+  <div class="top"><span>La situation</span><span>2/10</span></div>
+  <div class="content">
+    <div class="label">Tu te reconnais&nbsp;?</div>
+    <h2>Un travail, un appart, une vie d'adulte… et en <em>10 minutes</em> à table&nbsp;:</h2>
+    <div class="ex">tu lèves les yeux au ciel, tu te vexes pour une remarque, tu te chamailles avec ton frère ou ta sœur comme en 2008.</div>
+  </div>
+</section>
+
+<!-- 3. CONTEXT CUES -->
+<section class="slide">
+  <img class="sq" src="img/3-porte.jpg" alt="" style="top:-320px">
+  <div class="fade"></div>
+  <div class="top"><span>Raison n°1</span><span>3/10</span></div>
+  <div class="content">
+    <div class="label">Raison n°1 · le décor</div>
+    <h2>Même maison, mêmes personnes, <em>mêmes réflexes</em></h2>
+    <p class="def">Nos habitudes sont déclenchées par le contexte : un lieu et des personnes suffisent à relancer des réactions automatiques (Wood &amp; Neal, 2007).</p>
+    <div class="ex"><b>En clair :</b> en passant la porte, ton cerveau ressort tes vieux réflexes d'ado.</div>
+  </div>
+</section>
+
+<!-- 4. FAMILY ROLES -->
+<section class="slide graphic">
+  <div class="top"><span>Raison n°2</span><span>4/10</span></div>
+  <div class="roles">
+    <div class="role"><div class="e">👑</div><div class="t">Le responsable</div><div class="d">organise tout, gère les crises</div></div>
+    <div class="role"><div class="e">🎭</div><div class="t">Le clown</div><div class="d">détend l'atmosphère</div></div>
+    <div class="role"><div class="e">⚡</div><div class="t">Le rebelle</div><div class="d">conteste, provoque</div></div>
+    <div class="role"><div class="e">🕊️</div><div class="t">Le médiateur</div><div class="d">calme les disputes</div></div>
+    <div class="role wide"><div class="e">🧸</div><div><div class="t">Le « petit »</div><div class="d">qu'on ne prend jamais tout à fait au sérieux</div></div></div>
+  </div>
+  <div class="content">
+    <div class="label">Raison n°2 · les rôles</div>
+    <h2>Chacun reprend <em>sa place</em></h2>
+    <p class="def">Une famille fonctionne comme un système : chacun y a un rôle, et le groupe pousse à le reprendre dès qu'il se retrouve.</p>
+  </div>
+</section>
+
+<!-- 5. EXPECTATIONS -->
+<section class="slide graphic">
+  <div class="top"><span>Raison n°3</span><span>5/10</span></div>
+  <div class="art" style="top:150px; height:600px">
+    <div style="font-size:300px; line-height:1" class="glow">🪞</div>
+  </div>
+  <div class="content">
+    <div class="label">Raison n°3 · le regard des autres</div>
+    <h2>On te traite comme avant, alors tu <em>réagis comme avant</em></h2>
+    <p class="def">Les attentes des autres modifient notre comportement, au point de les confirmer : c'est la prophétie autoréalisatrice.</p>
+    <div class="ex"><b>Étude :</b> des hommes qui pensaient parler à une femme séduisante l'ont traitée plus chaleureusement… et elle est devenue plus chaleureuse en retour (Snyder et al., 1977).</div>
+  </div>
+</section>
+
+<!-- 6. NUANCE -->
+<section class="slide graphic">
+  <div class="top"><span>Idée reçue</span><span>6/10</span></div>
+  <div class="art" style="top:150px; height:560px">
+    <div style="font-size:260px; line-height:1" class="glow">👶🧒👦</div>
+  </div>
+  <div class="content">
+    <div class="label">Idée reçue</div>
+    <h2>Ce n'est pas une question de <em>rang de naissance</em></h2>
+    <p class="def">Une étude sur plus de 20 000 personnes n'a trouvé quasiment aucun effet du rang dans la fratrie sur la personnalité (Rohrer et al., 2015).</p>
+    <div class="tip"><span class="ic">💡</span><span>Ton rôle vient de l'histoire de ta famille, pas du fait d'être l'aîné ou le dernier.</span></div>
+  </div>
+</section>
+
+<!-- 7. TIP 1 -->
+<section class="slide graphic list">
+  <div class="top"><span>Astuce n°1</span><span>7/10</span></div>
+  <div class="content">
+    <div class="label">Astuce n°1</div>
+    <h2>Repère ton rôle <em>avant</em> d'arriver</h2>
+    <p class="def" style="margin-top:30px">Ce qu'on remarque, on peut le choisir. Ce qu'on ne voit pas, on le subit.</p>
+    <div class="causes">
+      <div class="cause"><span class="e">✍️</span><div><div class="t">Complète la phrase</div><div class="d"><i>« Dans ma famille, je suis celui ou celle qui… »</i></div></div></div>
+      <div class="cause"><span class="e">🎯</span><div><div class="t">Puis choisis</div><div class="d"><i>« Cette année, quand ça arrive, je vais plutôt… »</i></div></div></div>
+    </div>
+    <div class="tip" style="margin-top:34px"><span class="ic">😄</span><span>Tu peux même le dire en riant : « Attention, je repasse en mode ado ! »</span></div>
+  </div>
+</section>
+
+<!-- 8. TIPS 2 & 3 -->
+<section class="slide">
+  <img class="sq" src="img/4-marche.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
+  <div class="top"><span>Astuces n°2 et n°3</span><span>8/10</span></div>
+  <div class="content">
+    <div class="label">Astuce n°2</div>
+    <h2>Prépare ta <em>phrase de sortie</em></h2>
+    <div class="ex"><b>Exemple :</b> « On n'est pas d'accord, et c'est OK. Je vais chercher le dessert ! »</div>
+    <div class="tip"><span class="ic">🌲</span><span><b>Astuce n°3 :</b> offre-toi des pauses. Une marche dans la nature réduit la rumination (Bratman et al., 2015).</span></div>
+  </div>
+</section>
+
+<!-- 9. RECAP -->
+<section class="slide graphic list recap">
+  <div class="top"><span>À retenir</span><span>9/10</span></div>
+  <div class="content">
+    <h2 style="font-size:74px">Le résumé <em>à enregistrer</em>&nbsp;📌</h2>
+    <ol>
+      <li><span class="n">01</span><div><div class="t">Le décor relance tes réflexes</div><div class="d">Même lieu, mêmes habitudes.</div></div></li>
+      <li><span class="n">02</span><div><div class="t">Chacun reprend son rôle</div><div class="d">La famille est un système.</div></div></li>
+      <li><span class="n">03</span><div><div class="t">Le regard des autres compte</div><div class="d">Leurs attentes guident tes réactions.</div></div></li>
+      <li><span class="n">04</span><div><div class="t">Repère ton rôle avant</div><div class="d">Pour pouvoir en sortir.</div></div></li>
+      <li><span class="n">05</span><div><div class="t">Phrase de sortie et pauses</div><div class="d">Une marche dehors fait du bien.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="slide cta">
+  <img class="bg" src="img/2-repas.jpg" alt="" style="object-position:50% 50%">
+  <div class="top"><span>Psychologie</span><span>10/10</span></div>
+  <div class="content">
+    <h2>Et toi, c'est quoi <em>ton rôle</em> dans ta famille&nbsp;?</h2>
+    <p class="q">Réponds avec ton emoji en commentaire 👇</p>
+    <div class="cta-emojis">👑🎭⚡🕊️🧸</div>
+    <div class="actions" style="margin-top:44px">
+      <div class="act"><span class="ic">📤</span><div>Envoie-le à ton frère ou ta sœur<small>pour voir s'il est d'accord avec ton rôle</small></div></div>
+      <div class="act"><span class="ic">🧠</span><div>Abonne-toi<small>pour comprendre pourquoi tu fais ce que tu fais</small></div></div>
+    </div>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -61,7 +61,7 @@ Objectif : surfer sur Noël avec des sujets qui se partagent.
 
 | Jour | Format | Sujet |
 |---|---|---|
-| Lun 21 déc | 🎠 | **Pourquoi tu redeviens ado chez tes parents à Noël** |
+| Lun 21 déc | 🎠 ✅ | **Pourquoi tu redeviens ado chez tes parents à Noël** |
 | Mer 23 déc | 🎬 | **Pourquoi offrir rend plus heureux que recevoir** |
 | Ven 25 déc | 📲 | Story légère : « Joyeux Noël 🎄 » et sondage « Cadeau réussi ou raté ? » |
 | Dim 27 déc | 🎠 | **Tes questions, mes réponses** (réponses à la boîte à questions du 20 décembre) |
