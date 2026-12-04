@@ -4,9 +4,10 @@
 Pourquoi tu fais ça | Psycho
 
 ## Bio (moins de 150 caractères)
-🧠 Pourquoi tu fais ce que tu fais
-Psychologie et cerveau expliqués simplement
-📌 1 biais décodé chaque semaine
+🧠 Pourquoi tu fais ce que tu fais ?
+Ton cerveau décodé simplement
+📌 Biais • Émotions • Habitudes
+👇 Commence par mon post épinglé
 
 ## Descriptif (pitch du compte)
 Pourquoi tu procrastines alors que tu sais que c'est important ?
