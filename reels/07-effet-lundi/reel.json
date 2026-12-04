@@ -1,0 +1,274 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU",
+    "COMMENCES TOUJOURS",
+    [
+     "« LUNDI » ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu commences toujours tout… lundi ?",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 980,
+     "head": "CETTE SEMAINE",
+     "label": "LUNDI",
+     "orange": true,
+     "pop": false
+    }
+   ],
+   "dur": 3.32
+  },
+  {
+   "title": [
+    "« JE COMMENCE",
+    [
+     "LUNDI. »",
+     "o"
+    ]
+   ],
+   "voice": "Le sport, le régime, les économies… « je commence lundi ». Ou le premier du mois. Ou le premier janvier.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "🏃 Sport",
+       "#111"
+      ]
+     ],
+     "x": 270,
+     "y": 650,
+     "size": 42,
+     "at": 0.04,
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "🥗 Régime",
+       "#111"
+      ]
+     ],
+     "x": 800,
+     "y": 650,
+     "size": 42,
+     "at": 0.14,
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "💰 Économies",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 800,
+     "size": 42,
+     "at": 0.24,
+     "sfx": "pop"
+    },
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 1130,
+     "s": 0.75,
+     "head": "JE COMMENCE…",
+     "labels": [
+      "LUNDI",
+      "LE 1ER DU MOIS",
+      "LE 1ER JANVIER"
+     ],
+     "flip": 1.4,
+     "orange": true,
+     "at": 0.42,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.16
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "NOUVEAU DÉPART.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet nouveau départ : une date symbolique donne l'impression de tourner la page. L'ancien toi reste dans le passé.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 300,
+     "y": 1320,
+     "s": 0.9,
+     "pop": false,
+     "color": "#6E6E82",
+     "out": 0.62
+    },
+    {
+     "type": "emoji",
+     "char": "➡️",
+     "x": 540,
+     "y": 1120,
+     "size": 110,
+     "at": 0.45
+    },
+    {
+     "type": "fig",
+     "x": 780,
+     "y": 1320,
+     "s": 0.9,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.55
+    },
+    {
+     "type": "sparkles",
+     "x": 780,
+     "y": 900,
+     "at": 0.58,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 7.84
+  },
+  {
+   "title": [
+    "ET ÇA",
+    [
+     "MARCHE !",
+     "o"
+    ]
+   ],
+   "voice": "Et ça marche : des études montrent qu'on se lance plus souvent juste après ces dates.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Jour normal",
+       "value": 0.3,
+       "color": "#55556A",
+       "at": 0.15,
+       "top": " "
+      },
+      {
+       "label": "Après lundi",
+       "value": 0.65,
+       "color": "o",
+       "at": 0.45,
+       "top": "📈"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "ding"
+    }
+   ],
+   "dur": 5.67
+  },
+  {
+   "title": [
+    "LE PIÈGE :",
+    [
+     "ATTENDRE LUNDI.",
+     "o"
+    ]
+   ],
+   "voice": "Le piège : si tu rates un jour, tu attends le prochain lundi… et tu perds une semaine entière.",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 960,
+     "head": "J'ATTENDS…",
+     "labels": [
+      "MARDI",
+      "MERCREDI",
+      "JEUDI",
+      "VENDREDI",
+      "SAMEDI",
+      "DIMANCHE"
+     ],
+     "flip": 0.6,
+     "at": 0.25,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "⏳ 6 jours perdus",
+     "color": "r",
+     "size": 60,
+     "x": 540,
+     "y": 1300,
+     "at": 0.78,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "tick",
+     "to": 0.75
+    }
+   ],
+   "dur": 6.67
+  },
+  {
+   "title": [
+    "ET SI C'ÉTAIT",
+    [
+     "AUJOURD'HUI ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : n'importe quel jour peut être un nouveau départ. Même aujourd'hui. Même maintenant. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 900,
+     "s": 0.85,
+     "head": "NOUVEAU DÉPART",
+     "label": "AUJOURD'HUI",
+     "orange": true,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 900,
+     "s": 1.6,
+     "at": 0.3,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.46
+  }
+ ]
+}

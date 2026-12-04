@@ -1,0 +1,232 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TU CROIS QUE",
+    "TOUT LE MONDE",
+    [
+     "TE REGARDE ?",
+     "o"
+    ]
+   ],
+   "voice": "Tu as l'impression que tout le monde te regarde ?",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1330,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "people",
+     "x": 160,
+     "y": 1330,
+     "n": 1,
+     "marks": "👀",
+     "at": 0.1
+    },
+    {
+     "type": "people",
+     "x": 920,
+     "y": 1330,
+     "n": 1,
+     "marks": "👀",
+     "at": 0.2
+    }
+   ],
+   "dur": 2.75
+  },
+  {
+   "title": [
+    "TOUT LE MONDE",
+    [
+     "L'A VU… ?",
+     "o"
+    ]
+   ],
+   "voice": "Une tache sur ton pull, une phrase ratée, une coiffure bizarre… et tu es sûr que tout le monde l'a remarqué.",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1340,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1340,
+     "s": 0.95,
+     "pop": false,
+     "pose": "headhands",
+     "spot": true
+    },
+    {
+     "type": "people",
+     "x": 540,
+     "y": 880,
+     "n": 5,
+     "gap": 190,
+     "marks": "!",
+     "at": 0.3
+    }
+   ],
+   "dur": 7.58
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "PROJECTEUR.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet projecteur : tu te vois au centre de la scène… alors que les autres sont dans leur propre film.",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1340,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1340,
+     "s": 0.95,
+     "pop": false,
+     "spot": true
+    },
+    {
+     "type": "people",
+     "x": 540,
+     "y": 880,
+     "n": 5,
+     "gap": 190,
+     "phones": true,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.19
+  },
+  {
+   "title": [
+    "ILS PENSAIENT 50 %…",
+    [
+     "EN VRAI : 25 %.",
+     "o"
+    ]
+   ],
+   "voice": "Dans une expérience célèbre, des étudiants portaient un t-shirt gênant. Ils pensaient que la moitié des gens l'avaient remarqué. En réalité ? À peu près un sur quatre.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Imaginé",
+       "value": 0.5,
+       "color": "r",
+       "at": 0.3
+      },
+      {
+       "label": "Réalité",
+       "value": 0.25,
+       "color": "g",
+       "at": 0.72
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "pop"
+    },
+    {
+     "at": 0.72,
+     "type": "ding"
+    }
+   ],
+   "dur": 10.77
+  },
+  {
+   "title": [
+    "CHACUN PENSE…",
+    [
+     "À LUI.",
+     "o"
+    ]
+   ],
+   "voice": "Chacun est trop occupé à se demander ce que les autres pensent… de lui.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 230,
+     "think": "Et moi ?",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.4,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.28
+  },
+  {
+   "title": [
+    "PERSONNE NE T'OBSERVE",
+    [
+     "AUTANT QUE TOI.",
+     "o"
+    ]
+   ],
+   "voice": "Alors la prochaine fois, souviens-toi : personne ne t'observe autant que toi. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.2,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.92
+  }
+ ]
+}

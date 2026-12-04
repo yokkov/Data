@@ -1,0 +1,262 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TON CERVEAU",
+    "TE RESSORT ÇA",
+    [
+     "À 1 H DU MATIN ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi ton cerveau te ressort ce moment gênant… à une heure du matin ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1120,
+     "s": 1.0,
+     "pop": false,
+     "pose": "lie",
+     "look": -1
+    },
+    {
+     "type": "clock",
+     "x": 840,
+     "y": 760,
+     "from": "01:47",
+     "red": true,
+     "at": 0.2,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.89
+  },
+  {
+   "title": [
+    [
+     "« TOI AUSSI ! »",
+     "o"
+    ],
+    "IL Y A 5 ANS…"
+   ],
+   "voice": "Tu te souviens : le serveur te dit « bon appétit », et tu réponds « toi aussi ». C'était il y a cinq ans. Et ça te fait encore grimacer.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1200,
+     "s": 1.0,
+     "pop": false,
+     "pose": "lie",
+     "mood": -1,
+     "look": -1
+    },
+    {
+     "type": "cloud",
+     "x": 540,
+     "y": 790,
+     "r": 230,
+     "tail": true,
+     "label": "« Toi aussi ! »",
+     "size": 62,
+     "at": 0.08,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "😬",
+     "x": 860,
+     "y": 1030,
+     "size": 120,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.28
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "TE PROTÈGE.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau garde en priorité les moments où tu t'es senti ridicule ou rejeté. Pour nos ancêtres, être exclu du groupe, c'était dangereux.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 870,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 880,
+     "color": "r",
+     "angry": true,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "DANGER : EXCLUSION !",
+     "color": "r",
+     "x": 540,
+     "y": 600,
+     "at": 0.25,
+     "sfx": "pop"
+    },
+    {
+     "type": "people",
+     "x": 470,
+     "y": 1330,
+     "n": 4,
+     "gap": 150,
+     "at": 0.55
+    },
+    {
+     "type": "fig",
+     "x": 930,
+     "y": 1330,
+     "s": 0.55,
+     "pop": false,
+     "mood": -1,
+     "at": 0.6
+    }
+   ],
+   "dur": 9.25
+  },
+  {
+   "title": [
+    "LE SOIR,",
+    "IL RESSORT",
+    [
+     "LES VIEUX DOSSIERS.",
+     "o"
+    ]
+   ],
+   "voice": "Le soir, quand il n'y a plus de bruit ni d'écran, ton cerveau fait le tri… et il ressort les vieux dossiers.",
+   "els": [
+    {
+     "type": "files",
+     "x": 540,
+     "y": 1100,
+     "items": [
+      "2019 😳",
+      "Oral de 3e",
+      "« Toi aussi »"
+     ],
+     "at0": 0.3,
+     "step": 0.15,
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.37
+  },
+  {
+   "title": [
+    "LES AUTRES",
+    [
+     "ONT OUBLIÉ.",
+     "o"
+    ]
+   ],
+   "voice": "La bonne nouvelle : les autres ont oublié depuis longtemps. Personne ne repense à ton moment gênant. Sauf toi.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🤷",
+     "x": 540,
+     "y": 760,
+     "size": 160,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1300,
+     "n": 5,
+     "gap": 190,
+     "marks": "?",
+     "at": 0.25
+    }
+   ],
+   "dur": 7.5
+  },
+  {
+   "title": [
+    "NOTE-LE, ET DIS :",
+    [
+     "« DOSSIER CLASSÉ. »",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : écris la pensée sur un papier, et dis-toi « dossier classé ». Écrire aide ton cerveau à lâcher prise. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "😳 Le « toi aussi »",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 720,
+     "at": 0.04,
+     "sfx": "pop"
+    },
+    {
+     "type": "stamp",
+     "x": 640,
+     "y": 800,
+     "s": 0.6,
+     "at": 0.28,
+     "sfx": "ding"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 720,
+     "at": 0.3
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1060,
+     "s": 0.9,
+     "pop": false,
+     "pose": "sleep",
+     "at": 0.45
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.74
+  }
+ ]
+}

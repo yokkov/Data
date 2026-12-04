@@ -1,0 +1,263 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU",
+    "REGARDES TON",
+    [
+     "TÉLÉPHONE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu regardes ton téléphone toutes les cinq minutes… même sans notification ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.1,
+     "pop": false,
+     "pose": "phone",
+     "check": true
+    },
+    {
+     "type": "emoji",
+     "char": "🔕",
+     "x": 830,
+     "y": 800,
+     "size": 100,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.47
+  },
+  {
+   "title": [
+    "PEUT-ÊTRE…",
+    [
+     "UNE SURPRISE ?",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau adore les surprises : un message, un like, une vidéo drôle… ou rien du tout. Tu ne sais jamais.",
+   "els": [
+    {
+     "type": "emoji",
+     "cycle": [
+      "💬",
+      "❤️",
+      "😂",
+      "🫥"
+     ],
+     "every": 0.9,
+     "x": 540,
+     "y": 860,
+     "size": 220,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.8,
+     "pop": false,
+     "pose": "phone"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.05,
+     "type": "notif"
+    },
+    {
+     "at": 0.25,
+     "type": "notif"
+    },
+    {
+     "at": 0.45,
+     "type": "notif"
+    }
+   ],
+   "dur": 8.26
+  },
+  {
+   "title": [
+    "COMME UNE",
+    [
+     "MACHINE À SOUS.",
+     "o"
+    ]
+   ],
+   "voice": "C'est ce qu'on appelle une récompense imprévisible. Le même principe que les machines à sous.",
+   "els": [
+    {
+     "type": "slot",
+     "x": 520,
+     "y": 950,
+     "stops": [
+      0.45,
+      0.6,
+      0.75
+     ],
+     "final": [
+      0,
+      2,
+      4
+     ],
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.02,
+     "type": "spin",
+     "len": 3.0
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    },
+    {
+     "at": 0.75,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.88
+  },
+  {
+   "title": [
+    "IL VÉRIFIE…",
+    [
+     "ENCORE.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau libère de la dopamine dans l'attente de la récompense. Alors il vérifie… encore… et encore.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 800,
+     "s": 0.7,
+     "glow": true,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "DOPAMINE ✨",
+     "color": "o",
+     "size": 64,
+     "x": 540,
+     "y": 800,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1340,
+     "s": 0.8,
+     "pop": false,
+     "pose": "phone",
+     "check": true,
+     "badge": true
+    }
+   ],
+   "dur": 7.84
+  },
+  {
+   "title": [
+    "TA CONCENTRATION",
+    [
+     "EN MIETTES.",
+     "o"
+    ]
+   ],
+   "voice": "Et chaque coup d'œil coupe ta concentration. Ensuite, il faut du temps pour te replonger dans ce que tu faisais.",
+   "els": [
+    {
+     "type": "progress",
+     "x": 540,
+     "y": 900,
+     "label": "📚 Concentration",
+     "resets": [
+      0.3,
+      0.55,
+      0.8
+     ],
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "notif"
+    },
+    {
+     "at": 0.55,
+     "type": "notif"
+    },
+    {
+     "at": 0.8,
+     "type": "notif"
+    }
+   ],
+   "dur": 7.14
+  },
+  {
+   "title": [
+    "UNE AUTRE PIÈCE,",
+    [
+     "UNE HEURE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : mets ton téléphone dans une autre pièce pendant une heure. Loin des yeux, loin du cerveau. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "door",
+     "x": 780,
+     "y": 950,
+     "s": 0.7,
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "📱",
+     "x": 280,
+     "y": 880,
+     "size": 110,
+     "move": {
+      "at": 0.18,
+      "dur": 0.12,
+      "x": 780,
+      "y": 950
+     },
+     "out": 0.32
+    },
+    {
+     "type": "timer",
+     "x": 300,
+     "y": 960,
+     "from": 3600,
+     "speed": 25,
+     "s": 0.85,
+     "at": 0.4,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.67
+  }
+ ]
+}

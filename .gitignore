@@ -21,3 +21,5 @@ build/
 
 # Claude Code local settings
 .claude/settings.local.json
+reels/*/sortie/audio.wav
+reel-procrastination/sortie/audio.wav
