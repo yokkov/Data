@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pourquoi tu procrastines</title>
+<style>
+  :root {
+    --navy: #0b1226;
+    --coral: #ff7a59;
+    --amber: #ffc36b;
+    --ink: #f4f1ec;
+    --muted: #b7bccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--navy); margin: 40px auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,38,0) 0%, rgba(11,18,38,0) 36%, rgba(11,18,38,.82) 50%, var(--navy) 58%); }
+  .top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font: 600 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,236,.85); z-index: 3; }
+  .content { position: absolute; left: 72px; right: 72px; bottom: 64px; z-index: 2; }
+  em { font-style: normal; color: var(--coral); }
+
+  /* Cover */
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.2) 0%, rgba(11,18,38,0) 30%, rgba(11,18,38,.9) 60%, var(--navy) 74%); }
+  .kicker { display: inline-block; font: 700 26px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 36px; }
+  .cover h1 { font: 800 112px/0.98 "Inter Display"; letter-spacing: -.035em; }
+  .cover p { margin-top: 32px; font: 500 38px/1.3 "Inter"; color: var(--muted); }
+  .swipe { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; font: 700 30px/1 "Inter"; }
+  .swipe span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: var(--navy); font-size: 34px; }
+
+  /* Shared text blocks */
+  .label { font: 700 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h2 { margin-top: 14px; font: 800 70px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  .def { margin-top: 22px; font: 500 33px/1.38 "Inter"; }
+  .ex { margin-top: 24px; padding: 22px 28px; border-left: 6px solid var(--amber); background: rgba(255,255,255,.06);
+    border-radius: 0 18px 18px 0; font: 400 29px/1.42 "Inter"; color: var(--muted); }
+  .ex b { color: var(--amber); font-weight: 700; }
+  .tip { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 22px 28px; border-radius: 22px;
+    background: var(--coral); color: var(--navy); font: 600 29px/1.36 "Inter"; }
+  .tip .ic { font-size: 34px; line-height: 1.1; }
+
+  /* Graphic slides (no photo) */
+  .graphic { background: radial-gradient(90% 60% at 50% 28%, #24305a 0%, var(--navy) 70%); }
+  .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
+  .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
+
+  /* Loop diagram */
+  .loop { position: relative; width: 900px; height: 640px; }
+  .loop svg { position: absolute; inset: 0; }
+  .node { position: absolute; transform: translate(-50%, -50%); width: 330px; padding: 20px 22px; text-align: center;
+    border-radius: 22px; background: rgba(11,18,38,.92); border: 2px solid rgba(255,122,89,.65); }
+  .node b { display: block; font: 800 32px/1.15 "Inter Display"; }
+  .node span { display: block; margin-top: 6px; font: 400 24px/1.3 "Inter"; color: var(--muted); }
+  .node.hot { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+  .node.hot span { color: rgba(11,18,38,.8); }
+
+  /* List slides */
+  .list .content { top: 150px; bottom: auto; }
+  .list h2 { font-size: 84px; margin-top: 18px; }
+  .causes { margin-top: 52px; display: grid; gap: 26px; }
+  .cause { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 38px 34px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .cause .e { font-size: 64px; line-height: 1; }
+  .cause .t { font: 800 40px/1.15 "Inter Display"; }
+  .cause .d { margin-top: 10px; font: 400 29px/1.4 "Inter"; color: var(--muted); }
+  .cause .d i { font-style: normal; color: var(--amber); }
+
+  .recap ol { list-style: none; margin-top: 52px; }
+  .recap li { display: grid; grid-template-columns: 96px 1fr; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .recap li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .recap .n { font: 800 44px/1.1 "Inter Display"; color: var(--coral); }
+  .recap .t { font: 700 38px/1.2 "Inter Display"; }
+  .recap .d { margin-top: 8px; font: 400 29px/1.35 "Inter"; color: var(--muted); }
+
+  /* CTA */
+  .cta .bg { filter: blur(6px) brightness(.4); transform: scale(1.06); }
+  .cta .content { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+  .cta h2 { font: 800 84px/1.04 "Inter Display"; letter-spacing: -.03em; }
+  .cta .q { margin-top: 28px; font: 500 38px/1.35 "Inter"; color: var(--muted); }
+  .actions { margin-top: 60px; display: grid; gap: 22px; }
+  .act { display: flex; align-items: center; gap: 26px; text-align: left; padding: 30px 36px; border-radius: 24px;
+    background: rgba(11,18,38,.72); border: 1px solid rgba(255,255,255,.16); font: 600 36px/1.25 "Inter"; }
+  .act .ic { font-size: 46px; }
+  .act small { display: block; font: 400 27px/1.3 "Inter"; color: var(--muted); margin-top: 4px; }
+  .handle { margin-top: 56px; font: 700 34px/1 "Inter"; color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover">
+  <img class="bg" src="img/1.jpg" alt="" style="object-position:50% 62%">
+  <div class="fade"></div>
+  <div class="top"><span>Psychologie</span><span>1/9</span></div>
+  <div class="content">
+    <div class="kicker">🧠 Ce que ton cerveau te cache</div>
+    <h1>Tu ne procrastines pas <em>par flemme</em></h1>
+    <p>La vraie raison est bien plus intéressante,<br>et elle change tout.</p>
+    <div class="swipe">Swipe pour comprendre <span>→</span></div>
+  </div>
+</section>
+
+<!-- 2. EMOTION -->
+<section class="slide">
+  <img class="bg" src="img/2.jpg" alt="" style="object-position:50% 50%">
+  <div class="fade"></div>
+  <div class="top"><span>La vraie raison</span><span>2/9</span></div>
+  <div class="content">
+    <div class="label">Ce que dit la science</div>
+    <h2>Ce n'est pas un problème de temps. C'est un problème <em>d'émotion.</em></h2>
+    <p class="def">Pour les chercheurs en psychologie, procrastiner, c'est fuir une émotion désagréable liée à la tâche.</p>
+    <div class="ex"><b>En clair :</b> tu ne fuis pas le travail. Tu fuis ce que tu <i>ressens</i> quand tu penses au travail.</div>
+  </div>
+</section>
+
+<!-- 3. LOOP -->
+<section class="slide graphic">
+  <div class="top"><span>Le mécanisme</span><span>3/9</span></div>
+  <div class="art" style="top:200px; height:720px">
+    <div class="loop" id="loop" style="transform:scale(1.04)">
+      <svg id="loop-svg" viewBox="0 0 900 640"></svg>
+      <div class="node" style="left:450px; top:90px"><b>Une tâche</b><span>dossier, sport, appel…</span></div>
+      <div class="node" style="left:735px; top:320px"><b>Inconfort</b><span>ennui, peur, doute</span></div>
+      <div class="node hot" style="left:450px; top:550px"><b>Fuite</b><span>téléphone, ménage, séries</span></div>
+      <div class="node" style="left:165px; top:320px"><b>Soulagement</b><span>immédiat… mais court</span></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="label">La boucle</div>
+    <h2>Ton cerveau apprend que <em>fuir soulage</em></h2>
+    <p class="def">Le soulagement agit comme une récompense : chaque fuite renforce l'habitude de fuir la prochaine fois.</p>
+  </div>
+</section>
+
+<!-- 4. CAUSES -->
+<section class="slide graphic list">
+  <div class="top"><span>Les déclencheurs</span><span>4/9</span></div>
+  <div class="content">
+    <div class="label">Repère la tienne</div>
+    <h2>Les 3 émotions <em>cachées</em></h2>
+    <div class="causes">
+      <div class="cause"><span class="e">😰</span><div><div class="t">La peur d'échouer</div><div class="d">Le perfectionnisme : <i>« si je ne commence pas, je ne peux pas rater »</i>.</div></div></div>
+      <div class="cause"><span class="e">😴</span><div><div class="t">L'ennui</div><div class="d">La tâche n'apporte aucun plaisir immédiat, alors ton téléphone gagne.</div></div></div>
+      <div class="cause"><span class="e">🌀</span><div><div class="t">Le flou</div><div class="d"><i>« Faire mon dossier »</i> est trop vague : ton cerveau ne sait pas par où commencer.</div></div></div>
+    </div>
+    <div class="tip" style="margin-top:34px"><span class="ic">💡</span><span>Quand tu bloques, demande-toi : « Qu'est-ce que je ressens, là, maintenant ? »</span></div>
+  </div>
+</section>
+
+<!-- 5. TIP 1 : 2 MINUTES -->
+<section class="slide graphic">
+  <div class="top"><span>Astuce n°1</span><span>5/9</span></div>
+  <div class="art">
+    <svg class="glow" width="520" height="520" viewBox="0 0 520 520">
+      <circle cx="260" cy="260" r="210" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="26"/>
+      <circle cx="260" cy="260" r="210" fill="none" stroke="#ff7a59" stroke-width="26" stroke-linecap="round"
+              stroke-dasharray="1319" stroke-dashoffset="1055" transform="rotate(-90 260 260)"/>
+      <text x="260" y="285" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="150" fill="#f4f1ec" letter-spacing="-6">2:00</text>
+      <text x="260" y="345" text-anchor="middle" font-family="Inter" font-weight="600" font-size="30" fill="#ffc36b" letter-spacing="6">MINUTES</text>
+    </svg>
+  </div>
+  <div class="content">
+    <div class="label">Astuce n°1</div>
+    <h2>La règle des <em>2 minutes</em></h2>
+    <p class="def">Engage-toi à travailler seulement 2 minutes. Le plus dur, c'est de démarrer : une fois lancé, continuer devient beaucoup plus facile.</p>
+    <div class="tip"><span class="ic">💡</span><span>Dis-toi : « Je lis juste une page. » ou « J'écris juste une phrase. »</span></div>
+  </div>
+</section>
+
+<!-- 6. TIP 2 : FIRST STEP -->
+<section class="slide graphic">
+  <div class="top"><span>Astuce n°2</span><span>6/9</span></div>
+  <div class="art">
+    <svg width="760" height="520" viewBox="0 0 760 520">
+      <defs>
+        <linearGradient id="fadeStep" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+        </linearGradient>
+      </defs>
+      <path d="M140 400 H280 V310 H420 V220 H560 V130 H700 V40" fill="none" stroke="url(#fadeStep)" stroke-width="16" stroke-linejoin="round"/>
+      <g class="glow"><rect x="0" y="400" width="280" height="90" rx="12" fill="#ff7a59"/></g>
+      <text x="140" y="458" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#0b1226">ÉTAPE 1</text>
+    </svg>
+  </div>
+  <div class="content">
+    <div class="label">Astuce n°2</div>
+    <h2>Rends la 1<sup style="font-size:.5em">re</sup> étape <em>ridiculement petite</em></h2>
+    <div class="ex"><b>❌ Flou :</b> « Faire mon dossier »<br><b>✅ Précis :</b> « Ouvrir le fichier et écrire le titre »</div>
+    <div class="tip"><span class="ic">💡</span><span>Plus l'étape est précise, moins ton cerveau a de raisons d'avoir peur.</span></div>
+  </div>
+</section>
+
+<!-- 7. TIP 3 : SELF-FORGIVENESS -->
+<section class="slide graphic">
+  <div class="top"><span>Astuce n°3</span><span>7/9</span></div>
+  <div class="art">
+    <svg class="glow" width="460" height="420" viewBox="0 0 460 420">
+      <path d="M230 390 C 90 290, 20 210, 20 130 C 20 60, 75 20, 135 20 C 180 20, 212 45, 230 80 C 248 45, 280 20, 325 20 C 385 20, 440 60, 440 130 C 440 210, 370 290, 230 390 Z" fill="#ff7a59"/>
+      <path d="M95 135 C 95 95, 120 72, 150 70" fill="none" stroke="#ffc36b" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="content">
+    <div class="label">Astuce n°3 · la plus surprenante</div>
+    <h2><em>Pardonne-toi</em> au lieu de culpabiliser</h2>
+    <p class="def">La culpabilité ajoute de l'inconfort… et donc une raison de plus de fuir.</p>
+    <div class="ex"><b>Étude :</b> des étudiants qui se sont pardonné d'avoir procrastiné avant un examen ont moins procrastiné avant le suivant (Wohl, Pychyl &amp; Bennett, 2010).</div>
+  </div>
+</section>
+
+<!-- 8. RECAP -->
+<section class="slide graphic list recap">
+  <div class="top"><span>À retenir</span><span>8/9</span></div>
+  <div class="content">
+    <h2 style="font-size:74px">Le résumé <em>à enregistrer</em>&nbsp;📌</h2>
+    <ol>
+      <li><span class="n">01</span><div><div class="t">C'est une émotion, pas de la flemme</div><div class="d">Tu fuis ce que la tâche te fait ressentir.</div></div></li>
+      <li><span class="n">02</span><div><div class="t">Identifie l'émotion</div><div class="d">Peur, ennui ou flou ?</div></div></li>
+      <li><span class="n">03</span><div><div class="t">Commence 2 minutes</div><div class="d">Démarrer est le plus difficile.</div></div></li>
+      <li><span class="n">04</span><div><div class="t">Une 1<sup>re</sup> étape minuscule</div><div class="d">Précise, concrète, rassurante.</div></div></li>
+      <li><span class="n">05</span><div><div class="t">Pardonne-toi</div><div class="d">La culpabilité relance la boucle.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section class="slide cta">
+  <img class="bg" src="img/1.jpg" alt="" style="object-position:50% 60%">
+  <div class="top"><span>Psychologie</span><span>9/9</span></div>
+  <div class="content">
+    <h2>Et toi, tu repousses <em>quoi</em> en ce moment&nbsp;?</h2>
+    <p class="q">Dis-le en commentaire : ça aide déjà à passer à l'action 👇</p>
+    <div class="actions">
+      <div class="act"><span class="ic">📌</span><div>Enregistre ce post<small>pour la prochaine fois que tu bloques</small></div></div>
+      <div class="act"><span class="ic">📤</span><div>Envoie-le à quelqu'un<small>qui dit toujours « je le ferai demain »</small></div></div>
+      <div class="act"><span class="ic">🧠</span><div>Abonne-toi<small>pour comprendre pourquoi tu fais ce que tu fais</small></div></div>
+    </div>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</section>
+
+<script>
+  // Draw the four clockwise arrows of the procrastination loop.
+  (function drawLoop() {
+    const svg = document.getElementById('loop-svg');
+    const cx = 450, cy = 320, rx = 300, ry = 245;
+    const nodeAngles = [-90, 0, 90, 180];
+    const gap = 30;
+    const point = (deg) => {
+      const r = deg * Math.PI / 180;
+      return [cx + rx * Math.cos(r), cy + ry * Math.sin(r)];
+    };
+    svg.innerHTML = '<defs><marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+      + '<path d="M0 0 L10 5 L0 10 z" fill="#ff7a59"/></marker></defs>';
+    nodeAngles.forEach((a) => {
+      const [x1, y1] = point(a + gap);
+      const [x2, y2] = point(a + 90 - gap);
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M${x1} ${y1} A${rx} ${ry} 0 0 1 ${x2} ${y2}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#ff7a59');
+      path.setAttribute('stroke-width', '8');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('marker-end', 'url(#arrow)');
+      svg.appendChild(path);
+    });
+  })();
+</script>
+</body>
+</html>
