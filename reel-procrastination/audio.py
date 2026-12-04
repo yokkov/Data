@@ -166,8 +166,7 @@ def main():
     fx = np.zeros(n)
     d = {s["id"]: s["dur"] for s in scenes}
     st = {s["id"]: float(a) for s, a in zip(scenes, starts)}
-    for sid in range(2, 8):
-        add(fx, sfx_whoosh(), st[sid] - 0.15)
+    # Pas de bruitage sur les transitions entre scènes (choix de l'utilisateur).
     add(fx, sfx_boom(), st[1] + 0.05)
     add(fx, sfx_pop(), st[2] + 0.3)
     k = st[2] + 0.4
