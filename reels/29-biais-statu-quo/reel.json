@@ -1,0 +1,214 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU GARDES",
+    "LE MÊME FORFAIT",
+    [
+     "DEPUIS 6 ANS ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu gardes le même forfait téléphone depuis six ans… alors qu'il y a moins cher ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "📱 Forfait 2019",
+       "#111"
+      ]
+     ],
+     "x": 800,
+     "y": 820,
+     "size": 50,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.73
+  },
+  {
+   "title": [
+    [
+     "« BOF, JE VERRAI",
+     "w"
+    ],
+    [
+     "PLUS TARD. »",
+     "o"
+    ]
+   ],
+   "voice": "Tu sais que tu pourrais économiser. Mais comparer, appeler, changer… tu te dis : je verrai plus tard.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.95,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "bubble",
+     "text": "Je verrai plus tard… 😴",
+     "color": "o",
+     "x": 540,
+     "y": 720,
+     "size": 44,
+     "at": 0.25,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.69
+  },
+  {
+   "title": [
+    "LE BIAIS DU",
+    [
+     "STATU QUO.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais du statu quo : ton cerveau préfère que rien ne change, même si ce n'est pas le meilleur choix.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🛋️",
+     "x": 540,
+     "y": 900,
+     "size": 240,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 7.19
+  },
+  {
+   "title": [
+    "CHANGER = EFFORT",
+    [
+     "+ PEUR DE REGRETTER.",
+     "o"
+    ]
+   ],
+   "voice": "Changer demande de l'énergie. Et si ça tourne mal, tu regretteras plus d'avoir agi que d'avoir rien fait.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "On ne touche à rien 😌",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.93
+  },
+  {
+   "title": [
+    "ÇA TE",
+    [
+     "COÛTE CHER.",
+     "o"
+    ]
+   ],
+   "voice": "Résultat : des abonnements oubliés, une banque trop chère, une assurance jamais comparée.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "📺 Abonnement oublié",
+       "at": 0.15,
+       "bad": true
+      },
+      {
+       "t": "🏦 Frais de banque",
+       "at": 0.35,
+       "bad": true
+      },
+      {
+       "t": "🛡️ Assurance jamais comparée",
+       "at": 0.55,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "REVOIS TOUT",
+    [
+     "1 FOIS PAR AN.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : une fois par an, revois tes abonnements comme si tu les choisissais pour la première fois. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 900,
+     "s": 0.85,
+     "head": "1 FOIS PAR AN",
+     "label": "LE GRAND TRI",
+     "orange": true,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.28
+  }
+ ],
+ "music": 15
+}

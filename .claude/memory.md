@@ -13,3 +13,8 @@ Durable notes and decisions for this repository. Add an entry when a decision is
   `instagram_ozonic-sprang` = @pourquoitufaisca2026 (ig 29039940242352105). Toujours préciser `account`.
 - 2026-12-04: Musique des Reels psycho validée : une musique différente par Reel. Style préféré si on
   en ajoute : « piano émotion » (piano doux, un peu mélancolique).
+
+## Série 4 des Reels psycho (22 à 58)
+- 26 déc. → 31 janv., un Reel par jour à 18h45 (Paris) sur @pourquoitufaisca2026.
+- Scripts : `reels/scripts_serie4a.py` … `scripts_serie4d.py`, raccourcis dans `reels/kit.py`.
+- Musique : variantes piano 8 à 28 en boucle (`kit.music_for`).

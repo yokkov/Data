@@ -1,0 +1,245 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "CE QUE TU",
+    "REGRETTERAS",
+    [
+     "LE PLUS ?",
+     "o"
+    ]
+   ],
+   "voice": "Tu sais ce que tu regretteras le plus, plus tard ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "cloud",
+     "x": 540,
+     "y": 780,
+     "r": 170,
+     "tail": true,
+     "label": "Et si… 💭",
+     "size": 60,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 3.25
+  },
+  {
+   "title": [
+    "CE QUE TU",
+    [
+     "N'AS PAS FAIT.",
+     "o"
+    ]
+   ],
+   "voice": "Le voyage pas fait. Le message pas envoyé. Le projet jamais lancé.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "✈️ Le voyage pas fait",
+       "at": 0.1,
+       "bad": true
+      },
+      {
+       "t": "💌 Le message pas envoyé",
+       "at": 0.35,
+       "bad": true
+      },
+      {
+       "t": "🚀 Le projet jamais lancé",
+       "at": 0.6,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.47
+  },
+  {
+   "title": [
+    "COURT TERME : L'ACTION.",
+    [
+     "LONG TERME : L'INACTION.",
+     "o"
+    ]
+   ],
+   "voice": "À court terme, on regrette surtout nos erreurs. Mais avec le temps, ce sont souvent les choses pas faites qui pèsent le plus.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Erreurs",
+       "value": 0.35,
+       "color": "#55556A",
+       "top": "🤦",
+       "at": 0.2
+      },
+      {
+       "label": "Pas osé",
+       "value": 0.85,
+       "color": "o",
+       "top": "💭",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 8.13
+  },
+  {
+   "title": [
+    "UN « ET SI »",
+    [
+     "NE SE FERME JAMAIS.",
+     "o"
+    ]
+   ],
+   "voice": "Une erreur, tu peux l'expliquer et apprendre. Un « et si », ton cerveau l'imagine encore et encore… sans fin.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Et si j'avais osé… 💭",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.63
+  },
+  {
+   "title": [
+    "LA PEUR,",
+    [
+     "ELLE, PASSE.",
+     "o"
+    ]
+   ],
+   "voice": "La peur d'oser dure quelques minutes. Le regret de ne pas avoir osé peut durer des années.",
+   "els": [
+    {
+     "type": "timer",
+     "x": 300,
+     "y": 920,
+     "from": 300,
+     "speed": 30,
+     "s": 0.8,
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "calendar",
+     "x": 780,
+     "y": 920,
+     "s": 0.75,
+     "head": "LE REGRET",
+     "labels": [
+      "1 AN",
+      "5 ANS",
+      "10 ANS"
+     ],
+     "flip": 0.8,
+     "orange": true,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.99
+  },
+  {
+   "title": [
+    "ET DANS",
+    [
+     "10 ANS ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : quand tu hésites, demande-toi ce que tu regretteras dans dix ans. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.0
+  }
+ ],
+ "music": 8
+}

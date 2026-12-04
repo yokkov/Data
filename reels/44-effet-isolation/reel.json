@@ -1,0 +1,235 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU RETIENS",
+    "CE QUI",
+    [
+     "SORT DU LOT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu retiens toujours ce qui sort du lot ?",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 260,
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1250,
+     "s": 0.6,
+     "pop": false,
+     "color": "#FF7A1A",
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.17
+  },
+  {
+   "title": [
+    "9 MOTS GRIS,",
+    [
+     "1 MOT ORANGE.",
+     "o"
+    ]
+   ],
+   "voice": "Dans une liste de dix mots, il y en a un en couleur. Devine lequel tu retiens le mieux ?",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "chaise · table",
+       "#9A9AAE"
+      ],
+      [
+       "lampe · porte",
+       "#9A9AAE"
+      ],
+      [
+       "GIRAFE 🦒",
+       "o"
+      ],
+      [
+       "mur · tapis",
+       "#9A9AAE"
+      ]
+     ],
+     "x": 540,
+     "y": 920,
+     "size": 54,
+     "pop": false
+    }
+   ],
+   "dur": 6.28
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "D'ISOLATION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet d'isolation : ce qui est différent est mieux mémorisé.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Mots gris",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "😶",
+       "at": 0.2
+      },
+      {
+       "label": "Mot orange",
+       "value": 0.85,
+       "color": "o",
+       "top": "🦒",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 4.58
+  },
+  {
+   "title": [
+    "LA DIFFÉRENCE =",
+    [
+     "PEUT-ÊTRE IMPORTANT.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau repère la différence, parce qu'autrefois, ce qui sortait de l'ordinaire pouvait être un danger… ou une chance.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ça, c'est différent ! 👀",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.18
+  },
+  {
+   "title": [
+    "LE PIÈGE",
+    [
+     "DU SURLIGNEUR.",
+     "o"
+    ]
+   ],
+   "voice": "Le piège : si tu surlignes toute la page, plus rien ne sort du lot. Ton cerveau ne sait plus quoi retenir.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Tout surligné",
+       "o"
+      ],
+      [
+       "= rien ne ressort",
+       "o"
+      ]
+     ],
+     "x": 540,
+     "y": 900,
+     "size": 60,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🖍️",
+     "x": 820,
+     "y": 1150,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.69
+  },
+  {
+   "title": [
+    "SURLIGNE",
+    [
+     "L'ESSENTIEL.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : surligne seulement l'essentiel. Une idée par page, pas plus. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "emoji",
+     "char": "🖍️",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.57
+  }
+ ],
+ "music": 9
+}

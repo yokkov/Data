@@ -1,0 +1,227 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU BÂILLES",
+    "QUAND LES AUTRES",
+    [
+     "BÂILLENT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu bâilles dès que quelqu'un bâille ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🥱",
+     "x": 540,
+     "y": 900,
+     "size": 260,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 2.85
+  },
+  {
+   "title": [
+    "ATTENTION…",
+    [
+     "TU VAS BÂILLER.",
+     "o"
+    ]
+   ],
+   "voice": "D'ailleurs, rien qu'en regardant cette vidéo… tu vas peut-être bâiller. Essaie de résister.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "🥱",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "C'EST",
+    [
+     "CONTAGIEUX.",
+     "o"
+    ]
+   ],
+   "voice": "Le bâillement est contagieux : le voir, l'entendre, ou même y penser peut en déclencher un.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "👀 Le voir",
+       "at": 0.15
+      },
+      {
+       "t": "👂 L'entendre",
+       "at": 0.35
+      },
+      {
+       "t": "💭 Y penser",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "ON IMITE",
+    [
+     "LE GROUPE.",
+     "o"
+    ]
+   ],
+   "voice": "Les chercheurs pensent que c'est lié à notre tendance à imiter les autres, pour être en phase avec le groupe.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Il bâille ? Je bâille ! 🥱",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.56
+  },
+  {
+   "title": [
+    "PLUS CONTAGIEUX",
+    [
+     "ENTRE PROCHES.",
+     "o"
+    ]
+   ],
+   "voice": "Et il serait plus contagieux entre proches : on « attrape » plus facilement le bâillement d'un ami que d'un inconnu.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Inconnu",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "🙂",
+       "at": 0.2
+      },
+      {
+       "label": "Proche",
+       "value": 0.8,
+       "color": "o",
+       "top": "🥰",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.61
+  },
+  {
+   "title": [
+    "TU AS",
+    [
+     "BÂILLÉ ?",
+     "o"
+    ]
+   ],
+   "voice": "Alors, tu as bâillé pendant cette vidéo ? Avoue en commentaire. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup"
+    },
+    {
+     "type": "emoji",
+     "char": "🥱",
+     "x": 820,
+     "y": 760,
+     "size": 130,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.06
+  }
+ ],
+ "music": 27
+}

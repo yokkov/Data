@@ -1,0 +1,216 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU RELIS",
+    "3 FOIS",
+    [
+     "LA MÊME PAGE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu relis trois fois la même page… sans rien retenir ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone"
+    },
+    {
+     "type": "cloud",
+     "x": 540,
+     "y": 780,
+     "r": 160,
+     "tail": true,
+     "label": "🍕 ? 🏖️ ?",
+     "size": 56,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "title": [
+    "TES YEUX LISENT,",
+    [
+     "TA TÊTE EST AILLEURS.",
+     "o"
+    ]
+   ],
+   "voice": "Tes yeux suivent les lignes. Mais ta tête pense au dîner, aux vacances, à cette conversation d'hier.",
+   "els": [
+    {
+     "type": "emoji",
+     "cycle": [
+      "🍝",
+      "🏖️",
+      "💬",
+      "📺"
+     ],
+     "every": 0.5,
+     "x": 540,
+     "y": 860,
+     "size": 180,
+     "pop": false
+    }
+   ],
+   "dur": 7.01
+  },
+  {
+   "title": [
+    "L'ESPRIT",
+    [
+     "VAGABOND.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'esprit vagabond : ton cerveau part régulièrement ailleurs, sans te prévenir.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je reviens… peut-être 🎈",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.6
+  },
+  {
+   "title": [
+    "ÇA ARRIVE",
+    [
+     "TRÈS SOUVENT.",
+     "o"
+    ]
+   ],
+   "voice": "Des études suggèrent qu'une bonne partie de nos pensées n'a rien à voir avec ce qu'on est en train de faire.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Ici",
+       "value": 0.55,
+       "color": "g",
+       "top": "📖",
+       "at": 0.2
+      },
+      {
+       "label": "Ailleurs",
+       "value": 0.45,
+       "color": "o",
+       "top": "🎈",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.04
+  },
+  {
+   "title": [
+    "PAS QUE",
+    [
+     "NÉGATIF.",
+     "o"
+    ]
+   ],
+   "voice": "Ce n'est pas que négatif : c'est souvent en rêvassant qu'on a des idées créatives… sous la douche, par exemple.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "💡",
+     "x": 820,
+     "y": 800,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.69
+  },
+  {
+   "title": [
+    "LIS À",
+    [
+     "VOIX HAUTE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : quand tu dois te concentrer, lis à voix haute ou prends des notes. Ça ramène ton cerveau. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "emoji",
+     "char": "🗣️",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.72
+  }
+ ],
+ "music": 16
+}

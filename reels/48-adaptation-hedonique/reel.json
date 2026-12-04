@@ -1,0 +1,198 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI LA JOIE",
+    "D'UN ACHAT",
+    [
+     "DISPARAÎT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi la joie d'un nouvel achat disparaît si vite ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone",
+     "mood": 1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 900,
+     "at": 0.3,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 3.56
+  },
+  {
+   "title": [
+    "JOUR 1 : 🤩",
+    [
+     "JOUR 15 : 😐",
+     "o"
+    ]
+   ],
+   "voice": "Le premier jour, ton nouveau téléphone te rend fou de joie. Deux semaines plus tard… c'est juste ton téléphone.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Jour 1",
+       "value": 0.9,
+       "color": "o",
+       "top": "🤩",
+       "at": 0.2
+      },
+      {
+       "label": "Jour 15",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "😐",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.66
+  },
+  {
+   "title": [
+    "L'ADAPTATION",
+    [
+     "HÉDONIQUE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'adaptation hédonique : on s'habitue vite aux bonnes choses, et le plaisir redescend.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📉",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 5.83
+  },
+  {
+   "title": [
+    "LE COMPTEUR",
+    [
+     "REPART À ZÉRO.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau remet le compteur à zéro… et cherche la prochaine nouveauté.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "o",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "C'est quoi le prochain ? 🛒",
+     "color": "o",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.2
+  },
+  {
+   "title": [
+    "ÇA MARCHE",
+    [
+     "AUSSI POUR LE PIRE.",
+     "o"
+    ]
+   ],
+   "voice": "La bonne nouvelle : ça marche aussi dans l'autre sens. On s'adapte souvent aux difficultés mieux qu'on ne le pense.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave",
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "🌱",
+     "x": 820,
+     "y": 820,
+     "size": 120,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.29
+  },
+  {
+   "title": [
+    "SAVOURE CE",
+    [
+     "QUE TU AS.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : savoure ce que tu as déjà. Prends une minute pour te rappeler comment c'était avant. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 900,
+     "s": 1.2,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.81
+  }
+ ],
+ "music": 13
+}

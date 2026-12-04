@@ -1,0 +1,225 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU FINIS",
+    "TOUJOURS",
+    [
+     "À LA DERNIÈRE MINUTE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu finis toujours ton travail à la dernière minute… même quand tu as eu des semaines ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "headhands"
+    },
+    {
+     "type": "clock",
+     "x": 840,
+     "y": 780,
+     "from": "23:47",
+     "red": true,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.7
+  },
+  {
+   "title": [
+    "1 SEMAINE…",
+    [
+     "OU 1 JOUR.",
+     "o"
+    ]
+   ],
+   "voice": "Une semaine pour un exposé : tu le finis la veille. Un jour pour le même exposé : tu le finis aussi.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "1 semaine",
+       "value": 0.85,
+       "color": "#55556A",
+       "top": "😴",
+       "at": 0.2
+      },
+      {
+       "label": "1 jour",
+       "value": 0.3,
+       "color": "g",
+       "top": "⚡",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.71
+  },
+  {
+   "title": [
+    "LA LOI DE",
+    [
+     "PARKINSON.",
+     "o"
+    ]
+   ],
+   "voice": "C'est la loi de Parkinson : le travail a tendance à prendre tout le temps qu'on lui donne.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎈",
+     "x": 540,
+     "y": 900,
+     "size": 180,
+     "pop": false,
+     "grow": {
+      "from": 0.6,
+      "to": 1.5,
+      "at": 0.1,
+      "end": 0.8
+     }
+    }
+   ],
+   "dur": 6.2
+  },
+  {
+   "title": [
+    "TROP DE TEMPS",
+    [
+     "= ON TRAÎNE.",
+     "o"
+    ]
+   ],
+   "voice": "Avec trop de temps, ton cerveau traîne, peaufine des détails inutiles… ou repousse.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🎨 Changer la police 12 fois",
+       "at": 0.15,
+       "bad": true
+      },
+      {
+       "t": "📱 « Juste 5 minutes »",
+       "at": 0.35,
+       "bad": true
+      },
+      {
+       "t": "😴 « J'ai le temps »",
+       "at": 0.55,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.41
+  },
+  {
+   "title": [
+    "UNE DEADLINE",
+    [
+     "RÉVEILLE.",
+     "o"
+    ]
+   ],
+   "voice": "Une deadline proche, elle, réveille ton cerveau : il fait le tri et va à l'essentiel.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "o",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Plus que 2 heures ! Go ! ⚡",
+     "color": "o",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.33
+  },
+  {
+   "title": [
+    "RACCOURCIS",
+    [
+     "TES DÉLAIS.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : donne-toi des délais plus courts et précis. Par exemple : je finis cet exposé avant midi. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 900,
+     "s": 0.85,
+     "head": "DEADLINE",
+     "label": "AVANT MIDI",
+     "orange": true,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.14
+  }
+ ],
+ "music": 20
+}

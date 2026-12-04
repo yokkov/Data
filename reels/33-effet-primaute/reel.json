@@ -1,0 +1,258 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU OUBLIES",
+    "LE MILIEU",
+    [
+     "DE LA LISTE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu te souviens du début et de la fin d'une liste… mais jamais du milieu ?",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "🥛 Lait",
+       "#111"
+      ],
+      [
+       "🍞 Pain",
+       "#111"
+      ],
+      [
+       "❓ …",
+       "#9A9AAE"
+      ],
+      [
+       "❓ …",
+       "#9A9AAE"
+      ],
+      [
+       "🍫 Chocolat",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 920,
+     "size": 50,
+     "pop": false
+    }
+   ],
+   "dur": 5.41
+  },
+  {
+   "title": [
+    "AU SUPERMARCHÉ…",
+    [
+     "IL MANQUE TOUJOURS UN TRUC.",
+     "o"
+    ]
+   ],
+   "voice": "Tu pars faire les courses sans liste. Tu rapportes le lait, le chocolat… et tu oublies le reste.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🛒",
+     "x": 820,
+     "y": 880,
+     "size": 130,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "❓",
+     "x": 540,
+     "y": 760,
+     "size": 120,
+     "at": 0.55,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 6.72
+  },
+  {
+   "title": [
+    "L'EFFET DE",
+    [
+     "POSITION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet de position : on retient mieux les premiers éléments… et les derniers.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Début",
+       "value": 0.8,
+       "color": "g",
+       "top": "1️⃣",
+       "at": 0.2
+      },
+      {
+       "label": "Milieu",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "😶",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.47
+  },
+  {
+   "title": [
+    "LE DÉBUT : RÉPÉTÉ.",
+    [
+     "LA FIN : FRAÎCHE.",
+     "o"
+    ]
+   ],
+   "voice": "Le début a eu le temps d'être répété dans ta tête. La fin est encore toute fraîche. Le milieu, lui, se perd.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Début ✅ Fin ✅ Milieu ❓",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 8.26
+  },
+  {
+   "title": [
+    "ÇA MARCHE AUSSI",
+    [
+     "AVEC LES GENS.",
+     "o"
+    ]
+   ],
+   "voice": "C'est pareil en entretien ou à un rendez-vous : on se souvient surtout de ton arrivée et de ton départ.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 300,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "fig",
+     "x": 780,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "wave",
+     "color": "#4D8DFF",
+     "at": 0.2
+    },
+    {
+     "type": "text",
+     "text": "Bonjour 👋 … Au revoir 👋",
+     "color": "o",
+     "size": 52,
+     "x": 540,
+     "y": 760,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.35
+  },
+  {
+   "title": [
+    "CHANGE",
+    [
+     "L'ORDRE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : pour réviser, mélange l'ordre de tes fiches. Comme ça, il n'y a plus de milieu oublié. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "files",
+     "x": 540,
+     "y": 1000,
+     "items": [
+      "Fiche 3",
+      "Fiche 1",
+      "Fiche 2"
+     ],
+     "at0": 0.1,
+     "step": 0.1,
+     "pop": false
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "pop"
+    },
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.3,
+     "type": "pop"
+    }
+   ],
+   "dur": 9.91
+  }
+ ],
+ "music": 19
+}

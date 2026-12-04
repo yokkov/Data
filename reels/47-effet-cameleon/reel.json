@@ -1,0 +1,238 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU COPIES",
+    "LES GESTES",
+    [
+     "DES AUTRES ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu copies les gestes des gens… sans même t'en rendre compte ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "headhands"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "headhands",
+     "color": "#4D8DFF",
+     "at": 0.4
+    },
+    {
+     "type": "emoji",
+     "char": "🦎",
+     "x": 540,
+     "y": 780,
+     "size": 130,
+     "at": 0.55,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.6
+  },
+  {
+   "title": [
+    "TU PRENDS",
+    [
+     "L'ACCENT.",
+     "o"
+    ]
+   ],
+   "voice": "Trois jours dans le sud, et tu reviens avec l'accent. Une heure avec un ami, et tu dis les mêmes expressions.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave",
+     "mood": 1
+    },
+    {
+     "type": "bubble",
+     "text": "Peuchère ! ☀️",
+     "color": "o",
+     "x": 540,
+     "y": 740,
+     "size": 50,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.11
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "CAMÉLÉON.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet caméléon : on imite naturellement la posture, les gestes et la façon de parler des autres.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🙆 La posture",
+       "at": 0.15
+      },
+      {
+       "t": "👋 Les gestes",
+       "at": 0.35
+      },
+      {
+       "t": "🗣️ L'accent, les mots",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.06
+  },
+  {
+   "title": [
+    "ÇA CRÉE",
+    [
+     "DU LIEN.",
+     "o"
+    ]
+   ],
+   "voice": "Ça crée du lien : on se sent plus proche des personnes qui nous ressemblent un peu.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 340,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "fig",
+     "x": 740,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "wave",
+     "color": "#4D8DFF"
+    },
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 820,
+     "s": 0.9,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.26
+  },
+  {
+   "title": [
+    "UN RÉFLEXE",
+    [
+     "SOCIAL.",
+     "o"
+    ]
+   ],
+   "voice": "C'est un réflexe social : ton cerveau cherche à se synchroniser avec le groupe pour être accepté.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "g",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "On est pareils ! 🤝",
+     "color": "g",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.82
+  },
+  {
+   "title": [
+    "OBSERVE-LE",
+    [
+     "DEMAIN.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : remarque-le dans ta prochaine conversation. Tu vas voir, c'est partout. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "emoji",
+     "char": "👀",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.84
+  }
+ ],
+ "music": 12
+}
