@@ -34,7 +34,7 @@ Objectif : toucher le public avec des situations du quotidien.
 |---|---|---|
 | Lun 14 déc | 🎠 ✅ | **Pourquoi une seule critique efface 10 compliments** (le biais de négativité) |
 | Mer 16 déc | 🎬 | **Pourquoi tu rumines surtout le soir** |
-| Ven 18 déc | 🎠 | **5 biais qui décident à ta place, partie 2** (promise dans le 1er post) |
+| Ven 18 déc | 🎠 ✅ | **5 biais qui décident à ta place, partie 2** (promise dans le 1er post) |
 | Dim 20 déc | 📲 | Boîte à questions : « Pose-moi ta question sur le cerveau » |
 
 **Carrousel du 14 décembre**
