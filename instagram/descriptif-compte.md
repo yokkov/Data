@@ -39,7 +39,7 @@ Comprendre ton cerveau en 60 secondes, pour mieux vivre avec.
 - Couleur secondaire : ambre #ffc36b
 - Texte : blanc cassé #f4f1ec
 - Police : Inter / Inter Display (titres en gras serré)
-- Illustrations : 3D éditoriales, lumière chaude sur fond sombre (générées avec Gemini via Composio)
+- Images : photos réalistes façon reportage, lumière chaude et ombres bleu nuit (générées avec Gemini via Composio, recette dans `prompts-images.md`)
 
 ## Voix off des Reels
 - ElevenLabs via Composio, modèle Multilingual v2

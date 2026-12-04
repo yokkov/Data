@@ -37,7 +37,9 @@ Créer aussi `legende.md` : accroche, explication en 2 lignes, astuce (✍️), 
 
 ## 3. Images (Gemini via Composio, ~0,03 $ l'image)
 `GEMINI_GENERATE_IMAGE` avec **uniquement** `prompt` (pas d'aspect_ratio : seuls les réglages par défaut marchent, image carrée).
-Style des prompts : `Cinematic editorial 3D illustration: <scène>, deep navy blue background, warm coral and amber glow, soft volumetric light, minimalist premium magazine style, no readable text, no letters`.
+Style des prompts (photo réaliste, voir `instagram/prompts-images.md`) :
+`Candid documentary photograph, photorealistic, not an illustration, not CGI. <scène précise : qui, âge, vêtements, action, expression, lieu, objets du quotidien>. <lumière : warm lamp / candlelight mixed with cool blue evening light>. Shot on a full-frame camera, 35mm lens, f/1.8, shallow depth of field, natural skin texture with pores and slight imperfections, realistic fabric wrinkles, subtle film grain, true-to-life colors, editorial magazine photography. No text, no letters, no logos, no brand names, no watermark.`
+Pour un concept abstrait (cerveau, balance…), garder une photo réaliste d'objet réel en studio plutôt qu'une illustration.
 Télécharger chaque URL renvoyée (valable 1 h) avec `curl -sSL -o img/N.jpg "<url>"`. Une image peut resservir pour deux scènes.
 Images déjà disponibles et réutilisables : `instagram/biais-cognitifs/img/`, `instagram/procrastination/img/`, `instagram/reel-zeigarnik/img/`.
 
