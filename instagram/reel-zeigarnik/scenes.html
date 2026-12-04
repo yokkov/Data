@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Reel Zeigarnik : calques texte</title>
+<!--
+  Transparent 1080x1920 layers composited over the animated images by build-reel.py.
+  Text stays inside Instagram's safe zone: x 80-900, y 1120-1600.
+-->
+<style>
+  :root { --navy: #0b1226; --coral: #ff7a59; --amber: #ffc36b; --ink: #f4f1ec; --muted: #c3c8d6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; font-family: "Inter", sans-serif; color: var(--ink); }
+  .layer { width: 1080px; height: 1920px; position: relative; overflow: hidden; }
+  .gradient { background: linear-gradient(180deg, rgba(11,18,38,0) 0px, rgba(11,18,38,0) 840px, rgba(11,18,38,.9) 1100px, var(--navy) 1220px); }
+  .text { position: absolute; left: 80px; right: 180px; top: 1120px; text-shadow: 0 2px 18px rgba(11,18,38,.6); }
+  .kicker { display: inline-block; font: 700 30px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 30px; text-shadow: none; }
+  h1 { font: 800 84px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  h2 { font: 800 64px/1.06 "Inter Display"; letter-spacing: -.025em; }
+  p { margin-top: 26px; font: 500 42px/1.3 "Inter"; color: var(--muted); }
+  p.small { font-size: 36px; color: rgba(195,200,214,.85); }
+  em { font-style: normal; color: var(--coral); }
+  .end { position: absolute; left: 80px; right: 80px; top: 1100px; text-align: center; }
+  .end h2 { font-size: 66px; }
+  .handle { margin-top: 40px; font: 700 42px/1 "Inter"; color: var(--amber); }
+</style>
+</head>
+<body>
+
+<div class="layer gradient" id="gradient"></div>
+
+<div class="layer" id="s1">
+  <div class="text">
+    <h1>Pourquoi une série coupée en plein suspense te reste <em>en tête toute la journée&nbsp;?</em></h1>
+  </div>
+</div>
+
+<div class="layer" id="s2">
+  <div class="text">
+    <div class="kicker">Berlin, années 1920</div>
+    <h2>Des serveurs se souviennent de toutes les commandes <em>pas encore payées</em>…</h2>
+    <p>Une fois l'addition réglée ? Oubliées.</p>
+  </div>
+</div>
+
+<div class="layer" id="s3">
+  <div class="text">
+    <div class="kicker">L'effet Zeigarnik</div>
+    <h2>Ton cerveau garde <em>ouvertes</em> les tâches que tu n'as pas finies.</h2>
+    <p class="small">Étudié en 1927 par la psychologue Bluma Zeigarnik. Les études récentes nuancent l'effet sur la mémoire, mais l'envie de finir ce qu'on a commencé est bien réelle.</p>
+  </div>
+</div>
+
+<div class="layer" id="s4">
+  <div class="text">
+    <h2>C'est pour ça que le soir, tes tâches pas finies <em>tournent en boucle</em>.</h2>
+  </div>
+</div>
+
+<div class="layer" id="s5">
+  <div class="text">
+    <div class="kicker">Astuce n°1</div>
+    <h2>Avant de dormir, <em>écris</em> ce qu'il te reste à faire.</h2>
+    <p>Noter un plan aide ton cerveau à lâcher prise.</p>
+  </div>
+</div>
+
+<div class="layer" id="s6">
+  <div class="text">
+    <div class="kicker">Astuce n°2</div>
+    <h2>Tu procrastines ? <em>Commence juste un peu.</em></h2>
+    <p>Une fois la tâche entamée, ton cerveau voudra la finir.</p>
+  </div>
+</div>
+
+<div class="layer" id="s7">
+  <div class="end">
+    <h2>Abonne-toi pour comprendre <em>pourquoi tu fais ce que tu fais</em></h2>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</div>
+
+</body>
+</html>
