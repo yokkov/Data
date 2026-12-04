@@ -83,10 +83,10 @@ Objectif : la période la plus forte de l'année pour le développement personne
 
 | Jour | Format | Sujet |
 |---|---|---|
-| Lun 28 déc | 🎠 | **Pourquoi la plupart des résolutions échouent** |
+| Lun 28 déc | 🎠 | ✅ **Pourquoi tes résolutions échouent** (prêt, dossier `resolutions/`) |
 | Mer 30 déc | 🎬 | **Créer une habitude prend 21 jours ? Faux.** |
 | Ven 1er jan | 📲 | « Bonne année 🎉 » et sondage « Ta résolution n°1 ? » |
-| Sam 2 jan | 🎠 | **La méthode « Si… alors… » pour tenir tes résolutions** |
+| Sam 2 jan | 🎠 | ✅ **La phrase qui t'aide à tenir tes résolutions** (prêt, dossier `si-alors/`) |
 
 **Carrousel du 28 décembre**
 - L'« effet nouveau départ » : les dates symboliques donnent envie de changer (Dai, Milkman et Riis, 2014)… mais l'envie retombe vite.
@@ -109,7 +109,7 @@ Objectif : la période la plus forte de l'année pour le développement personne
 
 | Jour | Format | Sujet |
 |---|---|---|
-| Lun 4 jan | 🎠 | **Pourquoi les soldes te font acheter n'importe quoi** (ancrage, rareté, peur de rater) |
+| Lun 4 jan | 🎠 | ✅ **Pourquoi les soldes te font acheter n'importe quoi** (ancrage, rareté, urgence, fausse économie ; prêt, dossier `soldes/`) |
 | Mar 5 jan | 📊 | **Bilan du mois** avec Claude : quels posts ont le mieux marché, que garder, que changer |
 
 Le carrousel du 4 janvier sort juste avant les soldes d'hiver, et il reprend des biais du 1er post : il peut renvoyer vers lui.

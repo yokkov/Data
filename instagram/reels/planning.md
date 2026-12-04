@@ -30,9 +30,9 @@ Statut : `à faire` → `prêt` (envoyé pour validation) → `publié`.
 | 2026-12-26 | Le paradoxe des vacances | Pourquoi les vacances passent vite mais semblent longues après ? | Hammond, 2012 | à faire |
 | 2026-12-27 | Biais d'optimisme | Pourquoi tu penses que ça n'arrive qu'aux autres ? | Sharot, 2011 | à faire |
 | 2026-12-28 | Regrets | Pourquoi on regrette plus ce qu'on n'a pas fait ? | Gilovich & Medvec, 1995 | à faire |
-| 2026-12-29 | Effet « nouveau départ » | Pourquoi tout le monde commence le régime un lundi ? | Dai, Milkman & Riis, 2014 | à faire |
+| 2026-12-29 | Erreur de planification | Pourquoi tout prend plus de temps que prévu ? | Buehler, Griffin & Ross, 1994 | à faire |
 | 2026-12-30 | 66 jours pour une habitude | Non, il ne faut pas 21 jours pour prendre une habitude | Lally et al., 2010 | à faire |
-| 2026-12-31 | « Si… alors… » | La phrase qui double tes chances de tenir une résolution | Gollwitzer, 1999 | à faire |
-| 2027-01-01 | Syndrome du faux espoir | Pourquoi tes résolutions échouent toujours au même moment ? | Polivy & Herman, 2002 | à faire |
-| 2027-01-02 | Effet de rareté | Pourquoi « plus que 2 en stock » te fait acheter ? | Worchel, Lee & Adewole, 1975 | à faire |
+| 2026-12-31 | Rituels et anxiété | Pourquoi les rituels du 31 nous calment ? | Brooks et al., 2016 | à faire |
+| 2027-01-01 | Biais du statu quo | Pourquoi on garde le même forfait depuis 10 ans ? | Samuelson & Zeckhauser, 1988 | à faire |
+| 2027-01-02 | Conformité | Pourquoi tu suis l'avis du groupe même quand il a tort ? | Asch, 1951 | à faire |
 | 2027-01-03 | Adaptation hédonique | Pourquoi le bonheur d'un achat ne dure pas ? | Brickman, Coates & Janoff-Bulman, 1978 | à faire |

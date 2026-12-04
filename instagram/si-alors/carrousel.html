@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La méthode Si alors</title>
+<style>
+  :root {
+    --navy: #0b1226;
+    --coral: #ff7a59;
+    --amber: #ffc36b;
+    --ink: #f4f1ec;
+    --muted: #b7bccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--navy); margin: 40px auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,38,0) 0%, rgba(11,18,38,0) 36%, rgba(11,18,38,.82) 50%, var(--navy) 58%); }
+  .top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font: 600 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,236,.85); z-index: 3; }
+  .content { position: absolute; left: 72px; right: 72px; bottom: 64px; z-index: 2; }
+  em { font-style: normal; color: var(--coral); }
+
+  /* Cover */
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.2) 0%, rgba(11,18,38,0) 30%, rgba(11,18,38,.9) 60%, var(--navy) 74%); }
+  .kicker { display: inline-block; font: 700 26px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 36px; }
+  .cover h1 { font: 800 112px/0.98 "Inter Display"; letter-spacing: -.035em; }
+  .cover p { margin-top: 32px; font: 500 38px/1.3 "Inter"; color: var(--muted); }
+  .swipe { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; font: 700 30px/1 "Inter"; }
+  .swipe span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: var(--navy); font-size: 34px; }
+
+  /* Shared text blocks */
+  .label { font: 700 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h2 { margin-top: 14px; font: 800 70px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  .def { margin-top: 22px; font: 500 33px/1.38 "Inter"; }
+  .ex { margin-top: 24px; padding: 22px 28px; border-left: 6px solid var(--amber); background: rgba(255,255,255,.06);
+    border-radius: 0 18px 18px 0; font: 400 29px/1.42 "Inter"; color: var(--muted); }
+  .ex b { color: var(--amber); font-weight: 700; }
+  .tip { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 22px 28px; border-radius: 22px;
+    background: var(--coral); color: var(--navy); font: 600 29px/1.36 "Inter"; }
+  .tip .ic { font-size: 34px; line-height: 1.1; }
+
+  /* Graphic slides (no photo) */
+  .graphic { background: radial-gradient(90% 60% at 50% 28%, #24305a 0%, var(--navy) 70%); }
+  .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
+  .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
+
+  /* Square photo at the top of a slide */
+  .sq { position: absolute; left: 0; width: 1080px; height: 1080px; object-fit: cover; }
+
+  /* Loop diagram */
+  .loop { position: relative; width: 900px; height: 640px; }
+  .loop svg { position: absolute; inset: 0; }
+  .node { position: absolute; transform: translate(-50%, -50%); width: 330px; padding: 20px 22px; text-align: center;
+    border-radius: 22px; background: rgba(11,18,38,.92); border: 2px solid rgba(255,122,89,.65); }
+  .node b { display: block; font: 800 32px/1.15 "Inter Display"; }
+  .node span { display: block; margin-top: 6px; font: 400 24px/1.3 "Inter"; color: var(--muted); }
+  .node.hot { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+  .node.hot span { color: rgba(11,18,38,.8); }
+
+  /* List slides */
+  .list .content { top: 150px; bottom: auto; }
+  .list h2 { font-size: 84px; margin-top: 18px; }
+  .causes { margin-top: 52px; display: grid; gap: 26px; }
+  .cause { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 38px 34px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .cause .e { font-size: 64px; line-height: 1; }
+  .cause .t { font: 800 40px/1.15 "Inter Display"; }
+  .cause .d { margin-top: 10px; font: 400 29px/1.4 "Inter"; color: var(--muted); }
+  .cause .d i { font-style: normal; color: var(--amber); }
+
+  .recap ol { list-style: none; margin-top: 52px; }
+  .recap li { display: grid; grid-template-columns: 96px 1fr; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .recap li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .recap .n { font: 800 44px/1.1 "Inter Display"; color: var(--coral); }
+  .recap .t { font: 700 38px/1.2 "Inter Display"; }
+  .recap .d { margin-top: 8px; font: 400 29px/1.35 "Inter"; color: var(--muted); }
+
+  /* CTA */
+  .cta .bg { filter: blur(6px) brightness(.4); transform: scale(1.06); }
+  .cta .content { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+  .cta h2 { font: 800 84px/1.04 "Inter Display"; letter-spacing: -.03em; }
+  .cta .q { margin-top: 28px; font: 500 38px/1.35 "Inter"; color: var(--muted); }
+  .actions { margin-top: 60px; display: grid; gap: 22px; }
+  .act { display: flex; align-items: center; gap: 26px; text-align: left; padding: 30px 36px; border-radius: 24px;
+    background: rgba(11,18,38,.72); border: 1px solid rgba(255,255,255,.16); font: 600 36px/1.25 "Inter"; }
+  .act .ic { font-size: 46px; }
+  .act small { display: block; font: 400 27px/1.3 "Inter"; color: var(--muted); margin-top: 4px; }
+  .handle { margin-top: 56px; font: 700 34px/1 "Inter"; color: var(--amber); }
+  .top { text-shadow: 0 2px 14px rgba(11,18,38,.95), 0 0 4px rgba(11,18,38,.9); }
+  .formula { width: 900px; padding: 54px 50px; border-radius: 34px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,122,89,.55); }
+  .formula .row { display: flex; align-items: baseline; gap: 22px; font: 800 64px/1.15 "Inter Display"; }
+  .formula .row + .row { margin-top: 26px; }
+  .formula .k { color: var(--coral); min-width: 170px; }
+  .formula .slot { flex: 1; border-bottom: 4px dashed rgba(244,241,236,.45); font: 500 34px/1.3 "Inter"; color: var(--muted); padding-bottom: 8px; }
+  .template { margin-top: 46px; display: grid; gap: 26px; }
+  .tpl { padding: 30px 32px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); font: 700 36px/1.6 "Inter Display"; }
+  .tpl em { color: var(--coral); }
+  .tpl .line { display: inline-block; width: 300px; border-bottom: 3px dashed rgba(244,241,236,.4); }
+  .tpl .line.long { width: 560px; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover">
+  <img class="sq" src="img/1-ecrire.jpg" alt="" style="top:-40px">
+  <div class="fade"></div>
+  <div class="top"><span>Psychologie · Résolutions</span><span>1/8</span></div>
+  <div class="content">
+    <div class="kicker">✍️ La méthode la plus étudiée</div>
+    <h1 style="font-size:98px">La phrase qui t'aide à <em>tenir</em> tes résolutions</h1>
+    <p>Deux mots suffisent : « Si… alors… »</p>
+    <div class="swipe">Swipe pour l'essayer <span>→</span></div>
+  </div>
+</section>
+
+<!-- 2. GAP -->
+<section class="slide graphic">
+  <div class="top"><span>Le problème</span><span>2/8</span></div>
+  <div class="art" style="top:150px; height:580px">
+    <div style="font-size:250px; line-height:1" class="glow">🧠 ↛ 🏃</div>
+  </div>
+  <div class="content">
+    <div class="label">Vouloir ne suffit pas</div>
+    <h2>Entre l'intention et l'action, il y a <em>un trou</em></h2>
+    <p class="def">Environ la moitié des gens qui ont l'intention d'agir ne passent jamais à l'acte (Sheeran, 2002).</p>
+    <div class="ex"><b>Pourquoi :</b> au moment d'agir, il faut encore décider quand, où et comment. Et c'est là qu'on remet à plus tard.</div>
+  </div>
+</section>
+
+<!-- 3. METHOD -->
+<section class="slide graphic">
+  <div class="top"><span>La méthode</span><span>3/8</span></div>
+  <div class="art" style="top:200px; height:520px">
+    <div class="formula">
+      <div class="row"><span class="k">Si</span><span class="slot">une situation précise</span></div>
+      <div class="row"><span class="k">alors</span><span class="slot">je fais une action précise</span></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="label">Gollwitzer, 1999</div>
+    <h2>Les <em>intentions de mise en œuvre</em></h2>
+    <p class="def">Tu décides à l'avance de ce que tu feras, et dans quelle situation. Le psychologue Peter Gollwitzer les a appelées ainsi.</p>
+  </div>
+</section>
+
+<!-- 4. WHY IT WORKS -->
+<section class="slide">
+  <img class="sq" src="img/2-baskets.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
+  <div class="top"><span>Pourquoi ça marche</span><span>4/8</span></div>
+  <div class="content">
+    <div class="label">Ce que dit la science</div>
+    <h2>La situation devient <em>un déclencheur</em></h2>
+    <p class="def">Plus besoin de décider sur le moment : la situation lance l'action presque automatiquement. Une synthèse de 94 études montre un effet net sur l'atteinte des objectifs (Gollwitzer &amp; Sheeran, 2006).</p>
+    <div class="ex"><b>Exemple :</b> « Si je rentre du travail, alors je mets mes baskets. »</div>
+  </div>
+</section>
+
+<!-- 5. EXAMPLES -->
+<section class="slide graphic list">
+  <div class="top"><span>Exemples</span><span>5/8</span></div>
+  <div class="content">
+    <div class="label">Pique celle qui te va</div>
+    <h2>4 exemples <em>prêts à copier</em></h2>
+    <div class="causes">
+      <div class="cause"><span class="e">🏃</span><div><div class="t">Sport</div><div class="d"><i>Si</i> je rentre du travail, <i>alors</i> je mets mes baskets.</div></div></div>
+      <div class="cause"><span class="e">📖</span><div><div class="t">Lecture</div><div class="d"><i>Si</i> je prends mon café du matin, <i>alors</i> je lis 5 pages.</div></div></div>
+      <div class="cause"><span class="e">💧</span><div><div class="t">Santé</div><div class="d"><i>Si</i> je m'assois à mon bureau, <i>alors</i> je bois un verre d'eau.</div></div></div>
+      <div class="cause"><span class="e">💶</span><div><div class="t">Épargne</div><div class="d"><i>Si</i> je reçois mon salaire, <i>alors</i> je mets 30 € de côté.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. OBSTACLES -->
+<section class="slide">
+  <img class="sq" src="img/3-telephone.jpg" alt="" style="top:-60px">
+  <div class="fade"></div>
+  <div class="top"><span>Niveau 2</span><span>6/8</span></div>
+  <div class="content">
+    <div class="label">Niveau 2 · les obstacles</div>
+    <h2>Prévois aussi <em>tes moments de faiblesse</em></h2>
+    <p class="def">La méthode marche aussi contre les tentations : repère ton obstacle et décide à l'avance de ta réponse.</p>
+    <div class="ex"><b>Exemple :</b> « Si j'ai envie de scroller au lit, alors je laisse mon téléphone dans le salon. »</div>
+  </div>
+</section>
+
+<!-- 7. TEMPLATE -->
+<section class="slide graphic list">
+  <div class="top"><span>À toi de jouer</span><span>7/8</span></div>
+  <div class="content">
+    <h2 style="font-size:74px">Ton modèle <em>à remplir</em>&nbsp;📌</h2>
+    <div class="template">
+      <div class="tpl"><em>Ma résolution :</em> <span class="line long"></span></div>
+      <div class="tpl"><em>Si</em> <span class="line long"></span><br><em>alors je</em> <span class="line"></span></div>
+      <div class="tpl"><em>Mon obstacle :</em> <span class="line"></span><br><em>Si</em> ça arrive, <em>alors je</em> <span class="line"></span></div>
+    </div>
+    <div class="tip" style="margin-top:34px"><span class="ic">💡</span><span>Écris-le vraiment, sur papier ou dans tes notes. Une capture d'écran de cette slide, ça marche aussi.</span></div>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="slide cta">
+  <img class="bg" src="img/4-lecture.jpg" alt="" style="object-position:55% 40%">
+  <div class="top"><span>Psychologie</span><span>8/8</span></div>
+  <div class="content">
+    <h2>Écris ton <em>« Si… alors… »</em> en commentaire</h2>
+    <p class="q">Le formuler noir sur blanc, c'est déjà commencer 👇</p>
+    <div class="actions">
+      <div class="act"><span class="ic">📌</span><div>Enregistre ce post<small>pour reprendre le modèle quand tu décroches</small></div></div>
+      <div class="act"><span class="ic">📤</span><div>Envoie-le à quelqu'un<small>qui a pris la même résolution que toi</small></div></div>
+      <div class="act"><span class="ic">🧠</span><div>Abonne-toi<small>pour comprendre pourquoi tu fais ce que tu fais</small></div></div>
+    </div>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</section>
+
+</body>
+</html>
