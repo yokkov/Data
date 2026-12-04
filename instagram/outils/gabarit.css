@@ -1,5 +1,6 @@
-/* Shared style of the Reel text layers (1080x1920, transparent): "Choc" style.
-   Full-screen photo, darkened; big Anton capitals in the middle, key word highlighted in yellow.
+/* Shared style of the Reel text layers (1080x1920, transparent): "Choc + karaoké" style.
+   Full-screen photo, darkened; the narration as big Anton capitals in the middle, a few words at a
+   time, the word being spoken highlighted in yellow.
    Text stays inside Instagram's safe zone: x 70-930, y 560-1450. */
 @font-face { font-family: "Anton"; src: url("polices/anton-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Anton"; src: url("polices/anton-latin-ext-400-normal.woff2") format("woff2");
@@ -23,6 +24,16 @@ em { font-style: normal; color: #111; background: var(--yellow); padding: 2px 14
   -webkit-text-stroke: 0; text-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 p { margin-top: 40px; font: 700 46px/1.25 "Inter"; color: var(--ink); text-shadow: 0 3px 12px rgba(0,0,0,.9); }
 p.small { font-size: 38px; }
+/* Karaoke captions (one layer per spoken word). */
+.karaoke { position: absolute; left: 70px; right: 150px; top: 520px; height: 930px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.karaoke .kicker { position: absolute; top: 40px; left: 0; right: 0; margin: 0; }
+.caption { font: 400 104px/1.2 "Anton"; text-transform: uppercase; color: var(--ink);
+  -webkit-text-stroke: 3px var(--black); paint-order: stroke fill; text-shadow: 0 7px 0 var(--black); }
+.w { display: inline-block; padding: 0 10px; border-radius: 14px; }
+.w.next { color: rgba(255,255,255,.5); }
+.w.on { color: #111; background: var(--yellow); -webkit-text-stroke: 0; text-shadow: none;
+  transform: scale(1.06) rotate(-1.5deg); }
 /* End card: under the logo, on the logo's dark blue backdrop. */
 .end { position: absolute; left: 80px; right: 80px; top: 1100px; text-align: center; }
 .end h2 { font-size: 84px; }

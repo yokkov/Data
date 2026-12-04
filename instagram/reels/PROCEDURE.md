@@ -22,15 +22,16 @@ Créer `instagram/reels/AAAA-MM-JJ-sujet/script.json` :
 {
   "fichier": "reel-sujet",
   "scenes": [
-    {"id": "s1", "image": "img/1.jpg", "voix": "Phrase dite par la voix off.", "html": "<h1>Question d'accroche <em>mot clé</em>&nbsp;?</h1>"},
-    {"id": "s2", "image": "img/2.jpg", "voix": "…", "html": "<div class=\"kicker\">Le contexte</div><h2>…</h2><p>…</p>"}
+    {"id": "s1", "image": "img/1.jpg", "voix": "Pourquoi tu trouves les gens beaux plus intelligents ?"},
+    {"id": "s2", "image": "img/2.jpg", "kicker": "L'effet de halo", "voix": "En mille neuf cent vingt, Thorndike…", "sous_titres": "En 1920, Thorndike…"}
   ]
 }
 ```
-- 5 à 7 scènes, environ 35 à 50 s au total. Structure : accroche (question, `h1`) → expérience ou exemple → explication (nom de l'effet, auteur, année) → nuance scientifique si besoin → « c'est pour ça que… » → astuce concrète.
+- Style « Choc + karaoké » : photo plein écran assombrie, et la voix off s'affiche en sous-titres, en grosses capitales Anton au centre, quelques mots à la fois, le mot prononcé surligné en jaune. Le texte à l'écran **est** la voix off : il n'y a plus de titre séparé.
+- `kicker` (facultatif) : petit titre en haut, par exemple le nom de l'effet. `sous_titres` (facultatif) : texte affiché quand il doit différer de la voix, surtout pour écrire les nombres en chiffres (« 1927 ») alors que la voix les dit en lettres. Garder les mêmes phrases, dans le même ordre.
+- 5 à 7 scènes, environ 35 à 50 s au total. Structure : accroche (question) → expérience ou exemple → explication (nom de l'effet, auteur, année) → nuance scientifique si besoin → « c'est pour ça que… » → astuce concrète.
+- Phrases courtes et percutantes, tutoiement : elles se lisent à l'écran. Ponctuer normalement : les sous-titres se coupent aux points, points d'interrogation et virgules.
 - La carte de fin (logo + « Abonne-toi… ») est ajoutée automatiquement : ne pas l'écrire.
-- Style « Choc » : photo plein écran assombrie, grosses capitales Anton au centre, mot clé surligné en jaune (`<em>`). Texte très court : `h1` 6 à 8 mots, `h2` 5 à 8 mots (3 lignes max), un `p` facultatif d'une ligne. Un seul `<em>` par scène, sur 1 à 2 mots. Classes : `kicker`, `h1`, `h2`, `p`, `p.small`.
-- La voix off reprend le texte à l'écran en phrases naturelles, tutoiement, une phrase ou deux par scène.
 - Rester rigoureux : pas d'affirmation non prouvée ; citer la source du planning.
 
 Créer aussi `legende.md` : accroche, explication en 2 lignes, astuce (✍️), question pour les commentaires (👇), 8 à 10 hashtags dont #psychologie #cerveau #psycho #reels.
@@ -48,6 +49,7 @@ Images déjà disponibles et réutilisables : `instagram/biais-cognitifs/img/`, 
 Pour chaque scène : `ELEVENLABS_TEXT_TO_SPEECH` avec
 `{"voice_id": "JBFqnCBsd6RMkjVDRZzb", "seed": 42, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}, "text": "<voix de la scène>"}`.
 Télécharger le mp3 dans `voix/<id>.mp3` (ex. `voix/s1.mp3`).
+Si l'outil ElevenLabs « avec horodatage » (with timestamps) est disponible, l'utiliser à la place et enregistrer sa réponse JSON (champ `alignment`) dans `voix/<id>.json` : les sous-titres seront synchronisés au mot près. Sinon, le montage estime le moment de chaque mot à partir de la voix et de ses pauses.
 
 ## 5. Montage
 ```bash
@@ -55,7 +57,7 @@ cd instagram/outils
 node render-layers.js ../reels/AAAA-MM-JJ-sujet
 python3 build-reel.py ../reels/AAAA-MM-JJ-sujet
 ```
-Vérifier 2 ou 3 images extraites (`ffmpeg -ss 5 -i reel.mp4 -frames:v 1 f.png`) : texte lisible, rien de coupé.
+Vérifier 3 ou 4 images extraites (`ffmpeg -ss 5 -i reel.mp4 -frames:v 1 f.png`) : texte lisible, rien de coupé, le mot surligné correspond à peu près à ce qui est dit.
 
 ## 6. Mise en ligne en brouillon
 1. `git add` le dossier (le `build/` est ignoré), commit, push sur la branche de travail.
