@@ -21,3 +21,6 @@ build/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# trader-skill local data (portfolio, orders, SEC user agent)
+trader/
