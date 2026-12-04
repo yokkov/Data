@@ -29,7 +29,7 @@ Créer `instagram/reels/AAAA-MM-JJ-sujet/script.json` :
 ```
 - 5 à 7 scènes, environ 35 à 50 s au total. Structure : accroche (question, `h1`) → expérience ou exemple → explication (nom de l'effet, auteur, année) → nuance scientifique si besoin → « c'est pour ça que… » → astuce concrète.
 - La carte de fin (logo + « Abonne-toi… ») est ajoutée automatiquement : ne pas l'écrire.
-- Texte à l'écran court (un `h2` de 2 lignes max + un `p` facultatif). `<em>` = mot en corail. Classes : `kicker`, `h1`, `h2`, `p`, `p.small`.
+- Style « Choc » : photo plein écran assombrie, grosses capitales Anton au centre, mot clé surligné en jaune (`<em>`). Texte très court : `h1` 6 à 8 mots, `h2` 5 à 8 mots (3 lignes max), un `p` facultatif d'une ligne. Un seul `<em>` par scène, sur 1 à 2 mots. Classes : `kicker`, `h1`, `h2`, `p`, `p.small`.
 - La voix off reprend le texte à l'écran en phrases naturelles, tutoiement, une phrase ou deux par scène.
 - Rester rigoureux : pas d'affirmation non prouvée ; citer la source du planning.
 
@@ -40,6 +40,7 @@ Créer aussi `legende.md` : accroche, explication en 2 lignes, astuce (✍️), 
 Style des prompts (photo réaliste, voir `instagram/prompts-images.md`) :
 `Candid documentary photograph, photorealistic, not an illustration, not CGI. <scène précise : qui, âge, vêtements, action, expression, lieu, objets du quotidien>. <lumière : warm lamp / candlelight mixed with cool blue evening light>. Shot on a full-frame camera, 35mm lens, f/1.8, shallow depth of field, natural skin texture with pores and slight imperfections, realistic fabric wrinkles, subtle film grain, true-to-life colors, editorial magazine photography. No text, no letters, no logos, no brand names, no watermark.`
 Pour un concept abstrait (cerveau, balance…), garder une photo réaliste d'objet réel en studio plutôt qu'une illustration.
+La vidéo est verticale : l'image carrée est recadrée au centre (les côtés sont coupés). Ajouter au prompt « main subject centered in the frame, vertical composition, dark moody background » pour que le sujet reste visible et que le texte blanc se lise.
 Télécharger chaque URL renvoyée (valable 1 h) avec `curl -sSL -o img/N.jpg "<url>"`. Une image peut resservir pour deux scènes.
 Images déjà disponibles et réutilisables : `instagram/biais-cognitifs/img/`, `instagram/procrastination/img/`, `instagram/reel-zeigarnik/img/`.
 

@@ -22,7 +22,6 @@ END_VOICE = TOOLS / "fin" / "voix-fin.mp3"
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 NAVY = "0x0b1226"
 LOGO_BACKGROUND = "0x040f2b"  # matches the logo's own backdrop so no square shows
-IMAGE_SIZE, IMAGE_TOP = 1080, 200
 LOGO_SIZE, LOGO_TOP = 640, 380
 ZOOM_END = 1.10
 CROSSFADE = 0.4
@@ -65,18 +64,22 @@ def speed_up(clip, out):
     return out
 
 
-def ken_burns(frames, size):
-    """Square crop, upscaled first so the zoom stays smooth."""
+def ken_burns(frames, width, height):
+    """Centre crop to the target ratio, upscaled first so the zoom stays smooth."""
     return (
-        f"crop='min(iw,ih)':'min(iw,ih)',scale={size * 2}:{size * 2},"
+        f"crop='min(iw,ih*{width}/{height})':'min(ih,iw*{height}/{width})',scale={width * 2}:{height * 2},"
         f"zoompan=z='1+({ZOOM_END}-1)*on/{frames}':"
-        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={size}x{size}:fps={FPS}"
+        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={FPS}"
     )
 
 
 def build_scene(index, layer_id, image, duration, layers, work):
     is_end = layer_id == END_ID
-    size, top, canvas = (LOGO_SIZE, LOGO_TOP, LOGO_BACKGROUND) if is_end else (IMAGE_SIZE, IMAGE_TOP, NAVY)
+    # Scenes: full-screen photo ("Choc" style). End card: logo centred on its own backdrop.
+    w, h, left, top, canvas = (
+        (LOGO_SIZE, LOGO_SIZE, (WIDTH - LOGO_SIZE) // 2, LOGO_TOP, LOGO_BACKGROUND) if is_end
+        else (WIDTH, HEIGHT, 0, 0, NAVY)
+    )
     frames = round(duration * FPS)
     out = work / f"{index:02d}-{layer_id}.mp4"
     text_fade = "null" if index == 1 else "fade=in:st=0.2:d=0.5:alpha=1"
@@ -85,7 +88,7 @@ def build_scene(index, layer_id, image, duration, layers, work):
         "-i", str(image),
         "-loop", "1", "-t", str(duration), "-i", str(layers / f"{layer_id}.png"),
     ]
-    filters = [f"[1:v]{ken_burns(frames, size)}[img]", f"[0:v][img]overlay={(WIDTH - size) // 2}:{top}[base]"]
+    filters = [f"[1:v]{ken_burns(frames, w, h)}[img]", f"[0:v][img]overlay={left}:{top}[base]"]
     base = "base"
     if not is_end:
         inputs += ["-loop", "1", "-t", str(duration), "-i", str(layers / "gradient.png")]

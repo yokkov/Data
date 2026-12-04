@@ -36,3 +36,31 @@ Statut : `à faire` → `prêt` (envoyé pour validation) → `publié`.
 | 2027-01-01 | Biais du statu quo | Pourquoi on garde le même forfait depuis 10 ans ? | Samuelson & Zeckhauser, 1988 | à faire |
 | 2027-01-02 | Conformité | Pourquoi tu suis l'avis du groupe même quand il a tort ? | Asch, 1951 | à faire |
 | 2027-01-03 | Adaptation hédonique | Pourquoi le bonheur d'un achat ne dure pas ? | Brickman, Coates & Janoff-Bulman, 1978 | à faire |
+| 2027-01-04 | Syndrome de l'imposteur | Pourquoi tu crois que tu ne mérites pas ta place ? | Clance & Imes, 1978 | à faire |
+| 2027-01-05 | Procrastination du coucher | Pourquoi tu te couches tard alors que tu es crevé ? | Kroese et al., 2014 | à faire |
+| 2027-01-06 | Effet « gratuit » (début des soldes) | Pourquoi tu achètes juste pour le cadeau offert ? | Shampanier, Mazar & Ariely, 2007 | à faire |
+| 2027-01-07 | Doomscrolling | Pourquoi tu cliques sur les mauvaises nouvelles ? | Robertson et al., 2023 | à faire |
+| 2027-01-08 | Effet « tant pis » (jour où l'on abandonne ses résolutions) | Pourquoi un seul écart te fait tout lâcher ? | Polivy & Herman, 1985 | à faire |
+| 2027-01-09 | Biais du présent | Pourquoi tu préfères 10 € tout de suite que 15 € dans un mois ? | Thaler, 1981 | à faire |
+| 2027-01-10 | Anxiété d'anticipation | Pourquoi tu stresses dès le dimanche soir ? | Grupe & Nitschke, 2013 | à faire |
+| 2027-01-11 | Biais d'auto-complaisance | Pourquoi tes réussites viennent de toi, et tes échecs des autres ? | Miller & Ross, 1975 | à faire |
+| 2027-01-12 | Erreur fondamentale d'attribution | Pourquoi celui qui te double est un abruti… mais toi, tu étais pressé ? | Ross, 1977 | à faire |
+| 2027-01-13 | Illusion de maîtrise (partiels) | Pourquoi tu crois connaître ton cours alors que non ? | Karpicke, Butler & Roediger, 2009 | à faire |
+| 2027-01-14 | Illusion de savoir | Pourquoi tu crois savoir comment marche une fermeture éclair ? | Rozenblit & Keil, 2002 | à faire |
+| 2027-01-15 | Biais du survivant | Pourquoi les conseils des millionnaires sont trompeurs ? | Wald, 1943 | à faire |
+| 2027-01-16 | Comparaison sociale | Pourquoi Instagram te fait te sentir nul ? | Festinger, 1954 ; Vogel et al., 2014 | à faire |
+| 2027-01-17 | Effet de dotation | Pourquoi tu surestimes le prix de tes affaires sur Vinted ? | Kahneman, Knetsch & Thaler, 1990 | à faire |
+| 2027-01-18 | Effet de vérité illusoire (Blue Monday) | Pourquoi tu crois au « jour le plus déprimant de l'année » ? | Hasher et al., 1977 | à faire |
+| 2027-01-19 | Effet de cadrage | Pourquoi « 90 % de réussite » rassure plus que « 10 % d'échec » ? | Tversky & Kahneman, 1981 | à faire |
+| 2027-01-20 | Règle du pic et de la fin | Pourquoi tu gardes un bon souvenir de vacances ratées ? | Kahneman et al., 1993 | à faire |
+| 2027-01-21 | Réactance | Pourquoi tu fais exactement ce qu'on t'interdit ? | Brehm, 1966 | à faire |
+| 2027-01-22 | Biais d'autorité | Pourquoi tu crois quelqu'un en blouse blanche ? | Milgram, 1963 | à faire |
+| 2027-01-23 | Attirance par la similarité | Pourquoi tu es attiré par des gens qui te ressemblent ? | Byrne, 1971 | à faire |
+| 2027-01-24 | Effet Pygmalion (journée de l'éducation) | Pourquoi tu deviens ce qu'on attend de toi ? (avec la nuance) | Rosenthal & Jacobson, 1968 | à faire |
+| 2027-01-25 | Illusion de la fin de l'histoire | Pourquoi tu crois que tu ne changeras plus ? | Quoidbach, Gilbert & Wilson, 2013 | à faire |
+| 2027-01-26 | Biais rétrospectif | Pourquoi tu dis « je le savais » après coup ? | Fischhoff, 1975 | à faire |
+| 2027-01-27 | Effet Benjamin Franklin | Pourquoi tu apprécies plus quelqu'un à qui tu as rendu service ? | Jecker & Landy, 1969 | à faire |
+| 2027-01-28 | Effet gaffe | Pourquoi une petite gaffe te rend plus sympathique ? | Aronson et al., 1966 | à faire |
+| 2027-01-29 | Erreur du joueur | Pourquoi tu crois qu'un numéro « doit » sortir au loto ? | Tversky & Kahneman, 1971 | à faire |
+| 2027-01-30 | Heuristique de disponibilité | Pourquoi tu as plus peur de l'avion que de la voiture ? | Tversky & Kahneman, 1973 | à faire |
+| 2027-01-31 | Effet de la ligne d'arrivée | Pourquoi tu accélères quand la fin approche ? | Kivetz, Urminsky & Zheng, 2006 | à faire |

@@ -6,12 +6,14 @@ const fs = require('fs');
 const path = require('path');
 
 const END_CARD = `<div class="end">
-  <h2>Abonne-toi pour comprendre <em>pourquoi tu fais ce que tu fais</em></h2>
+  <h2>Abonne-toi pour comprendre <em>pourquoi tu fais ça</em></h2>
   <div class="handle">@pourquoitufaisca2026</div>
 </div>`;
 
 function buildPage(script) {
-  const css = fs.readFileSync(path.join(__dirname, 'gabarit.css'), 'utf8');
+  // Font files are referenced relative to this folder; make them absolute for the page in build/.
+  const css = fs.readFileSync(path.join(__dirname, 'gabarit.css'), 'utf8')
+    .replace(/url\("polices\//g, `url("file://${path.join(__dirname, 'polices')}/`);
   const scenes = script.scenes
     .map((s) => `<div class="layer" id="${s.id}"><div class="text">${s.html}</div></div>`)
     .join('\n');

@@ -125,3 +125,14 @@ Le carrousel du 4 janvier sort juste avant les soldes d'hiver, et il reprend des
 - 12 posts publiés sans en rater
 - Un taux d'enregistrement en hausse d'un carrousel à l'autre
 - Au moins 1 post qui dépasse nettement les autres : c'est lui qui t'indiquera quoi refaire
+
+---
+
+## Janvier 2027 : carrousels (Reel quotidien : voir `reels/planning.md`)
+
+| Jour | Format | Sujet |
+|---|---|---|
+| Lun 11 jan | 🎠 | **5 biais qui faussent ton jugement sur les autres** |
+| Ven 15 jan | 🎠 | **Pourquoi tu crois réviser alors que non : 4 pièges** (partiels) |
+| Lun 18 jan | 🎠 | **Pourquoi tu crois aux fausses infos : 5 biais** (Blue Monday) |
+| Lun 25 jan | 🎠 | **5 biais qui jouent dans tes histoires d'amour** (avant la Saint-Valentin) |
