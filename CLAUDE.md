@@ -2,6 +2,10 @@
 
 Data service. The project purpose and stack are still to be defined; update this file as code lands.
 
+## Language
+
+- Always reply to the user in French.
+
 ## Tooling
 
 - Claude Code loads the ECC plugin (`ecc@ecc`) from `.claude/settings.json`.
