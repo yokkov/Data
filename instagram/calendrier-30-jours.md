@@ -64,7 +64,7 @@ Objectif : surfer sur Noël avec des sujets qui se partagent.
 | Lun 21 déc | 🎠 ✅ | **Pourquoi tu redeviens ado chez tes parents à Noël** |
 | Mer 23 déc | 🎬 | **Pourquoi offrir rend plus heureux que recevoir** |
 | Ven 25 déc | 📲 | Story légère : « Joyeux Noël 🎄 » et sondage « Cadeau réussi ou raté ? » |
-| Dim 27 déc | 🎠 | **Tes questions, mes réponses** (réponses à la boîte à questions du 20 décembre) |
+| Dim 27 déc | 🎠 ✅ | **5 questions qu'on se pose tous sur notre cerveau** (à adapter si de vraies questions arrivent le 20 décembre) |
 
 **Carrousel du 21 décembre**
 - Chaque famille a ses rôles (le petit dernier, la responsable, le rebelle), et on les reprend automatiquement.
