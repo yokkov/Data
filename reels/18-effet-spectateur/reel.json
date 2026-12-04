@@ -1,0 +1,238 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI PERSONNE",
+    "N'AIDE QUAND",
+    [
+     "IL Y A DU MONDE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi, quand il y a beaucoup de monde… personne n'aide ?",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "🆘",
+     "x": 540,
+     "y": 780,
+     "size": 140,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.05
+  },
+  {
+   "title": [
+    "TOUT LE MONDE",
+    [
+     "REGARDE.",
+     "o"
+    ]
+   ],
+   "voice": "Quelqu'un fait un malaise dans la rue. Les gens ralentissent, regardent… et continuent leur chemin.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 800,
+     "s": 0.9,
+     "pop": false,
+     "pose": "lie",
+     "mood": -1
+    },
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1330,
+     "n": 4,
+     "gap": 230,
+     "think": "🤔",
+     "color": "#C9C9D6",
+     "at": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.54
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "SPECTATEUR.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet spectateur : en groupe, chacun pense que quelqu'un d'autre va agir.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "👉",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "bubble",
+     "text": "Quelqu'un va s'en occuper…",
+     "color": "o",
+     "x": 540,
+     "y": 760,
+     "size": 44,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.7
+  },
+  {
+   "title": [
+    "LA RESPONSABILITÉ",
+    [
+     "SE DILUE.",
+     "o"
+    ]
+   ],
+   "voice": "Seul, tu te sens cent pour cent responsable. À dix, tu te sens responsable à dix pour cent.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Seul",
+       "value": 0.85,
+       "color": "o",
+       "top": "🙋",
+       "at": 0.2
+      },
+      {
+       "label": "À 10",
+       "value": 0.12,
+       "color": "#55556A",
+       "top": "👥",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.64
+  },
+  {
+   "title": [
+    "ON COPIE",
+    [
+     "LES AUTRES.",
+     "o"
+    ]
+   ],
+   "voice": "Et ton cerveau regarde ce que font les autres. Si personne ne bouge, il se dit que ce n'est pas grave.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Personne ne bouge… donc ça va ? 🤷",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "size": 40,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.9
+  },
+  {
+   "title": [
+    "DÉSIGNE",
+    [
+     "UNE PERSONNE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : si tu as besoin d'aide, désigne quelqu'un. « Vous, avec le manteau bleu, appelez les secours ! » Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1180,
+     "s": 0.9,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1180,
+     "s": 0.9,
+     "pop": false,
+     "color": "#4D8DFF",
+     "at": 0.1
+    },
+    {
+     "type": "bubble",
+     "text": "Vous, appelez le 15 ! 📞",
+     "color": "o",
+     "x": 420,
+     "y": 660,
+     "size": 42,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.25
+  }
+ ],
+ "music": 18
+}

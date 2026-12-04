@@ -1,0 +1,265 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TOUT PREND",
+    "PLUS DE TEMPS",
+    [
+     "QUE PRÉVU ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tout prend toujours plus de temps que prévu ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "clock",
+     "x": 840,
+     "y": 780,
+     "from": "18:00",
+     "red": true,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.19
+  },
+  {
+   "title": [
+    [
+     "« J'EN AI POUR",
+     "w"
+    ],
+    [
+     "10 MINUTES. »",
+     "o"
+    ]
+   ],
+   "voice": "« J'en ai pour dix minutes. » Une heure plus tard, tu es encore dessus.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 380,
+     "y": 1330,
+     "s": 0.95,
+     "pop": false,
+     "pose": "phone"
+    },
+    {
+     "type": "clock",
+     "x": 780,
+     "y": 900,
+     "from": "18:00",
+     "to": "19:05",
+     "red": true,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "😅",
+     "x": 380,
+     "y": 760,
+     "size": 120,
+     "at": 0.65,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.66
+  },
+  {
+   "title": [
+    "L'ERREUR DE",
+    [
+     "PLANIFICATION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'erreur de planification : on sous-estime presque toujours le temps qu'une tâche va prendre.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Prévu",
+       "value": 0.2,
+       "color": "g",
+       "top": "🙂",
+       "at": 0.25
+      },
+      {
+       "label": "Réel",
+       "value": 0.85,
+       "color": "r",
+       "top": "😩",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.86
+  },
+  {
+   "title": [
+    "LE SCÉNARIO",
+    [
+     "PARFAIT.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau imagine le scénario parfait : pas d'imprévu, pas de pause, pas de bug.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "g",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Tout va rouler ! ✨",
+     "color": "g",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.22
+  },
+  {
+   "title": [
+    "LA RÉALITÉ :",
+    [
+     "LES IMPRÉVUS.",
+     "o"
+    ]
+   ],
+   "voice": "Mais dans la vraie vie, il y a les messages, les bugs, la recherche du chargeur… et les pauses.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "📱 Un message…",
+       "at": 0.1,
+       "bad": true
+      },
+      {
+       "t": "🔌 Le chargeur ?!",
+       "at": 0.3,
+       "bad": true
+      },
+      {
+       "t": "🐛 Un bug…",
+       "at": 0.5,
+       "bad": true
+      },
+      {
+       "t": "☕ Petite pause…",
+       "at": 0.68,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "notif"
+    },
+    {
+     "at": 0.3,
+     "type": "notif"
+    },
+    {
+     "at": 0.5,
+     "type": "notif"
+    },
+    {
+     "at": 0.68,
+     "type": "notif"
+    }
+   ],
+   "dur": 7.14
+  },
+  {
+   "title": [
+    "PRÉVOIS",
+    [
+     "LE DOUBLE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : prévois le double du temps que tu imagines. Si tu finis plus tôt, c'est du bonus. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "⏰ 10 min",
+       "#111"
+      ],
+      [
+       "× 2 = 20 min ✅",
+       "o"
+      ]
+     ],
+     "x": 540,
+     "y": 860,
+     "size": 60,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 860,
+     "s": 1.4,
+     "at": 0.3,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.31
+  }
+ ],
+ "music": 19
+}
