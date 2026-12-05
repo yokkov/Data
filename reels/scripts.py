@@ -273,8 +273,9 @@ def write(reels):
             s["dur"] = durs[i] if i < len(durs) and durs[i] else max(3.0, len(s["voice"]) / 14 + 0.5)
             scenes.append(s)
         data = {"scenes": scenes}
-        if "music" in r:
-            data["music"] = r["music"]
+        for k in ("music", "theme"):
+            if k in r:
+                data[k] = r[k]
         old.write_text(json.dumps(data, ensure_ascii=False, indent=1))
         (d / "legende.txt").write_text(r["caption"] + "\n\n" + TAGS + "\n")
     print(len(reels), "reels écrits")
