@@ -36,20 +36,23 @@ Créer `instagram/reels/AAAA-MM-JJ-sujet/script.json` :
 
 Créer aussi `legende.md` : accroche, explication en 2 lignes, astuce (✍️), question pour les commentaires (👇), 8 à 10 hashtags dont #psychologie #cerveau #psycho #reels.
 
-## 3. Images (Gemini via Composio, ~0,03 $ l'image)
-`GEMINI_GENERATE_IMAGE` avec **uniquement** `prompt` (pas d'aspect_ratio : seuls les réglages par défaut marchent, image carrée).
+## 3. Images (Gemini via Composio, ton compte Gemini gratuit)
+`GEMINI_GENERATE_IMAGE` avec **uniquement** `prompt`, en passant `account: "gemini_maru-recast"` (le compte Gemini de l'utilisateur, offre gratuite). Si ce compte refuse, réessayer sans `account` (accès inclus de Composio, ~0,03 $ l'image, payé par le portefeuille Composio).
 Style des prompts (photo réaliste, voir `instagram/prompts-images.md`) :
-`Candid documentary photograph, photorealistic, not an illustration, not CGI. <scène précise : qui, âge, vêtements, action, expression, lieu, objets du quotidien>. <lumière : warm lamp / candlelight mixed with cool blue evening light>. Shot on a full-frame camera, 35mm lens, f/1.8, shallow depth of field, natural skin texture with pores and slight imperfections, realistic fabric wrinkles, subtle film grain, true-to-life colors, editorial magazine photography. No text, no letters, no logos, no brand names, no watermark.`
+`Candid documentary photograph, photorealistic, not an illustration, not CGI. <scène précise : qui, âge, vêtements, action, expression, lieu, objets du quotidien>. <lumière : warm lamp / candlelight mixed with cool blue evening light>. Main subject centered in the frame, vertical composition, dark moody background. Shot on a full-frame camera, 35mm lens, f/1.8, shallow depth of field, natural skin texture with pores and slight imperfections, realistic fabric wrinkles, subtle film grain, true-to-life colors, editorial magazine photography. No text, no letters, no logos, no brand names, no watermark.`
 Pour un concept abstrait (cerveau, balance…), garder une photo réaliste d'objet réel en studio plutôt qu'une illustration.
-La vidéo est verticale : l'image carrée est recadrée au centre (les côtés sont coupés). Ajouter au prompt « main subject centered in the frame, vertical composition, dark moody background » pour que le sujet reste visible et que le texte blanc se lise.
+La vidéo est verticale : l'image carrée est recadrée au centre (les côtés sont coupés), d'où « main subject centered ».
 Télécharger chaque URL renvoyée (valable 1 h) avec `curl -sSL -o img/N.jpg "<url>"`. Une image peut resservir pour deux scènes.
 Images déjà disponibles et réutilisables : `instagram/biais-cognitifs/img/`, `instagram/procrastination/img/`, `instagram/reel-zeigarnik/img/`.
 
-## 4. Voix off (ElevenLabs via Composio, ~0,08 $ / 1 000 caractères)
-Pour chaque scène : `ELEVENLABS_TEXT_TO_SPEECH` avec
-`{"voice_id": "JBFqnCBsd6RMkjVDRZzb", "seed": 42, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}, "text": "<voix de la scène>"}`.
-Télécharger le mp3 dans `voix/<id>.mp3` (ex. `voix/s1.mp3`).
-Si l'outil ElevenLabs « avec horodatage » (with timestamps) est disponible, l'utiliser à la place et enregistrer sa réponse JSON (champ `alignment`) dans `voix/<id>.json` : les sous-titres seront synchronisés au mot près. Sinon, le montage estime le moment de chaque mot à partir de la voix et de ses pauses.
+## 4. Voix off (Gemini TTS via Composio, voix Charon, gratuit)
+Pour chaque scène, `GEMINI_GENERATE_CONTENT` avec `account: "gemini_maru-recast"` et
+`{"model": "gemini-3.8-flash-tts", "voice_name": "Charon", "prompt": "<voix de la scène, et rien d'autre>"}`.
+- **Le prompt ne doit contenir que le texte à dire** : toute consigne (« Lis d'une voix… ») est lue à voix haute, et `system_instruction` est refusé par ce modèle.
+- La réponse contient le WAV en base64 (`audio_data`), trop gros pour passer en ligne : faire tout le travail dans `COMPOSIO_REMOTE_WORKBENCH`. Pour chaque scène : `run_composio_tool(...)` avec `account='gemini_maru-recast'`, décoder `res['data']['audio_data']` dans `/home/user/<id>.wav`, puis `upload_local_file`. Récupérer l'URL directe avec `requests.get(s3_url, allow_redirects=False).headers['location']` (le lien court `backend.composio.dev` est bloqué ici ; l'URL `r2.cloudflarestorage.com` passe).
+- Ici : `curl -sSfL -o /tmp/<id>.wav "<url>"` puis `ffmpeg -y -i /tmp/<id>.wav -b:a 128k voix/<id>.mp3`.
+- Vérification conseillée (gratuite) : dans le workbench, transcrire un clip avec `proxy_execute('POST', 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent', 'gemini', body=...)` (audio en `inline_data`) pour s'assurer que la voix dit exactement le texte.
+- La phrase de fin (`outils/fin/voix-fin.mp3`) est déjà enregistrée avec Charon.
 
 ## 5. Montage
 ```bash

@@ -41,11 +41,14 @@ Comprendre ton cerveau en 60 secondes, pour mieux vivre avec.
 - Police : Inter / Inter Display (titres en gras serré)
 - Images : photos réalistes façon reportage, lumière chaude et ombres bleu nuit (générées avec Gemini via Composio, recette dans `prompts-images.md`)
 
+## Style des Reels
+- « Choc + karaoké » : photo plein écran assombrie, voix off en sous-titres Anton majuscules au centre, mot prononcé surligné en jaune #ffe14d
+
 ## Voix off des Reels
-- ElevenLabs via Composio, modèle Multilingual v2
-- Voix masculine « George » (voice_id `JBFqnCBsd6RMkjVDRZzb`)
-- Réglages : stability 0.5, similarity_boost 0.75, seed 42
-- Au montage : vitesse ×1,12, volume normalisé
+- Gemini TTS via Composio (compte Gemini de l'utilisateur, offre gratuite), modèle `gemini-3.8-flash-tts`
+- Voix masculine « Charon » (posée, ton de narrateur), choisie le 5 décembre 2026 (avant : George d'ElevenLabs)
+- Le texte envoyé ne contient que les mots à dire : toute consigne serait lue à voix haute
+- Au montage : vitesse ×1,05, volume normalisé, sous-titres karaoké
 - Une phrase par scène, pour caler chaque plan sur sa phrase
 
 ## Ton

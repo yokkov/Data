@@ -3,14 +3,14 @@
 Expected in <dir>:
   script.json          scenes[]: {id, image, voix, kicker?}; "fichier": output name (without .mp4)
   <image paths>        relative to <dir> (e.g. img/1.jpg or ../../logo/...)
-  voix/<id>.mp3        one ElevenLabs clip per scene (George voice)
+  voix/<id>.mp3        one voice-over clip per scene (Gemini TTS, Charon voice)
   voix/<id>.json       optional ElevenLabs timestamps ("alignment" with characters and start times);
                        without it (or when the scene has its own "sous_titres"), word times are
                        estimated from the clip's speech and silences
   build/layers/        from render-layers.js (run it first): one caption PNG per spoken word
 
 The end card (logo, handle and the shared "Abonne-toi" voice clip) is added automatically.
-Each scene lasts as long as its narration (sped up x1.12); scenes are joined with cross-fades.
+Each scene lasts as long as its narration (sped up slightly); scenes are joined with cross-fades.
 Captions follow the voice word by word (karaoke).
 
 Usage: python3 build-reel.py ../reels/2026-12-05-exemple
@@ -29,7 +29,7 @@ LOGO_BACKGROUND = "0x040f2b"  # matches the logo's own backdrop so no square sho
 LOGO_SIZE, LOGO_TOP = 640, 380
 ZOOM_END = 1.10
 CROSSFADE = 0.4
-VOICE_SPEED = 1.12
+VOICE_SPEED = 1.05  # Gemini voices are already lively
 VOICE_LEAD_IN = 0.15
 FIRST_VOICE_LEAD_IN = 0.1  # the first clip starts a little earlier (see join)
 SILENCE_DB, SILENCE_MIN = -35, 0.12  # what counts as a pause in the narration
