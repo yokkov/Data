@@ -6,7 +6,7 @@ Statut : `à faire` → `prêt` (envoyé pour validation) → `publié`.
 | Date | Sujet | Accroche | Source | Statut |
 |---|---|---|---|---|
 | 2026-12-04 | Effet Zeigarnik | Pourquoi une série coupée en plein suspense te reste en tête ? | Zeigarnik, 1927 | publié |
-| 2026-12-05 | Effet de halo | Pourquoi on trouve les gens beaux plus intelligents ? | Thorndike, 1920 ; Nisbett & Wilson, 1977 | à faire |
+| 2026-12-05 | Effet de halo | Pourquoi on trouve les gens beaux plus intelligents ? | Thorndike, 1920 ; Nisbett & Wilson, 1977 | prêt |
 | 2026-12-06 | Effet de la porte | Pourquoi tu oublies ce que tu venais chercher en entrant dans une pièce ? | Radvansky et al., 2011 | à faire |
 | 2026-12-07 | Effet Barnum | Pourquoi ton horoscope a l'air de parler de toi ? | Forer, 1949 | à faire |
 | 2026-12-08 | Effet Dunning-Kruger | Pourquoi les moins compétents sont parfois les plus sûrs d'eux ? (avec la nuance des études récentes) | Kruger & Dunning, 1999 | à faire |
