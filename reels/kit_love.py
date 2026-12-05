@@ -39,3 +39,19 @@ def reel(number, slug, caption, scenes):
 
 __all__ = ["OUTRO", "SUB", "bubble", "emoji", "outro", "pops", "quote", "scene", "text", "title",
            "toi", "cerveau", "duo", "buddy", "hearts", "reel"]
+
+
+GRAY = "#55556A"
+
+
+def say(text_):
+    """Bulle rose au-dessus du petit cerveau (scènes d'explication)."""
+    return bubble(text_, y=690, color="#FF8FB4", size=46, at=0.4)
+
+
+def tip(t, voice, char):
+    """Dernière scène : l'astuce, un gros emoji, puis S'abonner."""
+    return outro(t, voice, hearts((char, 540, 860, 200, 0.2)))
+
+
+__all__ += ["GRAY", "say", "tip"]

@@ -18,3 +18,11 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 - 26 déc. → 31 janv., un Reel par jour à 18h45 (Paris) sur @pourquoitufaisca2026.
 - Scripts : `reels/scripts_serie4a.py` … `scripts_serie4d.py`, raccourcis dans `reels/kit.py`.
 - Musique : variantes piano 8 à 28 en boucle (`kit.music_for`).
+
+## Février : « Toi vs ton cerveau » x « Ton cerveau amoureux » (Reels 59 à 86)
+- 1er → 28 févr., un Reel par jour à 18h45 (Paris) sur @pourquoitufaisca2026. Spécial Saint-Valentin = 72.
+- Scripts : `reels/scripts_fevrier_a.py` (59-67), `_b.py` (68-77), `_c.py` (78-86) ; raccourcis `reels/kit_love.py`.
+- Format : scènes dialoguées (`duo` : toi à gauche, petit cerveau rose à droite, bulles), thème `love` (rose/rouge).
+- Voix : la même voix Google de janvier pour tous (l'utilisateur a refusé les voix modifiées).
+- Musique : boîte à musique, variantes 29 à 56 (une par Reel). La guitare synthétisée a été refusée.
+- vidIQ (voix pro / musique IA) : trop peu de crédits (3) pour l'utiliser.
