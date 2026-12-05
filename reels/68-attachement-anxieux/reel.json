@@ -1,0 +1,177 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "L'ATTACHEMENT",
+     "o"
+    ]
+   ],
+   "voice": "Réponse reçue : ok. Juste ok. Analyse terminée : plus aucun amour.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Réponse reçue : ok. Juste ok.",
+     "« ok » 😶"
+    ],
+    [
+     "cerveau",
+     "Analyse terminée : plus aucun amour.",
+     "Plus d'amour 💔"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.97,
+   "line_at": [
+    0.0,
+    0.5043
+   ],
+   "line_end": [
+    0.4685,
+    0.9353
+   ]
+  },
+  {
+   "title": [
+    "5 MINUTES",
+    [
+     "PLUS TARD",
+     "o"
+    ]
+   ],
+   "voice": "Coucou, tout va bien ? Tu m'en veux ? Envoie encore trois messages. Pour être sûr.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Coucou, tout va bien ? Tu m'en veux ?",
+     "Tu m'en veux ? 🥺"
+    ],
+    [
+     "cerveau",
+     "Envoie encore trois messages. Pour être sûr.",
+     "Encore 3 messages 📲"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.47,
+   "line_at": [
+    0.0,
+    0.4303
+   ],
+   "line_end": [
+    0.3916,
+    0.9309
+   ]
+  },
+  {
+   "title": [
+    "L'ATTACHEMENT",
+    [
+     "ANXIEUX",
+     "o"
+    ]
+   ],
+   "voice": "C'est souvent lié au style d'attachement anxieux : ton cerveau surveille le lien en permanence, par peur d'être abandonné.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "panic",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Tu es toujours là ? 🥺",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.84
+  },
+  {
+   "title": [
+    "ÇA VIENT DE LOIN,",
+    [
+     "ÇA PEUT CHANGER",
+     "o"
+    ]
+   ],
+   "voice": "Ces façons de s'attacher se construisent tôt, souvent dans l'enfance. Mais elles peuvent évoluer, avec le temps et des relations rassurantes.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🧸",
+     "x": 330,
+     "y": 880,
+     "size": 180,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "→",
+     "color": "w",
+     "size": 120,
+     "x": 540,
+     "y": 880,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🌱",
+     "x": 750,
+     "y": 880,
+     "size": 180,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.78
+  },
+  {
+   "title": [
+    "UN FAIT",
+    [
+     "OU UNE PEUR ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant d'envoyer un message inquiet, attends dix minutes et demande-toi : est-ce un fait, ou une peur ? Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "⏳",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.69
+  }
+ ],
+ "music": 38,
+ "theme": "love"
+}

@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LA SAINT-VALENTIN",
+     "o"
+    ]
+   ],
+   "voice": "C'est la Saint-Valentin. Aucune pression. Aucune. Juste le cadeau parfait, le resto parfait, la soirée parfaite.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "C'est la Saint-Valentin. Aucune pression.",
+     "Pas de pression 🙂"
+    ],
+    [
+     "cerveau",
+     "Aucune. Juste le cadeau parfait, le resto parfait, la soirée parfaite.",
+     "Tout PARFAIT 🌹"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 9.27,
+   "line_at": [
+    0.0,
+    0.32
+   ],
+   "line_end": [
+    0.2931,
+    0.9513
+   ]
+  },
+  {
+   "title": [
+    "LE",
+    [
+     "CADEAU",
+     "o"
+    ]
+   ],
+   "voice": "J'ai fait un truc tout simple, fait maison. Catastrophe ! Ah non… en fait c'est génial.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "J'ai fait un truc tout simple, fait maison.",
+     "Fait maison ✂️"
+    ],
+    [
+     "cerveau",
+     "Catastrophe ! Ah non… en fait c'est génial.",
+     "En fait… génial 🥹"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 6.84,
+   "line_at": [
+    0.0,
+    0.4146
+   ],
+   "line_end": [
+    0.3781,
+    0.934
+   ]
+  },
+  {
+   "title": [
+    "ON SURESTIME",
+    [
+     "LE PRIX",
+     "o"
+    ]
+   ],
+   "voice": "Des études suggèrent qu'on surestime l'importance du prix d'un cadeau. La personne qui le reçoit y accorde moins d'importance qu'on le croit.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Toi",
+       "value": 0.75,
+       "color": "#55556A",
+       "top": "💸",
+       "at": 0.2
+      },
+      {
+       "label": "L'autre",
+       "value": 0.35,
+       "color": "o",
+       "top": "🎁",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 8.7
+  },
+  {
+   "title": [
+    "CE QUI COMPTE",
+    [
+     "VRAIMENT",
+     "o"
+    ]
+   ],
+   "voice": "Ce qui touche le plus, c'est l'attention : un cadeau qui montre que tu as écouté et que tu connais la personne.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Tu t'en souviens ! 🥹",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.16
+  },
+  {
+   "title": [
+    "JOYEUSE",
+    [
+     "SAINT-VALENTIN",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : écris quelques mots sincères. Une petite carte peut valoir plus qu'un gros cadeau. Joyeuse Saint-Valentin ! Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💌",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.74
+  }
+ ],
+ "music": 42,
+ "theme": "love"
+}

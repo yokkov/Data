@@ -1,0 +1,191 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE CÂLIN",
+     "o"
+    ]
+   ],
+   "voice": "Bon, un petit câlin rapide et j'y vais. Trop court ! Je n'ai rien reçu.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Bon, un petit câlin rapide et j'y vais.",
+     "Câlin rapide 🤗"
+    ],
+    [
+     "cerveau",
+     "Trop court ! Je n'ai rien reçu.",
+     "Trop court ⏱️"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "sad",
+   "dur": 5.61,
+   "line_at": [
+    0.0,
+    0.5102
+   ],
+   "line_end": [
+    0.4656,
+    0.92
+   ]
+  },
+  {
+   "title": [
+    "DEUXIÈME",
+    [
+     "ESSAI",
+     "o"
+    ]
+   ],
+   "voice": "Et si je reste un peu plus longtemps ? Ah, voilà ! Ocytocine livrée.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et si je reste un peu plus longtemps ?",
+     "Plus longtemps 🫂"
+    ],
+    [
+     "cerveau",
+     "Ah, voilà ! Ocytocine livrée.",
+     "Ocytocine livrée 📦"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.53,
+   "line_at": [
+    0.0,
+    0.4137
+   ],
+   "line_end": [
+    0.3685,
+    0.9191
+   ]
+  },
+  {
+   "title": [
+    "L'HORMONE",
+    [
+     "DU LIEN",
+     "o"
+    ]
+   ],
+   "voice": "Les câlins, les caresses et la proximité favorisent la libération d'ocytocine, une hormone liée à l'attachement et à la confiance.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💗",
+     "x": 220,
+     "y": 780,
+     "size": 110,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "💗",
+     "x": 860,
+     "y": 780,
+     "size": 110,
+     "at": 0.5,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 8.63
+  },
+  {
+   "title": [
+    "ET ÇA",
+    [
+     "APAISE",
+     "o"
+    ]
+   ],
+   "voice": "Des études suggèrent que le contact chaleureux aide à faire baisser le stress et la tension.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Sans",
+       "value": 0.65,
+       "color": "#55556A",
+       "top": "😣",
+       "at": 0.2
+      },
+      {
+       "label": "Câlin",
+       "value": 0.35,
+       "color": "o",
+       "top": "😌",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.78
+  },
+  {
+   "title": [
+    "UN CÂLIN,",
+    [
+     "MAIS UN VRAI",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : aujourd'hui, fais un vrai câlin, un peu plus long que d'habitude. Avec quelqu'un qui en a envie, bien sûr. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🫂",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 11.16
+  }
+ ],
+ "music": 39,
+ "theme": "love"
+}
