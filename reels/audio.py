@@ -106,48 +106,6 @@ def piano(f, dur=2.6):
     return sig * att * 0.8
 
 
-_GTR = {}
-
-
-def guitar(f, dur=2.4, bright=0.5):
-    """Corde pincée (Karplus-Strong) : son de guitare acoustique."""
-    key = (round(f, 2), dur, bright)
-    if key in _GTR:
-        return _GTR[key]
-    n, N = int(dur * SR), max(2, int(round(SR / f)))
-    y = np.zeros(n + N)
-    y[:N] = lowpass(lowpass(RNG.uniform(-1, 1, N), 700 + 2200 * bright), 2500)
-    y[:N] -= y[:N].mean()
-    decay = 0.996 if f < 200 else 0.994
-    for k in range(N, n + N, N):
-        prev = y[k - N:k]
-        j = min(N, n + N - k)
-        y[k:k + j] = decay * 0.5 * (prev[:j] + np.concatenate([prev[1:], prev[-1:]])[:j])
-    out = y[N:] * np.minimum(1, np.arange(n) / 30) + 0.25 * y[:n] * np.exp(-np.arange(n) / SR * 3)
-    out = out - lowpass(out, 50)
-    _GTR[key] = out * env(n, 0, 0.3)
-    return _GTR[key]
-
-
-def guitar_bar(out, ch, start, beat, v):
-    """Une mesure de guitare : arpège (picking) ou rythmique douce (strum)."""
-    bass = [ch[0] - 12, ch[0] - 12 + 7]
-    strings = [ch[0], ch[1], ch[2], ch[0] + 12, ch[1] + 12]
-    if v["gstyle"] == "pick":
-        for i, si in enumerate(v["pat"]):
-            at = start + i * beat / 2
-            if i % 4 == 0:
-                add(out, guitar(note_hz(bass[(i // 4) % 2]), 2.4, 0.35) * 0.55, at)
-            add(out, guitar(note_hz(strings[si % len(strings)]), 1.8, 0.55) * 0.32, at)
-        return
-    # strum : bas / bas-haut / haut-bas-haut, cordes décalées de quelques ms
-    add(out, guitar(note_hz(bass[0]), 2.4, 0.35) * 0.5, start)
-    for at_b, down, vel in v["pat"]:
-        order = strings if down else strings[::-1]
-        for j, m in enumerate(order):
-            add(out, guitar(note_hz(m), 1.4, 0.45 if down else 0.6) * 0.18 * vel, start + at_b * beat + j * 0.014)
-
-
 LEADS = {"piano": piano, "pluck": pluck, "bell": bell, "marimba": marimba, "epiano": epiano, "musicbox": musicbox}
 
 # Une ambiance par Reel : même style (doux, lo-fi), mais accords, tempo et instrument différents.
@@ -186,7 +144,7 @@ VARIANTS = [
     {"bpm": 69, "chords": [[55, 59, 62], [57, 60, 64], [53, 57, 60], [50, 54, 57]], "lead": "piano", "pat": [2, 0, 1, 0], "piano": True},
 ]
 
-# 29 à 56 : guitare acoustique (février, « Ton cerveau amoureux ») : 14 grilles x 2 jeux (picking, strum)
+# 29 à 56 : boîte à musique (février, « Ton cerveau amoureux ») : 14 grilles x 2 motifs, sans batterie
 PROGS = [
     [[52, 55, 59], [48, 52, 55], [43, 47, 50], [50, 54, 57]], [[45, 48, 52], [41, 45, 48], [48, 52, 55], [43, 47, 50]],
     [[50, 54, 57], [47, 50, 54], [43, 47, 50], [45, 49, 52]], [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]],
@@ -196,15 +154,11 @@ PROGS = [
     [[41, 45, 48], [48, 52, 55], [50, 53, 57], [46, 50, 53]], [[43, 46, 50], [39, 43, 46], [46, 50, 53], [41, 45, 48]],
     [[52, 55, 59], [45, 48, 52], [50, 54, 57], [47, 51, 54]], [[40, 44, 47], [45, 49, 52], [47, 51, 54], [44, 47, 51]],
 ]
-PICKS = [[0, 2, 1, 3, 2, 4, 3, 2], [0, 1, 2, 1, 3, 1, 2, 1], [0, 2, 3, 2, 4, 2, 3, 2], [1, 2, 0, 3, 2, 1, 4, 2]]
-STRUMS = [[(0, 1, 1.0), (1.5, 1, 0.7), (2.5, 0, 0.6), (3, 1, 0.8), (3.5, 0, 0.6)],
-          [(0, 1, 1.0), (1, 1, 0.8), (2, 1, 0.9), (2.5, 0, 0.6), (3.5, 0, 0.6)],
-          [(0, 1, 1.0), (2, 1, 0.9), (2.5, 0, 0.6), (3, 0, 0.5)]]
+MBOX = [[0, 2, 4, 2, 3, 2, 4, 1], [4, 3, 2, 1, 2, 3, 0, 2], [0, 4, 2, 4, 1, 4, 3, 4], [2, 0, 3, 1, 4, 2, 3, 0]]
 for _i, _ch in enumerate(PROGS):
-    VARIANTS.append({"bpm": 72 + (_i * 5) % 18, "chords": _ch, "guitar": True, "gstyle": "pick", "pat": PICKS[_i % 4]})
+    VARIANTS.append({"bpm": 68 + (_i * 5) % 16, "chords": _ch, "mbox": True, "pat": MBOX[_i % 4], "step": 0.5})
 for _i, _ch in enumerate(PROGS):
-    VARIANTS.append({"bpm": 84 + (_i * 7) % 20, "chords": _ch, "guitar": True, "gstyle": "strum", "pat": STRUMS[_i % 3]})
-
+    VARIANTS.append({"bpm": 60 + (_i * 7) % 14, "chords": _ch, "mbox": True, "pat": MBOX[(_i + 2) % 4], "step": 1})
 
 def music(total, variant=0):
     v = VARIANTS[variant % len(VARIANTS)]
@@ -217,9 +171,12 @@ def music(total, variant=0):
         start = b * bar
         ch = v["chords"][b % 4]
         notes = [m + 12 for m in ch]
-        if v.get("guitar"):
-            add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.05, start)
-            guitar_bar(out, ch, start, beat, v)
+        if v.get("mbox"):
+            tones = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[1] + 24]
+            add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.12, start)
+            add(out, np.sin(2 * np.pi * note_hz(ch[0] - 12) * t_axis(bar)) * env(int(bar * SR), 0.05, 0.4) * 0.12, start)
+            for i in range(int(4 / step)):
+                add(out, musicbox(note_hz(tones[v["pat"][i % 8] % len(tones)]), 1.4) * (0.2 if i % 2 == 0 else 0.15), start + i * step * beat)
             continue
         if v.get("piano"):
             add(out, pad([note_hz(m) for m in ch], bar + 0.6) * 0.10, start)

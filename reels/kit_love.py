@@ -1,12 +1,12 @@
-"""Raccourcis du format de février « Toi vs ton cerveau » (thème amour, guitare acoustique)."""
+"""Raccourcis du format de février « Toi vs ton cerveau » (thème amour, boîte à musique)."""
 from kit import OUTRO, SUB, bubble, emoji, outro, pops, quote, scene, text, title
 
-FIRST_GUITAR, GUITAR_COUNT, FIRST_FEB = 29, 28, 59
+FIRST_MBOX, MBOX_COUNT, FIRST_FEB = 29, 28, 59
 
 
 def music_for(number):
-    """Une mélodie de guitare différente par Reel (29 à 56)."""
-    return FIRST_GUITAR + (number - FIRST_FEB) % GUITAR_COUNT
+    """Une mélodie de boîte à musique différente par Reel (29 à 56)."""
+    return FIRST_MBOX + (number - FIRST_FEB) % MBOX_COUNT
 
 
 def toi(line, bubble_text=None):

@@ -12,7 +12,8 @@ TTS = "https://translate.googleapis.com/translate_tts?"
 
 
 # Voix des personnages (format « Toi vs ton cerveau ») : langue Google + hauteur.
-VOICES = {"narr": ("fr", 1.0), "toi": ("fr", 0.9), "cerveau": ("fr-CA", 1.16)}
+# Choix de la personne : la même voix de janvier pour tout le monde.
+VOICES = {"narr": ("fr", 1.0), "toi": ("fr", 1.0), "cerveau": ("fr", 1.0)}
 
 
 def speak(text, dest, who="narr"):
