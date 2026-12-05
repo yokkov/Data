@@ -1,0 +1,19 @@
+{
+  "fichier": "reel-effet-de-halo",
+  "scenes": [
+    {"id": "s1", "image": "img/1.jpg",
+     "voix": "Pourquoi tu trouves les gens beaux plus intelligents ?"},
+    {"id": "s2", "image": "img/2.jpg", "kicker": "L'expérience",
+     "voix": "En mille neuf cent vingt, le psychologue Edward Thorndike demande à des officiers de noter leurs soldats. Surprise : ceux qui ont une belle allure sont aussi jugés plus intelligents, plus fiables, meilleurs chefs.",
+     "sous_titres": "En 1920, le psychologue Edward Thorndike demande à des officiers de noter leurs soldats. Surprise : ceux qui ont une belle allure sont aussi jugés plus intelligents, plus fiables, meilleurs chefs."},
+    {"id": "s3", "image": "img/3.jpg", "kicker": "L'effet de halo",
+     "voix": "C'est l'effet de halo : une seule qualité qu'on remarque éclaire tout le reste. Ton cerveau fait un raccourci, et généralise."},
+    {"id": "s4", "image": "img/4.jpg", "kicker": "La preuve",
+     "voix": "En mille neuf cent soixante-dix-sept, Nisbett et Wilson montrent un même professeur à des étudiants. Chaleureux, son accent paraît charmant. Froid, le même accent devient agaçant. Et les étudiants jurent que ça n'a rien à voir.",
+     "sous_titres": "En 1977, Nisbett et Wilson montrent un même professeur à des étudiants. Chaleureux, son accent paraît charmant. Froid, le même accent devient agaçant. Et les étudiants jurent que ça n'a rien à voir."},
+    {"id": "s5", "image": "img/5.jpg", "kicker": "Au quotidien",
+     "voix": "Résultat : en entretien, en amour, et même au tribunal, la première impression déborde sur tout le reste."},
+    {"id": "s6", "image": "img/6.jpg", "kicker": "L'astuce",
+     "voix": "L'astuce : avant de juger quelqu'un, sépare les critères. Note chaque qualité à part, et demande-toi : est-ce que je juge vraiment ça, ou juste son sourire ?"}
+  ]
+}
