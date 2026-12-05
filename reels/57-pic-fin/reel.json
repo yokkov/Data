@@ -1,0 +1,233 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI LA FIN",
+    "CHANGE TOUT",
+    [
+     "LE SOUVENIR ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi une mauvaise fin peut gâcher le souvenir de toutes tes vacances ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "char": "🧳",
+     "x": 820,
+     "y": 1120,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.79
+  },
+  {
+   "title": [
+    "10 JOURS DE RÊVE,",
+    [
+     "1 RETOUR CAUCHEMAR.",
+     "o"
+    ]
+   ],
+   "voice": "Dix jours de rêve. Puis un vol annulé, six heures d'attente, une valise perdue. Et ton souvenir devient « bof ».",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🏖️ 10 jours parfaits",
+       "at": 0.12
+      },
+      {
+       "t": "❌ Vol annulé",
+       "at": 0.4,
+       "bad": true
+      },
+      {
+       "t": "🧳 Valise perdue",
+       "at": 0.6,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.12,
+     "type": "pop"
+    },
+    {
+     "at": 0.4,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    }
+   ],
+   "dur": 8.5
+  },
+  {
+   "title": [
+    "LA RÈGLE DU",
+    [
+     "PIC ET DE LA FIN.",
+     "o"
+    ]
+   ],
+   "voice": "C'est la règle du pic et de la fin : ton cerveau garde surtout le moment le plus intense… et la fin.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Le pic",
+       "value": 0.8,
+       "color": "o",
+       "top": "🤩",
+       "at": 0.2
+      },
+      {
+       "label": "La fin",
+       "value": 0.8,
+       "color": "r",
+       "top": "😩",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.01
+  },
+  {
+   "title": [
+    "LA DURÉE",
+    [
+     "COMPTE PEU.",
+     "o"
+    ]
+   ],
+   "voice": "La durée, elle, compte beaucoup moins. Ton cerveau ne fait pas la moyenne : il garde des moments forts.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je garde juste le best-of 🎞️",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.37
+  },
+  {
+   "title": [
+    "UNE BONNE FIN",
+    [
+     "SAUVE TOUT.",
+     "o"
+    ]
+   ],
+   "voice": "La bonne nouvelle : une belle fin peut rendre tout un souvenir positif. Un dessert génial sauve un repas moyen.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🍰",
+     "x": 540,
+     "y": 880,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 880,
+     "s": 1.4,
+     "at": 0.3,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 7.79
+  },
+  {
+   "title": [
+    "SOIGNE",
+    [
+     "LES FINS.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : termine une soirée, un rendez-vous ou une réunion sur une note positive. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave",
+     "mood": 1
+    },
+    {
+     "type": "heart",
+     "x": 820,
+     "y": 760,
+     "s": 0.7,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.94
+  }
+ ],
+ "music": 22
+}

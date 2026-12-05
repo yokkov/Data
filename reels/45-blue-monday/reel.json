@@ -1,0 +1,222 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "LE JOUR LE PLUS",
+    "DÉPRIMANT",
+    [
+     "DE L'ANNÉE ?",
+     "o"
+    ]
+   ],
+   "voice": "Aujourd'hui, c'est le Blue Monday : soi-disant le jour le plus déprimant de l'année.",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 920,
+     "head": "JANVIER",
+     "label": "BLUE MONDAY",
+     "orange": true,
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "💙",
+     "x": 820,
+     "y": 700,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 5.33
+  },
+  {
+   "title": [
+    "UNE FORMULE",
+    [
+     "MAGIQUE ?",
+     "o"
+    ]
+   ],
+   "voice": "On dit qu'une formule calcule ce jour : la météo, les dettes de Noël, les résolutions abandonnées…",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🌧️ La météo",
+       "at": 0.15
+      },
+      {
+       "t": "💸 Les dépenses de Noël",
+       "at": 0.35
+      },
+      {
+       "t": "📉 Les résolutions ratées",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.14
+  },
+  {
+   "title": [
+    "C'EST",
+    [
+     "UNE PUB.",
+     "o"
+    ]
+   ],
+   "voice": "En réalité, ce n'est pas scientifique. La formule a été inventée pour une campagne publicitaire.",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 900,
+     "text": "PUB 📢",
+     "color": "o",
+     "size": 80,
+     "pop": false
+    },
+    {
+     "type": "stamp",
+     "text": "PAS PROUVÉ",
+     "x": 540,
+     "y": 1200,
+     "s": 0.75,
+     "at": 0.35,
+     "sfx": "ding"
+    }
+   ],
+   "dur": 6.77
+  },
+  {
+   "title": [
+    "MAIS LE COUP DE MOU",
+    [
+     "EST RÉEL.",
+     "o"
+    ]
+   ],
+   "voice": "Par contre, le coup de mou de janvier est bien réel pour beaucoup : moins de lumière, fêtes finies, retour à la routine.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "char": "🌥️",
+     "x": 820,
+     "y": 780,
+     "size": 130,
+     "at": 0.3,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 8.39
+  },
+  {
+   "title": [
+    "LA LUMIÈRE",
+    [
+     "COMPTE.",
+     "o"
+    ]
+   ],
+   "voice": "La lumière du jour aide ton cerveau à régler ton horloge interne et ton énergie. En hiver, on en manque.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "o",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Un peu de soleil, svp ☀️",
+     "color": "o",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.5
+  },
+  {
+   "title": [
+    "SORS 15 MIN",
+    [
+     "À LA LUMIÈRE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : sors à la lumière du jour, même quinze minutes, et prévois un petit plaisir cette semaine. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.1
+    },
+    {
+     "type": "emoji",
+     "char": "☀️",
+     "x": 820,
+     "y": 760,
+     "size": 130,
+     "at": 0.15,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.8
+  }
+ ],
+ "music": 10
+}

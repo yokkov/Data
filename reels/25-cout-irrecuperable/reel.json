@@ -1,0 +1,236 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU RESTES",
+    "DEVANT UN",
+    [
+     "FILM NUL ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu restes jusqu'au bout d'un film nul… juste parce que tu as payé ta place ?",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 880,
+     "text": "😴 Film nul",
+     "size": 70,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.85,
+     "pop": false,
+     "mood": -1
+    }
+   ],
+   "dur": 5.6
+  },
+  {
+   "title": [
+    [
+     "« J'AI PAYÉ,",
+     "w"
+    ],
+    [
+     "JE RESTE. »",
+     "o"
+    ]
+   ],
+   "voice": "Tu t'ennuies, tu regardes l'heure… mais tu te dis : « j'ai payé douze euros, je ne vais pas partir maintenant ».",
+   "els": [
+    {
+     "type": "fig",
+     "x": 400,
+     "y": 1330,
+     "s": 0.95,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "🎟️ 12 €",
+       "#111"
+      ]
+     ],
+     "x": 800,
+     "y": 900,
+     "size": 64,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.01
+  },
+  {
+   "title": [
+    "LES COÛTS",
+    [
+     "IRRÉCUPÉRABLES.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais des coûts irrécupérables : plus on a investi, plus on a du mal à arrêter.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "💰 L'argent dépensé",
+       "at": 0.15
+      },
+      {
+       "t": "⏳ Le temps passé",
+       "at": 0.35
+      },
+      {
+       "t": "💪 L'énergie investie",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "MAIS L'ARGENT",
+    [
+     "EST DÉJÀ PARTI.",
+     "o"
+    ]
+   ],
+   "voice": "Le problème : ces douze euros sont dépensés, que tu restes ou non. Rester, c'est juste perdre aussi ta soirée.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "at": 0.1,
+     "sfx": "pop",
+     "angry": true
+    },
+    {
+     "type": "bubble",
+     "text": "Je ne veux pas avoir gâché ! 😣",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 7.79
+  },
+  {
+   "title": [
+    "ÇA ARRIVE",
+    [
+     "PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Un abonnement que tu n'utilises plus, des études qui ne te plaisent pas, un projet qui coule… même piège.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🏋️",
+     "x": 260,
+     "y": 820,
+     "size": 120,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📚",
+     "x": 540,
+     "y": 1000,
+     "size": 120,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚢",
+     "x": 820,
+     "y": 820,
+     "size": 120,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.22
+  },
+  {
+   "title": [
+    "ET SI TU",
+    [
+     "COMMENÇAIS AUJOURD'HUI ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : demande-toi si tu choisirais encore ça, en commençant aujourd'hui. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤔",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.89
+  }
+ ],
+ "music": 11
+}

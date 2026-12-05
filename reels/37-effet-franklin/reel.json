@@ -1,0 +1,230 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POUR QU'ON T'APPRÉCIE,",
+    "DEMANDE",
+    [
+     "UN SERVICE ?",
+     "o"
+    ]
+   ],
+   "voice": "Tu veux que quelqu'un t'apprécie ? Demande-lui… un petit service.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 340,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "color": "#4D8DFF"
+    },
+    {
+     "type": "emoji",
+     "char": "🤝",
+     "x": 540,
+     "y": 820,
+     "size": 140,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.81
+  },
+  {
+   "title": [
+    "C'EST",
+    [
+     "CONTRE-INTUITIF.",
+     "o"
+    ]
+   ],
+   "voice": "Ça paraît bizarre : on pense plutôt qu'il faut rendre service pour être apprécié. Mais l'inverse marche aussi.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤯",
+     "x": 820,
+     "y": 820,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.16
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "BENJAMIN FRANKLIN.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet Benjamin Franklin. Il raconte avoir demandé à un rival de lui prêter un livre rare… et ils seraient devenus amis.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📕",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "text",
+     "text": "Tu me le prêtes ? 🙏",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 1180,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.65
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "SE JUSTIFIE.",
+     "o"
+    ]
+   ],
+   "voice": "Quand tu aides quelqu'un, ton cerveau se dit : « si je l'aide, c'est que je l'aime bien ». Et ton avis change un peu.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "g",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je l'aide… donc je l'aime bien 🙂",
+     "color": "g",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 7.29
+  },
+  {
+   "title": [
+    "UN PETIT",
+    [
+     "SERVICE.",
+     "o"
+    ]
+   ],
+   "voice": "Attention : un petit service. Un conseil, un avis, un livre à prêter. Pas un déménagement !",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "💡 Un conseil",
+       "at": 0.15
+      },
+      {
+       "t": "📕 Un livre à prêter",
+       "at": 0.35
+      },
+      {
+       "t": "📦 Un déménagement",
+       "at": 0.55,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.56
+  },
+  {
+   "title": [
+    "ET DIS",
+    [
+     "MERCI.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : demande un petit service simple, et remercie sincèrement. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "bubble",
+     "text": "Merci beaucoup ! 🙏",
+     "color": "o",
+     "x": 540,
+     "y": 700,
+     "size": 44,
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.69
+  }
+ ],
+ "music": 23
+}

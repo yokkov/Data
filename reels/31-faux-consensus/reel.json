@@ -1,0 +1,224 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU CROIS",
+    "QUE TOUT LE MONDE",
+    [
+     "PENSE COMME TOI ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu as l'impression que tout le monde pense comme toi ?",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "👍",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "dur": 3.53
+  },
+  {
+   "title": [
+    [
+     "« L'ANANAS SUR LA PIZZA ?",
+     "w"
+    ],
+    [
+     "ÉVIDEMMENT ! »",
+     "o"
+    ]
+   ],
+   "voice": "Tu adores l'ananas sur la pizza, et tu es sûr que la plupart des gens aussi. Spoiler : pas vraiment.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🍕",
+     "x": 400,
+     "y": 900,
+     "size": 180,
+     "at": 0.0,
+     "sfx": null
+    },
+    {
+     "type": "emoji",
+     "char": "🍍",
+     "x": 700,
+     "y": 900,
+     "size": 150,
+     "at": 0.25,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.8,
+     "pop": false,
+     "mood": 1
+    }
+   ],
+   "dur": 7.4
+  },
+  {
+   "title": [
+    "L'EFFET DE",
+    [
+     "FAUX CONSENSUS.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet de faux consensus : on surestime le nombre de personnes qui partagent nos goûts et nos avis.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Ce que tu crois",
+       "value": 0.8,
+       "color": "o",
+       "top": "🙋",
+       "at": 0.2
+      },
+      {
+       "label": "La réalité",
+       "value": 0.4,
+       "color": "b",
+       "top": "📊",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.95
+  },
+  {
+   "title": [
+    "ON VIT AVEC",
+    [
+     "DES GENS PAREILS.",
+     "o"
+    ]
+   ],
+   "voice": "Normal : on passe surtout du temps avec des gens qui nous ressemblent. Ton entourage n'est pas le monde entier.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 3,
+     "gap": 200,
+     "marks": "🙂",
+     "color": "#4D8DFF",
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "Ta bulle",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 760,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.72
+  },
+  {
+   "title": [
+    "ET TON CERVEAU",
+    [
+     "SE RASSURE.",
+     "o"
+    ]
+   ],
+   "voice": "Et ton cerveau aime penser qu'il est dans la norme. Ça le rassure.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je suis normal, ouf 😌",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.42
+  },
+  {
+   "title": [
+    "DEMANDE",
+    [
+     "AUTOUR DE TOI.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant de dire « tout le monde », demande autour de toi. Tu risques d'être surpris. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤷",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.78
+  }
+ ],
+ "music": 17
+}

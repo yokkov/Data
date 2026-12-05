@@ -1,0 +1,254 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU ENTENDS",
+    "TON PRÉNOM",
+    [
+     "DANS LE BRUIT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu entends ton prénom… même dans une pièce pleine de bruit ?",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1300,
+     "n": 5,
+     "gap": 190,
+     "marks": [
+      "bla",
+      "…",
+      "bla",
+      "…",
+      "bla"
+     ],
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "bubble",
+     "text": "… et toi, Alex ?",
+     "color": "o",
+     "x": 540,
+     "y": 760,
+     "size": 46,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.53
+  },
+  {
+   "title": [
+    "LA FÊTE,",
+    [
+     "LE BRUIT…",
+     "o"
+    ]
+   ],
+   "voice": "Une soirée, de la musique, dix conversations en même temps. Tu n'en suis qu'une… et soudain, quelqu'un dit ton prénom.",
+   "els": [
+    {
+     "type": "emoji",
+     "cycle": [
+      "🎶",
+      "🗣️",
+      "🥂",
+      "🗣️"
+     ],
+     "every": 0.6,
+     "x": 540,
+     "y": 820,
+     "size": 170,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "at": 0.0
+    },
+    {
+     "type": "text",
+     "text": "« … Alex ! »",
+     "color": "o",
+     "size": 70,
+     "x": 820,
+     "y": 1050,
+     "at": 0.75,
+     "sfx": "pop"
+    }
+   ],
+   "shake": {
+    "from": 0.75,
+    "to": 0.85,
+    "amp": 8
+   },
+   "dur": 8.39
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "COCKTAIL PARTY.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet cocktail party : ton cerveau filtre presque tout… mais il garde une oreille sur ce qui compte pour toi.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ton prénom ? J'écoute ! 👂",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.56
+  },
+  {
+   "title": [
+    "UN FILTRE",
+    [
+     "TOUJOURS ALLUMÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Ton prénom compte beaucoup pour toi. Alors ton cerveau le guette en permanence, même sans que tu t'en rendes compte.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "👂",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 900,
+     "s": 1.4,
+     "at": 0.3,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 7.37
+  },
+  {
+   "title": [
+    "UNE VOITURE ROUGE ?",
+    [
+     "TU EN VOIS PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "C'est pareil avec ce qui t'intéresse : quand tu veux une voiture rouge, tu en vois partout.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 260,
+     "y": 780,
+     "size": 120,
+     "at": 0.25,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 800,
+     "y": 900,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 420,
+     "y": 1100,
+     "size": 120,
+     "at": 0.55,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 780,
+     "y": 1250,
+     "size": 120,
+     "at": 0.7,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.7
+  },
+  {
+   "title": [
+    "ÉCRIS",
+    [
+     "TON OBJECTIF.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : écris clairement ce que tu veux. Ton cerveau remarquera plus facilement les occasions. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "🎯 Mon objectif :",
+       "#111"
+      ],
+      [
+       "_______________",
+       "o"
+      ]
+     ],
+     "x": 540,
+     "y": 820,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 820,
+     "s": 1.5,
+     "at": 0.3
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.28
+  }
+ ],
+ "music": 13
+}

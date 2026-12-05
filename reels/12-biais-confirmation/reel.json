@@ -1,0 +1,245 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU VOIS",
+    "SURTOUT CE QUI",
+    [
+     "TE DONNE RAISON ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu remarques surtout les infos… qui te donnent raison ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone"
+    },
+    {
+     "type": "emoji",
+     "char": "👍",
+     "x": 830,
+     "y": 800,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.47
+  },
+  {
+   "title": [
+    [
+     "« TU VOIS ?",
+     "w"
+    ],
+    [
+     "J'AVAIS RAISON ! »",
+     "o"
+    ]
+   ],
+   "voice": "Tu penses que les gens sont impolis ? Tu ne remarques que ceux qui le sont. Et tu oublies tous les autres.",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1280,
+     "w": 150,
+     "at": 0.55,
+     "pop": false
+    },
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1280,
+     "n": 5,
+     "gap": 190,
+     "marks": [
+      "🙂",
+      "🙂",
+      "😠",
+      "🙂",
+      "🙂"
+     ],
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.41
+  },
+  {
+   "title": [
+    "LE BIAIS DE",
+    [
+     "CONFIRMATION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais de confirmation : ton cerveau cherche ce qui confirme ce que tu crois déjà… et ignore le reste.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 920,
+     "pop": false,
+     "items": [
+      {
+       "t": "✅ « J'avais raison » → gardé",
+       "at": 0.25
+      },
+      {
+       "t": "🗑️ « Ah, peut-être pas » → ignoré",
+       "at": 0.55,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.42
+  },
+  {
+   "title": [
+    "AVOIR RAISON,",
+    [
+     "ÇA RASSURE.",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi ? Parce qu'avoir raison, ça rassure. Changer d'avis demande plus d'énergie.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "J'ai raison, c'est tout 😌",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.35
+  },
+  {
+   "title": [
+    "LES RÉSEAUX",
+    [
+     "EN RAJOUTENT.",
+     "o"
+    ]
+   ],
+   "voice": "Et les réseaux sociaux te montrent surtout ce qui te plaît… donc ce que tu penses déjà.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "👍 Tu as raison !",
+       "at": 0.1
+      },
+      {
+       "t": "👍 Exactement !",
+       "at": 0.22
+      },
+      {
+       "t": "👍 Je pense pareil",
+       "at": 0.34
+      },
+      {
+       "t": "👍 Tellement vrai",
+       "at": 0.46
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "type": "notif"
+    },
+    {
+     "at": 0.22,
+     "type": "notif"
+    },
+    {
+     "at": 0.34,
+     "type": "notif"
+    },
+    {
+     "at": 0.46,
+     "type": "notif"
+    }
+   ],
+   "dur": 5.44
+  },
+  {
+   "title": [
+    "CHERCHE",
+    [
+     "L'AVIS CONTRAIRE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : cherche volontairement un avis opposé, et demande-toi : « et s'il avait un peu raison ? » Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 980,
+     "left": "Pour",
+     "leftColor": "g",
+     "right": "Contre",
+     "rightColor": "r",
+     "tilt": 0.02,
+     "pop": false
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.31
+  }
+ ],
+ "music": 12
+}

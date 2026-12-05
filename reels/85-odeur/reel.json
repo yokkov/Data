@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE T-SHIRT",
+     "o"
+    ]
+   ],
+   "voice": "Je garde son t-shirt. Pour dormir, c'est tout. Mission odeur : réconfort activé.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je garde son t-shirt. Pour dormir, c'est tout.",
+     "Pour dormir 👕"
+    ],
+    [
+     "cerveau",
+     "Mission odeur : réconfort activé.",
+     "Réconfort 🥰"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 7.28,
+   "line_at": [
+    0.0,
+    0.5367
+   ],
+   "line_end": [
+    0.5024,
+    0.9386
+   ]
+  },
+  {
+   "title": [
+    "LE",
+    [
+     "LENDEMAIN",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi je me sens plus calme ? Grâce au t-shirt. On ne le rend pas.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Pourquoi je me sens plus calme ?",
+     "Plus calme 😌"
+    ],
+    [
+     "cerveau",
+     "Grâce au t-shirt. On ne le rend pas.",
+     "On le garde 🙅"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "smug",
+   "dur": 5.45,
+   "line_at": [
+    0.0,
+    0.4006
+   ],
+   "line_end": [
+    0.3547,
+    0.9182
+   ]
+  },
+  {
+   "title": [
+    "L'ODEUR",
+    [
+     "QUI APAISE",
+     "o"
+    ]
+   ],
+   "voice": "Une étude a montré que sentir l'odeur de son partenaire aidait à se sentir moins stressé.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Sans",
+       "value": 0.65,
+       "color": "#55556A",
+       "top": "😣",
+       "at": 0.2
+      },
+      {
+       "label": "Son odeur",
+       "value": 0.35,
+       "color": "o",
+       "top": "😌",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.86
+  },
+  {
+   "title": [
+    "UN LIEN",
+    [
+     "TRÈS DIRECT",
+     "o"
+    ]
+   ],
+   "voice": "L'odorat est directement relié aux zones de l'émotion et de la mémoire. C'est pour ça qu'une odeur peut tout faire remonter.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "👃",
+     "x": 860,
+     "y": 760,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.53
+  },
+  {
+   "title": [
+    "UNE ODEUR,",
+    [
+     "UN SOUVENIR",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : un parfum lié à un bon moment peut t'aider à te rassurer quand la personne est loin. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🌸",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.91
+  }
+ ],
+ "music": 55,
+ "theme": "love"
+}

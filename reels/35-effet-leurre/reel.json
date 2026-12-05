@@ -1,0 +1,260 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU PRENDS",
+    "TOUJOURS",
+    [
+     "LE GRAND ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi, au cinéma, tu finis toujours par prendre le grand pop-corn ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🍿",
+     "x": 540,
+     "y": 880,
+     "size": 230,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 5.13
+  },
+  {
+   "title": [
+    "5 € … 7,50 € …",
+    [
+     "8 € !",
+     "o"
+    ]
+   ],
+   "voice": "Petit : cinq euros. Moyen : sept euros cinquante. Grand : huit euros. Le grand semble évident, non ?",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Petit",
+       "#111"
+      ],
+      [
+       "5 €",
+       "#111"
+      ]
+     ],
+     "x": 240,
+     "y": 900,
+     "w": 240,
+     "size": 52,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Moyen",
+       "#111"
+      ],
+      [
+       "7,50 €",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 900,
+     "w": 260,
+     "size": 52,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Grand",
+       "#111"
+      ],
+      [
+       "8 € 🔥",
+       "o"
+      ]
+     ],
+     "x": 840,
+     "y": 900,
+     "w": 240,
+     "size": 52,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.76
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "LEURRE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet leurre : le moyen est là surtout pour que le grand paraisse une super affaire.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Moyen",
+       "#111"
+      ],
+      [
+       "7,50 €",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 900,
+     "w": 300,
+     "size": 60,
+     "pop": false
+    },
+    {
+     "type": "stamp",
+     "text": "LEURRE",
+     "x": 540,
+     "y": 1180,
+     "s": 0.8,
+     "at": 0.3,
+     "sfx": "ding"
+    }
+   ],
+   "dur": 6.09
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "COMPARE.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau ne juge pas le vrai prix : il compare. Et cinquante centimes de plus pour le double, ça paraît génial.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Seulement 50 centimes de plus ! 🤩",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 8.08
+  },
+  {
+   "title": [
+    "ÇA EST",
+    [
+     "PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Abonnements, cafés, menus : souvent, une option est là juste pour te pousser vers une autre.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "☕ Café S / M / L",
+       "at": 0.15
+      },
+      {
+       "t": "📺 Abo Basique / Premium",
+       "at": 0.35
+      },
+      {
+       "t": "🍔 Menu Petit / Maxi",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.09
+  },
+  {
+   "title": [
+    "CACHE",
+    [
+     "LE MILIEU.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : cache mentalement l'option du milieu, et demande-toi ce dont tu as vraiment besoin. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "emoji",
+     "char": "🙈",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.97
+  }
+ ],
+ "music": 21
+}

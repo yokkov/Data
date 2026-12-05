@@ -1,0 +1,242 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI L'ANNÉE",
+    "EST PASSÉE",
+    [
+     "SI VITE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu as l'impression que l'année est passée encore plus vite que la précédente ?",
+   "els": [
+    {
+     "type": "calendar",
+     "x": 540,
+     "y": 960,
+     "head": "DÉJÀ ?!",
+     "labels": [
+      "JANVIER",
+      "MAI",
+      "SEPTEMBRE",
+      "DÉCEMBRE"
+     ],
+     "flip": 0.6,
+     "at": 0.15,
+     "orange": true,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.2
+  },
+  {
+   "title": [
+    "ENFANT : UNE ÉTERNITÉ.",
+    [
+     "ADULTE : UN CLAQUEMENT.",
+     "o"
+    ]
+   ],
+   "voice": "Enfant, un été durait une éternité. Adulte, tu clignes des yeux… et c'est déjà décembre.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Enfant",
+       "value": 0.85,
+       "color": "g",
+       "top": "🧒",
+       "at": 0.2
+      },
+      {
+       "label": "Adulte",
+       "value": 0.25,
+       "color": "o",
+       "top": "🧑",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.93
+  },
+  {
+   "title": [
+    "LE CERVEAU COMPTE",
+    [
+     "LES NOUVEAUTÉS.",
+     "o"
+    ]
+   ],
+   "voice": "Une des explications : ton cerveau mesure le temps avec les souvenirs nouveaux. Plus il y en a, plus la période paraît longue.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Nouveau ? Je garde ! 📸",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.31
+  },
+  {
+   "title": [
+    "LA ROUTINE",
+    [
+     "EFFACE LES JOURS.",
+     "o"
+    ]
+   ],
+   "voice": "Adulte, les journées se ressemblent : métro, travail, dodo. Ton cerveau les range ensemble… comme une seule journée.",
+   "els": [
+    {
+     "type": "files",
+     "x": 540,
+     "y": 1100,
+     "items": [
+      "Lundi",
+      "Mardi",
+      "Mercredi"
+     ],
+     "at0": 0.15,
+     "step": 0.12,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "= 1 seul souvenir",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 720,
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.27,
+     "type": "pop"
+    },
+    {
+     "at": 0.39,
+     "type": "pop"
+    }
+   ],
+   "dur": 9.07
+  },
+  {
+   "title": [
+    "LA NOUVEAUTÉ",
+    [
+     "ALLONGE LE TEMPS.",
+     "o"
+    ]
+   ],
+   "voice": "Un voyage, une rencontre, un nouveau loisir : ce sont eux qui rendent une année longue et riche.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "✈️",
+     "x": 260,
+     "y": 820,
+     "size": 120,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🎨",
+     "x": 540,
+     "y": 1000,
+     "size": 120,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🤝",
+     "x": 820,
+     "y": 820,
+     "size": 120,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.72
+  },
+  {
+   "title": [
+    "CETTE ANNÉE :",
+    [
+     "DU NOUVEAU.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce pour l'année qui arrive : ajoute de la nouveauté, même petite, chaque semaine. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.76
+  }
+ ],
+ "music": 13
+}

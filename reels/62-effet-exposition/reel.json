@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE CAFÉ DU MATIN",
+     "o"
+    ]
+   ],
+   "voice": "Au début, cette personne ne me faisait rien. Mais tu la croises tous les jours au café.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Au début, cette personne ne me faisait rien.",
+     "Bof 😐"
+    ],
+    [
+     "cerveau",
+     "Mais tu la croises tous les jours au café.",
+     "Tous les jours ☕"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 5.79,
+   "line_at": [
+    0.0,
+    0.5169
+   ],
+   "line_end": [
+    0.4737,
+    0.9229
+   ]
+  },
+  {
+   "title": [
+    "ET UN JOUR…",
+    [
+     "PATATRA",
+     "o"
+    ]
+   ],
+   "voice": "Attends… pourquoi elle me plaît maintenant ? Je me suis habitué. Et j'adore ce que je connais.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Attends… pourquoi elle me plaît maintenant ?",
+     "Attends… 😳"
+    ],
+    [
+     "cerveau",
+     "Je me suis habitué. Et j'adore ce que je connais.",
+     "J'aime le connu 💕"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 6.79,
+   "line_at": [
+    0.0,
+    0.4408
+   ],
+   "line_end": [
+    0.404,
+    0.9332
+   ]
+  },
+  {
+   "title": [
+    "L'EFFET DE",
+    [
+     "SIMPLE EXPOSITION",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet de simple exposition : plus on voit quelque chose ou quelqu'un, plus on a tendance à l'apprécier.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "1 fois",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "👀",
+       "at": 0.2
+      },
+      {
+       "label": "20 fois",
+       "value": 0.7,
+       "color": "o",
+       "top": "😍",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.27
+  },
+  {
+   "title": [
+    "LE CONNU",
+    [
+     "RASSURE",
+     "o"
+    ]
+   ],
+   "voice": "Pour ton cerveau, ce qui est familier semble plus sûr. Et ce qui est sûr devient agréable.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Familier = sûr 🧸",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.22
+  },
+  {
+   "title": [
+    "TU VEUX PLAIRE ?",
+    [
+     "SOIS LÀ",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : pour créer un lien, rien ne vaut le fait d'être là, régulièrement. Sans en faire trop. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🤝",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.98
+  }
+ ],
+ "music": 32,
+ "theme": "love"
+}

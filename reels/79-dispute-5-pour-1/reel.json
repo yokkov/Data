@@ -1,0 +1,191 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LA DISPUTE",
+     "o"
+    ]
+   ],
+   "voice": "On s'est disputés pour la vaisselle. Rupture imminente. Fais les cartons.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "On s'est disputés pour la vaisselle.",
+     "La vaisselle 🍽️"
+    ],
+    [
+     "cerveau",
+     "Rupture imminente. Fais les cartons.",
+     "Fais les cartons 📦"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "panic",
+   "dur": 5.56,
+   "line_at": [
+    0.0,
+    0.4396
+   ],
+   "line_end": [
+    0.3947,
+    0.9188
+   ]
+  },
+  {
+   "title": [
+    "ON",
+    [
+     "SE CALME",
+     "o"
+    ]
+   ],
+   "voice": "Pourtant, à part ça, on passe de super moments. Ah. Je les avais un peu oubliés.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Pourtant, à part ça, on passe de super moments.",
+     "Super moments 🥰"
+    ],
+    [
+     "cerveau",
+     "Ah. Je les avais un peu oubliés.",
+     "Oubliés… 😅"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 6.55,
+   "line_at": [
+    0.0,
+    0.5327
+   ],
+   "line_end": [
+    0.4945,
+    0.9315
+   ]
+  },
+  {
+   "title": [
+    "LE NÉGATIF",
+    [
+     "PÈSE PLUS LOURD",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau retient plus fort le négatif que le positif. Une dispute pèse plus lourd qu'une bonne soirée.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Dispute",
+       "value": 0.75,
+       "color": "#55556A",
+       "top": "⚡",
+       "at": 0.2
+      },
+      {
+       "label": "Câlin",
+       "value": 0.4,
+       "color": "o",
+       "top": "🥰",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.77
+  },
+  {
+   "title": [
+    "LA RÈGLE",
+    [
+     "DU 5 POUR 1",
+     "o"
+    ]
+   ],
+   "voice": "Un chercheur célèbre a observé que, même pendant leurs disputes, les couples stables gardent environ cinq moments positifs pour un négatif.",
+   "els": [
+    {
+     "type": "text",
+     "text": "5 : 1",
+     "color": "o",
+     "size": 200,
+     "x": 540,
+     "y": 880,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💗",
+     "x": 300,
+     "y": 1120,
+     "size": 100,
+     "at": 0.5,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "⚡",
+     "x": 780,
+     "y": 1120,
+     "size": 90,
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.02
+  },
+  {
+   "title": [
+    "AJOUTE",
+    [
+     "DU POSITIF",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : après un désaccord, pense à un merci, un sourire, un geste tendre. Ça compte. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🌷",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.77
+  }
+ ],
+ "music": 49,
+ "theme": "love"
+}

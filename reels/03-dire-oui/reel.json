@@ -1,0 +1,289 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI",
+    "TU DIS « OUI »",
+    [
+     "EN PENSANT « NON » ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu dis oui… alors que tu pensais non ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false
+    },
+    {
+     "type": "bubble",
+     "text": "OUI !",
+     "x": 790,
+     "y": 860,
+     "tail": "left",
+     "size": 60,
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "cloud",
+     "x": 300,
+     "y": 760,
+     "r": 130,
+     "tail": true,
+     "label": "NON.",
+     "color": "r",
+     "size": 64,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.45
+  },
+  {
+   "title": [
+    "« OUI, PAS",
+    [
+     "DE SOUCI ! »",
+     "o"
+    ]
+   ],
+   "voice": "Un ami te demande un service. Tu n'as ni le temps, ni l'envie. Et pourtant, tu t'entends dire : « oui, pas de souci ! »",
+   "els": [
+    {
+     "type": "fig",
+     "x": 300,
+     "y": 1320,
+     "s": 0.85,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "fig",
+     "x": 780,
+     "y": 1320,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "bubble",
+     "text": "Tu m'aides samedi ?",
+     "x": 320,
+     "y": 740,
+     "size": 42,
+     "at": 0.04,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "😩",
+     "x": 900,
+     "y": 700,
+     "size": 100,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Oui, pas de souci !",
+     "color": "o",
+     "x": 720,
+     "y": 850,
+     "size": 42,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.78
+  },
+  {
+   "title": [
+    "PEUR DE",
+    [
+     "DÉCEVOIR.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau a peur du rejet. Dire non, il le vit comme un risque : décevoir, et perdre ta place dans le groupe.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "angry": true,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "ILS VONT T'EN VOULOIR !",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.0
+  },
+  {
+   "title": [
+    "OUI À TOUT LE MONDE,",
+    [
+     "NON À TOI.",
+     "o"
+    ]
+   ],
+   "voice": "Résultat : tu dis oui à tout le monde… et non à toi-même. Fatigue, frustration, agenda plein.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 920,
+     "pop": false,
+     "zoomBad": 0.6,
+     "items": [
+      {
+       "t": "📅 Sam. : déménagement de Léo",
+       "at": 0.05
+      },
+      {
+       "t": "📅 Dim. : aider Sarah",
+       "at": 0.15
+      },
+      {
+       "t": "📅 Lun. : heures sup'",
+       "at": 0.25
+      },
+      {
+       "t": "📅 Mar. : dîner chez Tom",
+       "at": 0.35
+      },
+      {
+       "t": "😮‍💨 Toi : … plus de place",
+       "at": 0.5,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.05,
+     "type": "pop"
+    },
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.25,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.79
+  },
+  {
+   "title": [
+    "UN « NON » POLI",
+    [
+     "NE CASSE RIEN.",
+     "o"
+    ]
+   ],
+   "voice": "Pourtant, un non poli abîme rarement une relation. Et les gens respectent souvent ceux qui posent leurs limites.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1320,
+     "s": 0.85,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1320,
+     "s": 0.85,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "bubble",
+     "text": "Pas cette fois, désolé !",
+     "x": 540,
+     "y": 680,
+     "size": 44,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 960,
+     "s": 1.3,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.85
+  },
+  {
+   "title": [
+    "« JE REGARDE",
+    [
+     "ET JE TE REDIS. »",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : ne réponds pas tout de suite. Dis « je regarde et je te redis ». Ça te laisse le temps de choisir. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "bubble",
+     "text": "Je regarde et je te redis 😉",
+     "color": "o",
+     "x": 540,
+     "y": 680,
+     "size": 44,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.06
+  }
+ ]
+}

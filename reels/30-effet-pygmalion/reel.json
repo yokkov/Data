@@ -1,0 +1,233 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU BRILLES",
+    "QUAND ON",
+    [
+     "CROIT EN TOI ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu deviens meilleur… quand quelqu'un croit vraiment en toi ?",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1330,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 900,
+     "s": 1.3,
+     "at": 0.35,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 4.39
+  },
+  {
+   "title": [
+    [
+     "« TU VAS Y",
+     "w"
+    ],
+    [
+     "ARRIVER ! »",
+     "o"
+    ]
+   ],
+   "voice": "Un prof, un coach ou un parent te dit : « tu vas y arriver ». Et bizarrement… tu y arrives.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "bubble",
+     "text": "Tu vas y arriver ! 💪",
+     "color": "o",
+     "x": 380,
+     "y": 720,
+     "size": 44,
+     "at": 0.15,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "PYGMALION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet Pygmalion : les attentes des autres peuvent influencer nos résultats.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Sans",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "😶",
+       "at": 0.2
+      },
+      {
+       "label": "Avec",
+       "value": 0.8,
+       "color": "g",
+       "top": "🌟",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.2
+  },
+  {
+   "title": [
+    "COMMENT",
+    [
+     "ÇA MARCHE ?",
+     "o"
+    ]
+   ],
+   "voice": "Quand on croit en toi, on t'encourage plus, on t'explique mieux, on te laisse plus de chances. Et tu progresses.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "💬 Plus d'encouragements",
+       "at": 0.15
+      },
+      {
+       "t": "⏳ Plus de patience",
+       "at": 0.35
+      },
+      {
+       "t": "🎯 Plus de chances",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.63
+  },
+  {
+   "title": [
+    "ET À",
+    [
+     "L'ENVERS ?",
+     "o"
+    ]
+   ],
+   "voice": "Ça marche aussi à l'envers : si on pense que tu vas échouer, tu reçois moins d'aide… et tu risques d'échouer.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "bubble",
+     "text": "De toute façon… 🙄",
+     "color": "r",
+     "x": 540,
+     "y": 720,
+     "size": 44,
+     "at": 0.25,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.58
+  },
+  {
+   "title": [
+    "DIS-LEUR QUE",
+    [
+     "TU CROIS EN EUX.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : dis aux gens que tu crois en eux. Et entoure-toi de personnes qui croient en toi. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "heart",
+     "x": 540,
+     "y": 900,
+     "s": 1.3,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.63
+  }
+ ],
+ "music": 16
+}

@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE POINT COMMUN",
+     "o"
+    ]
+   ],
+   "voice": "Attends… toi aussi tu détestes la coriandre ? Âmes sœurs confirmées. Préparez les alliances.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Attends… toi aussi tu détestes la coriandre ?",
+     "Toi aussi ?! 🌿"
+    ],
+    [
+     "cerveau",
+     "Âmes sœurs confirmées. Préparez les alliances.",
+     "Âmes sœurs 💍"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 7.15,
+   "line_at": [
+    0.0,
+    0.4734
+   ],
+   "line_end": [
+    0.4384,
+    0.9374
+   ]
+  },
+  {
+   "title": [
+    "ET EN",
+    [
+     "PLUS",
+     "o"
+    ]
+   ],
+   "voice": "Et tu as grandi dans la même ville que moi ? C'est le destin. Évidemment.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et tu as grandi dans la même ville que moi ?",
+     "Même ville ?! 🏙️"
+    ],
+    [
+     "cerveau",
+     "C'est le destin. Évidemment.",
+     "Le DESTIN ✨"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.04,
+   "line_at": [
+    0.0,
+    0.4902
+   ],
+   "line_end": [
+    0.4406,
+    0.91
+   ]
+  },
+  {
+   "title": [
+    "QUI SE RESSEMBLE",
+    [
+     "S'ASSEMBLE",
+     "o"
+    ]
+   ],
+   "voice": "Des études montrent qu'on est souvent attiré par des gens qui nous ressemblent : valeurs, humour, centres d'intérêt.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Opposé",
+       "value": 0.35,
+       "color": "#55556A",
+       "top": "🔀",
+       "at": 0.2
+      },
+      {
+       "label": "Pareil",
+       "value": 0.7,
+       "color": "o",
+       "top": "🪞",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.74
+  },
+  {
+   "title": [
+    "ÇA RASSURE",
+    [
+     "TON CERVEAU",
+     "o"
+    ]
+   ],
+   "voice": "Une personne qui pense comme toi rend le monde plus prévisible. Et ton cerveau adore ce qui est prévisible.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "smug",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Prévisible = 😌",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.61
+  },
+  {
+   "title": [
+    "CHERCHE LES",
+    [
+     "VALEURS COMMUNES",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : un goût commun pour la coriandre, c'est mignon. Des valeurs communes, c'est solide. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🤝",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.38
+  }
+ ],
+ "music": 44,
+ "theme": "love"
+}

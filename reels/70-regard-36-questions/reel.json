@@ -1,0 +1,177 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE REGARD",
+     "o"
+    ]
+   ],
+   "voice": "On se regarde dans les yeux depuis dix secondes. Trop intense ! Regarde ailleurs ! Vite !",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "On se regarde dans les yeux depuis dix secondes.",
+     "10 secondes 👀"
+    ],
+    [
+     "cerveau",
+     "Trop intense ! Regarde ailleurs ! Vite !",
+     "Regarde ailleurs 🫣"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.79,
+   "line_at": [
+    0.0,
+    0.4331
+   ],
+   "line_end": [
+    0.3963,
+    0.9332
+   ]
+  },
+  {
+   "title": [
+    "ON",
+    [
+     "CONTINUE",
+     "o"
+    ]
+   ],
+   "voice": "Et si on tenait plusieurs minutes ? Euh… je commence à m'attacher, là.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et si on tenait plusieurs minutes ?",
+     "Plusieurs minutes ?! 😳"
+    ],
+    [
+     "cerveau",
+     "Euh… je commence à m'attacher, là.",
+     "Je m'attache 💞"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.9,
+   "line_at": [
+    0.0,
+    0.4143
+   ],
+   "line_end": [
+    0.3719,
+    0.9235
+   ]
+  },
+  {
+   "title": [
+    "UNE EXPÉRIENCE",
+    [
+     "CÉLÈBRE",
+     "o"
+    ]
+   ],
+   "voice": "Dans une expérience célèbre, des inconnus se posaient 36 questions de plus en plus personnelles. Ils se sentaient ensuite beaucoup plus proches.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🗨️",
+     "x": 330,
+     "y": 880,
+     "size": 170,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "→",
+     "color": "w",
+     "size": 120,
+     "x": 540,
+     "y": 880,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💞",
+     "x": 750,
+     "y": 880,
+     "size": 170,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.02
+  },
+  {
+   "title": [
+    "LA CLÉ :",
+    [
+     "SE CONFIER",
+     "o"
+    ]
+   ],
+   "voice": "Le secret, ce n'est pas la magie : c'est se confier petit à petit, chacun son tour. Le regard renforce ce lien.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Chacun son tour 🔁",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.39
+  },
+  {
+   "title": [
+    "POSE UNE",
+    [
+     "VRAIE QUESTION",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : ce soir, pose une vraie question, comme : quel est ton plus beau souvenir de cette année ? Et écoute vraiment. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💬",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 11.21
+  }
+ ],
+ "music": 40,
+ "theme": "love"
+}

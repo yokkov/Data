@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Plan 90 Jours — Le 25 du Mois</title>
+<style>
+  @page { size: A5; margin: 18mm 16mm 20mm 16mm; }
+  @page :first { margin: 0; }
+  :root { --vert: #1F3D2B; --creme: #F6F1E7; --or: #B8901C; --gris: #5b5b5b; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "DejaVu Serif", serif; font-size: 10pt; line-height: 1.55; color: #222; margin: 0; }
+  h1, h2, h3, .sans { font-family: "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; }
+  h1 { color: var(--vert); font-size: 20pt; line-height: 1.15; margin: 0 0 4mm; }
+  h2 { color: var(--vert); font-size: 12.5pt; margin: 6mm 0 2mm; }
+  h3 { font-size: 10.5pt; margin: 4mm 0 1mm; color: #333; }
+  p { margin: 0 0 2.6mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  .chap { break-before: page; }
+  .num { font-family: Arial, sans-serif; color: var(--or); font-weight: 700; letter-spacing: 2px; font-size: 8.5pt; text-transform: uppercase; }
+  .encadre { background: var(--creme); border-left: 3px solid var(--or); padding: 3mm 4mm; margin: 4mm 0; break-inside: avoid; }
+  .encadre p:last-child { margin-bottom: 0; }
+  .action { background: var(--vert); color: #fff; padding: 3mm 4mm; margin: 5mm 0 0; border-radius: 2mm; break-inside: avoid; }
+  .action b { color: #f0d77a; }
+  .action ul { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-family: Arial, sans-serif; font-size: 8.5pt; break-inside: avoid; }
+  th { background: var(--vert); color: #fff; text-align: left; padding: 1.6mm 2mm; }
+  td { border-bottom: 1px solid #ddd; padding: 1.6mm 2mm; height: 6.5mm; }
+  td.r, th.r { text-align: right; }
+  .vide td { height: 7mm; }
+  .cover { width: 148mm; height: 210mm; background: var(--vert); color: #fff; padding: 22mm 16mm; position: relative; overflow: hidden; }
+  .cover .marque { font-family: Arial, sans-serif; letter-spacing: 4px; font-size: 9pt; color: #f0d77a; text-transform: uppercase; }
+  .cover .titre { font-family: Arial, sans-serif; font-size: 40pt; font-weight: 800; line-height: 0.98; margin-top: 30mm; }
+  .cover .titre span { color: #f0d77a; }
+  .cover .sous { font-size: 13pt; margin-top: 8mm; line-height: 1.35; max-width: 105mm; }
+  .cover .cercle { position: absolute; right: -40mm; bottom: -40mm; width: 120mm; height: 120mm; border-radius: 50%; border: 14mm solid rgba(240,215,122,.18); }
+  .cover .bas { position: absolute; bottom: 18mm; left: 16mm; font-family: Arial, sans-serif; font-size: 9pt; opacity: .85; }
+  .toc li { display: flex; justify-content: space-between; border-bottom: 1px dotted #bbb; padding: 1mm 0; list-style: none; }
+  .toc { padding: 0; font-family: Arial, sans-serif; font-size: 9.5pt; }
+  .petit { font-size: 8pt; color: var(--gris); }
+  .check li { list-style: none; margin-left: -5mm; }
+  .check li::before { content: "☐  "; color: var(--vert); font-weight: bold; }
+  .semaine { break-inside: avoid; margin-bottom: 3mm; }
+  .semaine b.s { font-family: Arial, sans-serif; color: var(--vert); }
+</style>
+</head>
+<body>
+
+<!-- COUVERTURE -->
+<section class="cover">
+  <div class="marque">Le 25 du Mois</div>
+  <div class="titre">Le Plan<br><span>90 Jours</span></div>
+  <div class="sous">Reprendre le contrôle de son argent, sans se priver de tout.</div>
+  <div class="cercle"></div>
+  <div class="bas">Budget · Épargne · Dettes · Premiers investissements<br>+ fiches pratiques à remplir</div>
+</section>
+
+<!-- MENTIONS -->
+<section class="chap">
+  <h1 style="font-size:14pt">À lire avant de commencer</h1>
+  <p>Ce guide est un contenu <b>éducatif</b>. Il présente des méthodes générales de gestion budgétaire et des notions de base sur l'épargne et l'investissement en France. Il ne constitue ni un conseil en investissement personnalisé, ni un conseil juridique ou fiscal.</p>
+  <p>Chaque situation est différente. Avant toute décision importante (placement, crédit, rachat de crédit), renseigne-toi auprès de sources officielles — <i>service-public.fr</i>, <i>economie.gouv.fr</i>, <i>amf-france.org</i>, <i>banque-france.fr</i> — ou d'un professionnel agréé.</p>
+  <p>Les plafonds et règles cités correspondent à la réglementation connue au moment de la rédaction. Les <b>taux</b> des livrets réglementés changent régulièrement : vérifie toujours le taux en vigueur.</p>
+  <p>Investir comporte un <b>risque de perte en capital</b>. Les performances passées ne préjugent pas des performances futures.</p>
+  <p class="petit" style="margin-top:10mm">© Le 25 du Mois. Tous droits réservés. Ce fichier est destiné à l'usage personnel de l'acheteur. Merci de ne pas le partager ni le revendre.</p>
+
+  <h1 style="font-size:14pt; margin-top:10mm">Sommaire</h1>
+  <ul class="toc">
+    <li><span>Introduction — Pourquoi 90 jours ?</span></li>
+    <li><span>1. Faire l'état des lieux</span></li>
+    <li><span>2. Construire un budget qui tient</span></li>
+    <li><span>3. Dépenser moins sans se priver</span></li>
+    <li><span>4. L'épargne de précaution</span></li>
+    <li><span>5. Sortir des dettes</span></li>
+    <li><span>6. Tout automatiser</span></li>
+    <li><span>7. Premiers pas vers l'investissement</span></li>
+    <li><span>8. Augmenter ses revenus</span></li>
+    <li><span>9. Le plan 90 jours, semaine par semaine</span></li>
+    <li><span>Fiches pratiques à remplir</span></li>
+  </ul>
+</section>
+
+<!-- INTRO -->
+<section class="chap">
+  <div class="num">Introduction</div>
+  <h1>Pourquoi 90 jours ?</h1>
+  <p>La plupart des gens ne manquent pas d'informations sur l'argent. Ils en ont même trop : des vidéos qui promettent l'indépendance financière en deux ans, des conseils contradictoires, des tableaux Excel abandonnés au bout d'une semaine.</p>
+  <p>Ce qui manque, c'est un <b>ordre</b>. Que faire en premier ? Qu'est-ce qui peut attendre ? Ce guide répond à ces deux questions.</p>
+  <p>90 jours, c'est assez long pour voir des résultats concrets — un premier coussin d'épargne, des abonnements supprimés, une dette qui diminue — et assez court pour rester motivé. C'est aussi trois cycles de salaire complets : de quoi tester un budget, l'ajuster, puis le laisser tourner.</p>
+
+  <div class="encadre">
+    <p><b>La règle d'or de ce guide :</b> on ne cherche pas la perfection, on cherche la régularité. Un budget « à peu près juste » suivi pendant 3 mois vaut mieux qu'un budget parfait abandonné au bout de 10 jours.</p>
+  </div>
+
+  <h2>L'ordre des priorités</h2>
+  <ol>
+    <li><b>Savoir où va l'argent</b> (état des lieux).</li>
+    <li><b>Décider où il doit aller</b> (budget).</li>
+    <li><b>Libérer de la marge</b> (réduire les dépenses subies).</li>
+    <li><b>Se protéger</b> (épargne de précaution).</li>
+    <li><b>Éliminer les dettes chères</b> (crédits renouvelables, découverts).</li>
+    <li><b>Automatiser</b> pour ne plus dépendre de sa volonté.</li>
+    <li><b>Faire travailler son argent</b> (investissement à long terme).</li>
+  </ol>
+  <p>Investir avant d'avoir une épargne de précaution, ou placer de l'argent tout en payant 20 % d'intérêts sur un crédit renouvelable, c'est construire une maison sans fondations. On respecte donc l'ordre.</p>
+
+  <h2>Comment utiliser ce guide</h2>
+  <p>Lis-le une première fois en entier (environ une heure). Ensuite, suis le <b>plan semaine par semaine</b> du chapitre 9 et utilise les <b>fiches pratiques</b> à la fin. Chaque chapitre se termine par un encadré « Passe à l'action » : ce sont les seules choses à faire vraiment.</p>
+</section>
+
+<!-- CH1 -->
+<section class="chap">
+  <div class="num">Chapitre 1</div>
+  <h1>Faire l'état des lieux</h1>
+  <p>On ne peut pas corriger une trajectoire qu'on ne connaît pas. Cette première étape est la moins agréable, mais c'est elle qui donne les plus grandes prises de conscience.</p>
+
+  <h2>Étape 1 — Rassembler 3 mois de relevés</h2>
+  <p>Télécharge les relevés de tous tes comptes (courant, carte, livrets, crédits) sur les trois derniers mois. Un seul mois ne suffit pas : il y a toujours un mois « exceptionnel » (anniversaire, réparation, vacances).</p>
+
+  <h2>Étape 2 — Classer chaque dépense</h2>
+  <p>Range chaque ligne dans l'une de ces catégories :</p>
+  <table>
+    <tr><th>Catégorie</th><th>Exemples</th></tr>
+    <tr><td><b>Fixes</b></td><td>Loyer, crédit immobilier, assurances, électricité, internet, téléphone, transports</td></tr>
+    <tr><td><b>Variables essentielles</b></td><td>Courses, carburant, santé, enfants</td></tr>
+    <tr><td><b>Plaisirs</b></td><td>Restaurants, livraisons, sorties, shopping, loisirs</td></tr>
+    <tr><td><b>Abonnements</b></td><td>Streaming, salle de sport, applis, presse, box</td></tr>
+    <tr><td><b>Remboursements</b></td><td>Crédits conso, crédit renouvelable, paiements en plusieurs fois</td></tr>
+    <tr><td><b>Épargne</b></td><td>Virements vers livrets, placements</td></tr>
+  </table>
+  <p>Fais la moyenne mensuelle de chaque catégorie. Tu obtiens ta <b>photo financière réelle</b> — souvent très différente de ce que tu imaginais.</p>
+
+  <h2>Étape 3 — Calculer son patrimoine net</h2>
+  <p>Additionne ce que tu possèdes (épargne, placements, valeur d'un véhicule ou d'un bien) et soustrais ce que tu dois (capital restant de chaque crédit). Le résultat peut être négatif : ce n'est pas un jugement, c'est un point de départ. Tu le recalculeras au jour 90.</p>
+
+  <div class="encadre">
+    <p><b>Astuce :</b> beaucoup de banques catégorisent automatiquement les dépenses dans leur application. C'est un bon début, mais vérifie : les paiements PayPal, les retraits d'espèces et les virements sont souvent mal classés.</p>
+  </div>
+
+  <h2>Les « fuites » les plus fréquentes</h2>
+  <ul>
+    <li>Abonnements oubliés ou en double (deux plateformes de streaming, une appli payante inutilisée).</li>
+    <li>Petites dépenses répétées : café, snack, livraison — 5 € par jour ouvré, c'est environ 100 € par mois.</li>
+    <li>Paiements fractionnés : chacun semble petit, mais ils s'empilent.</li>
+    <li>Frais bancaires : commissions d'intervention, agios, carte haut de gamme peu utilisée.</li>
+  </ul>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Remplis la <b>Fiche 1 — Photo financière</b>.</li>
+      <li>Surligne 3 dépenses qui t'ont surpris(e).</li>
+      <li>Note ton patrimoine net du jour 1.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH2 -->
+<section class="chap">
+  <div class="num">Chapitre 2</div>
+  <h1>Construire un budget qui tient</h1>
+  <p>Un budget n'est pas une punition. C'est une <b>décision prise à l'avance</b> sur la destination de ton argent, pour ne pas avoir à la prendre chaque jour devant une vitrine.</p>
+
+  <h2>La méthode 50 / 30 / 20 (point de départ)</h2>
+  <p>Répartis ton revenu net mensuel ainsi :</p>
+  <ul>
+    <li><b>50 % — Besoins :</b> logement, factures, courses, transport, remboursements obligatoires.</li>
+    <li><b>30 % — Envies :</b> loisirs, restaurants, shopping, vacances.</li>
+    <li><b>20 % — Avenir :</b> épargne, remboursement anticipé des dettes, investissement.</li>
+  </ul>
+  <table>
+    <tr><th>Revenu net</th><th class="r">Besoins 50 %</th><th class="r">Envies 30 %</th><th class="r">Avenir 20 %</th></tr>
+    <tr><td>1 500 €</td><td class="r">750 €</td><td class="r">450 €</td><td class="r">300 €</td></tr>
+    <tr><td>2 000 €</td><td class="r">1 000 €</td><td class="r">600 €</td><td class="r">400 €</td></tr>
+    <tr><td>2 500 €</td><td class="r">1 250 €</td><td class="r">750 €</td><td class="r">500 €</td></tr>
+  </table>
+  <p>Dans beaucoup de villes, le logement seul dépasse 35 % du revenu. Si tes besoins représentent 65 %, ce n'est pas un échec : adapte en <b>70 / 20 / 10</b> au début, puis vise à améliorer le ratio au fil des mois.</p>
+
+  <h2>Payer son « moi futur » en premier</h2>
+  <p>L'erreur classique : épargner « ce qui reste » à la fin du mois. Il ne reste jamais rien. Inverse la logique : <b>le jour de la paie</b>, un virement automatique envoie ta part « Avenir » sur un compte d'épargne. Tu vis ensuite avec le reste.</p>
+
+  <h2>Le système des comptes séparés</h2>
+  <p>Pour ne plus avoir à surveiller chaque dépense, sépare physiquement l'argent :</p>
+  <ul>
+    <li><b>Compte courant « Fixes »</b> : reçoit le salaire, paie loyer, factures et prélèvements.</li>
+    <li><b>Compte ou carte « Quotidien »</b> : reçoit chaque mois une somme fixe pour les courses et les plaisirs. Quand c'est vide, c'est vide.</li>
+    <li><b>Livret « Sécurité »</b> : l'épargne de précaution (chapitre 4).</li>
+    <li><b>Livret « Projets »</b> : vacances, cadeaux de Noël, voiture… les dépenses prévisibles mais irrégulières.</li>
+  </ul>
+  <p>Beaucoup de banques en ligne proposent des sous-comptes ou une deuxième carte gratuitement. C'est la méthode des enveloppes, version moderne.</p>
+
+  <div class="encadre">
+    <p><b>Les dépenses annuelles, ce piège.</b> Taxe foncière, assurance auto, rentrée scolaire, cadeaux de fin d'année : additionne-les, divise par 12, et mets cette somme de côté chaque mois sur le livret « Projets ». Fini les mois de septembre et décembre catastrophiques.</p>
+  </div>
+
+  <h2>Le point budget hebdomadaire (10 minutes)</h2>
+  <p>Chaque dimanche soir : ouvre ton appli bancaire, regarde ce qui reste sur le compte « Quotidien », compare avec le nombre de jours restant. C'est tout. Ce petit rituel fait plus que n'importe quelle appli sophistiquée.</p>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Remplis la <b>Fiche 2 — Mon budget mensuel</b>.</li>
+      <li>Ouvre (ou renomme) tes comptes « Quotidien », « Sécurité » et « Projets ».</li>
+      <li>Bloque 10 minutes dans ton agenda chaque dimanche.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH3 -->
+<section class="chap">
+  <div class="num">Chapitre 3</div>
+  <h1>Dépenser moins sans se priver</h1>
+  <p>On distingue deux types d'économies. Les économies <b>de privation</b> (« je ne vais plus au restaurant ») demandent de la volonté tous les jours et finissent souvent par craquer. Les économies <b>structurelles</b> (« je renégocie mon assurance ») se font une fois et rapportent chaque mois, pour toujours. On commence par celles-là.</p>
+
+  <h2>La grande révision des contrats (un samedi matin)</h2>
+  <ul class="check">
+    <li><b>Forfait mobile :</b> compare avec les offres actuelles. Les forfaits sans engagement ont fortement baissé ; beaucoup paient encore un ancien tarif.</li>
+    <li><b>Box internet :</b> les tarifs promotionnels augmentent après la première année. Appelle le service résiliation ou change d'opérateur.</li>
+    <li><b>Assurances auto et habitation :</b> en France, après un an de contrat, tu peux généralement résilier à tout moment (loi Hamon). Fais jouer la concurrence chaque année.</li>
+    <li><b>Assurance emprunteur :</b> depuis la loi Lemoine, tu peux en changer à tout moment pour un contrat à garanties équivalentes. L'économie peut être importante sur la durée du prêt.</li>
+    <li><b>Énergie :</b> compare les offres avec le comparateur officiel du médiateur national de l'énergie.</li>
+    <li><b>Banque :</b> regarde les frais de tenue de compte et de carte. Une banque en ligne peut être gratuite sous conditions.</li>
+    <li><b>Abonnements :</b> liste-les tous. Garde ceux que tu as utilisés dans les 30 derniers jours. Pour les autres : résiliation.</li>
+  </ul>
+
+  <h2>Les courses : 5 habitudes efficaces</h2>
+  <ol>
+    <li>Faire une liste à partir des <b>repas de la semaine</b> planifiés à l'avance.</li>
+    <li>Comparer le <b>prix au kilo</b>, pas le prix de l'emballage.</li>
+    <li>Essayer les <b>marques de distributeur</b> sur les produits de base.</li>
+    <li>Cuisiner en double et congeler : moins de livraisons les soirs de fatigue.</li>
+    <li>Ne jamais faire les courses le ventre vide (sérieusement).</li>
+  </ol>
+
+  <h2>La règle des 72 heures</h2>
+  <p>Pour tout achat non prévu de plus de 50 €, attends 72 heures. Mets l'article dans un panier ou note-le. Dans la majorité des cas, l'envie passe. Si elle est toujours là après trois jours et que le budget « Envies » le permet : achète sans culpabiliser.</p>
+
+  <div class="encadre">
+    <p><b>Garde tes plaisirs.</b> Choisis 2 ou 3 dépenses qui te rendent vraiment heureux(se) et protège-les dans ton budget. Coupe sans pitié dans tout ce qui ne te procure presque rien. C'est ce qu'on appelle <b>dépenser selon ses valeurs</b>.</p>
+  </div>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Coche la checklist des contrats ci-dessus en une matinée.</li>
+      <li>Note dans la <b>Fiche 3</b> chaque économie mensuelle obtenue.</li>
+      <li>Redirige le total vers ton épargne <b>le jour même</b>, sinon il disparaîtra.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH4 -->
+<section class="chap">
+  <div class="num">Chapitre 4</div>
+  <h1>L'épargne de précaution</h1>
+  <p>C'est le socle de tout le reste. L'épargne de précaution sert à absorber les imprévus — panne de voiture, frais médicaux, perte d'emploi — <b>sans crédit et sans stress</b>.</p>
+
+  <h2>Combien ?</h2>
+  <ul>
+    <li><b>Objectif 1 :</b> 1 000 € (un premier filet pour les petites urgences).</li>
+    <li><b>Objectif 2 :</b> 3 mois de dépenses essentielles.</li>
+    <li><b>Objectif 3 :</b> 6 mois si tes revenus sont irréguliers (indépendant, intérim, commissions) ou si tu es seul(e) à faire vivre le foyer.</li>
+  </ul>
+  <p>On parle de dépenses <b>essentielles</b> (loyer, factures, courses, transport), pas du revenu total. Si tes dépenses essentielles sont de 1 400 €, trois mois représentent 4 200 €.</p>
+
+  <h2>Où la placer ?</h2>
+  <p>Cet argent doit être <b>disponible immédiatement, sans risque</b>. Pas en bourse, pas en cryptomonnaies. En France, les livrets réglementés sont faits pour ça : capital garanti, intérêts exonérés d'impôt et de prélèvements sociaux, retraits possibles à tout moment.</p>
+  <table>
+    <tr><th>Livret</th><th>Plafond des dépôts</th><th>Pour qui</th></tr>
+    <tr><td><b>LEP</b></td><td>10 000 €</td><td>Sous conditions de revenus. Souvent le mieux rémunéré : vérifie ton éligibilité en priorité.</td></tr>
+    <tr><td><b>Livret A</b></td><td>22 950 €</td><td>Tout le monde (un par personne).</td></tr>
+    <tr><td><b>LDDS</b></td><td>12 000 €</td><td>Majeurs domiciliés en France (un par personne).</td></tr>
+  </table>
+  <p class="petit">Plafonds en vigueur au moment de la rédaction. Les taux sont fixés par les pouvoirs publics et révisés régulièrement : consulte le taux actuel sur service-public.fr.</p>
+
+  <div class="encadre">
+    <p><b>Un livret « invisible ».</b> Ouvre ton épargne de précaution dans une banque différente de ton compte courant, ou masque-la dans ton appli. Moins tu la vois, moins tu es tenté(e) d'y piocher pour autre chose qu'une vraie urgence.</p>
+  </div>
+
+  <h2>Qu'est-ce qu'une vraie urgence ?</h2>
+  <p>Pose-toi trois questions : est-ce <b>imprévu</b> ? est-ce <b>nécessaire</b> ? est-ce <b>urgent</b> ? Si la réponse est oui aux trois, utilise l'épargne sans culpabilité — c'est exactement son rôle — puis reconstitue-la. Les soldes ou un week-end improvisé ne cochent pas les trois cases.</p>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Calcule ton objectif de précaution (<b>Fiche 4</b>).</li>
+      <li>Vérifie ton éligibilité au LEP.</li>
+      <li>Programme un virement automatique le jour de la paie, même 30 €.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH5 -->
+<section class="chap">
+  <div class="num">Chapitre 5</div>
+  <h1>Sortir des dettes</h1>
+  <p>Toutes les dettes ne se valent pas. Un crédit immobilier à taux modéré n'a rien à voir avec un crédit renouvelable ou un découvert permanent, qui coûtent très cher. La priorité, ce sont les <b>dettes chères</b>.</p>
+
+  <h2>Étape 1 — Lister toutes ses dettes</h2>
+  <p>Pour chaque dette, note : le capital restant dû, le taux annuel (TAEG), la mensualité. Le TAEG figure sur ton contrat ou ton relevé. Utilise la <b>Fiche 5</b>.</p>
+
+  <h2>Étape 2 — Choisir sa méthode</h2>
+  <h3>La méthode avalanche (la plus économique)</h3>
+  <p>Paie le minimum sur toutes les dettes, et mets tout ton surplus sur celle qui a le <b>taux le plus élevé</b>. Quand elle est soldée, passe à la suivante. Mathématiquement, c'est celle qui coûte le moins d'intérêts.</p>
+  <h3>La méthode boule de neige (la plus motivante)</h3>
+  <p>Paie le minimum partout, et mets ton surplus sur la dette au <b>montant le plus petit</b>. Tu la soldes vite, tu ressens une victoire, et sa mensualité libérée vient grossir le remboursement de la suivante.</p>
+  <div class="encadre">
+    <p><b>Laquelle choisir ?</b> Si tu as déjà abandonné des plans par le passé, prends la boule de neige : la motivation compte plus que quelques euros d'intérêts. Sinon, l'avalanche.</p>
+  </div>
+
+  <h2>Étape 3 — Arrêter de creuser</h2>
+  <ul>
+    <li>Supprime les cartes de crédit renouvelable de tes sites marchands enregistrés.</li>
+    <li>Évite les paiements fractionnés et « achetez maintenant, payez plus tard » tant que le plan est en cours.</li>
+    <li>Si tu es régulièrement à découvert, demande à ta banque de réduire l'autorisation progressivement plutôt que de la garder comme « matelas ».</li>
+  </ul>
+
+  <h2>Quand demander de l'aide</h2>
+  <p>Si tes mensualités dépassent ce que tu peux payer, ne reste pas seul(e). Tu peux contacter un <b>Point conseil budget</b> (gratuit, présent partout en France) et, en cas de situation grave, déposer un dossier de <b>surendettement auprès de la Banque de France</b>, gratuitement. Méfie-toi des sociétés qui promettent de « faire disparaître tes dettes » contre des frais.</p>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Remplis la <b>Fiche 5 — Mes dettes</b>.</li>
+      <li>Choisis avalanche ou boule de neige et entoure ta dette cible n° 1.</li>
+      <li>Programme un remboursement anticipé si ton contrat le permet, ou augmente la mensualité.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH6 -->
+<section class="chap">
+  <div class="num">Chapitre 6</div>
+  <h1>Tout automatiser</h1>
+  <p>La volonté est une ressource limitée. Les personnes qui épargnent régulièrement ne sont pas plus disciplinées que les autres : elles ont simplement <b>retiré la décision</b> de l'équation.</p>
+
+  <h2>Le calendrier automatique idéal</h2>
+  <table>
+    <tr><th>Quand</th><th>Quoi</th></tr>
+    <tr><td>Jour de la paie</td><td>Virement automatique vers le livret « Sécurité » (ou « Projets » une fois la sécurité atteinte)</td></tr>
+    <tr><td>Jour de la paie + 1</td><td>Virement de l'enveloppe mensuelle vers le compte « Quotidien »</td></tr>
+    <tr><td>Jour de la paie + 2</td><td>Remboursement supplémentaire sur la dette cible</td></tr>
+    <tr><td>Début du mois</td><td>Prélèvements des factures (regroupés si possible juste après la paie)</td></tr>
+    <tr><td>Chaque dimanche</td><td>Point budget de 10 minutes</td></tr>
+    <tr><td>Fin du mois</td><td>Ce qui reste sur « Quotidien » → livret « Projets » (ou un petit plaisir, c'est mérité)</td></tr>
+  </table>
+
+  <h2>Demande à tes créanciers de changer la date</h2>
+  <p>La plupart des fournisseurs acceptent de modifier la date de prélèvement. Regroupe tout juste après la paie : tu sais immédiatement ce qui reste vraiment disponible pour le mois.</p>
+
+  <h2>Augmenter sans douleur</h2>
+  <p>À chaque augmentation de salaire, prime ou remboursement, applique la règle du <b>moitié-moitié</b> : la moitié augmente ton épargne automatique, l'autre moitié améliore ton quotidien. Tu progresses sans jamais avoir l'impression de te serrer la ceinture.</p>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Crée tes virements permanents ce soir (15 minutes).</li>
+      <li>Demande le changement de date de prélèvement à 2 fournisseurs.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH7 -->
+<section class="chap">
+  <div class="num">Chapitre 7</div>
+  <h1>Premiers pas vers l'investissement</h1>
+  <p>Une fois l'épargne de précaution constituée et les dettes chères remboursées, l'argent qui dort sur un livret peut perdre du pouvoir d'achat face à l'inflation sur le long terme. C'est là qu'intervient l'investissement. Ce chapitre pose les <b>bases</b> — il ne remplace pas un conseil personnalisé.</p>
+
+  <h2>La magie (réelle) des intérêts composés</h2>
+  <p>Quand tes gains produisent eux-mêmes des gains, la croissance s'accélère avec le temps. Exemple théorique avec un rendement annuel moyen <b>hypothétique</b> de 5 %, constant (ce qui n'arrive jamais en réalité : les marchés montent et baissent) :</p>
+  <table>
+    <tr><th>Versement</th><th>Durée</th><th class="r">Total versé</th><th class="r">Valeur théorique</th></tr>
+    <tr><td>100 € / mois</td><td>20 ans</td><td class="r">24 000 €</td><td class="r">≈ 41 100 €</td></tr>
+    <tr><td>200 € / mois</td><td>20 ans</td><td class="r">48 000 €</td><td class="r">≈ 82 200 €</td></tr>
+    <tr><td>100 € / mois</td><td>30 ans</td><td class="r">36 000 €</td><td class="r">≈ 83 200 €</td></tr>
+  </table>
+  <p class="petit">Calcul illustratif, hors frais et fiscalité. Aucun rendement n'est garanti ; le capital investi en actions peut baisser.</p>
+  <p>Le facteur le plus puissant n'est pas le montant : c'est le <b>temps</b>. Commencer tôt avec peu bat souvent commencer tard avec beaucoup.</p>
+
+  <h2>Les 4 principes de base</h2>
+  <ol>
+    <li><b>L'horizon :</b> n'investis en actions que de l'argent dont tu n'auras pas besoin avant au moins 5 à 8 ans.</li>
+    <li><b>La diversification :</b> ne mets pas tout sur une entreprise ou un secteur. Les fonds indiciels (ETF) qui répliquent un large indice mondial permettent de détenir des centaines d'entreprises en un seul produit.</li>
+    <li><b>Les frais :</b> 1 % de frais en plus par an semble peu, mais sur 20 ans cela peut représenter une part importante des gains. Compare toujours les frais.</li>
+    <li><b>La régularité :</b> investir la même somme chaque mois (« versements programmés ») lisse le prix d'achat et évite de chercher le « bon moment », que personne ne connaît.</li>
+  </ol>
+
+  <h2>Les enveloppes françaises à connaître</h2>
+  <table>
+    <tr><th>Enveloppe</th><th>En bref</th></tr>
+    <tr><td><b>PEA</b></td><td>Pour investir en actions européennes et certains ETF. Plafond de versements : 150 000 €. Fiscalité avantageuse après 5 ans de détention.</td></tr>
+    <tr><td><b>Assurance-vie</b></td><td>Très souple : fonds en euros (capital garanti par l'assureur, rendement modéré) et unités de compte (risquées). Fiscalité allégée après 8 ans, avantages pour la transmission.</td></tr>
+    <tr><td><b>PER</b></td><td>Épargne retraite. Versements déductibles du revenu imposable (dans certaines limites), mais argent bloqué jusqu'à la retraite sauf cas particuliers.</td></tr>
+    <tr><td><b>Compte-titres</b></td><td>Aucune limite ni avantage fiscal particulier. Utile en complément.</td></tr>
+  </table>
+
+  <div class="encadre">
+    <p><b>Les signaux d'arnaque.</b> Rendement « garanti » élevé, pression pour décider vite, contact non sollicité sur les réseaux sociaux, plateforme inconnue. Vérifie toujours sur les <b>listes noires de l'AMF</b> avant de confier ton argent. Si c'est trop beau pour être vrai, c'est que ce n'est pas vrai.</p>
+  </div>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Ne commence cette étape que si les chapitres 4 et 5 sont réglés.</li>
+      <li>Renseigne-toi sur 2 enveloppes (PEA, assurance-vie) et compare les frais de 3 établissements.</li>
+      <li>Fixe un montant mensuel modeste et réaliste.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH8 -->
+<section class="chap">
+  <div class="num">Chapitre 8</div>
+  <h1>Augmenter ses revenus</h1>
+  <p>Réduire ses dépenses a une limite : on ne peut pas descendre sous zéro. Augmenter ses revenus, en revanche, n'a pas de plafond théorique. Les deux leviers se complètent.</p>
+
+  <h2>1. Négocier son salaire</h2>
+  <ul>
+    <li>Prépare une liste factuelle de tes résultats des 12 derniers mois (chiffres, projets, responsabilités ajoutées).</li>
+    <li>Renseigne-toi sur les salaires du marché pour ton poste et ta région.</li>
+    <li>Demande un rendez-vous dédié, pas une discussion de couloir. Annonce un montant précis.</li>
+    <li>Si la réponse est non, demande : « Que faudrait-il que j'accomplisse pour l'obtenir dans 6 mois ? » et fais-le écrire.</li>
+  </ul>
+
+  <h2>2. Vendre ce qui dort</h2>
+  <p>Vêtements, électronique, meubles, livres : la plupart des foyers ont plusieurs centaines d'euros d'objets inutilisés. Vends-les et verse 100 % du produit sur ton épargne de précaution. C'est le moyen le plus rapide d'atteindre l'objectif des 1 000 €.</p>
+
+  <h2>3. Créer un revenu complémentaire</h2>
+  <p>Quelques pistes accessibles, selon tes compétences :</p>
+  <ul>
+    <li>Services de proximité : garde d'animaux, cours particuliers, petits travaux, aide administrative.</li>
+    <li>Compétences numériques en freelance : rédaction, graphisme, montage vidéo, gestion de réseaux sociaux.</li>
+    <li>Produits numériques : guides, modèles, formations — créés une fois, vendus plusieurs fois.</li>
+  </ul>
+  <div class="encadre">
+    <p><b>Pense au cadre légal.</b> Un revenu complémentaire régulier doit être déclaré. Le statut de micro-entrepreneur est souvent le plus simple pour démarrer : renseigne-toi sur autoentrepreneur.urssaf.fr. Vérifie aussi que ton contrat de travail n'impose pas de clause d'exclusivité.</p>
+  </div>
+
+  <div class="action">
+    <b>Passe à l'action</b>
+    <ul>
+      <li>Liste 10 objets à vendre ce mois-ci.</li>
+      <li>Note 3 compétences que des gens pourraient te payer pour utiliser.</li>
+      <li>Si une évaluation approche, commence ta liste de résultats dès aujourd'hui.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CH9 -->
+<section class="chap">
+  <div class="num">Chapitre 9</div>
+  <h1>Le plan 90 jours, semaine par semaine</h1>
+  <p>Coche chaque semaine au fur et à mesure. Si tu prends du retard, ce n'est pas grave : reprends simplement là où tu t'étais arrêté(e).</p>
+
+  <h2>Mois 1 — Voir clair</h2>
+  <div class="semaine"><b class="s">Semaine 1 ☐</b> Télécharger 3 mois de relevés. Remplir la Fiche 1. Calculer son patrimoine net.</div>
+  <div class="semaine"><b class="s">Semaine 2 ☐</b> Remplir la Fiche 2 (budget). Ouvrir / renommer les comptes « Quotidien », « Sécurité », « Projets ».</div>
+  <div class="semaine"><b class="s">Semaine 3 ☐</b> Grande révision des contrats (chapitre 3). Résilier les abonnements inutiles.</div>
+  <div class="semaine"><b class="s">Semaine 4 ☐</b> Mettre en place les virements automatiques. Premier point budget du dimanche. Lister 10 objets à vendre.</div>
+
+  <h2>Mois 2 — Se protéger</h2>
+  <div class="semaine"><b class="s">Semaine 5 ☐</b> Remplir la Fiche 5 (dettes). Choisir avalanche ou boule de neige.</div>
+  <div class="semaine"><b class="s">Semaine 6 ☐</b> Comparer les assurances auto / habitation / emprunteur. Lancer au moins un changement.</div>
+  <div class="semaine"><b class="s">Semaine 7 ☐</b> Mettre en vente les objets listés. Verser le produit sur le livret « Sécurité ».</div>
+  <div class="semaine"><b class="s">Semaine 8 ☐</b> Bilan mi-parcours : le budget est-il réaliste ? Ajuster les enveloppes. Calculer le montant annuel des dépenses irrégulières.</div>
+
+  <h2>Mois 3 — Construire</h2>
+  <div class="semaine"><b class="s">Semaine 9 ☐</b> Faire le point sur l'épargne de précaution : objectif 1 atteint ? Sinon, quel délai ?</div>
+  <div class="semaine"><b class="s">Semaine 10 ☐</b> Préparer une piste d'augmentation de revenus (négociation ou revenu complémentaire).</div>
+  <div class="semaine"><b class="s">Semaine 11 ☐</b> Si sécurité et dettes chères sont réglées : se renseigner sur PEA / assurance-vie (chapitre 7). Sinon, continuer le plan dettes.</div>
+  <div class="semaine"><b class="s">Semaine 12 ☐</b> Recalculer le patrimoine net. Comparer avec le jour 1.</div>
+  <div class="semaine"><b class="s">Semaine 13 ☐</b> Célébrer (raisonnablement !) et fixer les objectifs des 90 prochains jours.</div>
+
+  <div class="encadre">
+    <p><b>Et après ?</b> Le plan ne s'arrête pas au jour 90. Les automatismes tournent désormais tout seuls. Ton seul travail : le point du dimanche, une révision des contrats par an, et augmenter progressivement tes virements d'épargne.</p>
+  </div>
+</section>
+
+<!-- FICHES -->
+<section class="chap">
+  <div class="num">Fiche 1</div>
+  <h1 style="font-size:15pt">Ma photo financière</h1>
+  <p class="petit">Moyenne mensuelle sur les 3 derniers mois.</p>
+  <table class="vide">
+    <tr><th>Catégorie</th><th class="r">Mois 1</th><th class="r">Mois 2</th><th class="r">Mois 3</th><th class="r">Moyenne</th></tr>
+    <tr><td>Revenus nets</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Dépenses fixes</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Variables essentielles</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Plaisirs</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Abonnements</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Remboursements</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Épargne</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Reste / déficit</b></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Patrimoine net</h2>
+  <table class="vide">
+    <tr><th>Ce que je possède</th><th class="r">€</th><th>Ce que je dois</th><th class="r">€</th></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Total</b></td><td></td><td><b>Total</b></td><td></td></tr>
+  </table>
+  <p><b>Patrimoine net jour 1 :</b> ................ € &nbsp;&nbsp; <b>Jour 90 :</b> ................ €</p>
+</section>
+
+<section class="chap">
+  <div class="num">Fiche 2</div>
+  <h1 style="font-size:15pt">Mon budget mensuel</h1>
+  <p><b>Revenu net mensuel :</b> ................ €</p>
+  <table class="vide">
+    <tr><th>Poste</th><th class="r">Prévu</th><th class="r">Réel</th><th class="r">Écart</th></tr>
+    <tr><td colspan="4" style="background:#F6F1E7"><b>Besoins</b></td></tr>
+    <tr><td>Logement</td><td></td><td></td><td></td></tr>
+    <tr><td>Énergie, eau</td><td></td><td></td><td></td></tr>
+    <tr><td>Internet, téléphone</td><td></td><td></td><td></td></tr>
+    <tr><td>Assurances</td><td></td><td></td><td></td></tr>
+    <tr><td>Courses</td><td></td><td></td><td></td></tr>
+    <tr><td>Transport</td><td></td><td></td><td></td></tr>
+    <tr><td>Remboursements</td><td></td><td></td><td></td></tr>
+    <tr><td colspan="4" style="background:#F6F1E7"><b>Envies</b></td></tr>
+    <tr><td>Sorties, restaurants</td><td></td><td></td><td></td></tr>
+    <tr><td>Shopping, loisirs</td><td></td><td></td><td></td></tr>
+    <tr><td>Abonnements</td><td></td><td></td><td></td></tr>
+    <tr><td colspan="4" style="background:#F6F1E7"><b>Avenir</b></td></tr>
+    <tr><td>Épargne de précaution</td><td></td><td></td><td></td></tr>
+    <tr><td>Livret « Projets »</td><td></td><td></td><td></td></tr>
+    <tr><td>Remboursement anticipé</td><td></td><td></td><td></td></tr>
+    <tr><td><b>Total</b></td><td></td><td></td><td></td></tr>
+  </table>
+</section>
+
+<section class="chap">
+  <div class="num">Fiche 3</div>
+  <h1 style="font-size:15pt">Mes économies structurelles</h1>
+  <table class="vide">
+    <tr><th>Contrat / dépense</th><th class="r">Avant</th><th class="r">Après</th><th class="r">Gain / mois</th></tr>
+    <tr><td>Forfait mobile</td><td></td><td></td><td></td></tr>
+    <tr><td>Box internet</td><td></td><td></td><td></td></tr>
+    <tr><td>Assurance auto</td><td></td><td></td><td></td></tr>
+    <tr><td>Assurance habitation</td><td></td><td></td><td></td></tr>
+    <tr><td>Assurance emprunteur</td><td></td><td></td><td></td></tr>
+    <tr><td>Énergie</td><td></td><td></td><td></td></tr>
+    <tr><td>Frais bancaires</td><td></td><td></td><td></td></tr>
+    <tr><td>Abonnement :</td><td></td><td></td><td></td></tr>
+    <tr><td>Abonnement :</td><td></td><td></td><td></td></tr>
+    <tr><td><b>Total gagné / mois</b></td><td></td><td></td><td></td></tr>
+  </table>
+  <p><b>× 12 = gain sur un an :</b> ................ €</p>
+
+  </section>
+
+<section class="chap">
+  <div class="num">Fiche 4</div>
+  <h1 style="font-size:15pt">Mon objectif de précaution</h1>
+  <p>Dépenses essentielles mensuelles : ................ €</p>
+  <p>× nombre de mois visés (3 à 6) : ......... = <b>objectif : ................ €</b></p>
+  <p>Déjà épargné : ................ € &nbsp; Reste : ................ €</p>
+  <p>Virement mensuel : ................ € → objectif atteint dans ......... mois</p>
+</section>
+
+<section class="chap">
+  <div class="num">Fiche 5</div>
+  <h1 style="font-size:15pt">Mes dettes</h1>
+  <p>Méthode choisie : ☐ Avalanche (taux le plus élevé d'abord) &nbsp; ☐ Boule de neige (plus petit montant d'abord)</p>
+  <table class="vide">
+    <tr><th>Créancier</th><th class="r">Restant dû</th><th class="r">TAEG</th><th class="r">Mensualité</th><th class="r">Ordre</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b>Total</b></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>Suivi mensuel de la dette cible</h2>
+  <table class="vide">
+    <tr><th>Mois</th><th class="r">Payé</th><th class="r">Restant</th><th>Mois</th><th class="r">Payé</th><th class="r">Restant</th></tr>
+    <tr><td>1</td><td></td><td></td><td>4</td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td>5</td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td>6</td><td></td><td></td></tr>
+  </table>
+</section>
+
+<section class="chap">
+  <div class="num">Bonus</div>
+  <h1 style="font-size:15pt">Le défi des 52 semaines</h1>
+  <p>Semaine 1 : mets 1 € de côté. Semaine 2 : 2 €. Semaine 3 : 3 €… jusqu'à 52 € en semaine 52. Résultat : <b>1 378 €</b> en un an. Version inversée (on commence par 52 €) pour profiter de la motivation du début et alléger la fin d'année.</p>
+  <table>
+    <tr><th>Sem.</th><th class="r">€</th><th>✓</th><th>Sem.</th><th class="r">€</th><th>✓</th><th>Sem.</th><th class="r">€</th><th>✓</th><th>Sem.</th><th class="r">€</th><th>✓</th></tr>
+    <!-- generated rows -->
+    ROWS52
+  </table>
+
+  <h1 style="font-size:14pt; margin-top:6mm">Merci</h1>
+  <p>Tu as maintenant une méthode complète. Le plus dur n'est pas de savoir quoi faire : c'est de commencer. Alors ouvre ton appli bancaire maintenant, et fais l'étape 1.</p>
+  <p>Partage tes progrès en story et identifie <b>@le25dumois</b> : on les repartage (anonymement si tu préfères) pour motiver la communauté.</p>
+</section>
+
+</body>
+</html>

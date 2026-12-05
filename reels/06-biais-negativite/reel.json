@@ -1,0 +1,267 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "10 COMPLIMENTS,",
+    "1 CRITIQUE…",
+    [
+     "TU RETIENS QUOI ?",
+     "o"
+    ]
+   ],
+   "voice": "Dix compliments, une seule critique… et c'est la critique qui tourne en boucle.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 960,
+     "pop": false,
+     "zoomBad": 0.62,
+     "items": [
+      {
+       "t": "💚 Trop bien ce post !",
+       "at": 0.04
+      },
+      {
+       "t": "💚 Merci, ça m'aide",
+       "at": 0.1
+      },
+      {
+       "t": "💚 Génial 🔥",
+       "at": 0.16
+      },
+      {
+       "t": "💚 J'adore",
+       "at": 0.22
+      },
+      {
+       "t": "🔴 Bof, c'est nul.",
+       "at": 0.45,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.39
+  },
+  {
+   "title": [
+    "UNE REMARQUE",
+    [
+     "SUFFIT.",
+     "o"
+    ]
+   ],
+   "voice": "Ta journée peut être super : une seule remarque désagréable suffit à tout gâcher.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1,
+     "look": -1
+    },
+    {
+     "type": "cloud",
+     "x": 540,
+     "y": 800,
+     "r": 170,
+     "dark": true,
+     "label": "« Bof… »",
+     "color": "r",
+     "size": 60,
+     "at": 0.3,
+     "sfx": "pop",
+     "grow": {
+      "from": 0.7,
+      "to": 1.25,
+      "at": 0.3,
+      "end": 1
+     }
+    }
+   ],
+   "shake": {
+    "from": 0.5,
+    "to": 1,
+    "amp": 6
+   },
+   "dur": 5.96
+  },
+  {
+   "title": [
+    "LE BIAIS DE",
+    [
+     "NÉGATIVITÉ.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais de négativité : ton cerveau donne plus de poids au négatif qu'au positif.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 1020,
+     "left": "1 🔴",
+     "leftColor": "r",
+     "right": "10 💚",
+     "rightColor": "g",
+     "tilt": 0.3,
+     "tiltAt": 0.35,
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.35,
+     "type": "whoosh"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.12
+  },
+  {
+   "title": [
+    "UN VIEUX",
+    [
+     "RÉFLEXE.",
+     "o"
+    ]
+   ],
+   "voice": "Pour nos ancêtres, rater un danger pouvait coûter la vie. Rater une bonne nouvelle, beaucoup moins. Le cerveau a gardé ce réflexe.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 330,
+     "y": 1320,
+     "s": 0.9,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "bubble",
+     "text": "DANGER !",
+     "color": "r",
+     "x": 760,
+     "y": 820,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🐍",
+     "x": 760,
+     "y": 1150,
+     "size": 150,
+     "at": 0.12
+    },
+    {
+     "type": "emoji",
+     "char": "🍓",
+     "x": 330,
+     "y": 760,
+     "size": 100,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.91
+  },
+  {
+   "title": [
+    "TU N'ES PAS",
+    [
+     "TROP SENSIBLE.",
+     "o"
+    ]
+   ],
+   "voice": "Ce n'est pas toi qui es trop sensible : c'est ton cerveau qui exagère le négatif.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "angry": true,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "ALERTE ROUGE !!!",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.6
+  },
+  {
+   "title": [
+    "3 CHOSES",
+    [
+     "POSITIVES.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : chaque soir, note trois choses positives de ta journée. Ça entraîne ton cerveau à les remarquer aussi. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "checklist",
+     "x": 540,
+     "y": 880,
+     "items": [
+      "☕ Un bon café",
+      "😂 Un fou rire",
+      "🌇 Une belle lumière"
+     ],
+     "checks": [
+      0.2,
+      0.32,
+      0.44
+     ]
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.32,
+     "type": "pop"
+    },
+    {
+     "at": 0.44,
+     "type": "ding"
+    }
+   ],
+   "dur": 10.43
+  }
+ ]
+}

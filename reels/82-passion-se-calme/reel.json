@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "APRÈS 2 ANS",
+     "o"
+    ]
+   ],
+   "voice": "Avant, j'avais des papillons. Là, on parle des courses. Les papillons ont pris leur retraite.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Avant, j'avais des papillons. Là, on parle des courses.",
+     "Les courses 🛒"
+    ],
+    [
+     "cerveau",
+     "Les papillons ont pris leur retraite.",
+     "Retraite 🦋"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 7.26,
+   "line_at": [
+    0.0,
+    0.6245
+   ],
+   "line_end": [
+    0.5901,
+    0.9376
+   ]
+  },
+  {
+   "title": [
+    "PETITE",
+    [
+     "INQUIÉTUDE",
+     "o"
+    ]
+   ],
+   "voice": "Ça veut dire qu'on ne s'aime plus ? Non. C'est juste un autre type d'amour.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Ça veut dire qu'on ne s'aime plus ?",
+     "Plus d'amour ? 😟"
+    ],
+    [
+     "cerveau",
+     "Non. C'est juste un autre type d'amour.",
+     "Autre amour 💞"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "love",
+   "dur": 5.32,
+   "line_at": [
+    0.0,
+    0.3809
+   ],
+   "line_end": [
+    0.3339,
+    0.9161
+   ]
+  },
+  {
+   "title": [
+    "LA PASSION",
+    [
+     "SE CALME",
+     "o"
+    ]
+   ],
+   "voice": "La passion du début, très riche en dopamine, se calme souvent au bout de quelques mois ou années. C'est normal.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Début",
+       "value": 0.8,
+       "color": "o",
+       "top": "🔥",
+       "at": 0.2
+      },
+      {
+       "label": "Après",
+       "value": 0.45,
+       "color": "#55556A",
+       "top": "🕯️",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.66
+  },
+  {
+   "title": [
+    "L'AMOUR",
+    [
+     "SE TRANSFORME",
+     "o"
+    ]
+   ],
+   "voice": "Elle laisse place à un amour plus calme, fait de confiance et de tendresse, lié notamment à l'ocytocine.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Confiance + tendresse 💞",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.11
+  },
+  {
+   "title": [
+    "ENTRETIENS",
+    [
+     "LA FLAMME",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : garde des petits rituels à deux, des surprises, des moments rien qu'à vous. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🕯️",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.15
+  }
+ ],
+ "music": 52,
+ "theme": "love"
+}

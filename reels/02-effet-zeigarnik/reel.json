@@ -1,0 +1,229 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI UNE SÉRIE",
+    "COUPÉE EN PLEIN",
+    [
+     "SUSPENSE TE HANTE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi une série coupée en plein suspense te reste en tête toute la journée ?",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 920,
+     "text": "À SUIVRE…",
+     "color": "o",
+     "blink": true,
+     "pop": false
+    }
+   ],
+   "dur": 5.1
+  },
+  {
+   "title": [
+    "TU Y PENSES",
+    [
+     "PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "L'épisode s'arrête pile au moment où tout bascule. Et toi, tu y penses au travail, dans le bus, sous la douche.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.95,
+     "pop": false,
+     "look": -1
+    },
+    {
+     "type": "cloud",
+     "x": 540,
+     "y": 780,
+     "r": 190,
+     "tail": true,
+     "label": "📺 ?!",
+     "size": 96,
+     "at": 0.08,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "🏢",
+     "x": 200,
+     "y": 1050,
+     "size": 110,
+     "at": 0.5,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚌",
+     "x": 880,
+     "y": 1050,
+     "size": 110,
+     "at": 0.64,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚿",
+     "x": 200,
+     "y": 1260,
+     "size": 110,
+     "at": 0.78,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.89
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "ZEIGARNIK.",
+     "o"
+    ]
+   ],
+   "voice": "En psychologie, on appelle ça l'effet Zeigarnik : ton cerveau retient mieux ce qui n'est pas terminé.",
+   "els": [
+    {
+     "type": "checklist",
+     "x": 540,
+     "y": 930,
+     "items": [
+      "Épisode 1",
+      "Épisode 2",
+      "Épisode 3…"
+     ],
+     "checks": [
+      0.15,
+      0.3
+     ],
+     "glowOpen": true
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.3,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.64
+  },
+  {
+   "title": [
+    "UN ONGLET",
+    [
+     "RESTÉ OUVERT.",
+     "o"
+    ]
+   ],
+   "voice": "Une tâche pas finie reste ouverte, comme un onglet dans ton cerveau. Il continue d'y penser, en arrière-plan.",
+   "els": [
+    {
+     "type": "tabs",
+     "x": 540,
+     "y": 940,
+     "n": 9,
+     "start": 2,
+     "label": "EN ARRIÈRE-PLAN…",
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.4,
+     "type": "pop"
+    },
+    {
+     "at": 0.6,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.63
+  },
+  {
+   "title": [
+    "LES SÉRIES",
+    [
+     "LE SAVENT 😏",
+     "o"
+    ]
+   ],
+   "voice": "Les séries le savent : c'est pour ça qu'elles finissent toujours sur une question.",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 920,
+     "text": "Épisode suivant\ndans 5 s…",
+     "size": 56,
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "❓",
+     "x": 850,
+     "y": 660,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.79
+  },
+  {
+   "title": [
+    "COMMENCE…",
+    [
+     "IL VOUDRA FINIR.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : utilise-le. Commence une tâche, même deux minutes, et ton cerveau voudra la finir. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "timer",
+     "x": 720,
+     "y": 880,
+     "from": 120,
+     "speed": 3,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "fig",
+     "x": 300,
+     "y": 1180,
+     "s": 0.85,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.35
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.96
+  }
+ ]
+}

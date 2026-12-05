@@ -1,0 +1,230 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI UNE",
+    "PREMIÈRE IMPRESSION",
+    [
+     "CHANGE TOUT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi une seule qualité… suffit à te faire aimer quelqu'un ?",
+   "els": [
+    {
+     "type": "spot",
+     "x": 540,
+     "y": 1330,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 900,
+     "s": 1.3,
+     "at": 0.35,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 4.19
+  },
+  {
+   "title": [
+    "BEAU, SOURIANT…",
+    [
+     "DONC GÉNIAL ?",
+     "o"
+    ]
+   ],
+   "voice": "Il est beau, il sourit. Et sans le connaître, tu le trouves déjà gentil, drôle et intelligent.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "mood": 1
+    },
+    {
+     "type": "bubble",
+     "text": "Gentil ✅",
+     "color": "g",
+     "x": 260,
+     "y": 760,
+     "size": 42,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Drôle ✅",
+     "color": "g",
+     "x": 820,
+     "y": 720,
+     "size": 42,
+     "at": 0.45,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Intelligent ✅",
+     "color": "g",
+     "x": 540,
+     "y": 600,
+     "size": 42,
+     "at": 0.6,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.88
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "HALO.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet halo : une seule qualité, remarquée en premier, colore tout le reste.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "😇",
+     "x": 540,
+     "y": 920,
+     "size": 240,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 920,
+     "s": 1.5,
+     "at": 0.3,
+     "sfx": "chime"
+    }
+   ],
+   "dur": 6.3
+  },
+  {
+   "title": [
+    "UN RACCOURCI",
+    [
+     "POUR JUGER VITE.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau prend un raccourci : juger vite, ça lui économise de l'énergie.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Il sourit ? Il est top ! ⚡",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.54
+  },
+  {
+   "title": [
+    "ET À L'ENVERS",
+    [
+     "AUSSI.",
+     "o"
+    ]
+   ],
+   "voice": "Et ça marche à l'envers : un seul défaut, comme un retard ou une tenue négligée, peut tout gâcher.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "bubble",
+     "text": "En retard ❌",
+     "color": "r",
+     "x": 540,
+     "y": 640,
+     "size": 44,
+     "at": 0.25,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "👎",
+     "x": 830,
+     "y": 900,
+     "size": 120,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.22
+  },
+  {
+   "title": [
+    "JUGE SUR",
+    [
+     "DES FAITS.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant de juger quelqu'un, demande-toi sur quels faits tu te bases. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 980,
+     "left": "Avis",
+     "leftColor": "r",
+     "right": "Faits",
+     "rightColor": "g",
+     "tilt": 0.3,
+     "tiltAt": 0.3,
+     "pop": false
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.34
+  }
+ ],
+ "music": 20
+}

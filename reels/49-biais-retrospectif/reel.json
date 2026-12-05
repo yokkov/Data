@@ -1,0 +1,220 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "« JE LE SAVAIS ! »",
+    [
+     "VRAIMENT ?",
+     "o"
+    ]
+   ],
+   "voice": "« Je le savais ! » Tu es sûr ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point",
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "🔮",
+     "x": 820,
+     "y": 800,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 2.54
+  },
+  {
+   "title": [
+    "APRÈS LE MATCH,",
+    [
+     "TOUT ÉTAIT ÉVIDENT.",
+     "o"
+    ]
+   ],
+   "voice": "Après le match, tout le monde avait prévu le résultat. Avant le match, personne n'était sûr de rien.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "☝️",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "« C'était évident ! »",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 760,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.51
+  },
+  {
+   "title": [
+    "LE BIAIS",
+    [
+     "RÉTROSPECTIF.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais rétrospectif : une fois qu'on connaît la fin, on a l'impression qu'on l'avait vue venir.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Avant",
+       "value": 0.3,
+       "color": "#55556A",
+       "top": "🤷",
+       "at": 0.2
+      },
+      {
+       "label": "Après",
+       "value": 0.85,
+       "color": "o",
+       "top": "☝️",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "RÉÉCRIT LE PASSÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau réécrit le passé pour que tout paraisse logique. Il oublie tes doutes… et garde ce qui colle.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "J'avais tout prévu, bien sûr 😏",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 7.11
+  },
+  {
+   "title": [
+    "LE PIÈGE :",
+    [
+     "TROP DE CONFIANCE.",
+     "o"
+    ]
+   ],
+   "voice": "Le piège : tu crois mieux prédire l'avenir que tu ne le fais vraiment. Et tu prends des risques en trop.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎯",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "Raté 😅",
+     "color": "r",
+     "size": 60,
+     "x": 540,
+     "y": 1160,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.41
+  },
+  {
+   "title": [
+    "NOTE TES",
+    [
+     "PRÉDICTIONS.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : note tes prédictions avant. Tu verras que tu te trompes plus souvent que tu ne le penses. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "📝 Ma prédiction :",
+       "#111"
+      ],
+      [
+       "____________",
+       "o"
+      ]
+     ],
+     "x": 540,
+     "y": 860,
+     "at": 0.08,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.33
+  }
+ ],
+ "music": 14
+}

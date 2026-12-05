@@ -1,0 +1,168 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "TA VOIX",
+     "o"
+    ]
+   ],
+   "voice": "Allô ? Ah… salut, toi. Changement de voix automatique activé.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Allô ? Ah… salut, toi.",
+     "Salut toi… 🥰"
+    ],
+    [
+     "cerveau",
+     "Changement de voix automatique activé.",
+     "Voix spéciale 🎙️"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 5.98,
+   "line_at": [
+    0.0,
+    0.4961
+   ],
+   "line_end": [
+    0.4543,
+    0.9242
+   ]
+  },
+  {
+   "title": [
+    "TES",
+    [
+     "AMIS",
+     "o"
+    ]
+   ],
+   "voice": "Quoi ? Pourquoi vous rigolez ? Ta voix vient de changer complètement.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Quoi ? Pourquoi vous rigolez ?",
+     "Quoi ?! 😳"
+    ],
+    [
+     "cerveau",
+     "Ta voix vient de changer complètement.",
+     "Grillé 😏"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "smug",
+   "dur": 5.09,
+   "line_at": [
+    0.0,
+    0.4751
+   ],
+   "line_end": [
+    0.426,
+    0.9113
+   ]
+  },
+  {
+   "title": [
+    "ON CHANGE",
+    [
+     "DE VOIX",
+     "o"
+    ]
+   ],
+   "voice": "Des études ont montré qu'on modifie souvent sa voix quand on parle à quelqu'un qui nous plaît. Souvent sans s'en rendre compte.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎙️",
+     "x": 540,
+     "y": 880,
+     "size": 220,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💗",
+     "x": 820,
+     "y": 760,
+     "size": 100,
+     "at": 0.5,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.42
+  },
+  {
+   "title": [
+    "ET LES AUTRES",
+    [
+     "L'ENTENDENT",
+     "o"
+    ]
+   ],
+   "voice": "Dans ces études, des personnes extérieures arrivaient même à deviner l'attirance, juste en écoutant la voix.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "smug",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "On t'a entendu 👂",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.16
+  },
+  {
+   "title": [
+    "TA VOIX",
+    [
+     "PARLE POUR TOI",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : la prochaine fois qu'un ami change de voix au téléphone… tu sauras. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📞",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.23
+  }
+ ],
+ "music": 51,
+ "theme": "love"
+}

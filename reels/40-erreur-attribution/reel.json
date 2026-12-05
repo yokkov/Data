@@ -1,0 +1,233 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU JUGES",
+    "LES AUTRES",
+    [
+     "SI VITE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu juges les autres si vite… mais jamais toi-même ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 320,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1330,
+     "s": 0.9,
+     "pop": false,
+     "color": "#4D8DFF",
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "char": "😤",
+     "x": 320,
+     "y": 780,
+     "size": 110,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 4.26
+  },
+  {
+   "title": [
+    [
+     "LUI EN RETARD :",
+     "w"
+    ],
+    [
+     "« QUEL FLEMMARD ! »",
+     "o"
+    ]
+   ],
+   "voice": "Ton collègue arrive en retard : « quel flemmard ». Toi, tu arrives en retard : « y avait des bouchons ».",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "😠 Lui → « Il s'en fiche »",
+       "at": 0.15,
+       "bad": true
+      },
+      {
+       "t": "😇 Moi → « Les bouchons ! »",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.19
+  },
+  {
+   "title": [
+    "L'ERREUR FONDAMENTALE",
+    [
+     "D'ATTRIBUTION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'erreur fondamentale d'attribution : pour les autres, on accuse leur caractère. Pour nous, on voit les circonstances.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 1000,
+     "left": "Caractère",
+     "leftColor": "r",
+     "right": "Contexte",
+     "rightColor": "g",
+     "tilt": 0.3,
+     "tiltAt": 0.35,
+     "pop": false
+    }
+   ],
+   "dur": 8.31
+  },
+  {
+   "title": [
+    "TU CONNAIS",
+    [
+     "TON CONTEXTE.",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi ? Parce que tu connais ton propre contexte. Celui des autres, tu ne le vois pas.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Moi, j'avais une raison ! 🙄",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 6.25
+  },
+  {
+   "title": [
+    "ET SI C'ÉTAIT",
+    [
+     "AUTRE CHOSE ?",
+     "o"
+    ]
+   ],
+   "voice": "Et si son enfant était malade ? Et s'il y avait un accident ? Et s'il avait passé une nuit blanche ?",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🤒 Enfant malade ?",
+       "at": 0.15
+      },
+      {
+       "t": "🚧 Accident sur la route ?",
+       "at": 0.35
+      },
+      {
+       "t": "😴 Nuit blanche ?",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "IMAGINE UNE",
+    [
+     "AUTRE RAISON.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant de juger quelqu'un, imagine une raison qui n'a rien à voir avec son caractère. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "heart",
+     "x": 820,
+     "y": 760,
+     "s": 0.7,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.41
+  }
+ ],
+ "music": 26
+}

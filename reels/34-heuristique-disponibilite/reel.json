@@ -1,0 +1,228 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "PEUR DE L'AVION,",
+    "MAIS PAS DE",
+    [
+     "LA VOITURE ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tant de gens ont peur de l'avion… mais pas de la voiture ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "✈️",
+     "x": 320,
+     "y": 900,
+     "size": 180,
+     "at": 0.0,
+     "sfx": null
+    },
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 760,
+     "y": 900,
+     "size": 180,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.8,
+     "pop": false,
+     "mood": -1
+    }
+   ],
+   "dur": 4.45
+  },
+  {
+   "title": [
+    "ON EN PARLE",
+    [
+     "PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Quand un avion a un accident, on en parle pendant des jours, partout. Les accidents de voiture, beaucoup moins.",
+   "els": [
+    {
+     "type": "tv",
+     "x": 540,
+     "y": 900,
+     "text": "🔴 FLASH INFO",
+     "color": "r",
+     "size": 70,
+     "blink": true,
+     "pop": false
+    }
+   ],
+   "dur": 7.95
+  },
+  {
+   "title": [
+    "L'HEURISTIQUE DE",
+    [
+     "DISPONIBILITÉ.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'heuristique de disponibilité : ton cerveau juge un risque selon la facilité avec laquelle des exemples lui reviennent.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je m'en souviens = dangereux ! 😱",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 8.18
+  },
+  {
+   "title": [
+    "CE QUE TU CRAINS",
+    [
+     "≠ CE QUI ARRIVE.",
+     "o"
+    ]
+   ],
+   "voice": "Pourtant, par kilomètre parcouru, la voiture est bien plus risquée que l'avion.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Avion",
+       "value": 0.1,
+       "color": "g",
+       "top": "✈️",
+       "at": 0.2
+      },
+      {
+       "label": "Voiture",
+       "value": 0.8,
+       "color": "r",
+       "top": "🚗",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.78
+  },
+  {
+   "title": [
+    "ÇA MARCHE",
+    [
+     "AVEC TOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Requins, cambriolages, crashs : ce qui est spectaculaire nous paraît plus fréquent qu'en vrai.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🦈",
+     "x": 260,
+     "y": 860,
+     "size": 130,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚨",
+     "x": 540,
+     "y": 1040,
+     "size": 130,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💥",
+     "x": 820,
+     "y": 860,
+     "size": 130,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.8
+  },
+  {
+   "title": [
+    "FRÉQUENT…",
+    [
+     "OU MÉDIATISÉ ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : quand tu as peur, demande-toi si c'est vraiment fréquent… ou juste très médiatisé. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤔",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.17
+  }
+ ],
+ "music": 20
+}

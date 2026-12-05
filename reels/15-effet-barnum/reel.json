@@ -1,0 +1,260 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TON",
+    "HOROSCOPE A",
+    [
+     "TOUJOURS RAISON ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi ton horoscope a l'air de si bien te connaître ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "phone"
+    },
+    {
+     "type": "emoji",
+     "char": "🔮",
+     "x": 830,
+     "y": 780,
+     "size": 130,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 3.56
+  },
+  {
+   "title": [
+    [
+     "« C'EST",
+     "w"
+    ],
+    [
+     "TELLEMENT MOI ! »",
+     "o"
+    ]
+   ],
+   "voice": "« Tu es sensible, mais tu sais être fort quand il le faut. Parfois, tu doutes de toi. » Et toi, tu te dis : c'est tellement moi !",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "♌ Ton horoscope",
+       "#111"
+      ],
+      [
+       "Sensible mais fort…",
+       "#111"
+      ],
+      [
+       "Tu doutes parfois…",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 800,
+     "size": 48,
+     "at": 0.05,
+     "sfx": "pop"
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.85,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.7
+    },
+    {
+     "type": "emoji",
+     "char": "😮",
+     "x": 820,
+     "y": 1100,
+     "size": 110,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.17
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "BARNUM.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet Barnum : on se reconnaît dans des descriptions si vagues… qu'elles collent à presque tout le monde.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "😮",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "bubble",
+     "text": "C'est moi ! 🙋",
+     "color": "o",
+     "x": 540,
+     "y": 760,
+     "size": 46,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.8
+  },
+  {
+   "title": [
+    "UN PSYCHOLOGUE",
+    [
+     "L'A PROUVÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Un psychologue a donné le même portrait à tous ses étudiants. Presque tous l'ont trouvé très juste… pour eux.",
+   "els": [
+    {
+     "type": "files",
+     "x": 540,
+     "y": 1100,
+     "items": [
+      "Léa 📄",
+      "Tom 📄",
+      "Sam 📄"
+     ],
+     "at0": 0.15,
+     "step": 0.15,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "« Ça me ressemble ! »",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 720,
+     "at": 0.65,
+     "sfx": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.3,
+     "type": "pop"
+    },
+    {
+     "at": 0.45,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.01
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "CHERCHE DU SENS.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau adore qu'on parle de lui. Alors il garde ce qui lui correspond… et oublie le reste.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "On parle de moi ! 😍",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.72
+  },
+  {
+   "title": [
+    "ÇA MARCHE AUSSI",
+    [
+     "POUR TON VOISIN ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : demande-toi si cette phrase marcherait aussi pour ton voisin. Si oui, elle ne dit rien de toi. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 340,
+     "y": 1180,
+     "s": 0.85,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "fig",
+     "x": 760,
+     "y": 1180,
+     "s": 0.85,
+     "pop": false,
+     "pose": "shrug",
+     "color": "#C9C9D6",
+     "at": 0.15
+    },
+    {
+     "type": "emoji",
+     "char": "🤔",
+     "x": 540,
+     "y": 800,
+     "size": 120,
+     "at": 0.25,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.67
+  }
+ ],
+ "music": 15
+}

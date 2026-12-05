@@ -1,0 +1,208 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "UN FAUX",
+    "MÉDICAMENT",
+    [
+     "QUI MARCHE ?",
+     "o"
+    ]
+   ],
+   "voice": "Comment un faux médicament peut-il te faire vraiment du bien ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💊",
+     "x": 540,
+     "y": 880,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "text",
+     "text": "(c'est du sucre)",
+     "color": "w",
+     "size": 54,
+     "x": 540,
+     "y": 1150,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.74
+  },
+  {
+   "title": [
+    "« ÇA VA DÉJÀ",
+    [
+     "MIEUX ! »",
+     "o"
+    ]
+   ],
+   "voice": "Des chercheurs donnent une pilule de sucre à des patients… et certains se sentent vraiment mieux.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "mood": 1,
+     "at": 0.35
+    },
+    {
+     "type": "emoji",
+     "char": "💊",
+     "x": 820,
+     "y": 820,
+     "size": 110,
+     "at": 0.1,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.78
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "PLACEBO.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet placebo : quand tu t'attends à aller mieux, ton cerveau peut réellement diminuer certaines sensations, comme la douleur.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "g",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je vais aller mieux 😌",
+     "color": "g",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.23
+  },
+  {
+   "title": [
+    "LES DÉTAILS",
+    [
+     "COMPTENT.",
+     "o"
+    ]
+   ],
+   "voice": "Même les détails jouent : un comprimé cher ou une piqûre peut sembler plus efficace qu'un petit comprimé bon marché.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Pas cher",
+       "value": 0.35,
+       "color": "#55556A",
+       "top": "💊",
+       "at": 0.2
+      },
+      {
+       "label": "Cher",
+       "value": 0.75,
+       "color": "o",
+       "top": "💎",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.53
+  },
+  {
+   "title": [
+    "ÇA NE REMPLACE PAS",
+    [
+     "UN TRAITEMENT.",
+     "o"
+    ]
+   ],
+   "voice": "Attention : ça ne guérit pas les maladies et ça ne remplace pas un vrai traitement. Mais ça montre la force de tes attentes.",
+   "els": [
+    {
+     "type": "stamp",
+     "text": "ATTENTION",
+     "x": 540,
+     "y": 900,
+     "s": 0.8,
+     "at": 0.15,
+     "sfx": "ding"
+    }
+   ],
+   "dur": 8.08
+  },
+  {
+   "title": [
+    "TES ATTENTES",
+    [
+     "COMPTENT.",
+     "o"
+    ]
+   ],
+   "voice": "Ce que tu attends d'une situation change ta façon de la vivre. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave"
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.2,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.95
+  }
+ ],
+ "music": 10
+}

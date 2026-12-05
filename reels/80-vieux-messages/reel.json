@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LES VIEUX MESSAGES",
+     "o"
+    ]
+   ],
+   "voice": "Je vais juste relire nos premiers messages. Deux heures plus tard : tu pleures devant un emoji.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je vais juste relire nos premiers messages.",
+     "Juste un peu 📱"
+    ],
+    [
+     "cerveau",
+     "Deux heures plus tard : tu pleures devant un emoji.",
+     "Larmes 🥲"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "sad",
+   "dur": 6.66,
+   "line_at": [
+    0.0,
+    0.4219
+   ],
+   "line_end": [
+    0.3844,
+    0.9318
+   ]
+  },
+  {
+   "title": [
+    "LA",
+    [
+     "NOSTALGIE",
+     "o"
+    ]
+   ],
+   "voice": "C'était tellement bien, avant. Normal. Je n'ai gardé que les bons passages.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "C'était tellement bien, avant.",
+     "C'était mieux 😢"
+    ],
+    [
+     "cerveau",
+     "Normal. Je n'ai gardé que les bons passages.",
+     "Que le meilleur ✂️"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "smug",
+   "dur": 5.95,
+   "line_at": [
+    0.0,
+    0.3889
+   ],
+   "line_end": [
+    0.3468,
+    0.9245
+   ]
+  },
+  {
+   "title": [
+    "LA NOSTALGIE",
+    [
+     "EMBELLIT",
+     "o"
+    ]
+   ],
+   "voice": "Avec le temps, ton cerveau garde surtout les bons souvenirs et laisse filer les moments difficiles. Le passé paraît plus beau.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📼",
+     "x": 860,
+     "y": 760,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 8.0
+  },
+  {
+   "title": [
+    "MAIS ELLE",
+    [
+     "FAIT DU BIEN",
+     "o"
+    ]
+   ],
+   "voice": "Bonne nouvelle : des études suggèrent que la nostalgie peut aussi renforcer le sentiment d'être aimé et soutenu.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Avant",
+       "value": 0.45,
+       "color": "#55556A",
+       "top": "😐",
+       "at": 0.2
+      },
+      {
+       "label": "Après",
+       "value": 0.7,
+       "color": "o",
+       "top": "🥹",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.32
+  },
+  {
+   "title": [
+    "SOUVIENS-TOI,",
+    [
+     "SANS T'Y PERDRE",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : relis les bons moments pour te réchauffer le cœur, pas pour regretter. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📸",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.39
+  }
+ ],
+ "music": 50,
+ "theme": "love"
+}

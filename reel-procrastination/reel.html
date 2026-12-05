@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Reel « Pourquoi tu procrastines » : chaque image est dessinée par render(t).
+const W = 1080, H = 1920;
+const C = { bg: '#0E0E14', bg2: '#16161F', w: '#F4F1EA', o: '#FF7A1A', r: '#FF5A5A', b: '#5AAEFF', g: '#3A3A4A', cloud: '#2A2A38' };
+const FONT = '"Inter Display", "Inter", "Noto Color Emoji", sans-serif';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let SCENES = [];
+let STARTS = [];
+
+function setScenes(list) {
+  SCENES = list;
+  STARTS = [];
+  let acc = 0;
+  for (const s of list) { STARTS.push(acc); acc += s.dur; }
+  return acc;
+}
+
+// ---------- outils ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = x => 1 - Math.pow(1 - cl(x), 3);
+const easeIn = x => Math.pow(cl(x), 3);
+function back(x) { x = cl(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+const seg = (t, a, b) => cl((t - a) / (b - a));
+
+function line(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+// ---------- bonhomme ----------
+// (x, y) = pieds. o.rot pour l'allonger, o.la / o.ra = coudes et mains (repère local, épaules en (0,-270)).
+function fig(x, y, s, o = {}) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
+  ctx.strokeStyle = o.color || C.w; ctx.fillStyle = o.color || C.w;
+  ctx.lineWidth = 15; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const hip = [0, -150], sh = [0, -270];
+  const legs = o.legs || [[-50, 0], [50, 0]];
+  line(hip, legs[0]); line(hip, legs[1]);
+  line(hip, [0, -290]);
+  poly([sh, ...(o.la || [[-55, -200], [-70, -130]])]);
+  poly([sh, ...(o.ra || [[55, -200], [70, -130]])]);
+  // tête
+  const hx = o.hx || 0, hy = -345 + (o.hy || 0);
+  ctx.beginPath(); ctx.arc(hx, hy, 50, 0, Math.PI * 2); ctx.stroke();
+  // visage
+  const ey = hy - 6 + (o.look || 0) * 8;
+  ctx.lineWidth = 9;
+  if (o.wink) { line([hx - 24, ey], [hx - 10, ey]); }
+  else { ctx.beginPath(); ctx.arc(hx - 17, ey, 6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(hx + 17, ey, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  const m = o.mood || 0; // -1 triste, 0 neutre, 1 sourire
+  if (m > 0) ctx.arc(hx, hy + 12, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+  else if (m < 0) ctx.arc(hx, hy + 34, 16, 1.2 * Math.PI, 1.8 * Math.PI);
+  else { ctx.moveTo(hx - 13, hy + 22); ctx.lineTo(hx + 13, hy + 22); }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function phone(x, y, s, glow, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.shadowColor = C.o; ctx.shadowBlur = 40 * glow;
+  ctx.fillStyle = '#111'; ctx.strokeStyle = C.w; ctx.lineWidth = 6;
+  rrect(-26, -46, 52, 92, 10); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = `rgba(255,122,26,${0.55 + 0.45 * glow})`;
+  rrect(-19, -38, 38, 76, 6); ctx.fill();
+  ctx.restore();
+}
+
+function cloud(x, y, r, alpha = 1, color = C.cloud) {
+  if (r <= 1) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.fillStyle = color; ctx.strokeStyle = '#55556A'; ctx.lineWidth = 6;
+  const puffs = [[-0.6, 0.1, 0.55], [-0.25, -0.3, 0.6], [0.2, -0.35, 0.62], [0.6, 0.05, 0.55], [0.1, 0.25, 0.6], [-0.3, 0.3, 0.5]];
+  ctx.beginPath();
+  for (const [dx, dy, rr] of puffs) { ctx.moveTo(x + dx * r + rr * r, y + dy * r); ctx.arc(x + dx * r, y + dy * r, rr * r, 0, Math.PI * 2); }
+  ctx.stroke(); ctx.fill();
+  ctx.restore();
+}
+
+function sparkle(x, y, s, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = C.o;
+  ctx.beginPath(); ctx.moveTo(0, -30); ctx.quadraticCurveTo(0, 0, 30, 0); ctx.quadraticCurveTo(0, 0, 0, 30); ctx.quadraticCurveTo(0, 0, -30, 0); ctx.quadraticCurveTo(0, 0, 0, -30); ctx.fill();
+  ctx.restore();
+}
+
+function bubble(x, y, text, color, a, tail = 'down') {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= cl(a);
+  ctx.translate(x, y); const sc = back(a); ctx.scale(sc, sc);
+  ctx.font = `800 40px ${FONT}`;
+  const w = ctx.measureText(text).width + 60, h = 84;
+  ctx.fillStyle = color; rrect(-w / 2, -h / 2, w, h, 30); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-14, h / 2 - 2); ctx.lineTo(14, h / 2 - 2); ctx.lineTo(0, h / 2 + 26); ctx.fill();
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 0, 2);
+  ctx.restore();
+}
+
+function blob(x, y, color, rot, mood) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#111';
+  ctx.beginPath(); ctx.arc(-20, -10, 9, 0, Math.PI * 2); ctx.arc(20, -10, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  if (mood === 'angry') { line([-34, -32], [-10, -22]); line([34, -32], [10, -22]); ctx.beginPath(); ctx.ellipse(0, 22, 16, 12, 0, 0, Math.PI * 2); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(0, 30, 14, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke(); }
+  ctx.restore();
+}
+
+function brain(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.strokeStyle = '#F2A7BC'; ctx.fillStyle = 'rgba(242,167,188,0.10)'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.ellipse(0, 0, 340, 250, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.setLineDash([22, 18]); line([0, -240], [0, 240]); ctx.setLineDash([]);
+  ctx.lineWidth = 9; ctx.globalAlpha = 0.55;
+  for (const [cx, cy, r, a0, a1] of [[-200, -110, 70, 3.4, 5.6], [-120, 120, 80, 0.4, 2.6], [-250, 60, 50, 4.4, 6.0], [190, -120, 70, 3.8, 6.0], [140, 120, 80, 0.5, 2.8], [260, 40, 50, 3.6, 5.2]]) {
+    ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function timer(x, y, r, frac, label) {
+  ctx.save();
+  ctx.lineWidth = 26; ctx.lineCap = 'round';
+  ctx.strokeStyle = C.g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = C.o; ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke();
+  ctx.fillStyle = C.w; ctx.font = `900 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(label, x, y + 4);
+  ctx.restore();
+}
+
+// ---------- textes ----------
+// lines : [[texte, couleur], ...] une entrée par ligne
+function title(lines, a, y = 330, size = 92) {
+  if (a <= 0) return;
+  ctx.save();
+  const sc = lerp(0.7, 1, back(a));
+  ctx.globalAlpha *= cl(a * 2.5);
+  ctx.translate(W / 2, y); ctx.scale(sc, sc);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 ${size}px ${FONT}`;
+  const lh = size * 1.12;
+  const y0 = -(lines.length - 1) * lh / 2;
+  lines.forEach(([txt, col], i) => {
+    ctx.lineWidth = 14; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+    ctx.strokeText(txt, 0, y0 + i * lh);
+    ctx.fillStyle = col || C.w; ctx.fillText(txt, 0, y0 + i * lh);
+  });
+  ctx.restore();
+}
+
+// Sous-titres de la voix off : par groupes de mots, mot en cours en orange.
+function captions(text, lt, d) {
+  const words = text.split(/\s+/);
+  const groups = [];
+  for (let i = 0; i < words.length; i += 4) groups.push(words.slice(i, i + 4));
+  const speak = Math.max(0.5, d - 0.45);
+  const p = cl(lt / speak);
+  const wi = Math.min(words.length - 1, Math.floor(p * words.length));
+  const gi = Math.floor(wi / 4);
+  const g = groups[gi];
+  ctx.save();
+  ctx.font = `800 58px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const space = ctx.measureText(' ').width;
+  const widths = g.map(w => ctx.measureText(w).width);
+  const total = widths.reduce((s, w) => s + w, 0) + space * (g.length - 1);
+  let x = W / 2 - total / 2; const y = 1440;
+  g.forEach((w, i) => {
+    const cur = gi * 4 + i === wi;
+    ctx.lineWidth = 12; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+    ctx.strokeText(w, x, y);
+    ctx.fillStyle = cur ? C.o : C.w; ctx.fillText(w, x, y);
+    x += widths[i] + space;
+  });
+  ctx.restore();
+}
+
+// ---------- scènes ----------
+function s1(t, d) {
+  // lit
+  ctx.fillStyle = '#2B2B3A'; rrect(170, 1000, 740, 70, 20); ctx.fill();
+  ctx.fillStyle = '#23232F'; rrect(170, 1060, 30, 120, 8); ctx.fill(); rrect(880, 1060, 30, 120, 8); ctx.fill();
+  ctx.fillStyle = '#4A4A5E'; rrect(420, 955, 190, 55, 26); ctx.fill();
+  const thumb = Math.sin(t * 14) * 6;
+  fig(870, 952, 1, { rot: -Math.PI / 2, la: [[60, -210], [130, -300 + thumb]], ra: [[60, -240], [130, -320 + thumb]], legs: [[-30, 0], [30, 0]], look: -0.5 });
+  phone(560, 800, 1.1, 0.6 + 0.4 * Math.sin(t * 9), -0.2);
+  title([['TU NE', C.w], ['PROCRASTINES', C.w], ['PAS PAR FLEMME.', C.o]], seg(t, 0.05, 0.45), 380, 100);
+}
+
+function s2(t, d) {
+  const hs = Math.sin(t * 2);
+  const lookUp = seg(t, 1.0, 1.4) - seg(t, 2.4, 2.8);
+  fig(540, 1280, 1.15, { la: [[-50, -200], [-15, -150]], ra: [[50, -200], [20, -160]], hy: -lookUp * 6, look: lookUp > 0.5 ? -1.2 : 1, mood: lookUp > 0.5 ? -1 : 0 });
+  phone(540, 1280 - 175 * 1.15, 1.0, 0.6 + 0.4 * Math.sin(t * 10));
+  // tâche au-dessus de la tête
+  const a = seg(t, 0.3, 0.7);
+  if (a > 0) {
+    ctx.save(); ctx.translate(540, 700 + Math.sin(t * 3) * 8); const sc = back(a); ctx.scale(sc, sc);
+    ctx.fillStyle = C.w; rrect(-260, -80, 520, 160, 28); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = `800 46px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('📄 Dossier à rendre', 0, -26); ctx.fillStyle = '#D04A00'; ctx.fillText('DEMAIN', 0, 32);
+    ctx.restore();
+  }
+  // horloge qui défile
+  const mins = Math.floor(lerp(21 * 60 + 3, 23 * 60 + 47, ease(seg(t, 0.4, d - 0.3))));
+  const hh = String(Math.floor(mins / 60)).padStart(2, '0'), mm = String(mins % 60).padStart(2, '0');
+  ctx.save(); ctx.fillStyle = C.bg2; rrect(760, 930, 240, 110, 24); ctx.fill();
+  ctx.fillStyle = mins > 23 * 60 + 30 ? C.r : C.w; ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(`${hh}:${mm}`, 880, 988); ctx.restore();
+  const split = d * 0.5;
+  if (t < split) title([['TU LE SAIS…', C.w]], seg(t, 0.05, 0.4), 330, 96);
+  else title([['ET POURTANT…', C.w], ['TU SCROLLES.', C.o]], seg(t, split, split + 0.35), 330, 96);
+}
+
+function s3(t, d) {
+  const m = ease(seg(t, 0.6, 1.8));
+  // carte qui se change en nuage
+  if (m < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - m; ctx.translate(540, 800); ctx.scale(1 - 0.5 * m, 1 - 0.5 * m);
+    ctx.fillStyle = C.w; rrect(-260, -80, 520, 160, 28); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = `800 46px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('📄 Dossier à rendre', 0, -26); ctx.fillStyle = '#D04A00'; ctx.fillText('DEMAIN', 0, 32);
+    ctx.restore();
+  }
+  const r = 270 * ease(seg(t, 0.8, 2.0)) + Math.sin(t * 2.5) * 6;
+  cloud(540, 820, r);
+  const words = [['STRESS', 0.40, 380, 760], ['PEUR DE MAL FAIRE', 0.56, 540, 860], ['ENNUI', 0.74, 700, 740]];
+  for (const [w, at, x, y] of words) {
+    const a = seg(t, d * at, d * at + 0.35);
+    if (a <= 0) continue;
+    ctx.save(); ctx.globalAlpha = cl(a * 2); ctx.translate(x, y + Math.sin(t * 3 + x) * 10); const sc = back(a); ctx.scale(sc, sc);
+    ctx.font = `900 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = C.o; ctx.fillText(w, 0, 0); ctx.restore();
+  }
+  fig(540, 1330, 0.7, { la: [[-55, -200], [-80, -140]], ra: [[55, -200], [80, -140]], look: -1.2, mood: -1 });
+  const split = d * 0.3;
+  if (t < split) title([["CE N'EST PAS", C.w], ['LA TÂCHE', C.w], ['QUE TU FUIS.', C.w]], seg(t, 0.05, 0.4), 340, 88);
+  else title([["C'EST L'ÉMOTION", C.o], ["QU'ELLE TE DONNE.", C.w]], seg(t, split, split + 0.35), 340, 88);
+}
+
+function s4(t, d) {
+  brain(540, 920, 1);
+  const push = d * 0.5;
+  const pr = ease(seg(t, push, push + 0.5));
+  const fly = easeIn(seg(t, push + 0.25, push + 1.1));
+  const rx = 400 + 110 * pr;
+  const bx = 680 + 700 * fly, by = 920 - 250 * fly;
+  blob(rx + Math.sin(t * 30) * (t < push ? 4 : 0), 930, C.r, 0, 'angry');
+  blob(bx, by, C.b, fly * 6, 'calm');
+  bubble(330, 760, 'DANGER ! ÉVITE ÇA !', C.r, seg(t, 0.4, 0.8));
+  bubble(760, 620, "Mais c'est important…", C.b, seg(t, 1.4, 1.8) * (1 - seg(t, push, push + 0.3)));
+  const relief = seg(t, d * 0.78, d * 0.78 + 0.4);
+  if (relief > 0) {
+    ctx.save(); ctx.globalAlpha = relief; ctx.font = `800 54px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = C.w;
+    ctx.fillText('😮‍💨 Soulagé… 5 minutes.', 540, 1250); ctx.restore();
+  }
+  title([['TON CERVEAU CHOISIT', C.w], ['LE SOULAGEMENT…', C.w], ['MAINTENANT.', C.o]], seg(t, 0.05, 0.4), 340, 84);
+}
+
+function s5(t, d) {
+  const g = ease(seg(t, 0.2, d - 0.3));
+  const s = lerp(1.0, 0.55, g);
+  const r = lerp(140, 360, g) + Math.sin(t * 3) * 8;
+  const fy = 1330;
+  const headTop = fy - 400 * s;
+  cloud(540, headTop - r * 0.75, r, 1, lerp(0, 1, g) > 0.5 ? '#1F1F2A' : C.cloud);
+  ctx.save(); ctx.fillStyle = C.w; ctx.font = `900 ${Math.round(lerp(40, 70, g))}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('📄 DOSSIER', 540, headTop - r * 0.75); ctx.restore();
+  fig(540, fy, s, { la: [[-60, -230], [-40, -320]], ra: [[60, -230], [40, -320]], look: -1, mood: -1 });
+  title([['PLUS TU REPOUSSES,', C.w], ['PLUS ÇA DEVIENT', C.w], ['LOURD.', C.o]], seg(t, 0.05, 0.4), 330, 86);
+}
+
+function s6(t, d) {
+  const start = 0.8;
+  const run = seg(t, start, d);
+  const secs = Math.round(300 - run * 18);
+  const label = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const ta = back(seg(t, 0.3, 0.7));
+  ctx.save(); ctx.translate(720, 960); ctx.scale(ta, ta); timer(0, 0, 150, 1 - run * 0.06, label); ctx.restore();
+  const cr = 230 * (1 - ease(seg(t, start + 0.6, d * 0.72)));
+  cloud(330, 770, cr);
+  const done = seg(t, d * 0.72, d * 0.72 + 0.3);
+  if (done > 0) for (const [x, y, k] of [[250, 720, 0], [420, 680, 1], [330, 820, 2], [200, 860, 3]]) sparkle(x, y, 0.8 + 0.3 * Math.sin(t * 6 + k), done * (0.6 + 0.4 * Math.sin(t * 5 + k)));
+  const happy = done > 0.5;
+  fig(330, 1330, 1.0, { la: [[-60, -210], [-80, -140]], ra: happy ? [[70, -300], [110, -380]] : [[60, -210], [110, -230]], mood: happy ? 1 : 0 });
+  const split = d * 0.55;
+  if (t < split) title([["L'ASTUCE :", C.w], ['« JUSTE', C.o], ['5 MINUTES »', C.o]], seg(t, 0.05, 0.4), 340, 96);
+  else title([['COMMENCER,', C.w], ["C'EST LE PLUS DUR.", C.o]], seg(t, split, split + 0.35), 340, 88);
+}
+
+function s7(t, d) {
+  const wave = Math.sin(t * 9) * 25;
+  fig(540, 1170, 1.1, { la: [[-60, -210], [-80, -140]], ra: [[80, -320], [120 + wave, -410]], mood: 1, wink: t > 0.7 && t < 1.3 });
+  const a = seg(t, d * 0.5, d * 0.5 + 0.35);
+  if (a > 0) {
+    ctx.save(); ctx.translate(540, 1290); const sc = back(a); ctx.scale(sc, sc);
+    ctx.fillStyle = C.o; rrect(-230, -50, 460, 100, 50); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = `900 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('＋ S\'ABONNER 🧠', 0, 4); ctx.restore();
+  }
+  title([['ENVOIE ÇA', C.w], ["À QUELQU'UN QUI", C.w], ['PROCRASTINE 👀', C.o]], seg(t, 0.05, 0.4), 340, 88);
+}
+
+const DRAW = [s1, s2, s3, s4, s5, s6, s7];
+const ZOOM = [[1.0, 1.08], [1.04, 1.0], [1.0, 1.06], [1.0, 1.05], [1.0, 1.1], [1.05, 1.0], [1.0, 1.04]];
+const SHAKE = [[0, 0.45, 14], [0, 0, 0], [0.8, 1.2, 6], [0, 0, 0], [0, 99, 0], [0, 0, 0], [0, 0, 0]];
+
+function render(T) {
+  let i = SCENES.length - 1;
+  for (let k = 0; k < SCENES.length; k++) if (T < STARTS[k] + SCENES[k].dur) { i = k; break; }
+  const t = T - STARTS[i], d = SCENES[i].dur;
+  // fond
+  const grd = ctx.createRadialGradient(W / 2, H * 0.45, 100, W / 2, H * 0.45, 1100);
+  grd.addColorStop(0, '#1A1A26'); grd.addColorStop(1, C.bg);
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  // zoom lent + secousses
+  const z = lerp(ZOOM[i][0], ZOOM[i][1], t / d);
+  let sx = 0, sy = 0;
+  const [a0, a1, amp0] = SHAKE[i];
+  let amp = (t >= a0 && t <= a1) ? amp0 : 0;
+  if (i === 4) amp = 10 * ease(seg(t, 1, d));
+  if (amp) { sx = Math.sin(T * 61) * amp; sy = Math.cos(T * 47) * amp; }
+  // entrée de scène : glisse depuis la droite
+  const inp = ease(seg(t, 0, 0.22));
+  const slide = i === 0 ? 0 : (1 - inp) * 160;
+  ctx.globalAlpha = i === 0 ? 1 : cl(0.2 + inp);
+  ctx.translate(W / 2 + sx + slide, H / 2 + sy); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  DRAW[i](t, d);
+  ctx.restore();
+  captions(SCENES[i].voice, t, d);
+  // fin de scène : flash bref
+  const out = seg(t, d - 0.08, d);
+  if (out > 0 && i < SCENES.length - 1) { ctx.fillStyle = `rgba(255,255,255,${0.12 * out})`; ctx.fillRect(0, 0, W, H); }
+}
+window.setScenes = setScenes;
+window.render = render;
+</script>
+</body>
+</html>

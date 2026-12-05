@@ -1,0 +1,191 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE FOU RIRE",
+     "o"
+    ]
+   ],
+   "voice": "On a ri pendant dix minutes pour rien. Note : cette personne est précieuse. À garder.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "On a ri pendant dix minutes pour rien.",
+     "Fou rire 😂"
+    ],
+    [
+     "cerveau",
+     "Note : cette personne est précieuse. À garder.",
+     "À garder 💎"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "love",
+   "dur": 6.71,
+   "line_at": [
+    0.0,
+    0.3837
+   ],
+   "line_end": [
+    0.3465,
+    0.9327
+   ]
+  },
+  {
+   "title": [
+    "PLUS",
+    [
+     "TARD",
+     "o"
+    ]
+   ],
+   "voice": "Je ne sais même plus de quoi on riait. Pas grave. Moi, je me souviens du lien.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je ne sais même plus de quoi on riait.",
+     "C'était quoi ? 🤷"
+    ],
+    [
+     "cerveau",
+     "Pas grave. Moi, je me souviens du lien.",
+     "Le lien, oui 💞"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.9,
+   "line_at": [
+    0.0,
+    0.3966
+   ],
+   "line_end": [
+    0.3542,
+    0.9235
+   ]
+  },
+  {
+   "title": [
+    "RIRE ENSEMBLE",
+    [
+     "RAPPROCHE",
+     "o"
+    ]
+   ],
+   "voice": "Des études suggèrent que les couples qui rient ensemble se sentent plus proches et plus satisfaits.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Rarement",
+       "value": 0.4,
+       "color": "#55556A",
+       "top": "😐",
+       "at": 0.2
+      },
+      {
+       "label": "Souvent",
+       "value": 0.75,
+       "color": "o",
+       "top": "😂",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 5.83
+  },
+  {
+   "title": [
+    "UN CALMANT",
+    [
+     "NATUREL",
+     "o"
+    ]
+   ],
+   "voice": "Le rire procure du bien-être et aide à faire baisser la tension.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "😂",
+     "x": 220,
+     "y": 780,
+     "size": 110,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "😆",
+     "x": 860,
+     "y": 780,
+     "size": 110,
+     "at": 0.5,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 4.39
+  },
+  {
+   "title": [
+    "PARTAGE UN",
+    [
+     "FOU RIRE",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : regarde une vidéo drôle avec quelqu'un que tu aimes. C'est bon pour le lien. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "😂",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.65
+  }
+ ],
+ "music": 47,
+ "theme": "love"
+}

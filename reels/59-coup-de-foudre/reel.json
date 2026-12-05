@@ -1,0 +1,212 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE COUP DE FOUDRE",
+     "o"
+    ]
+   ],
+   "voice": "J'ai croisé quelqu'un. Trois secondes. Trop tard. J'ai déjà prévu le mariage.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "J'ai croisé quelqu'un. Trois secondes.",
+     "Juste 3 secondes 👀"
+    ],
+    [
+     "cerveau",
+     "Trop tard. J'ai déjà prévu le mariage.",
+     "Mariage prévu 💍"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 6.29,
+   "line_at": [
+    0.0,
+    0.455
+   ],
+   "line_end": [
+    0.4153,
+    0.9285
+   ]
+  },
+  {
+   "title": [
+    "ALERTE",
+    [
+     "GÉNÉRALE",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi mon cœur bat aussi vite ? Adrénaline ! Mains moites, et tu vas dire n'importe quoi.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Pourquoi mon cœur bat aussi vite ?",
+     "Mon cœur ?! 💓"
+    ],
+    [
+     "cerveau",
+     "Adrénaline ! Mains moites, et tu vas dire n'importe quoi.",
+     "Adrénaline 🚨"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "smug",
+   "dur": 6.79,
+   "line_at": [
+    0.0,
+    0.3638
+   ],
+   "line_end": [
+    0.327,
+    0.9332
+   ]
+  },
+  {
+   "title": [
+    "PLAN",
+    [
+     "INFAILLIBLE",
+     "o"
+    ]
+   ],
+   "voice": "Bon. Je vais juste dire bonjour. Parfait. Je débranche la partie logique.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Bon. Je vais juste dire bonjour.",
+     "Juste bonjour 🙂"
+    ],
+    [
+     "cerveau",
+     "Parfait. Je débranche la partie logique.",
+     "Logique : OFF 🔌"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 6.45,
+   "line_at": [
+    0.0,
+    0.4559
+   ],
+   "line_end": [
+    0.4171,
+    0.9298
+   ]
+  },
+  {
+   "title": [
+    "CE QUI SE PASSE",
+    [
+     "VRAIMENT",
+     "o"
+    ]
+   ],
+   "voice": "En vrai, ton cerveau juge un visage en une fraction de seconde. Et l'attirance allume le circuit de la récompense : la dopamine.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💘",
+     "x": 220,
+     "y": 780,
+     "size": 120,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "✨",
+     "x": 860,
+     "y": 760,
+     "size": 100,
+     "at": 0.5,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 9.12
+  },
+  {
+   "title": [
+    "MAIS C'EST",
+    [
+     "UNE IMPRESSION",
+     "o"
+    ]
+   ],
+   "voice": "Mais un coup de foudre, c'est une impression, pas une preuve. Ton cerveau remplit les blancs avec ce qu'il espère.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "smug",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Fan de chats, c'est sûr 🐱\n(aucune idée en fait)",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 700,
+     "size": 46,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.56
+  },
+  {
+   "title": [
+    "PROFITE DE L'ÉTINCELLE,",
+    [
+     "PRENDS TON TEMPS",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : profite de l'étincelle, mais prends le temps de connaître la vraie personne. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💞",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.65
+  }
+ ],
+ "music": 29,
+ "theme": "love"
+}

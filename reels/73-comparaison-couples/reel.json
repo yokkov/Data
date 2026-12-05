@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE LENDEMAIN",
+     "o"
+    ]
+   ],
+   "voice": "Hier, tout le monde a posté des photos de couple. Et toi, tu as posté ton plateau télé.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Hier, tout le monde a posté des photos de couple.",
+     "Photos de couple 📸"
+    ],
+    [
+     "cerveau",
+     "Et toi, tu as posté ton plateau télé.",
+     "Plateau télé 🍕"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 6.34,
+   "line_at": [
+    0.0,
+    0.5174
+   ],
+   "line_end": [
+    0.478,
+    0.9294
+   ]
+  },
+  {
+   "title": [
+    "LA",
+    [
+     "COMPARAISON",
+     "o"
+    ]
+   ],
+   "voice": "Leur vie a l'air parfaite. Tu compares tes coulisses à leur vitrine.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Leur vie a l'air parfaite.",
+     "Vie parfaite ✨"
+    ],
+    [
+     "cerveau",
+     "Tu compares tes coulisses à leur vitrine.",
+     "Coulisses vs vitrine 🎭"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": 0,
+   "dur": 4.88,
+   "line_at": [
+    0.0,
+    0.4366
+   ],
+   "line_end": [
+    0.3854,
+    0.9077
+   ]
+  },
+  {
+   "title": [
+    "LA COMPARAISON",
+    [
+     "SOCIALE",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau se compare sans arrêt aux autres. Mais sur les réseaux, il ne voit que les meilleurs moments.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Vitrine",
+       "value": 0.8,
+       "color": "o",
+       "top": "📸",
+       "at": 0.2
+      },
+      {
+       "label": "Réalité",
+       "value": 0.45,
+       "color": "#55556A",
+       "top": "🫠",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.67
+  },
+  {
+   "title": [
+    "LE BONHEUR",
+    [
+     "EN SOLO EXISTE",
+     "o"
+    ]
+   ],
+   "voice": "Des études montrent que les célibataires bien entourés peuvent être aussi heureux que les personnes en couple. Les amis comptent aussi.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Les amis aussi 👯",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.79
+  },
+  {
+   "title": [
+    "SOIS TA PROPRE",
+    [
+     "VALENTINE",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : prévois une soirée avec des amis, ou juste pour toi. Le bonheur ne dépend pas d'un statut. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🥂",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.88
+  }
+ ],
+ "music": 43,
+ "theme": "love"
+}

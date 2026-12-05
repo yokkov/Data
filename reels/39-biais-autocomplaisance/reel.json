@@ -1,0 +1,201 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "RÉUSSITE : MOI.",
+    "ÉCHEC :",
+    [
+     "PAS MOI ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi, quand tu réussis, c'est grâce à toi… et quand tu rates, c'est la faute des autres ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point",
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "🏆",
+     "x": 820,
+     "y": 800,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 6.17
+  },
+  {
+   "title": [
+    [
+     "« J'AI BIEN BOSSÉ ! »",
+     "w"
+    ],
+    [
+     "« LE PROF ME DÉTESTE. »",
+     "o"
+    ]
+   ],
+   "voice": "Bonne note : « j'ai bien bossé ». Mauvaise note : « le prof me déteste », « le sujet était nul ».",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "✅ 18/20 → « Je suis fort ! »",
+       "at": 0.15
+      },
+      {
+       "t": "❌ 6/20 → « Le prof est nul ! »",
+       "at": 0.5,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.95
+  },
+  {
+   "title": [
+    "LE BIAIS",
+    [
+     "D'AUTOCOMPLAISANCE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le biais d'autocomplaisance : on attribue nos réussites à nos qualités… et nos échecs aux circonstances.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 1000,
+     "left": "Moi",
+     "leftColor": "g",
+     "right": "Pas moi",
+     "rightColor": "r",
+     "tilt": 0.0,
+     "pop": false
+    }
+   ],
+   "dur": 7.24
+  },
+  {
+   "title": [
+    "ÇA PROTÈGE",
+    [
+     "TON ESTIME.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau fait ça pour protéger ton estime de toi. C'est humain, et ça aide à garder le moral.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ce n'est pas ma faute 😌",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.35
+  },
+  {
+   "title": [
+    "MAIS ÇA EMPÊCHE",
+    [
+     "D'APPRENDRE.",
+     "o"
+    ]
+   ],
+   "voice": "Le problème : si ce n'est jamais ta faute, tu ne changes rien. Et tu refais les mêmes erreurs.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🔁",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "QU'EST-CE QUI",
+    [
+     "DÉPENDAIT DE MOI ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : après un échec, demande-toi ce qui dépendait de toi. Sans te juger, juste pour progresser. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤔",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.45
+  }
+ ],
+ "music": 25
+}

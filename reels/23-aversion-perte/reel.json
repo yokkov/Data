@@ -1,0 +1,235 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI PERDRE",
+    "FAIT PLUS MAL",
+    [
+     "QUE GAGNER ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi perdre vingt euros fait plus mal… que gagner vingt euros ne fait plaisir ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "mood": -1
+    },
+    {
+     "type": "emoji",
+     "char": "💸",
+     "x": 820,
+     "y": 800,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 5.54
+  },
+  {
+   "title": [
+    "20 € TROUVÉS…",
+    [
+     "20 € PERDUS.",
+     "o"
+    ]
+   ],
+   "voice": "Tu trouves un billet de vingt euros : sympa. Tu perds un billet de vingt euros : ta journée est gâchée.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "😊",
+     "x": 300,
+     "y": 900,
+     "size": 160,
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "+20 €",
+     "color": "g",
+     "size": 70,
+     "x": 300,
+     "y": 1120,
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "😩",
+     "x": 780,
+     "y": 900,
+     "size": 160,
+     "at": 0.5,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "-20 €",
+     "color": "r",
+     "size": 70,
+     "x": 780,
+     "y": 1120,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.22
+  },
+  {
+   "title": [
+    "L'AVERSION",
+    [
+     "À LA PERTE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'aversion à la perte : pour ton cerveau, une perte pèse environ deux fois plus lourd qu'un gain.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 1000,
+     "left": "Perte",
+     "leftColor": "r",
+     "right": "Gain",
+     "rightColor": "g",
+     "tilt": 0.3,
+     "tiltAt": 0.35,
+     "pop": false
+    }
+   ],
+   "dur": 7.06
+  },
+  {
+   "title": [
+    "UN RÉFLEXE",
+    [
+     "DE SURVIE.",
+     "o"
+    ]
+   ],
+   "voice": "Pour nos ancêtres, perdre sa nourriture pouvait être grave. Alors le cerveau protège d'abord ce qu'il a.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ne perds rien ! 😰",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.93
+  },
+  {
+   "title": [
+    "LE MARKETING",
+    [
+     "LE SAIT.",
+     "o"
+    ]
+   ],
+   "voice": "C'est pour ça que « dernière chance » ou « l'offre expire ce soir » marchent si bien : ils te font peur de perdre.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "⏰ Dernière chance !",
+       "at": 0.15,
+       "bad": true
+      },
+      {
+       "t": "🔥 Plus que 2 en stock !",
+       "at": 0.35,
+       "bad": true
+      },
+      {
+       "t": "⌛ L'offre expire ce soir !",
+       "at": 0.55,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "notif"
+    },
+    {
+     "at": 0.35,
+     "type": "notif"
+    },
+    {
+     "at": 0.55,
+     "type": "notif"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "PENSE À CE QUE",
+    [
+     "TU GAGNES.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : demande-toi ce que tu gagnes vraiment, plutôt que ce que tu as peur de perdre. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "at": 0.1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.68
+  }
+ ],
+ "music": 9
+}

@@ -1,0 +1,168 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE PONT",
+     "o"
+    ]
+   ],
+   "voice": "Ce pont bouge beaucoup trop ! Cœur qui bat vite… ça doit être l'amour !",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Ce pont bouge beaucoup trop !",
+     "Il bouge !! 😱"
+    ],
+    [
+     "cerveau",
+     "Cœur qui bat vite… ça doit être l'amour !",
+     "C'est l'amour ? 💘"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "love",
+   "dur": 5.43,
+   "line_at": [
+    0.0,
+    0.3876
+   ],
+   "line_end": [
+    0.3416,
+    0.9168
+   ]
+  },
+  {
+   "title": [
+    "ERREUR",
+    [
+     "DE DIAGNOSTIC",
+     "o"
+    ]
+   ],
+   "voice": "Non. J'ai juste peur du vide. Trop tard. Je suis amoureux du guide.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Non. J'ai juste peur du vide.",
+     "Peur du vide 🫠"
+    ],
+    [
+     "cerveau",
+     "Trop tard. Je suis amoureux du guide.",
+     "Amoureux du guide 😍"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "love",
+   "dur": 5.95,
+   "line_at": [
+    0.0,
+    0.4547
+   ],
+   "line_end": [
+    0.4127,
+    0.9245
+   ]
+  },
+  {
+   "title": [
+    "L'EXPÉRIENCE",
+    [
+     "DU PONT",
+     "o"
+    ]
+   ],
+   "voice": "Dans une expérience célèbre, des hommes traversaient un pont suspendu qui tangue. Plus d'entre eux ont ensuite rappelé la femme qui les avait interrogés.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🌉",
+     "x": 540,
+     "y": 880,
+     "size": 260,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📞",
+     "x": 860,
+     "y": 1130,
+     "size": 110,
+     "at": 0.55,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 9.78
+  },
+  {
+   "title": [
+    "TON CERVEAU SE",
+    [
+     "TROMPE D'ÉMOTION",
+     "o"
+    ]
+   ],
+   "voice": "Ton cœur bat vite à cause de la peur. Mais ton cerveau peut attribuer cette excitation à l'attirance.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "smug",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Peur ou amour ? 🤷",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "UN RENDEZ-VOUS ?",
+    [
+     "FAIS BATTRE LE CŒUR",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : pour un rendez-vous, choisis une activité qui fait battre le cœur : escalade, manège, concert. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎢",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 11.34
+  }
+ ],
+ "music": 41,
+ "theme": "love"
+}

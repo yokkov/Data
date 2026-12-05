@@ -1,0 +1,241 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI UN PRIX",
+    "BARRÉ TE DONNE",
+    [
+     "ENVIE D'ACHETER ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi un prix barré te donne autant envie d'acheter ?",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "~ 89 € ~",
+       "#9A9AAE"
+      ],
+      [
+       "39 € 🔥",
+       "o"
+      ]
+     ],
+     "x": 540,
+     "y": 860,
+     "size": 70,
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.8,
+     "pop": false,
+     "mood": 1,
+     "at": 0.4
+    }
+   ],
+   "dur": 3.38
+  },
+  {
+   "title": [
+    [
+     "« -56 % ?",
+     "w"
+    ],
+    [
+     "JE PRENDS ! »",
+     "o"
+    ]
+   ],
+   "voice": "Tu n'avais pas besoin de ce pull. Mais moins cinquante-six pour cent… ce serait bête de rater ça.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 400,
+     "y": 1330,
+     "s": 0.95,
+     "pop": false,
+     "pose": "armsup",
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "🛍️",
+     "x": 800,
+     "y": 900,
+     "size": 170,
+     "at": 0.3,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 6.69
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "D'ANCRAGE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'effet d'ancrage : le premier chiffre que tu vois devient un repère. Tout le reste est comparé à lui.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "⚓",
+     "x": 540,
+     "y": 900,
+     "size": 240,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "text",
+     "text": "89 € = le repère",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 1180,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.9
+  },
+  {
+   "title": [
+    "39 € PARAÎT",
+    [
+     "PETIT.",
+     "o"
+    ]
+   ],
+   "voice": "À côté de quatre-vingt-neuf euros, trente-neuf paraît petit. Même si c'est le vrai prix du pull.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Avant",
+       "value": 0.8,
+       "color": "#55556A",
+       "top": "89 €",
+       "at": 0.2
+      },
+      {
+       "label": "Après",
+       "value": 0.35,
+       "color": "g",
+       "top": "39 €",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.12
+  },
+  {
+   "title": [
+    "ÇA MARCHE",
+    [
+     "PARTOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Et ça marche partout : un salaire à négocier, un loyer, et même une note quand tu estimes quelque chose.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "💼 Le 1er salaire proposé",
+       "at": 0.15
+      },
+      {
+       "t": "🏠 Le 1er loyer affiché",
+       "at": 0.35
+      },
+      {
+       "t": "🔢 Le 1er chiffre entendu",
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.35,
+     "type": "pop"
+    },
+    {
+     "at": 0.55,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.37
+  },
+  {
+   "title": [
+    "ET SANS",
+    [
+     "LA RÉDUCTION ?",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : demande-toi si tu l'aurais acheté à ce prix-là, sans le prix barré. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug"
+    },
+    {
+     "type": "emoji",
+     "char": "🤔",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.31
+  }
+ ],
+ "music": 8
+}

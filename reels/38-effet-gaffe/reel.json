@@ -1,0 +1,221 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI UNE GAFFE",
+    "TE REND",
+    [
+     "PLUS SYMPA ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi une petite gaffe peut te rendre plus sympathique ?",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "shrug",
+     "mood": 1
+    },
+    {
+     "type": "emoji",
+     "char": "☕",
+     "x": 820,
+     "y": 1100,
+     "size": 130,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 3.77
+  },
+  {
+   "title": [
+    "LE BOSS PARFAIT…",
+    [
+     "RENVERSE SON CAFÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Un orateur brillant fait un super discours… puis renverse son café. Et là, toute la salle le trouve encore plus sympa.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "headhands"
+    },
+    {
+     "type": "emoji",
+     "char": "☕",
+     "x": 760,
+     "y": 1150,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "Oups ! 😅",
+     "color": "o",
+     "size": 60,
+     "x": 540,
+     "y": 760,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "shake": {
+    "from": 0.4,
+    "to": 0.48,
+    "amp": 8
+   },
+   "dur": 8.29
+  },
+  {
+   "title": [
+    "L'EFFET",
+    [
+     "GAFFE.",
+     "o"
+    ]
+   ],
+   "voice": "Des chercheurs l'ont observé : chez quelqu'un qu'on trouve déjà compétent, une petite maladresse peut augmenter la sympathie.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Parfait",
+       "value": 0.55,
+       "color": "#55556A",
+       "top": "🤖",
+       "at": 0.2
+      },
+      {
+       "label": "Petite gaffe",
+       "value": 0.8,
+       "color": "g",
+       "top": "😅",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 8.0
+  },
+  {
+   "title": [
+    "IL DEVIENT",
+    [
+     "HUMAIN.",
+     "o"
+    ]
+   ],
+   "voice": "La personne paraît plus humaine, plus proche de nous. La perfection, elle, peut mettre de la distance.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "g",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Il est comme moi ! 🥰",
+     "color": "g",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.11
+  },
+  {
+   "title": [
+    "ATTENTION :",
+    [
+     "« COMPÉTENT » D'ABORD.",
+     "o"
+    ]
+   ],
+   "voice": "Attention : ça marche surtout si on te trouve déjà compétent. Sinon, la gaffe confirme juste qu'on doutait.",
+   "els": [
+    {
+     "type": "stamp",
+     "text": "COMPÉTENT",
+     "x": 540,
+     "y": 900,
+     "s": 0.8,
+     "at": 0.2,
+     "sfx": "ding"
+    }
+   ],
+   "dur": 7.48
+  },
+  {
+   "title": [
+    "PAS BESOIN",
+    [
+     "D'ÊTRE PARFAIT.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : pas besoin d'être parfait. Assume tes petites gaffes avec le sourire. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "wave",
+     "mood": 1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.37
+  }
+ ],
+ "music": 24
+}

@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "S'AIMER SOI-MÊME",
+     "o"
+    ]
+   ],
+   "voice": "J'ai raté ma présentation. Je suis une catastrophe. Tu dirais ça à ton meilleur ami ?",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "J'ai raté ma présentation. Je suis une catastrophe.",
+     "Catastrophe 😞"
+    ],
+    [
+     "cerveau",
+     "Tu dirais ça à ton meilleur ami ?",
+     "À un ami ? 🤔"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": 0,
+   "dur": 6.11,
+   "line_at": [
+    0.0,
+    0.6181
+   ],
+   "line_end": [
+    0.5772,
+    0.9259
+   ]
+  },
+  {
+   "title": [
+    "LE",
+    [
+     "TEST",
+     "o"
+    ]
+   ],
+   "voice": "Non. Je dirais : ça arrive à tout le monde. Alors dis-le-toi aussi.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Non. Je dirais : ça arrive à tout le monde.",
+     "Ça arrive 🤝"
+    ],
+    [
+     "cerveau",
+     "Alors dis-le-toi aussi.",
+     "À toi aussi 💗"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.74,
+   "line_at": [
+    0.0,
+    0.617
+   ],
+   "line_end": [
+    0.5734,
+    0.9219
+   ]
+  },
+  {
+   "title": [
+    "L'AUTO-",
+    [
+     "COMPASSION",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'auto-compassion : se parler avec la même gentillesse qu'à un ami. Ce n'est pas de la faiblesse.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Parle-toi gentiment 💗",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.82
+  },
+  {
+   "title": [
+    "ÇA AIDE",
+    [
+     "À AVANCER",
+     "o"
+    ]
+   ],
+   "voice": "Des études suggèrent que l'auto-compassion aide à rebondir après un échec, et à moins ruminer.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Critique",
+       "value": 0.4,
+       "color": "#55556A",
+       "top": "😣",
+       "at": 0.2
+      },
+      {
+       "label": "Douceur",
+       "value": 0.72,
+       "color": "o",
+       "top": "💗",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.51
+  },
+  {
+   "title": [
+    "LA PREMIÈRE",
+    [
+     "HISTOIRE D'AMOUR",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : ce soir, écris-toi une phrase gentille, comme à un ami. Merci d'avoir suivi ce mois de l'amour. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💗",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 10.85
+  }
+ ],
+ "music": 56,
+ "theme": "love"
+}

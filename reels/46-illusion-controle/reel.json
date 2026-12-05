@@ -1,0 +1,210 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU SOUFFLES",
+    "SUR",
+    [
+     "LES DÉS ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu souffles sur les dés… ou tu les lances plus fort quand tu veux un six ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎲",
+     "x": 540,
+     "y": 880,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 0.8,
+     "pop": false,
+     "pose": "armsup"
+    }
+   ],
+   "dur": 5.18
+  },
+  {
+   "title": [
+    "TES PETITS",
+    [
+     "RITUELS.",
+     "o"
+    ]
+   ],
+   "voice": "Choisir tes numéros au loto, appuyer dix fois sur le bouton de l'ascenseur, porter ton t-shirt porte-bonheur…",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "🎰 « Mes » numéros",
+       "at": 0.12
+      },
+      {
+       "t": "🛗 Appuyer 10 fois",
+       "at": 0.32
+      },
+      {
+       "t": "👕 Le t-shirt porte-bonheur",
+       "at": 0.52
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.12,
+     "type": "pop"
+    },
+    {
+     "at": 0.32,
+     "type": "pop"
+    },
+    {
+     "at": 0.52,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.84
+  },
+  {
+   "title": [
+    "L'ILLUSION",
+    [
+     "DE CONTRÔLE.",
+     "o"
+    ]
+   ],
+   "voice": "C'est l'illusion de contrôle : on croit pouvoir influencer des choses qui dépendent en fait du hasard.",
+   "els": [
+    {
+     "type": "slot",
+     "x": 520,
+     "y": 950,
+     "stops": [
+      0.45,
+      0.6,
+      0.75
+     ],
+     "final": [
+      0,
+      2,
+      4
+     ],
+     "pop": false
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "spin",
+     "len": 1.2
+    }
+   ],
+   "dur": 6.46
+  },
+  {
+   "title": [
+    "LE HASARD",
+    [
+     "FAIT PEUR.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau déteste ne rien contrôler. Croire qu'il a une influence, même fausse, le rassure.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "C'est moi qui décide ! 😤",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 42
+    }
+   ],
+   "dur": 6.9
+  },
+  {
+   "title": [
+    "PARFOIS,",
+    [
+     "ÇA COÛTE.",
+     "o"
+    ]
+   ],
+   "voice": "Le problème : ça peut pousser à trop parier, ou à s'acharner sur ce qu'on ne peut pas changer.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💸",
+     "x": 540,
+     "y": 900,
+     "size": 220,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 6.25
+  },
+  {
+   "title": [
+    "CONTRÔLE CE QUI",
+    [
+     "DÉPEND DE TOI.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : concentre ton énergie sur ce qui dépend vraiment de toi. Le reste, laisse-le aller. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "scale",
+     "x": 540,
+     "y": 980,
+     "left": "Moi",
+     "leftColor": "g",
+     "right": "Hasard",
+     "rightColor": "#9A9AAE",
+     "tilt": 0.25,
+     "tiltAt": 0.2,
+     "pop": false
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.44
+  }
+ ],
+ "music": 11
+}

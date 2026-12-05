@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE 1ER RENDEZ-VOUS",
+     "o"
+    ]
+   ],
+   "voice": "Je crois que ça s'est plutôt bien passé. Tu as fait une blague nulle à 20h12. C'est mort.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je crois que ça s'est plutôt bien passé.",
+     "Plutôt bien ? 🙂"
+    ],
+    [
+     "cerveau",
+     "Tu as fait une blague nulle à 20h12. C'est mort.",
+     "Blague nulle 💀"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.5,
+   "line_at": [
+    0.0,
+    0.3801
+   ],
+   "line_end": [
+    0.3416,
+    0.9306
+   ]
+  },
+  {
+   "title": [
+    "LE",
+    [
+     "LENDEMAIN",
+     "o"
+    ]
+   ],
+   "voice": "Message reçu : on se revoit samedi ? Impossible. C'est sûrement une erreur.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Message reçu : on se revoit samedi ?",
+     "On se revoit ?! 😳"
+    ],
+    [
+     "cerveau",
+     "Impossible. C'est sûrement une erreur.",
+     "Une erreur ?! 🤔"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "panic",
+   "dur": 6.19,
+   "line_at": [
+    0.0,
+    0.4877
+   ],
+   "line_end": [
+    0.4473,
+    0.9266
+   ]
+  },
+  {
+   "title": [
+    "L'ÉCART",
+    [
+     "D'APPRÉCIATION",
+     "o"
+    ]
+   ],
+   "voice": "Des chercheurs ont montré qu'après une conversation, on sous-estime souvent à quel point l'autre nous a apprécié.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Ton avis",
+       "value": 0.4,
+       "color": "#55556A",
+       "top": "🤔",
+       "at": 0.2
+      },
+      {
+       "label": "Son avis",
+       "value": 0.75,
+       "color": "o",
+       "top": "😊",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.85
+  },
+  {
+   "title": [
+    "TON CERVEAU",
+    [
+     "SE CRITIQUE TROP",
+     "o"
+    ]
+   ],
+   "voice": "Pendant que tu repenses à ta blague ratée, l'autre se souvient surtout d'un bon moment.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "sad",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ma blague… 😩",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 5.57
+  },
+  {
+   "title": [
+    "TU PLAIS PLUS",
+    [
+     "QUE TU CROIS",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : après un rendez-vous, rappelle-toi que tu as sûrement fait meilleure impression que tu le penses. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "✨",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.51
+  }
+ ],
+ "music": 46,
+ "theme": "love"
+}

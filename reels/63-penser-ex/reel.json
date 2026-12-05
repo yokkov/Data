@@ -1,0 +1,201 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "L'EX",
+     "o"
+    ]
+   ],
+   "voice": "C'est bon, j'ai tourné la page. Super. Tiens, votre chanson passe à la radio.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "C'est bon, j'ai tourné la page.",
+     "Page tournée ✅"
+    ],
+    [
+     "cerveau",
+     "Super. Tiens, votre chanson passe à la radio.",
+     "Votre chanson 🎵"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 6.66,
+   "line_at": [
+    0.0,
+    0.3709
+   ],
+   "line_end": [
+    0.3334,
+    0.9318
+   ]
+  },
+  {
+   "title": [
+    "21H.",
+    [
+     "CANAPÉ.",
+     "o"
+    ]
+   ],
+   "voice": "Je regarde juste son profil. Une seconde. Et ses photos de 2019, aussi.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je regarde juste son profil. Une seconde.",
+     "Une seconde 📱"
+    ],
+    [
+     "cerveau",
+     "Et ses photos de 2019, aussi.",
+     "Photos de 2019 🔍"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 6.84,
+   "line_at": [
+    0.0,
+    0.5216
+   ],
+   "line_end": [
+    0.485,
+    0.934
+   ]
+  },
+  {
+   "title": [
+    [
+     "MINUIT",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi je pense encore à cette personne ? Parce que je suis en manque. Littéralement.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Pourquoi je pense encore à cette personne ?",
+     "Pourquoi ?! 😩"
+    ],
+    [
+     "cerveau",
+     "Parce que je suis en manque. Littéralement.",
+     "En manque 💔"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "sad",
+   "dur": 6.24,
+   "line_at": [
+    0.0,
+    0.4378
+   ],
+   "line_end": [
+    0.3977,
+    0.9276
+   ]
+  },
+  {
+   "title": [
+    "COMME UN",
+    [
+     "SEVRAGE",
+     "o"
+    ]
+   ],
+   "voice": "Après une rupture, le cerveau active des zones liées à la récompense et au manque, un peu comme lors d'un sevrage.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "sad",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💔",
+     "x": 860,
+     "y": 760,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.45
+  },
+  {
+   "title": [
+    "CHAQUE COUP D'ŒIL",
+    [
+     "RELANCE LE MANQUE",
+     "o"
+    ]
+   ],
+   "voice": "Chaque fois que tu regardes son profil, tu redonnes une petite dose à ton cerveau. Et le manque repart.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📱",
+     "x": 380,
+     "y": 880,
+     "size": 180,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🔁",
+     "x": 700,
+     "y": 880,
+     "size": 160,
+     "at": 0.45,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.85
+  },
+  {
+   "title": [
+    "MOINS TU REGARDES,",
+    [
+     "PLUS ÇA PASSE",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : masque son profil quelque temps. Ton cerveau a besoin d'une pause pour guérir. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🩹",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.15
+  }
+ ],
+ "music": 33,
+ "theme": "love"
+}

@@ -1,0 +1,221 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "POURQUOI TU SUIS",
+    "LE GROUPE",
+    [
+     "MÊME QUAND IL A TORT ?",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi tu suis l'avis du groupe… même quand tu penses qu'il a tort ?",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 5,
+     "gap": 190,
+     "marks": "🐑",
+     "color": "#C9C9D6",
+     "pop": false
+    }
+   ],
+   "dur": 4.63
+  },
+  {
+   "title": [
+    "UNE EXPÉRIENCE",
+    [
+     "CÉLÈBRE.",
+     "o"
+    ]
+   ],
+   "voice": "Dans une expérience célèbre, on montre des lignes. La réponse est évidente. Mais tout le groupe donne exprès la mauvaise.",
+   "els": [
+    {
+     "type": "card",
+     "lines": [
+      [
+       "Quelle ligne est pareille ?",
+       "#111"
+      ],
+      [
+       "A ▬▬   B ▬▬▬▬   C ▬",
+       "#111"
+      ]
+     ],
+     "x": 540,
+     "y": 860,
+     "size": 48,
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "Le groupe : « C ! »",
+     "color": "r",
+     "size": 60,
+     "x": 540,
+     "y": 1150,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.05
+  },
+  {
+   "title": [
+    "ET LÀ…",
+    [
+     "BEAUCOUP SUIVENT.",
+     "o"
+    ]
+   ],
+   "voice": "Résultat : beaucoup de participants ont donné la mauvaise réponse au moins une fois… juste pour faire comme les autres.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 230,
+     "marks": "C",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1060,
+     "s": 0.55,
+     "pop": false,
+     "mood": -1,
+     "at": 0.35,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.76
+  },
+  {
+   "title": [
+    "LE CONFORMISME.",
+    [
+     "UN BESOIN D'APPARTENIR.",
+     "o"
+    ]
+   ],
+   "voice": "C'est le conformisme. Pour ton cerveau, être rejeté du groupe, c'était dangereux. Alors il préfère suivre.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "r",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Ne te fais pas remarquer ! 😬",
+     "color": "r",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 7.69
+  },
+  {
+   "title": [
+    "UN SEUL ALLIÉ",
+    [
+     "CHANGE TOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Mais il suffisait souvent qu'une seule autre personne donne la bonne réponse… pour que les participants osent aussi.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Seul contre tous",
+       "value": 0.35,
+       "color": "#55556A",
+       "top": "😟",
+       "at": 0.2
+      },
+      {
+       "label": "Avec 1 allié",
+       "value": 0.8,
+       "color": "g",
+       "top": "🤝",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.27
+  },
+  {
+   "title": [
+    "SOIS",
+    [
+     "CET ALLIÉ.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : ose donner ton avis. Tu donneras peut-être du courage à quelqu'un d'autre. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup",
+     "color": "#FF7A1A",
+     "at": 0.1
+    },
+    {
+     "type": "sparkles",
+     "x": 540,
+     "y": 760,
+     "at": 0.15,
+     "sfx": "chime"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.5
+  }
+ ],
+ "music": 17
+}

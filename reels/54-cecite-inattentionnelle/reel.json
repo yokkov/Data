@@ -1,0 +1,213 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "COMMENT RATER",
+    [
+     "UN GORILLE ?",
+     "o"
+    ]
+   ],
+   "voice": "Comment peut-on ne pas voir… un gorille juste devant nos yeux ?",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🦍",
+     "x": 540,
+     "y": 880,
+     "size": 240,
+     "pop": false,
+     "bob": true
+    }
+   ],
+   "dur": 4.37
+  },
+  {
+   "title": [
+    "COMPTE",
+    [
+     "LES PASSES.",
+     "o"
+    ]
+   ],
+   "voice": "Dans une expérience célèbre, on demande de compter les passes entre joueurs de basket. Facile.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 230,
+     "marks": "🏀",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "text",
+     "text": "Passes : 1… 2… 3…",
+     "color": "o",
+     "size": 56,
+     "x": 540,
+     "y": 760,
+     "at": 0.3,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.75
+  },
+  {
+   "title": [
+    "UN GORILLE",
+    [
+     "TRAVERSE.",
+     "o"
+    ]
+   ],
+   "voice": "Pendant ce temps, une personne déguisée en gorille traverse la scène. Et une grande partie des gens ne la voit pas.",
+   "els": [
+    {
+     "type": "people",
+     "x": 540,
+     "y": 1250,
+     "n": 4,
+     "gap": 230,
+     "marks": "🏀",
+     "color": "#C9C9D6",
+     "pop": false
+    },
+    {
+     "type": "emoji",
+     "char": "🦍",
+     "x": 100,
+     "y": 900,
+     "size": 150,
+     "at": 0.2,
+     "sfx": "pop",
+     "move": {
+      "at": 0.25,
+      "dur": 0.5,
+      "x": 980
+     }
+    }
+   ],
+   "dur": 7.4
+  },
+  {
+   "title": [
+    "LA CÉCITÉ",
+    [
+     "D'INATTENTION.",
+     "o"
+    ]
+   ],
+   "voice": "C'est la cécité d'inattention : concentré sur une tâche, ton cerveau peut ignorer quelque chose d'énorme.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "b",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je compte, ne me dérange pas 🏀",
+     "color": "b",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop",
+     "size": 40
+    }
+   ],
+   "dur": 7.06
+  },
+  {
+   "title": [
+    "UN FILTRE",
+    [
+     "TRÈS STRICT.",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau filtre tout ce qui ne sert pas à ta tâche. C'est efficace… mais parfois dangereux.",
+   "els": [
+    {
+     "type": "comments",
+     "x": 540,
+     "y": 940,
+     "pop": false,
+     "items": [
+      {
+       "t": "📱 Téléphone au volant",
+       "at": 0.15,
+       "bad": true
+      },
+      {
+       "t": "🚶 Piéton pas vu",
+       "at": 0.4,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.15,
+     "type": "pop"
+    },
+    {
+     "at": 0.4,
+     "type": "pop"
+    }
+   ],
+   "dur": 6.9
+  },
+  {
+   "title": [
+    "AU VOLANT,",
+    [
+     "LÂCHE LE TÉLÉPHONE.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : au volant, lâche le téléphone. Ton cerveau ne peut pas tout voir à la fois. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point"
+    },
+    {
+     "type": "emoji",
+     "char": "🚗",
+     "x": 820,
+     "y": 760,
+     "size": 120,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.84
+  }
+ ],
+ "music": 19
+}
