@@ -26,3 +26,5 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 - Voix : la même voix Google de janvier pour tous (l'utilisateur a refusé les voix modifiées).
 - Musique : boîte à musique, variantes 29 à 56 (une par Reel). La guitare synthétisée a été refusée.
 - vidIQ (voix pro / musique IA) : trop peu de crédits (3) pour l'utiliser.
+- Vidéos hébergées au commit 3d7c28f9937476570df82a14ea13a024fc155b24 (28 URL vérifiées 200).
+- 28 publications programmées (send_later, 18h45 Paris, 1er → 28 févr.) ; la dernière propose de préparer mars.
