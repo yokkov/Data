@@ -1,0 +1,190 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE PETIT GESTE",
+     "o"
+    ]
+   ],
+   "voice": "Regarde cet oiseau par la fenêtre ! Attention : ce n'est pas l'oiseau qui compte.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Regarde cet oiseau par la fenêtre !",
+     "Un oiseau ! 🐦"
+    ],
+    [
+     "cerveau",
+     "Attention : ce n'est pas l'oiseau qui compte.",
+     "Pas l'oiseau 👀"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "smug",
+   "dur": 6.03,
+   "line_at": [
+    0.0,
+    0.44
+   ],
+   "line_end": [
+    0.3986,
+    0.9252
+   ]
+  },
+  {
+   "title": [
+    "ET SI",
+    [
+     "ON M'IGNORE ?",
+     "o"
+    ]
+   ],
+   "voice": "Et si l'autre répond juste : hmm ? Alors, petit pincement. Ça compte aussi.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et si l'autre répond juste : hmm ?",
+     "Hmm… 😶"
+    ],
+    [
+     "cerveau",
+     "Alors, petit pincement. Ça compte aussi.",
+     "Petit pincement 💔"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "sad",
+   "dur": 6.53,
+   "line_at": [
+    0.0,
+    0.4543
+   ],
+   "line_end": [
+    0.416,
+    0.9304
+   ]
+  },
+  {
+   "title": [
+    "LES PETITES",
+    [
+     "DEMANDES",
+     "o"
+    ]
+   ],
+   "voice": "Un chercheur a observé que les couples se lancent sans cesse de petites demandes d'attention. Un oiseau, une blague, un regard.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🐦",
+     "x": 260,
+     "y": 880,
+     "size": 150,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "💬",
+     "x": 540,
+     "y": 880,
+     "size": 150,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "👀",
+     "x": 820,
+     "y": 880,
+     "size": 150,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.29
+  },
+  {
+   "title": [
+    "Y RÉPONDRE",
+    [
+     "CHANGE TOUT",
+     "o"
+    ]
+   ],
+   "voice": "Les couples qui durent répondent bien plus souvent à ces petites demandes. Même un simple : oh, il est beau !",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Ignorer",
+       "value": 0.35,
+       "color": "#55556A",
+       "top": "🙄",
+       "at": 0.2
+      },
+      {
+       "label": "Répondre",
+       "value": 0.8,
+       "color": "o",
+       "top": "😊",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.09
+  },
+  {
+   "title": [
+    "RÉPONDS",
+    [
+     "AUX PETITS RIENS",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : aujourd'hui, quand quelqu'un veut te montrer un truc, lève les yeux et réponds. Vraiment. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🐦",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.83
+  }
+ ],
+ "music": 54,
+ "theme": "love"
+}

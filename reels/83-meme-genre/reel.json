@@ -1,0 +1,177 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE MÊME GENRE",
+     "o"
+    ]
+   ],
+   "voice": "Nouvelle rencontre ! Rien à voir avec mon ex ! Même humour, même distance, même façon de disparaître.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Nouvelle rencontre ! Rien à voir avec mon ex !",
+     "Rien à voir ! 😃"
+    ],
+    [
+     "cerveau",
+     "Même humour, même distance, même façon de disparaître.",
+     "Copie conforme 📠"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "smug",
+   "dur": 8.09,
+   "line_at": [
+    0.0,
+    0.4507
+   ],
+   "line_end": [
+    0.4198,
+    0.9447
+   ]
+  },
+  {
+   "title": [
+    "PRISE DE",
+    [
+     "CONSCIENCE",
+     "o"
+    ]
+   ],
+   "voice": "Pourquoi je tombe toujours sur le même genre ? Parce que le connu me rassure. Même quand ça fait mal.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Pourquoi je tombe toujours sur le même genre ?",
+     "Encore ?! 😩"
+    ],
+    [
+     "cerveau",
+     "Parce que le connu me rassure. Même quand ça fait mal.",
+     "Le connu rassure 🧸"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "sad",
+   "dur": 7.13,
+   "line_at": [
+    0.0,
+    0.4014
+   ],
+   "line_end": [
+    0.3664,
+    0.9363
+   ]
+  },
+  {
+   "title": [
+    "LE FAMILIER",
+    [
+     "ATTIRE",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau est attiré par ce qui lui est familier, y compris des façons d'aimer apprises tôt dans la vie.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "smug",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je connais ça ! 🧸",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.35
+  },
+  {
+   "title": [
+    "UN SCHÉMA",
+    [
+     "PEUT CHANGER",
+     "o"
+    ]
+   ],
+   "voice": "Repérer ce schéma, c'est déjà le premier pas. Avec du temps, et parfois de l'aide, on peut choisir autrement.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🔁",
+     "x": 330,
+     "y": 880,
+     "size": 170,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "→",
+     "color": "w",
+     "size": 120,
+     "x": 540,
+     "y": 880,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🌱",
+     "x": 750,
+     "y": 880,
+     "size": 170,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.76
+  },
+  {
+   "title": [
+    "REPÈRE",
+    [
+     "TES SCHÉMAS",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : liste ce que tes histoires passées avaient en commun. C'est souvent très parlant. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📝",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.5
+  }
+ ],
+ "music": 53,
+ "theme": "love"
+}

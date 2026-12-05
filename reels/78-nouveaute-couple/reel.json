@@ -1,0 +1,181 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LA ROUTINE",
+     "o"
+    ]
+   ],
+   "voice": "Ce soir : pâtes, série, canapé. Comme hier. Zzz… Réveille-moi quand il se passe un truc.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Ce soir : pâtes, série, canapé. Comme hier.",
+     "Comme hier 🍝"
+    ],
+    [
+     "cerveau",
+     "Zzz… Réveille-moi quand il se passe un truc.",
+     "Zzz… 😴"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "sad",
+   "dur": 8.98,
+   "line_at": [
+    0.0,
+    0.5427
+   ],
+   "line_end": [
+    0.5149,
+    0.95
+   ]
+  },
+  {
+   "title": [
+    "NOUVEAU",
+    [
+     "PLAN",
+     "o"
+    ]
+   ],
+   "voice": "Et si on essayait un cours de danse ? Nouveauté détectée ! Dopamine en route !",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et si on essayait un cours de danse ?",
+     "Cours de danse ? 💃"
+    ],
+    [
+     "cerveau",
+     "Nouveauté détectée ! Dopamine en route !",
+     "Dopamine ! ⚡"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "love",
+   "dur": 6.0,
+   "line_at": [
+    0.0,
+    0.4248
+   ],
+   "line_end": [
+    0.3831,
+    0.9255
+   ]
+  },
+  {
+   "title": [
+    "LA NOUVEAUTÉ",
+    [
+     "RÉVEILLE",
+     "o"
+    ]
+   ],
+   "voice": "Ton cerveau adore la nouveauté : elle active le circuit de la dopamine, comme au début d'une histoire.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Encore du nouveau ! ⚡",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.14
+  },
+  {
+   "title": [
+    "UNE ÉTUDE",
+    [
+     "L'A TESTÉ",
+     "o"
+    ]
+   ],
+   "voice": "Des couples qui faisaient ensemble des activités nouvelles et stimulantes se disaient ensuite plus satisfaits de leur relation.",
+   "els": [
+    {
+     "type": "bars",
+     "x": 540,
+     "y": 1180,
+     "pop": false,
+     "items": [
+      {
+       "label": "Routine",
+       "value": 0.4,
+       "color": "#55556A",
+       "top": "🛋️",
+       "at": 0.2
+      },
+      {
+       "label": "Nouveau",
+       "value": 0.72,
+       "color": "o",
+       "top": "🎳",
+       "at": 0.5
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "type": "pop"
+    },
+    {
+     "at": 0.5,
+     "type": "pop"
+    }
+   ],
+   "dur": 7.22
+  },
+  {
+   "title": [
+    "ESSAIE UN TRUC",
+    [
+     "JAMAIS FAIT",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : cette semaine, faites ensemble une chose que vous n'avez jamais faite. Même toute petite. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎳",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.65
+  }
+ ],
+ "music": 48,
+ "theme": "love"
+}
