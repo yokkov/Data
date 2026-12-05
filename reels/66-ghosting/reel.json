@@ -1,0 +1,177 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE GHOSTING",
+     "o"
+    ]
+   ],
+   "voice": "Trois semaines qu'on se parle. Et là, plus rien. C'est forcément ta faute. Relis tout depuis le début.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Trois semaines qu'on se parle. Et là, plus rien.",
+     "Plus rien… 👻"
+    ],
+    [
+     "cerveau",
+     "C'est forcément ta faute. Relis tout depuis le début.",
+     "Relis TOUT 📜"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 7.67,
+   "line_at": [
+    0.0,
+    0.4958
+   ],
+   "line_end": [
+    0.4632,
+    0.9419
+   ]
+  },
+  {
+   "title": [
+    "LES",
+    [
+     "HYPOTHÈSES",
+     "o"
+    ]
+   ],
+   "voice": "Peut-être que mon emoji était bizarre ? Ou un enlèvement par des extraterrestres.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Peut-être que mon emoji était bizarre ?",
+     "Mon emoji ?! 🙃"
+    ],
+    [
+     "cerveau",
+     "Ou un enlèvement par des extraterrestres.",
+     "Les aliens 👽"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 5.79,
+   "line_at": [
+    0.0,
+    0.4628
+   ],
+   "line_end": [
+    0.4196,
+    0.9229
+   ]
+  },
+  {
+   "title": [
+    "POURQUOI ÇA",
+    [
+     "FAIT SI MAL",
+     "o"
+    ]
+   ],
+   "voice": "Le ghosting fait mal parce que ton cerveau déteste l'incertitude. Sans explication, il en invente… et souvent contre toi.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "sad",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Pourquoi ?! 😢",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.7
+  },
+  {
+   "title": [
+    "LE REJET FAIT MAL",
+    [
+     "POUR DE VRAI",
+     "o"
+    ]
+   ],
+   "voice": "Des études montrent que le rejet social active des zones du cerveau proches de celles de la douleur physique.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💔",
+     "x": 330,
+     "y": 880,
+     "size": 180,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "text",
+     "text": "≈",
+     "color": "w",
+     "size": 120,
+     "x": 540,
+     "y": 880,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🤕",
+     "x": 750,
+     "y": 880,
+     "size": 180,
+     "at": 0.5,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.54
+  },
+  {
+   "title": [
+    "SON SILENCE",
+    [
+     "NE DIT RIEN DE TOI",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : le ghosting en dit plus sur l'autre que sur toi. Ne cherche pas la faute dans tes messages. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🫶",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.57
+  }
+ ],
+ "music": 36,
+ "theme": "love"
+}

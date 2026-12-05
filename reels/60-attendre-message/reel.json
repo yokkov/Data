@@ -1,0 +1,213 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LE MESSAGE",
+     "o"
+    ]
+   ],
+   "voice": "Je lui ai écrit il y a deux minutes. Toujours rien ? C'est fini. Tout est fini.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je lui ai écrit il y a deux minutes.",
+     "Message envoyé 📩"
+    ],
+    [
+     "cerveau",
+     "Toujours rien ? C'est fini. Tout est fini.",
+     "C'EST FINI 😱"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.06,
+   "line_at": [
+    0.0,
+    0.4163
+   ],
+   "line_end": [
+    0.375,
+    0.9249
+   ]
+  },
+  {
+   "title": [
+    "VU",
+    [
+     "À 21H04",
+     "o"
+    ]
+   ],
+   "voice": "Bon. C'est marqué vu. Parfait. Analysons ce silence pendant trois heures.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Bon. C'est marqué vu.",
+     "Vu… 👀"
+    ],
+    [
+     "cerveau",
+     "Parfait. Analysons ce silence pendant trois heures.",
+     "Analyse : 3h ⏳"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 6.11,
+   "line_at": [
+    0.0,
+    0.3487
+   ],
+   "line_end": [
+    0.3078,
+    0.9259
+   ]
+  },
+  {
+   "title": [
+    "NOTIF",
+    [
+     "!!!",
+     "o"
+    ]
+   ],
+   "voice": "Une notification ! Ah non. C'est la météo.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Une notification !",
+     "NOTIF ! 📱"
+    ],
+    [
+     "cerveau",
+     "Ah non. C'est la météo.",
+     "La météo ☁️"
+    ]
+   ],
+   "tmood": 1,
+   "bmood": "sad",
+   "dur": 4.17,
+   "line_at": [
+    0.0,
+    0.4108
+   ],
+   "line_end": [
+    0.3508,
+    0.8931
+   ]
+  },
+  {
+   "title": [
+    "POURQUOI C'EST",
+    [
+     "SI ADDICTIF",
+     "o"
+    ]
+   ],
+   "voice": "Une réponse qui peut arriver… ou pas, c'est une récompense incertaine. Et c'est exactement ce qui excite le plus ton circuit de la dopamine.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "panic",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📱",
+     "x": 860,
+     "y": 760,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 9.62
+  },
+  {
+   "title": [
+    "COMME UNE",
+    [
+     "MACHINE À SOUS",
+     "o"
+    ]
+   ],
+   "voice": "C'est le même principe que les machines à sous : on ne sait pas quand ça tombe, alors on vérifie encore et encore.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🎰",
+     "x": 540,
+     "y": 880,
+     "size": 260,
+     "at": 0.2,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📱",
+     "x": 230,
+     "y": 1150,
+     "size": 110,
+     "at": 0.45,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "📱",
+     "x": 850,
+     "y": 1150,
+     "size": 110,
+     "at": 0.6,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 7.42
+  },
+  {
+   "title": [
+    "POSE LE TÉLÉPHONE,",
+    [
+     "VIS TA SOIRÉE",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : mets ton téléphone dans une autre pièce pendant une heure. La réponse sera là quand même. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "📵",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.38
+  }
+ ],
+ "music": 30,
+ "theme": "love"
+}

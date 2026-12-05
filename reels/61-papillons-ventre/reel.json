@@ -1,0 +1,212 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LES PAPILLONS",
+     "o"
+    ]
+   ],
+   "voice": "Je revois mon crush ce soir. Mode stress activé ! Lâchez les papillons !",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Je revois mon crush ce soir.",
+     "Ce soir 😍"
+    ],
+    [
+     "cerveau",
+     "Mode stress activé ! Lâchez les papillons !",
+     "Lâchez-les 🦋"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "love",
+   "dur": 5.98,
+   "line_at": [
+    0.0,
+    0.3913
+   ],
+   "line_end": [
+    0.3495,
+    0.9242
+   ]
+  },
+  {
+   "title": [
+    "PROBLÈME",
+    [
+     "TECHNIQUE",
+     "o"
+    ]
+   ],
+   "voice": "J'ai plus du tout faim. Normal. J'ai mis la digestion en pause.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "J'ai plus du tout faim.",
+     "Plus faim ?! 🍝"
+    ],
+    [
+     "cerveau",
+     "Normal. J'ai mis la digestion en pause.",
+     "Digestion : PAUSE ⏸️"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 5.22,
+   "line_at": [
+    0.0,
+    0.3331
+   ],
+   "line_end": [
+    0.2852,
+    0.9136
+   ]
+  },
+  {
+   "title": [
+    "ÇA",
+    [
+     "CONTINUE",
+     "o"
+    ]
+   ],
+   "voice": "Et pourquoi j'ai les mains moites ? Bonus offert par la maison.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "Et pourquoi j'ai les mains moites ?",
+     "Mains moites 💦"
+    ],
+    [
+     "cerveau",
+     "Bonus offert par la maison.",
+     "Cadeau 🎁"
+    ]
+   ],
+   "tmood": -1,
+   "bmood": "smug",
+   "dur": 4.75,
+   "line_at": [
+    0.0,
+    0.4761
+   ],
+   "line_end": [
+    0.4235,
+    0.905
+   ]
+  },
+  {
+   "title": [
+    "CE QUI SE PASSE",
+    [
+     "VRAIMENT",
+     "o"
+    ]
+   ],
+   "voice": "En vrai, l'émotion déclenche ta réponse au stress : adrénaline, cœur qui accélère, et ta digestion ralentit.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "panic",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🦋",
+     "x": 230,
+     "y": 760,
+     "size": 110,
+     "at": 0.3,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "emoji",
+     "char": "🦋",
+     "x": 850,
+     "y": 820,
+     "size": 100,
+     "at": 0.5,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 8.1
+  },
+  {
+   "title": [
+    "TON VENTRE",
+    [
+     "TE PARLE",
+     "o"
+    ]
+   ],
+   "voice": "Ton ventre est relié à ton cerveau par des millions de neurones. Alors quand ta tête s'emballe, ton ventre le sent.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "love",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Allô le ventre ? 📞",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 7.27
+  },
+  {
+   "title": [
+    "RESPIRE LENTEMENT,",
+    [
+     "ÇA CALME LE TRAC",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : avant le rendez-vous, respire lentement, en soufflant longtemps. Ça calme ton corps. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "🌬️",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.54
+  }
+ ],
+ "music": 31,
+ "theme": "love"
+}

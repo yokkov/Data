@@ -1,0 +1,167 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "TOI VS TON CERVEAU :",
+    [
+     "LA JALOUSIE",
+     "o"
+    ]
+   ],
+   "voice": "C'est qui, cette personne qui like toutes ses photos ? Ennemi détecté. Lance l'enquête.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "C'est qui, cette personne qui like toutes ses photos ?",
+     "C'est qui ?! 🤨"
+    ],
+    [
+     "cerveau",
+     "Ennemi détecté. Lance l'enquête.",
+     "Enquête 🕵️"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "panic",
+   "dur": 6.5,
+   "line_at": [
+    0.0,
+    0.5046
+   ],
+   "line_end": [
+    0.4662,
+    0.9306
+   ]
+  },
+  {
+   "title": [
+    "3 HEURES",
+    [
+     "D'ENQUÊTE",
+     "o"
+    ]
+   ],
+   "voice": "C'est… sa cousine. Fausse alerte. Je garde le dossier quand même.",
+   "els": [],
+   "duo": true,
+   "lines": [
+    [
+     "toi",
+     "C'est… sa cousine.",
+     "Sa cousine… 😅"
+    ],
+    [
+     "cerveau",
+     "Fausse alerte. Je garde le dossier quand même.",
+     "Je garde le dossier 📁"
+    ]
+   ],
+   "tmood": 0,
+   "bmood": "smug",
+   "dur": 5.87,
+   "line_at": [
+    0.0,
+    0.3586
+   ],
+   "line_end": [
+    0.316,
+    0.9237
+   ]
+  },
+  {
+   "title": [
+    "UN SYSTÈME",
+    [
+     "D'ALARME",
+     "o"
+    ]
+   ],
+   "voice": "La jalousie, c'est une alarme très ancienne : ton cerveau a peur de perdre un lien important. Il préfère une fausse alerte à un vrai danger.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "panic",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🚨",
+     "x": 860,
+     "y": 760,
+     "size": 120,
+     "at": 0.4,
+     "sfx": "pop",
+     "bob": true
+    }
+   ],
+   "dur": 9.23
+  },
+  {
+   "title": [
+    "MAIS L'ALARME",
+    [
+     "SONNE TROP FORT",
+     "o"
+    ]
+   ],
+   "voice": "Le problème : quand on manque de confiance en soi, l'alarme sonne pour un rien. Et le contrôle abîme la confiance.",
+   "els": [
+    {
+     "type": "brainchar",
+     "x": 540,
+     "y": 980,
+     "mood": "panic",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Bip bip bip 🔔",
+     "color": "#FF8FB4",
+     "x": 540,
+     "y": 690,
+     "size": 46,
+     "at": 0.4,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.21
+  },
+  {
+   "title": [
+    "PARLE PLUTÔT",
+    [
+     "QUE D'ESPIONNER",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : dis ce que tu ressens, calmement, au lieu de fouiller. Ça rassure bien plus. Abonne-toi pour comprendre ton cerveau.",
+   "els": [
+    {
+     "type": "emoji",
+     "char": "💬",
+     "x": 540,
+     "y": 860,
+     "size": 200,
+     "at": 0.2,
+     "sfx": "pop",
+     "bob": true
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 9.54
+  }
+ ],
+ "music": 35,
+ "theme": "love"
+}
