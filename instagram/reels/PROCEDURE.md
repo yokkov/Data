@@ -36,16 +36,17 @@ Créer `instagram/reels/AAAA-MM-JJ-sujet/script.json` :
 
 Créer aussi `legende.md` : accroche, explication en 2 lignes, astuce (✍️), question pour les commentaires (👇), 8 à 10 hashtags dont #psychologie #cerveau #psycho #reels.
 
-## 3. Images (Gemini via Composio, ton compte Gemini gratuit)
-`GEMINI_GENERATE_IMAGE` avec **uniquement** `prompt`, en passant `account: "gemini_maru-recast"` (le compte Gemini de l'utilisateur, offre gratuite). Si ce compte refuse, réessayer sans `account` (accès inclus de Composio, ~0,03 $ l'image, payé par le portefeuille Composio).
+## 3. Images (Runway, formule Standard : 625 crédits/mois)
+Outil MCP Runway `generate_image` avec `model: "nano-banana-2.1"`, `ratio: "9:16"`, `imageSize: "1K"` (environ 4 crédits l'image, soit environ 24 crédits par Reel). Les images sont déjà verticales : plus de recadrage.
+Lancer les 6 générations d'un coup, attendre environ 1 min 30, puis `get_task` sur chaque `taskId` pour obtenir l'URL.
+Télécharger chaque URL telle quelle (le jeton `_jwt` compris) : `curl -sSfL -o /tmp/N.png "<url>"` puis `ffmpeg -y -i /tmp/N.png -q:v 2 img/N.jpg`. L'hôte `dnznrvs05pmza.cloudfront.net` est autorisé dans l'environnement Data.
 Style des prompts (photo réaliste, voir `instagram/prompts-images.md`) :
-`Candid documentary photograph, photorealistic, not an illustration, not CGI. <scène précise : qui, âge, vêtements, action, expression, lieu, objets du quotidien>. <lumière : warm lamp / candlelight mixed with cool blue evening light>. Main subject centered in the frame, vertical composition, dark moody background. Shot on a full-frame camera, 35mm lens, f/1.8, shallow depth of field, natural skin texture with pores and slight imperfections, realistic fabric wrinkles, subtle film grain, true-to-life colors, editorial magazine photography. No text, no letters, no logos, no brand names, no watermark.`
-Pour un concept abstrait (cerveau, balance…), garder une photo réaliste d'objet réel en studio plutôt qu'une illustration.
-La vidéo est verticale : l'image carrée est recadrée au centre (les côtés sont coupés), d'où « main subject centered ».
-Télécharger chaque URL renvoyée (valable 1 h) avec `curl -sSL -o img/N.jpg "<url>"`. Une image peut resservir pour deux scènes.
-Images déjà disponibles et réutilisables : `instagram/biais-cognitifs/img/`, `instagram/procrastination/img/`, `instagram/reel-zeigarnik/img/`.
+`Candid documentary photograph, photorealistic, not an illustration. <scène précise : qui, âge, vêtements, action, expression, lieu>. <lumière : warm lamp mixed with cool blue evening light>. Main subject centered, vertical composition, dark moody background. 35mm lens, f/1.8, shallow depth of field, natural skin texture, realistic fabric wrinkles, subtle film grain, editorial magazine photography. No text, no logos, no watermark.`
+Pour un concept abstrait, une photo réaliste d'objet réel en studio plutôt qu'une illustration.
+Vérifier les 6 images sur une planche avant le montage. Indiquer les crédits restants dans le message à l'utilisateur.
+Si Runway n'a plus de crédits : réutiliser des images du dépôt (`instagram/*/img/`) et le signaler. Gemini gratuit ne fait pas d'images (quota 0).
 
-## 4. Voix off (Gemini TTS via Composio, voix Charon, gratuit)
+## 4. Voix off (Gemini TTS via Composio, voix Charon, gratuit : 10 voix/jour, 3/min, donc faire les scènes par paquets de 3 espacés d'une minute)
 Pour chaque scène, `GEMINI_GENERATE_CONTENT` avec `account: "gemini_maru-recast"` et
 `{"model": "gemini-3.8-flash-tts", "voice_name": "Charon", "prompt": "<voix de la scène, et rien d'autre>"}`.
 - **Le prompt ne doit contenir que le texte à dire** : toute consigne (« Lis d'une voix… ») est lue à voix haute, et `system_instruction` est refusé par ce modèle.
