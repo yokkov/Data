@@ -1,0 +1,20 @@
+{
+  "psycho": {
+    "handle": "@pourquoitufaisca2026",
+    "fin_titre": "Abonne-toi pour comprendre <em>pourquoi tu fais ça</em>",
+    "logo": "../logo/logo-3-cerveau-3d.jpg",
+    "fond_logo": "0x040f2b",
+    "fond": "0x0b1226",
+    "accent": "#ffe14d",
+    "voix_fin": "fin/voix-fin.mp3"
+  },
+  "finance": {
+    "handle": "@le_25_du_mois",
+    "fin_titre": "Abonne-toi pour que le 25 du mois ne soit plus <em>la&nbsp;galère</em>",
+    "logo": "fin-finance/profil.jpg",
+    "fond_logo": "0x1e3d2b",
+    "fond": "0x1e3d2b",
+    "accent": "#F0D77A",
+    "voix_fin": "fin-finance/voix-fin.mp3"
+  }
+}

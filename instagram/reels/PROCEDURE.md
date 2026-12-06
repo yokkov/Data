@@ -1,5 +1,7 @@
 # Procédure du Reel quotidien (@pourquoitufaisca2026)
 
+> ⚠️ Depuis le 6 décembre 2026, l'utilisateur ne veut plus de publication sur @pourquoitufaisca2026. Les Reels se font pour le compte finance : voir `instagram/reels-finance/PROCEDURE.md`.
+
 Suivie chaque matin par la tâche planifiée. Règle absolue : **rien n'est publié sans le « ok » explicite de l'utilisateur.**
 Ne jamais toucher au compte @le_25_du_mois.
 

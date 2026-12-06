@@ -21,11 +21,8 @@ import sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-LOGO = TOOLS.parent / "logo" / "logo-3-cerveau-3d.jpg"
-END_VOICE = TOOLS / "fin" / "voix-fin.mp3"
+ACCOUNTS = json.loads((TOOLS / "comptes.json").read_text(encoding="utf-8"))
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
-NAVY = "0x0b1226"
-LOGO_BACKGROUND = "0x040f2b"  # matches the logo's own backdrop so no square shows
 LOGO_SIZE, LOGO_TOP = 640, 380
 ZOOM_END = 1.10
 CROSSFADE = 0.4
@@ -55,8 +52,9 @@ def duration_of(path):
 def load_scenes(folder):
     """Returns [(id, image, voice clip)] including the end card, checking every file exists."""
     script = json.loads((folder / "script.json").read_text(encoding="utf-8"))
+    account = account_of(script)
     scenes = [(s["id"], folder / s["image"], folder / "voix" / f"{s['id']}.mp3") for s in script["scenes"]]
-    scenes.append((END_ID, LOGO, END_VOICE))
+    scenes.append((END_ID, TOOLS / account["logo"], TOOLS / account["voix_fin"]))
     missing = [str(p) for _, image, voice in scenes for p in (image, voice) if not p.exists()]
     layers = folder / "build" / "layers"
     needed = [layers / "gradient.png", layers / f"{END_ID}.png"]
@@ -64,7 +62,15 @@ def load_scenes(folder):
     missing += [str(p) for p in needed if not p.exists()]
     if missing:
         sys.exit("missing files:\n  " + "\n  ".join(missing))
-    return script.get("fichier", folder.name), scenes
+    return script.get("fichier", folder.name), scenes, account
+
+
+def account_of(script):
+    """Branding of the account the Reel is for (comptes.json, "psycho" by default)."""
+    name = script.get("compte", "psycho")
+    if name not in ACCOUNTS:
+        sys.exit(f'unknown "compte": {name}')
+    return ACCOUNTS[name]
 
 
 def speed_up(clip, out):
@@ -163,12 +169,12 @@ def ken_burns(frames, width, height):
     )
 
 
-def build_scene(index, layer_id, image, duration, layers, work, captions=None):
+def build_scene(index, layer_id, image, duration, layers, work, account, captions=None):
     is_end = layer_id == END_ID
     # Scenes: full-screen photo ("Choc" style). End card: logo centred on its own backdrop.
     w, h, left, top, canvas = (
-        (LOGO_SIZE, LOGO_SIZE, (WIDTH - LOGO_SIZE) // 2, LOGO_TOP, LOGO_BACKGROUND) if is_end
-        else (WIDTH, HEIGHT, 0, 0, NAVY)
+        (LOGO_SIZE, LOGO_SIZE, (WIDTH - LOGO_SIZE) // 2, LOGO_TOP, account["fond_logo"]) if is_end
+        else (WIDTH, HEIGHT, 0, 0, account["fond"])
     )
     frames = round(duration * FPS)
     out = work / f"{index:02d}-{layer_id}.mp4"
@@ -234,7 +240,7 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     folder = Path(sys.argv[1]).resolve()
-    name, scenes = load_scenes(folder)
+    name, scenes, account = load_scenes(folder)
     work = folder / "build" / "work"
     work.mkdir(parents=True, exist_ok=True)
     layers = folder / "build" / "layers"
@@ -249,7 +255,7 @@ def main():
         if sid != END_ID:
             lead_in = FIRST_VOICE_LEAD_IN if i == 1 else VOICE_LEAD_IN
             captions = caption_track(folder, sid, clip, lead_in, d, work)
-        videos.append(build_scene(i, sid, image, d, layers, work, captions))
+        videos.append(build_scene(i, sid, image, d, layers, work, account, captions))
     output = folder / f"{name}.mp4"
     total = join(videos, durations, clips, output)
     print(f"{output}: {total:.1f} s")

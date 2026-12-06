@@ -13,9 +13,17 @@ const path = require('path');
 const MAX_CHUNK_CHARS = 24; // about two lines of capitals at 104px
 const SOFT_BREAK_CHARS = 12; // a comma ends the chunk once it holds this many characters
 
-const END_CARD = `<div class="end">
-  <h2>Abonne-toi pour comprendre <em>pourquoi tu fais ça</em></h2>
-  <div class="handle">@pourquoitufaisca2026</div>
+// Account branding (handle, end card text, accent colour) comes from comptes.json, picked by
+// script.json "compte" ("psycho" by default).
+const ACCOUNTS = JSON.parse(fs.readFileSync(path.join(__dirname, 'comptes.json'), 'utf8'));
+const accountOf = (script) => {
+  const name = script.compte || 'psycho';
+  if (!ACCOUNTS[name]) throw new Error(`unknown "compte": ${name}`);
+  return ACCOUNTS[name];
+};
+const endCard = (account) => `<div class="end">
+  <h2>${account.fin_titre}</h2>
+  <div class="handle">${escapeHtml(account.handle)}</div>
 </div>`;
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -69,15 +77,16 @@ function buildFrames(script) {
   return { frames, manifests };
 }
 
-function buildPage(frames) {
+function buildPage(frames, account) {
   // Font files are referenced relative to this folder; make them absolute for the page in build/.
   const css = fs.readFileSync(path.join(__dirname, 'gabarit.css'), 'utf8')
-    .replace(/url\("polices\//g, `url("file://${path.join(__dirname, 'polices')}/`);
+    .replace(/url\("polices\//g, `url("file://${path.join(__dirname, 'polices')}/`)
+    .replace(/--yellow: #[0-9a-fA-F]+;/, `--yellow: ${account.accent};`);
   const layers = frames.map((f) => `<div class="layer" id="${f.id}">${f.html}</div>`).join('\n');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>${css}</style></head><body>
 <div class="layer gradient" id="gradient"></div>
 ${layers}
-<div class="layer" id="fin">${END_CARD}</div>
+<div class="layer" id="fin">${endCard(account)}</div>
 </body></html>`;
 }
 
@@ -95,7 +104,7 @@ ${layers}
     fs.writeFileSync(path.join(outDir, `${id}.json`), JSON.stringify(words, null, 1));
   }
   const htmlPath = path.join(dir, 'build', 'scenes.html');
-  fs.writeFileSync(htmlPath, buildPage(frames));
+  fs.writeFileSync(htmlPath, buildPage(frames, accountOf(script)));
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
