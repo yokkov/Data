@@ -1,0 +1,18 @@
+{
+  "fichier": "reel-effet-de-la-porte",
+  "scenes": [
+    {"id": "s1", "image": "img/1.jpg",
+     "voix": "Pourquoi tu oublies ce que tu venais chercher, dès que tu entres dans une pièce ?"},
+    {"id": "s2", "image": "img/2.jpg", "kicker": "L'expérience",
+     "voix": "En deux mille onze, le psychologue Gabriel Radvansky fait transporter des objets à des étudiants, d'une pièce à l'autre. Ceux qui passent une porte oublient plus que ceux qui parcourent la même distance sans en franchir.",
+     "sous_titres": "En 2011, le psychologue Gabriel Radvansky fait transporter des objets à des étudiants, d'une pièce à l'autre. Ceux qui passent une porte oublient plus que ceux qui parcourent la même distance sans en franchir."},
+    {"id": "s3", "image": "img/3.jpg", "kicker": "L'effet de la porte",
+     "voix": "Pour ton cerveau, une porte marque la fin d'un épisode. Il range la scène d'avant, et ouvre un nouveau chapitre."},
+    {"id": "s4", "image": "img/4.jpg", "kicker": "Pourquoi",
+     "voix": "Ta mémoire découpe ta journée en scènes. En changeant de décor, ton intention reste dans la scène précédente, et devient plus difficile à retrouver."},
+    {"id": "s5", "image": "img/5.jpg", "kicker": "Le plus fou",
+     "voix": "Et revenir dans la pièce de départ ne suffit pas toujours. Dans l'étude, retourner dans la première pièce n'aidait pas à se souvenir."},
+    {"id": "s6", "image": "img/6.jpg", "kicker": "L'astuce",
+     "voix": "L'astuce : avant de franchir la porte, répète à voix haute ce que tu vas chercher. Ton intention passera le seuil avec toi."}
+  ]
+}
