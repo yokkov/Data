@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ce que ton cerveau fait pendant que tu dors</title>
+<style>
+  :root {
+    --navy: #0b1226;
+    --coral: #ff7a59;
+    --amber: #ffc36b;
+    --ink: #f4f1ec;
+    --muted: #b7bccb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--navy); margin: 40px auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,18,38,0) 0%, rgba(11,18,38,0) 36%, rgba(11,18,38,.82) 50%, var(--navy) 58%); }
+  .top { position: absolute; top: 56px; left: 72px; right: 72px; display: flex; justify-content: space-between;
+    font: 600 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,236,.85); z-index: 3; }
+  .content { position: absolute; left: 72px; right: 72px; bottom: 64px; z-index: 2; }
+  em { font-style: normal; color: var(--coral); }
+
+  /* Cover */
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.2) 0%, rgba(11,18,38,0) 30%, rgba(11,18,38,.9) 60%, var(--navy) 74%); }
+  .kicker { display: inline-block; font: 700 26px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--navy); background: var(--amber); padding: 14px 22px; border-radius: 999px; margin-bottom: 36px; }
+  .cover h1 { font: 800 112px/0.98 "Inter Display"; letter-spacing: -.035em; }
+  .cover p { margin-top: 32px; font: 500 38px/1.3 "Inter"; color: var(--muted); }
+  .swipe { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; font: 700 30px/1 "Inter"; }
+  .swipe span { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: var(--navy); font-size: 34px; }
+
+  /* Shared text blocks */
+  .label { font: 700 26px/1 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+  h2 { margin-top: 14px; font: 800 70px/1.02 "Inter Display"; letter-spacing: -.03em; }
+  .def { margin-top: 22px; font: 500 33px/1.38 "Inter"; }
+  .ex { margin-top: 24px; padding: 22px 28px; border-left: 6px solid var(--amber); background: rgba(255,255,255,.06);
+    border-radius: 0 18px 18px 0; font: 400 29px/1.42 "Inter"; color: var(--muted); }
+  .ex b { color: var(--amber); font-weight: 700; }
+  .tip { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 22px 28px; border-radius: 22px;
+    background: var(--coral); color: var(--navy); font: 600 29px/1.36 "Inter"; }
+  .tip .ic { font-size: 34px; line-height: 1.1; }
+
+  /* Graphic slides (no photo) */
+  .graphic { background: radial-gradient(90% 60% at 50% 28%, #24305a 0%, var(--navy) 70%); }
+  .art { position: absolute; left: 0; right: 0; top: 110px; height: 640px; display: grid; place-items: center; z-index: 1; }
+  .glow { filter: drop-shadow(0 0 28px rgba(255,122,89,.55)); }
+
+  /* Square photo at the top of a slide */
+  .sq { position: absolute; left: 0; width: 1080px; height: 1080px; object-fit: cover; }
+
+  /* Loop diagram */
+  .loop { position: relative; width: 900px; height: 640px; }
+  .loop svg { position: absolute; inset: 0; }
+  .node { position: absolute; transform: translate(-50%, -50%); width: 330px; padding: 20px 22px; text-align: center;
+    border-radius: 22px; background: rgba(11,18,38,.92); border: 2px solid rgba(255,122,89,.65); }
+  .node b { display: block; font: 800 32px/1.15 "Inter Display"; }
+  .node span { display: block; margin-top: 6px; font: 400 24px/1.3 "Inter"; color: var(--muted); }
+  .node.hot { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+  .node.hot span { color: rgba(11,18,38,.8); }
+
+  /* List slides */
+  .list .content { top: 150px; bottom: auto; }
+  .list h2 { font-size: 84px; margin-top: 18px; }
+  .causes { margin-top: 52px; display: grid; gap: 26px; }
+  .cause { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: start; padding: 38px 34px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .cause .e { font-size: 64px; line-height: 1; }
+  .cause .t { font: 800 40px/1.15 "Inter Display"; }
+  .cause .d { margin-top: 10px; font: 400 29px/1.4 "Inter"; color: var(--muted); }
+  .cause .d i { font-style: normal; color: var(--amber); }
+
+  .recap ol { list-style: none; margin-top: 52px; }
+  .recap li { display: grid; grid-template-columns: 96px 1fr; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .recap li:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .recap .n { font: 800 44px/1.1 "Inter Display"; color: var(--coral); }
+  .recap .t { font: 700 38px/1.2 "Inter Display"; }
+  .recap .d { margin-top: 8px; font: 400 29px/1.35 "Inter"; color: var(--muted); }
+
+  /* CTA */
+  .cta .bg { filter: blur(6px) brightness(.4); transform: scale(1.06); }
+  .cta .content { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+  .cta h2 { font: 800 84px/1.04 "Inter Display"; letter-spacing: -.03em; }
+  .cta .q { margin-top: 28px; font: 500 38px/1.35 "Inter"; color: var(--muted); }
+  .actions { margin-top: 60px; display: grid; gap: 22px; }
+  .act { display: flex; align-items: center; gap: 26px; text-align: left; padding: 30px 36px; border-radius: 24px;
+    background: rgba(11,18,38,.72); border: 1px solid rgba(255,255,255,.16); font: 600 36px/1.25 "Inter"; }
+  .act .ic { font-size: 46px; }
+  .act small { display: block; font: 400 27px/1.3 "Inter"; color: var(--muted); margin-top: 4px; }
+  .handle { margin-top: 56px; font: 700 34px/1 "Inter"; color: var(--amber); }
+  .top { text-shadow: 0 2px 14px rgba(11,18,38,.95), 0 0 4px rgba(11,18,38,.9); }
+  .stat { display: flex; gap: 28px; justify-content: center; }
+  .stat div { width: 400px; padding: 40px 30px; border-radius: 30px; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .stat b { display: block; white-space: nowrap; font: 900 130px/1 "Inter Display"; letter-spacing: -.04em; }
+  .stat .hot { background: rgba(255,122,89,.14); border-color: var(--coral); }
+  .stat .hot b { color: var(--coral); }
+  .stat span { display: block; margin-top: 18px; font: 600 28px/1.3 "Inter"; color: var(--muted); }
+
+  .full { position:absolute; left:0; top:0; width:1080px; height:1350px; object-fit:cover; }
+  .photo .fade { background: linear-gradient(180deg, rgba(11,18,38,.15) 0%, rgba(11,18,38,0) 22%, rgba(11,18,38,.55) 42%, rgba(11,18,38,.93) 56%, var(--navy) 66%); }
+  .cover .fade { background: linear-gradient(180deg, rgba(11,18,38,.25) 0%, rgba(11,18,38,0) 25%, rgba(11,18,38,.6) 45%, rgba(11,18,38,.95) 62%, var(--navy) 72%); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide cover photo">
+  <img class="full" src="img/1-sommeil.jpg" alt="">
+  <div class="fade"></div>
+  <div class="top"><span>Sommeil &amp; cerveau</span><span>1/7</span></div>
+  <div class="content">
+    <div class="kicker">Ton cerveau la nuit</div>
+    <h1 style="font-size:104px">Ce que ton cerveau fait <em>pendant que tu dors</em></h1>
+    <p>Dormir, ce n'est pas « éteindre ».<br>C'est 4 chantiers en même temps.</p>
+    <div class="swipe">Swipe pour les découvrir <span>→</span></div>
+  </div>
+</section>
+
+<!-- 2. MEMOIRE -->
+<section class="slide photo">
+  <img class="full" src="img/2-souvenirs.jpg" alt="">
+  <div class="fade"></div>
+  <div class="top"><span>Chantier n°1</span><span>2/7</span></div>
+  <div class="content">
+    <div class="label">N°1 · Mémoire</div>
+    <h2>Il <em>range</em> tes souvenirs de la journée</h2>
+    <p class="def">Pendant le sommeil, le cerveau rejoue ce que tu as appris et le transfère vers la mémoire à long terme (Diekelmann &amp; Born, 2010).</p>
+    <div class="ex"><b>Concrètement :</b> réviser puis dormir marche mieux que réviser toute la nuit.</div>
+  </div>
+</section>
+
+<!-- 3. MENAGE -->
+<section class="slide photo">
+  <img class="full" src="img/3-menage.jpg" alt="">
+  <div class="fade"></div>
+  <div class="top"><span>Chantier n°2</span><span>3/7</span></div>
+  <div class="content">
+    <div class="label">N°2 · Nettoyage</div>
+    <h2>Il fait <em>le ménage</em></h2>
+    <p class="def">Chez la souris, l'espace entre les cellules du cerveau s'élargit d'environ 60 % pendant le sommeil, ce qui aide à évacuer des déchets comme la bêta-amyloïde (Xie et al., 2013).</p>
+    <div class="ex"><b>Nuance :</b> c'est montré chez l'animal. Chez l'humain, la recherche continue.</div>
+  </div>
+</section>
+
+<!-- 4. EMOTIONS -->
+<section class="slide photo">
+  <img class="full" src="img/4-emotions.jpg" alt="">
+  <div class="fade"></div>
+  <div class="top"><span>Chantier n°3</span><span>4/7</span></div>
+  <div class="content">
+    <div class="label">N°3 · Émotions</div>
+    <h2>Il <em>apaise</em> tes émotions</h2>
+    <p class="def">Après une nuit blanche, l'amygdale, l'alarme émotionnelle du cerveau, réagit environ 60 % plus fort aux images négatives (Yoo et al., 2007).</p>
+    <div class="tip"><span class="ic">💡</span><span>Une dispute à minuit ? Souvent, tout paraît plus clair après une nuit.</span></div>
+  </div>
+</section>
+
+<!-- 5. SOLUTIONS -->
+<section class="slide graphic">
+  <div class="top"><span>Chantier n°4</span><span>5/7</span></div>
+  <div class="art" style="top:170px; height:520px">
+    <div class="stat">
+      <div class="hot"><b>59 %</b><span>après une nuit de sommeil</span></div>
+      <div><b>23 %</b><span>après le même temps éveillés</span></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="label">N°4 · Créativité · Wagner et al., 2004</div>
+    <h2>Il trouve <em>des solutions</em></h2>
+    <p class="def">Face à un exercice de calcul, ceux qui avaient dormi étaient plus de deux fois plus nombreux à découvrir le raccourci caché.</p>
+    <div class="tip"><span class="ic">💡</span><span>Bloqué sur un problème ? « La nuit porte conseil » a une vraie base scientifique.</span></div>
+  </div>
+</section>
+
+<!-- 6. RECAP -->
+<section class="slide graphic list recap">
+  <div class="top"><span>À retenir</span><span>6/7</span></div>
+  <div class="content">
+    <h2 style="font-size:74px">Le résumé <em>à enregistrer</em>&nbsp;📌</h2>
+    <ol>
+      <li><span class="n">01</span><div><div class="t">Mémoire</div><div class="d">Il range ce que tu as appris.</div></div></li>
+      <li><span class="n">02</span><div><div class="t">Nettoyage</div><div class="d">Il évacue des déchets (montré chez la souris).</div></div></li>
+      <li><span class="n">03</span><div><div class="t">Émotions</div><div class="d">Sans sommeil, l'alarme s'emballe.</div></div></li>
+      <li><span class="n">04</span><div><div class="t">Solutions</div><div class="d">La nuit porte vraiment conseil.</div></div></li>
+      <li><span class="n">✓</span><div><div class="t">Combien ?</div><div class="d">7 h ou plus par nuit pour un adulte (AASM &amp; SRS, 2015).</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. CTA -->
+<section class="slide cta">
+  <img class="bg" src="img/5-idee.jpg" alt="" style="object-position:50% 40%">
+  <div class="top"><span>Psychologie &amp; cerveau</span><span>7/7</span></div>
+  <div class="content">
+    <h2>Et toi, tu dors <em>combien d'heures</em>&nbsp;?</h2>
+    <p class="q">Réponds en commentaire, honnêtement 👇</p>
+    <div class="actions">
+      <div class="act"><span class="ic">📌</span><div>Enregistre ce post<small>pour le relire avant une nuit trop courte</small></div></div>
+      <div class="act"><span class="ic">📤</span><div>Partage-le<small>à quelqu'un qui dort 5 heures par nuit</small></div></div>
+      <div class="act"><span class="ic">🧠</span><div>Abonne-toi<small>pour comprendre pourquoi tu fais ça</small></div></div>
+    </div>
+    <div class="handle">@pourquoitufaisca2026</div>
+  </div>
+</section>
+
+</body>
+</html>
