@@ -1,0 +1,161 @@
+from dataclasses import replace
+
+import pytest
+
+from bonplan import main as app
+from bonplan.config import ConfigError, Settings
+from bonplan.models import Listing
+from bonplan.sources import SourceError
+from bonplan.state import SeenStore
+from bonplan.telegram import TelegramError
+
+BASE_ENV = {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_CHAT_ID": "c"}
+
+
+class FakeSource:
+    def __init__(self, name, listings=(), error=None):
+        self.name = name
+        self._listings = list(listings)
+        self._error = error
+        self.calls = 0
+
+    def search(self, query):
+        self.calls += 1
+        if self._error:
+            raise self._error
+        return self._listings
+
+
+class FakeSender:
+    def __init__(self, fail_after=None):
+        self.messages = []
+        self._fail_after = fail_after
+
+    def send(self, html):
+        if self._fail_after is not None and len(self.messages) >= self._fail_after:
+            raise TelegramError("boom")
+        self.messages.append(html)
+
+
+@pytest.fixture
+def settings(tmp_path):
+    env = {**BASE_ENV, "STATE_PATH": str(tmp_path / "seen.json")}
+    return Settings.from_env(env)
+
+
+def run(settings, sources, sender, catalog, store=None):
+    store = store or SeenStore(settings.state_path)
+    return app.run(settings, sources, sender, store, catalog, sleep=lambda _: None), store
+
+
+def test_run_sends_new_deals_once(settings, catalog, listing):
+    source = FakeSource("Vinted", [listing])
+    sender = FakeSender()
+
+    first, _ = run(settings, [source], sender, catalog)
+    second, _ = run(settings, [source], sender, catalog)
+
+    assert (first.fetched, first.new, first.candidates, first.sent) == (1, 1, 1, 1)
+    assert (second.new, second.sent) == (0, 0)
+    assert len(sender.messages) == 1
+    assert source.calls == 2 * len(catalog.model_names)
+
+
+def test_run_sends_best_first_and_caps_count(settings, catalog, make_listing):
+    capped = replace(settings, max_alerts_per_run=1)
+    listings = [make_listing(item_id="a", price=400), make_listing(item_id="b", price=250)]
+    sender = FakeSender()
+
+    report, store = run(capped, [FakeSource("Vinted", listings)], sender, catalog)
+
+    assert report.sent == 1
+    assert "250 €" in sender.messages[0]
+    assert "Vinted:a" not in store
+
+
+def test_run_skips_blocked_unless_enabled(settings, catalog, make_listing):
+    blocked = make_listing(description="bloqué iCloud")
+    report, _ = run(settings, [FakeSource("Vinted", [blocked])], FakeSender(), catalog)
+    assert report.sent == 0
+
+    allowed = replace(settings, send_blocked=True)
+    sender = FakeSender()
+    report, _ = run(allowed, [FakeSource("Vinted", [blocked])], sender, catalog, SeenStore(settings.state_path.with_name("b.json")))
+    assert report.sent == 1
+
+
+def test_run_keeps_going_when_a_source_fails(settings, catalog, listing):
+    broken = FakeSource("eBay", error=SourceError("HTTP 500"))
+    report, _ = run(settings, [broken, FakeSource("Vinted", [listing])], FakeSender(), catalog)
+    assert broken.calls == 1
+    assert report.sent == 1
+    assert report.errors == ("eBay: HTTP 500",)
+
+
+def test_run_leaves_unsent_alert_for_next_time_on_telegram_error(settings, catalog, listing):
+    report, store = run(settings, [FakeSource("Vinted", [listing])], FakeSender(fail_after=0), catalog)
+    assert report.sent == 0
+    assert listing.key not in store
+    assert report.errors == ("Telegram: boom",)
+
+
+def test_run_marks_uninteresting_listings_as_seen(settings, catalog, make_listing):
+    expensive = make_listing(item_id="x", price=460)
+    _, store = run(settings, [FakeSource("Vinted", [expensive])], FakeSender(), catalog)
+    assert "Vinted:x" in store
+
+
+def test_settings_requires_telegram_unless_dry_run():
+    with pytest.raises(ConfigError, match="TELEGRAM"):
+        Settings.from_env({})
+    assert Settings.from_env({"DRY_RUN": "1"}).dry_run
+
+
+def test_settings_requires_a_source():
+    with pytest.raises(ConfigError, match="source"):
+        Settings.from_env({**BASE_ENV, "ENABLE_VINTED": "0"})
+
+
+def test_settings_rejects_bad_numbers():
+    with pytest.raises(ConfigError, match="MARGE_MIN"):
+        Settings.from_env({**BASE_ENV, "MARGE_MIN": "abc"})
+    with pytest.raises(ConfigError, match="MAX_ALERTS"):
+        Settings.from_env({**BASE_ENV, "MAX_ALERTS_PER_RUN": "0"})
+
+
+def test_settings_reads_overrides():
+    settings = Settings.from_env(
+        {**BASE_ENV, "EBAY_CLIENT_ID": "i", "EBAY_CLIENT_SECRET": "s", "MARGE_MIN": "50", "SEND_BLOCKED": "oui"}
+    )
+    assert settings.ebay_enabled
+    assert settings.rules.min_margin == 50
+    assert settings.send_blocked
+    assert [s.name for s in app.build_sources(settings)] == ["eBay", "Vinted"]
+
+
+def test_main_dry_run_prints_alerts(monkeypatch, tmp_path, capsys, listing):
+    monkeypatch.setenv("DRY_RUN", "1")
+    monkeypatch.setenv("STATE_PATH", str(tmp_path / "seen.json"))
+    monkeypatch.setattr(app, "build_sources", lambda s: [FakeSource("Vinted", [listing])])
+    monkeypatch.setattr(app.time, "sleep", lambda _: None)
+
+    assert app.main() == 0
+    assert "ALERTE ARBITRAGE" in capsys.readouterr().out
+
+
+def test_main_fails_when_every_source_fails(monkeypatch, tmp_path):
+    monkeypatch.setenv("DRY_RUN", "1")
+    monkeypatch.setenv("STATE_PATH", str(tmp_path / "seen.json"))
+    monkeypatch.setattr(app, "build_sources", lambda s: [FakeSource("Vinted", error=SourceError("HTTP 403"))])
+    assert app.main() == 1
+
+
+def test_main_reports_bad_config(monkeypatch):
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("DRY_RUN", raising=False)
+    assert app.main() == 2
+
+
+def test_listing_key_and_total_cost():
+    listing = Listing("eBay", "1", "t", 100, "u", shipping=5.5, buyer_fee=1)
+    assert (listing.key, listing.total_cost) == ("eBay:1", 106.5)

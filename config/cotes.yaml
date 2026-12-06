@@ -1,0 +1,61 @@
+# Cotes de revente (en €) par modèle et capacité, état « très bon ».
+#
+# VALEURS INDICATIVES À VÉRIFIER : Back Market n'a pas d'API publique, ces prix
+# ne sont pas récupérés automatiquement. Mets-les à jour régulièrement (prix
+# Back Market « très bon état », ou ton prix de revente réel). La marge de
+# chaque alerte = cote - (prix + port + frais de protection).
+#
+# Un modèle absent de cette liste n'est pas recherché.
+
+cotes:
+  iPhone 13:
+    128: 280
+    256: 320
+  iPhone 13 Mini:
+    128: 240
+  iPhone 13 Pro:
+    128: 360
+    256: 400
+  iPhone 13 Pro Max:
+    128: 410
+    256: 450
+  iPhone 14:
+    128: 330
+    256: 370
+  iPhone 14 Plus:
+    128: 370
+  iPhone 14 Pro:
+    128: 465
+    256: 510
+  iPhone 14 Pro Max:
+    128: 520
+    256: 570
+  iPhone 15:
+    128: 430
+    256: 480
+  iPhone 15 Plus:
+    128: 480
+  iPhone 15 Pro:
+    128: 560
+    256: 610
+  iPhone 15 Pro Max:
+    256: 696
+    512: 760
+  iPhone 16:
+    128: 560
+    256: 620
+  iPhone 16 Plus:
+    128: 620
+  iPhone 16 Pro:
+    128: 700
+    256: 760
+  iPhone 16 Pro Max:
+    256: 850
+    512: 930
+  iPhone 17:
+    256: 720
+  iPhone 17 Pro:
+    256: 950
+  iPhone 17 Pro Max:
+    256: 1080
+    512: 1200

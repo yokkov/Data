@@ -1,6 +1,6 @@
 # Data
 
-Data service. The project purpose and stack are still to be defined; update this file as code lands.
+Bot « bons plans iPhone » : scanne eBay (Browse API) et Vinted, note les annonces /10 selon la marge vs `config/cotes.yaml`, envoie les alertes sur Telegram. Python 3.13, `requests` + `PyYAML`, tests `pytest` (`python -m pytest --cov`). Exécuté toutes les 15 min par `.github/workflows/alertes.yml`.
 
 ## Language
 

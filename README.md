@@ -1,2 +1,66 @@
-# Data
-Data service 
+# Bons plans iPhone → Telegram
+
+Bot qui scanne **eBay** et **Vinted** plusieurs fois par heure, repère les iPhone 13 à 17 Pro Max vendus sous leur cote de revente, et t'envoie une alerte notée /10 sur Telegram :
+
+```
+🟢 ALERTE ARBITRAGE | iPhone 14 Pro 128 Go — 7/10
+🏷️ Source : Vinted
+💰 Prix affiché : 310 € (326,20 € avec protection)
+📈 Cote revente : 465 €
+💶 Marge nette estimée : +138,80 € (Excellent)
+🔋 Si batterie à changer : +63,80 €
+⭐ Fiabilité : 44 avis, 5★
+💬 Message d'approche (copier-coller) : …
+🔗 Voir l'annonce
+```
+
+| Couleur | Signification |
+|---|---|
+| 🟢 Excellent | marge ≥ 100 € |
+| 🟡 Bon | marge ≥ 60 € |
+| 🟠 Correct | marge ≥ 30 €, à négocier |
+| ⚫ Bloqué | iCloud verrouillé, blacklisté, pour pièces (non envoyé par défaut) |
+
+Marge = cote de revente − (prix + port + protection acheteur Vinted 0,70 € + 5 %). Les marges sont **estimées, non garanties** : vérifie toujours l'annonce.
+
+## Mise en route (10 minutes)
+
+### 1. Créer ton bot Telegram
+1. Dans Telegram, ouvre **@BotFather** → `/newbot` → choisis un nom. Il te donne un **token** (`123456:ABC…`).
+2. Envoie un message quelconque à ton nouveau bot (ou ajoute-le comme admin de ton canal).
+3. Récupère ton **chat ID** : ouvre `https://api.telegram.org/bot<TOKEN>/getUpdates` dans ton navigateur et lis `"chat":{"id": …}`. Pour un canal public, tu peux aussi mettre `@nom_du_canal`.
+
+### 2. (Recommandé) Clés eBay
+Crée un compte sur [developer.ebay.com](https://developer.ebay.com), puis une clé **Production** : tu obtiens un *App ID (Client ID)* et un *Cert ID (Client Secret)*. Sans ces clés, seul Vinted est scanné.
+
+### 3. Ajouter les secrets sur GitHub
+Repo → **Settings → Secrets and variables → Actions → New repository secret** :
+
+| Secret | Valeur |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | token de @BotFather |
+| `TELEGRAM_CHAT_ID` | ton chat ID ou `@canal` |
+| `EBAY_CLIENT_ID` | App ID eBay (optionnel) |
+| `EBAY_CLIENT_SECRET` | Cert ID eBay (optionnel) |
+
+Réglages facultatifs dans l'onglet **Variables** : `MARGE_MIN`, `MARGE_BON`, `MARGE_EXCELLENT`, `MAX_ALERTS_PER_RUN` (10 par défaut), `ENABLE_VINTED`, `SEND_BLOCKED`.
+
+### 4. Lancer
+Onglet **Actions → Alertes bons plans iPhone → Run workflow**. Coche *dry_run* pour un premier test sans envoi (les alertes s'affichent dans les logs). Ensuite le scan tourne tout seul toutes les 15 minutes.
+
+## Mettre à jour les cotes
+Back Market n'a pas d'API publique : les cotes sont dans [`config/cotes.yaml`](config/cotes.yaml). **Les valeurs livrées sont indicatives**, mets-les à jour avec les prix « très bon état » actuels. Un modèle absent du fichier n'est pas recherché.
+
+## Limites connues
+- **Vinted** n'a pas d'API officielle : le bot utilise l'endpoint interne du site, qui peut changer ou bloquer les serveurs GitHub (HTTP 403). Ses conditions d'utilisation encadrent l'extraction automatisée : à utiliser pour ton usage perso, à fréquence raisonnable. Si Vinted bloque, eBay continue de fonctionner.
+- Les planifications GitHub Actions peuvent avoir quelques minutes de retard aux heures chargées.
+- La détection (modèle, capacité, iCloud, batterie) se base sur le titre et la description : une annonce mal rédigée peut être mal notée.
+
+## Développement
+```bash
+pip install -r requirements-dev.txt
+python -m pytest --cov          # tests + couverture (≥ 80 %)
+DRY_RUN=1 python -m bonplan     # scan local, affiche les alertes sans les envoyer
+```
+
+Structure : `bonplan/sources/` (eBay, Vinted) → `catalog.py` (modèle + cote) → `scoring.py` (marge, note, drapeaux) → `formatter.py` (message) → `telegram.py` (envoi). `state.py` évite d'envoyer deux fois la même annonce.
