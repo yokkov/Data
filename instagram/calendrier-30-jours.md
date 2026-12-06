@@ -15,8 +15,9 @@ Objectif : poser l'identité du compte.
 
 | Jour | Format | Sujet |
 |---|---|---|
-| Lun 7 déc | 🎠 ✅ | **5 biais qui décident à ta place** (à épingler) |
-| Mer 9 déc | 🎠 ✅ | **Tu ne procrastines pas par flemme** (à épingler) |
+| Lun 7 déc | 🎠 ✅ | **Ce que ton cerveau fait pendant que tu dors** (rubrique Sommeil & cerveau, `sommeil-cerveau/`), programmé 12 h 30 |
+| Mer 9 déc | 🎠 ✅ | **5 biais qui décident à ta place** (à épingler), décalé du 7 au 9, programmé 12 h 30 |
+| Mer 9 déc | 🎠 | **Tu ne procrastines pas par flemme** (à épingler) : aucune publication programmée, date à fixer |
 | Ven 11 déc | 🎬 | **L'effet Zeigarnik : pourquoi une tâche pas finie te trotte dans la tête** |
 | Dim 13 déc | 📲 | Quiz : « Lequel de ces 5 biais t'a déjà piégé ? » |
 
