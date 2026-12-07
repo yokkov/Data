@@ -47,7 +47,8 @@ def test_identify_returns_none_for_unknown_model_or_storage(catalog):
 def test_from_yaml_loads_shipped_config():
     catalog = Catalog.from_yaml(ROOT / "config" / "cotes.yaml")
     assert "iPhone 17 Pro Max" in catalog.model_names
-    assert catalog.identify("iPhone 14 Pro 128 Go").reference_price == 465
+    assert catalog.identify("iPhone 14 Pro 128 Go").reference_price == 466
+    assert catalog.identify("iPhone 15 Pro 1 To").reference_price == 719
 
 
 def test_from_yaml_rejects_missing_cotes(tmp_path):
