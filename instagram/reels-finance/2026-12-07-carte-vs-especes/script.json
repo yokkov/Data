@@ -1,0 +1,19 @@
+{
+  "compte": "finance",
+  "fichier": "reel-carte-vs-especes",
+  "scenes": [
+    {"id": "s1", "image": "img/1.jpg",
+     "voix": "Pourquoi tu dépenses plus quand tu paies par carte ?"},
+    {"id": "s2", "image": "img/2.jpg", "kicker": "L'expérience",
+     "voix": "En deux mille un, au MIT, des chercheurs mettent aux enchères des places pour un match de basket. La moitié des participants doit payer par carte, l'autre moitié en espèces.",
+     "sous_titres": "En 2001, au MIT, des chercheurs mettent aux enchères des places pour un match de basket. La moitié des participants doit payer par carte, l'autre moitié en espèces."},
+    {"id": "s3", "image": "img/3.jpg", "kicker": "Le résultat",
+     "voix": "Ceux qui paient par carte proposent en moyenne plus de deux fois plus. Pour exactement les mêmes places."},
+    {"id": "s4", "image": "img/4.jpg", "kicker": "Pourquoi",
+     "voix": "Payer en espèces fait mal : tu vois les billets quitter ton porte-monnaie. Avec la carte, cette douleur de payer disparaît presque."},
+    {"id": "s5", "image": "img/5.jpg", "kicker": "Aujourd'hui",
+     "voix": "Et avec le sans contact ou le téléphone, la dépense devient encore plus invisible."},
+    {"id": "s6", "image": "img/6.jpg", "kicker": "L'astuce",
+     "voix": "L'astuce : pour tes petits plaisirs de la semaine, retire une somme fixe en espèces. Quand il n'y a plus de billets, c'est terminé."}
+  ]
+}
