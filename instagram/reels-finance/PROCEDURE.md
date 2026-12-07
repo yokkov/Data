@@ -6,7 +6,7 @@ Ne plus jamais publier sur @pourquoitufaisca2026 (demande de l'utilisateur, 6 d�
 On suit `instagram/reels/PROCEDURE.md` (mêmes outils, même style « Choc + karaoké »), avec ces différences :
 
 ## Sujet et dossier
-- Sujet du jour : `instagram/reels-finance/planning.md` (date de Paris), sinon le premier « à faire ».
+- Sujet du jour : `instagram/reels-finance/planning.md` (date de Paris). **S'il n'y a pas de ligne pour la date du jour, ne rien faire** (rythme d'un jour sur deux à partir du 21 décembre). Si la ligne du jour est déjà « prêt » ou « publié », ne rien refaire.
 - Dossier : `instagram/reels-finance/AAAA-MM-JJ-sujet/`.
 - `script.json` contient **`"compte": "finance"`** : pseudo @le_25_du_mois, couleur or, logo et voix de fin du compte finance (`instagram/outils/comptes.json`).
 

@@ -3,6 +3,8 @@
 Angle : **la psychologie de l'argent**. Pourquoi ton cerveau te fait dépenser, et l'astuce pour reprendre la main.
 Ne pas refaire les sujets des carrousels de décembre (5 appels, 5 € par jour, dettes, Noël, abonnements oubliés, cadeaux, paiement en plusieurs fois, dépenses annuelles, aides, arnaques, intérêts composés, défi 52 semaines).
 
+Rythme : un Reel par jour jusqu'au 20 décembre, puis **un jour sur deux** du 21 au 31 (demande de l'utilisateur). Pas de ligne pour la date du jour = pas de Reel ce jour-là.
+
 Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de l'autre planning sortent à 11 h 45 ou 18 h 45.
 
 | Date | Sujet | Source | Statut |
@@ -21,3 +23,9 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-18 | Perdre 50 € fait plus mal que gagner 50 € fait plaisir (aversion à la perte) | Kahneman & Tversky, 1979 (Econometrica) | à faire |
 | 2026-12-19 | Faire ses courses le ventre vide te fait acheter plus | Xu, Schwarz & Wyer, 2015 (PNAS) | à faire |
 | 2026-12-20 | Payer d'avance rend la dépense moins douloureuse (la « douleur de payer ») | Prelec & Loewenstein, 1998 (Marketing Science) | à faire |
+| 2026-12-21 | Le cadeau vaut moins que son prix : la « perte sèche » de Noël | Waldfogel, 1993 (American Economic Review) | à faire |
+| 2026-12-23 | « Plus que 2 en stock » : la rareté qui te fait acheter en urgence | Worchel, Lee & Adewole, 1975 (Journal of Personality and Social Psychology) | à faire |
+| 2026-12-25 | Pourquoi tu dépenses plus juste après la paie (et galères le 25) | Stephens, 2006 (Economic Journal) | à faire |
+| 2026-12-27 | Pourquoi tu n'arrives pas à revendre ce cadeau (effet de dotation) | Kahneman, Knetsch & Thaler, 1990 (Journal of Political Economy) | à faire |
+| 2026-12-29 | Soldes : une simple étiquette « promo » suffit à faire vendre, même sans baisse de prix | Inman, McAlister & Hoyer, 1990 (Journal of Consumer Research) | à faire |
+| 2026-12-31 | L'effet « nouveau départ » : pourquoi le 1er janvier est le meilleur jour pour lancer ton épargne | Dai, Milkman & Riis, 2014 (Management Science) | à faire |
