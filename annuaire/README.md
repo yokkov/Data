@@ -62,6 +62,8 @@ python annuaire/scripts/importer_sirene.py villes package/data      # → supaba
 python annuaire/scripts/importer_sirene.py seed --par-metier 5        # → supabase/seed.sql
 ```
 
+Limite connue : pour Ajaccio (code INSEE corse `2A004`), l'API renvoie 0 résultat au filtre par commune ; la ville apparaît donc sans fiche.
+
 `--par-metier N` (1 à 12) fixe le nombre de fiches par ville et par métier ; `--villes N` limite aux N villes les plus peuplées (essais rapides). Supprimez `annuaire/.cache-sirene/` pour forcer une mise à jour.
 
 ## Structure
