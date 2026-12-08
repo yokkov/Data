@@ -1,0 +1,85 @@
+# Cotes de revente (en €) par modèle et capacité (1024 = 1 To).
+#
+# Source : guides des prix Back Market (backmarket.fr/fr-fr/price-guide/<modèle>),
+# colonne « Très bon état », relevés le 2026-12-07 (pages datées octobre à
+# décembre 2026). Back Market n'a pas d'API publique : ces prix ne se mettent
+# pas à jour tout seuls, relève-les de temps en temps.
+#
+# La marge de chaque alerte = cote - (prix + port + frais de protection).
+# Un modèle absent de cette liste n'est pas recherché.
+
+cotes:
+  iPhone 13:
+    128: 277
+    256: 311
+    512: 376
+  iPhone 13 Mini:
+    128: 246
+    256: 336
+    512: 550
+  iPhone 13 Pro:
+    128: 366
+    256: 395
+    512: 420
+    1024: 556
+  iPhone 13 Pro Max:
+    128: 408
+    256: 427
+    512: 485
+    1024: 531
+  iPhone 14:
+    128: 304
+    256: 356
+    512: 415
+  iPhone 14 Plus:
+    128: 371
+    256: 435
+    512: 480
+  iPhone 14 Pro:
+    128: 466
+    256: 465
+    512: 531
+    1024: 614
+  iPhone 14 Pro Max:
+    128: 505
+    256: 526
+    512: 570
+    1024: 714
+  iPhone 15:
+    128: 432
+    256: 509
+    512: 560
+  iPhone 15 Plus:
+    128: 482
+    256: 567
+    512: 660
+  iPhone 15 Pro:
+    128: 543
+    256: 577
+    512: 629
+    1024: 719
+  iPhone 15 Pro Max:
+    256: 700
+    512: 730
+    1024: 826
+
+  # --- NON VÉRIFIÉ : Back Market a bloqué la lecture de ces pages le 2026-12-07.
+  # Valeurs indicatives à remplacer par celles de backmarket.fr/fr-fr/price-guide/<modèle>.
+  iPhone 16:
+    128: 560
+    256: 620
+  iPhone 16 Plus:
+    128: 620
+  iPhone 16 Pro:
+    128: 700
+    256: 760
+  iPhone 16 Pro Max:
+    256: 850
+    512: 930
+  iPhone 17:
+    256: 720
+  iPhone 17 Pro:
+    256: 950
+  iPhone 17 Pro Max:
+    256: 1080
+    512: 1200

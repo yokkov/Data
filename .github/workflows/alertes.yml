@@ -1,0 +1,63 @@
+name: Alertes bons plans iPhone
+
+on:
+  schedule:
+    # Toutes les 15 minutes (GitHub peut retarder les tâches planifiées).
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans envoi Telegram (affiche les alertes dans les logs)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: alertes
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Annonces déjà envoyées : restaurées puis sauvegardées à chaque passage.
+      - name: Restaurer l'état
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: bonplan-state-${{ github.run_id }}
+          restore-keys: bonplan-state-
+
+      - name: Scanner et envoyer les alertes
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          ENABLE_VINTED: ${{ vars.ENABLE_VINTED || 'true' }}
+          SEND_BLOCKED: ${{ vars.SEND_BLOCKED || 'false' }}
+          MARGE_MIN: ${{ vars.MARGE_MIN }}
+          MARGE_BON: ${{ vars.MARGE_BON }}
+          MARGE_EXCELLENT: ${{ vars.MARGE_EXCELLENT }}
+          MAX_ALERTS_PER_RUN: ${{ vars.MAX_ALERTS_PER_RUN }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: python -m bonplan
+
+      - name: Sauvegarder l'état
+        if: always() && !inputs.dry_run
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: bonplan-state-${{ github.run_id }}
