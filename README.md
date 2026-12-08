@@ -21,7 +21,7 @@ Bot qui scanne **eBay** et **Vinted** plusieurs fois par heure, repère les iPho
 | 🟢 Excellent | marge ≥ 100 € |
 | 🟡 Bon | marge ≥ 60 € |
 | 🟠 Correct | marge ≥ 30 €, à négocier |
-| 🟣 iCloud / Blacklist | iCloud verrouillé, blacklisté ou pour pièces, moins cher que la cote (envoyé avec 🔒 ; `SEND_BLOCKED=false` pour les masquer) |
+| ⚫ iCloud / Blacklist | iCloud verrouillé, blacklisté ou pour pièces, moins cher que la cote (envoyé avec 🔒 ; `SEND_BLOCKED=false` pour les masquer) |
 
 Marge = cote de revente − (prix + port + protection acheteur Vinted 0,70 € + 5 %). Les marges sont **estimées, non garanties** : vérifie toujours l'annonce.
 

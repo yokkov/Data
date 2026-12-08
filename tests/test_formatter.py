@@ -39,7 +39,7 @@ def test_alert_for_ebay_auction_with_shipping(catalog, make_listing):
 
 def test_blocked_alert_is_labelled(catalog, make_listing):
     text = format_alert(evaluate(make_listing(description="bloqué iCloud"), catalog))
-    assert text.startswith("🟣 <b>🔒 ALERTE iCLOUD / BLACKLIST")
+    assert text.startswith("⚫ <b>🔒 ALERTE iCLOUD / BLACKLIST")
     assert "Points d'attention" in text
     assert "revente en pièces ou après déblocage" in text
 

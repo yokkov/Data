@@ -12,7 +12,7 @@ class Grade(Enum):
     EXCELLENT = ("🟢", "Excellent")
     BON = ("🟡", "Bon")
     CORRECT = ("🟠", "Correct")
-    BLOQUE = ("🟣", "iCloud / Blacklist")
+    BLOQUE = ("⚫", "iCloud / Blacklist")
 
     @property
     def emoji(self) -> str:
