@@ -46,7 +46,11 @@ function ecrireUrl() {
   if (etat.recherche) params.set('q', etat.recherche);
   if (etat.page > 1) params.set('page', etat.page);
   const chaine = params.toString();
-  history.replaceState(null, '', chaine ? `?${chaine}` : location.pathname);
+  try {
+    history.replaceState(null, '', chaine ? `?${chaine}` : location.pathname);
+  } catch {
+    // Contexte restreint (iframe sandboxée) : l'URL partageable est un bonus.
+  }
 }
 
 function lireUrl() {
