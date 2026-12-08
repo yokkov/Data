@@ -276,7 +276,13 @@ def sql_tableau(valeurs: tuple[str, ...]) -> str:
     return "array[" + ", ".join(sql_texte(v) for v in valeurs) + "]::text[]"
 
 
+MOTIF_SIRET = re.compile(r"^[0-9]{14}$")
+
+
 def generer_seed(villes: list[dict], fiches: list[Fiche], taille_lot: int = 500) -> str:
+    invalides = [f.siret for f in fiches if not MOTIF_SIRET.match(f.siret)]
+    if invalides:
+        raise ValueError(f"SIRET invalide(s) : {invalides[:3]}")
     lignes = [
         "-- =============================================================================",
         "--  Annuaire professionnel — données réelles (généré par scripts/importer_sirene.py)",
@@ -334,6 +340,16 @@ def generer_seed(villes: list[dict], fiches: list[Fiche], taille_lot: int = 500)
             "on conflict (siret) do update set ville_id = excluded.ville_id, metier_id = excluded.metier_id,",
             "  raison_sociale = excluded.raison_sociale, nom = excluded.nom, prenom = excluded.prenom,",
             "  adresse = excluded.adresse;",
+        ]
+    # Fiches SIRENE d'une collecte précédente qui ne sont plus retenues. Placé après
+    # les insertions (un import interrompu ne supprime rien) ; les fiches « manuel »
+    # ne sont jamais touchées.
+    sirets = ",".join(sorted({f.siret for f in fiches}))
+    if sirets:  # une collecte vide ne doit pas vider l'annuaire
+        lignes += [
+            "",
+            "delete from public.professionnels where source = 'sirene'"
+            f" and siret <> all('{{{sirets}}}'::text[]);",
         ]
     return "\n".join(lignes) + "\n"
 

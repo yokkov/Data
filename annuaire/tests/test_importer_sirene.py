@@ -232,3 +232,29 @@ def test_collecter_borne_le_nombre_de_pages(monkeypatch):
     monkeypatch.setattr(imp, "METIERS", imp.METIERS[:1])
     assert imp.collecter([{"code_insee": "67482", "codes_commune": ["67482"]}], 5, FauxClient()) == []
     assert pages_demandees == list(range(1, imp.PAGES_MAX + 1))
+
+
+def test_generer_seed_retire_les_fiches_sirene_qui_ne_sont_plus_retenues():
+    villes = [{"code_insee": "21231", "nom": "Dijon", "code_postal": "21000", "departement": "21",
+               "population": 160000, "codes_commune": ["21231"]}]
+    fiches = [imp.Fiche("12345678900012", "21231", "plombier", "A", None, None, None),
+              imp.Fiche("98765432100034", "21231", "plombier", "B", None, None, None)]
+    sql = imp.generer_seed(villes, fiches)
+    nettoyage = ("delete from public.professionnels where source = 'sirene'"
+                 " and siret <> all('{12345678900012,98765432100034}'::text[]);")
+    assert nettoyage in sql
+    # Après les insertions : un import interrompu ne supprime rien.
+    assert sql.index(nettoyage) > sql.rindex("insert into public.professionnels")
+
+
+def test_generer_seed_refuse_un_siret_invalide():
+    villes = [{"code_insee": "21231", "nom": "Dijon", "code_postal": "21000", "departement": "21",
+               "population": 160000, "codes_commune": ["21231"]}]
+    with pytest.raises(ValueError, match="SIRET"):
+        imp.generer_seed(villes, [imp.Fiche("1234'; drop", "21231", "plombier", "A", None, None, None)])
+
+
+def test_generer_seed_ne_vide_pas_l_annuaire_si_la_collecte_est_vide():
+    villes = [{"code_insee": "21231", "nom": "Dijon", "code_postal": "21000", "departement": "21",
+               "population": 160000, "codes_commune": ["21231"]}]
+    assert "source = 'sirene'" not in imp.generer_seed(villes, [])

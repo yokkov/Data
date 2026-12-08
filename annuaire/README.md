@@ -62,6 +62,8 @@ python annuaire/scripts/importer_sirene.py villes package/data      # → supaba
 python annuaire/scripts/importer_sirene.py seed --par-metier 5        # → supabase/seed.sql
 ```
 
+La collecte lit jusqu'à 4 pages de 25 résultats par couple ville/métier pour atteindre 5 fiches diffusables (16 398 fiches sur 16 750 possibles). Le seed est ré-exécutable : il met à jour les fiches existantes et retire, en dernier, les fiches SIRENE d'une collecte précédente qui ne sont plus retenues ; les fiches ajoutées depuis l'app (`source = 'manuel'`) ne sont jamais touchées.
+
 Limite connue : pour Ajaccio (code INSEE corse `2A004`), l'API renvoie 0 résultat au filtre par commune ; la ville apparaît donc sans fiche.
 
 `--par-metier N` (1 à 12) fixe le nombre de fiches par ville et par métier ; `--villes N` limite aux N villes les plus peuplées (essais rapides). Supprimez `annuaire/.cache-sirene/` pour forcer une mise à jour.
