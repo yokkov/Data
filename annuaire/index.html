@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annuaire Pro — professionnels des grandes villes</title>
+  <meta name="description" content="Annuaire des professionnels par ville (plus de 50 000 habitants) et par corps de métier." />
+  <meta name="theme-color" content="#4338ca" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234338ca'/%3E%3Cpath d='M9 22V10h6.5a4 4 0 0 1 0 8H9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="barre">
+    <div class="barre__interieur">
+      <a class="marque" href="./" aria-label="Annuaire Pro — accueil">
+        <span class="marque__logo" aria-hidden="true">P</span>
+        <span class="marque__texte">Annuaire<strong>Pro</strong></span>
+      </a>
+
+      <form class="recherche" role="search" id="form-recherche">
+        <label class="visuellement-cache" for="recherche-globale">Rechercher un professionnel</label>
+        <span class="recherche__icone" data-icone="recherche"></span>
+        <input id="recherche-globale" class="recherche__champ" type="search" autocomplete="off"
+               maxlength="80" placeholder="Nom, prénom, métier ou ville…" />
+        <span class="recherche__chargement" aria-hidden="true"></span>
+        <kbd class="recherche__raccourci" aria-hidden="true">/</kbd>
+      </form>
+
+      <button class="btn btn--primaire" id="btn-ajouter" type="button">
+        <span data-icone="plus"></span><span class="btn__libelle">Ajouter un professionnel</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mise-en-page">
+    <aside class="panneau-villes" id="panneau-villes" aria-label="Villes">
+      <div class="panneau-villes__entete">
+        <h2 class="titre-section">Villes <span class="pastille" id="compteur-villes">…</span></h2>
+        <button class="btn-icone panneau-villes__fermer" id="fermer-villes" type="button" aria-label="Fermer la liste des villes">
+          <span data-icone="fermer"></span>
+        </button>
+      </div>
+      <div class="champ-filtre">
+        <span data-icone="recherche"></span>
+        <label class="visuellement-cache" for="recherche-ville">Rechercher une ville</label>
+        <input id="recherche-ville" type="search" autocomplete="off" maxlength="80"
+               placeholder="Ville, code postal, département…" />
+      </div>
+      <p class="aide">Communes de plus de 50 000 habitants</p>
+      <ul class="liste-villes" id="liste-villes" role="listbox" aria-label="Choisir une ville"></ul>
+    </aside>
+    <div class="voile" id="voile" hidden></div>
+
+    <main class="contenu" id="contenu" tabindex="-1">
+      <nav class="fil" id="fil" aria-label="Fil d'Ariane"></nav>
+
+      <section class="entete-ville" id="entete-ville" aria-live="polite"></section>
+
+      <section class="bloc" id="bloc-metiers" hidden aria-labelledby="titre-metiers">
+        <div class="bloc__entete">
+          <h2 class="titre-section" id="titre-metiers">Corps de métiers</h2>
+          <div class="champ-filtre champ-filtre--compact">
+            <span data-icone="filtre"></span>
+            <label class="visuellement-cache" for="filtre-metier">Filtrer les métiers</label>
+            <input id="filtre-metier" type="search" autocomplete="off" maxlength="60" placeholder="Filtrer…" />
+          </div>
+        </div>
+        <div class="puces" id="puces-categories" role="group" aria-label="Catégories"></div>
+        <div class="grille-metiers" id="grille-metiers"></div>
+      </section>
+
+      <section class="bloc" id="bloc-resultats" aria-labelledby="titre-resultats">
+        <div class="bloc__entete">
+          <div>
+            <h2 class="titre-section" id="titre-resultats">Professionnels</h2>
+            <p class="sous-titre" id="resume-resultats" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--secondaire" id="btn-export" type="button" disabled>
+            <span data-icone="telecharger"></span><span>Exporter CSV</span>
+          </button>
+        </div>
+        <div class="grille-pros" id="grille-pros" aria-busy="false"></div>
+        <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modale d'ajout -->
+  <dialog class="modale" id="modale-ajout" aria-labelledby="titre-modale">
+    <form class="modale__carte" id="form-ajout" method="dialog" novalidate>
+      <header class="modale__entete">
+        <div>
+          <h2 id="titre-modale">Ajouter un professionnel</h2>
+          <p class="sous-titre">La fiche est publiée immédiatement dans l'annuaire.</p>
+        </div>
+        <button class="btn-icone" type="button" data-fermer aria-label="Fermer"><span data-icone="fermer"></span></button>
+      </header>
+
+      <div class="modale__corps">
+        <div class="champ">
+          <label for="ajout-prenom">Prénom</label>
+          <input id="ajout-prenom" name="prenom" autocomplete="given-name" maxlength="80" required />
+          <p class="champ__erreur" data-erreur="prenom"></p>
+        </div>
+        <div class="champ">
+          <label for="ajout-nom">Nom</label>
+          <input id="ajout-nom" name="nom" autocomplete="family-name" maxlength="80" required />
+          <p class="champ__erreur" data-erreur="nom"></p>
+        </div>
+        <div class="champ">
+          <label for="ajout-metier">Corps de métier</label>
+          <select id="ajout-metier" name="metier_id" required></select>
+          <p class="champ__erreur" data-erreur="metier_id"></p>
+        </div>
+        <div class="champ">
+          <label for="ajout-ville">Ville</label>
+          <select id="ajout-ville" name="ville_id" required></select>
+          <p class="champ__erreur" data-erreur="ville_id"></p>
+        </div>
+        <div class="champ">
+          <label for="ajout-telephone">Téléphone</label>
+          <input id="ajout-telephone" name="telephone" type="tel" autocomplete="tel" maxlength="20"
+                 placeholder="06 12 34 56 78" required />
+          <p class="champ__erreur" data-erreur="telephone"></p>
+        </div>
+        <div class="champ">
+          <label for="ajout-email">E-mail</label>
+          <input id="ajout-email" name="email" type="email" autocomplete="email" maxlength="254"
+                 placeholder="prenom.nom@exemple.fr" required />
+          <p class="champ__erreur" data-erreur="email"></p>
+        </div>
+      </div>
+
+      <footer class="modale__pied">
+        <button class="btn btn--fantome" type="button" data-fermer>Annuler</button>
+        <button class="btn btn--primaire" type="submit" id="btn-enregistrer">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span>Enregistrer</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Écran de configuration (clés Supabase manquantes) -->
+  <div class="configuration" id="configuration" hidden>
+    <div class="configuration__carte" role="alertdialog" aria-labelledby="titre-config" aria-describedby="texte-config">
+      <div class="configuration__icone"><span data-icone="cle"></span></div>
+      <h1 id="titre-config">Connectez votre projet Supabase</h1>
+      <p id="texte-config">Les clés <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> ne sont pas encore renseignées.</p>
+      <ol class="configuration__etapes">
+        <li>Dans Supabase → <strong>SQL Editor</strong>, exécutez <code>supabase/schema.sql</code> puis <code>supabase/seed.sql</code>.</li>
+        <li>Copiez l'URL et la clé <em>anon</em> depuis <strong>Project Settings → API</strong>.</li>
+        <li>Renseignez-les dans <code>js/config.js</code>, ou collez-les ci-dessous (stockées dans ce navigateur uniquement).</li>
+      </ol>
+      <form class="configuration__form" id="form-config" novalidate>
+        <div class="champ">
+          <label for="config-url">SUPABASE_URL</label>
+          <input id="config-url" type="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" required />
+        </div>
+        <div class="champ">
+          <label for="config-cle">SUPABASE_ANON_KEY</label>
+          <input id="config-cle" type="password" placeholder="eyJhbGciOi… ou sb_publishable_…" autocomplete="off" required />
+          <p class="champ__erreur" id="config-erreur"></p>
+        </div>
+        <button class="btn btn--primaire btn--large" type="submit">Se connecter</button>
+      </form>
+      <p class="aide">N'utilisez jamais la clé <code>service_role</code> dans un navigateur.</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
