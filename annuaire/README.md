@@ -23,6 +23,8 @@ Plus : recherche globale serveur avec debounce 300 ms (nom, prénom, métier, vi
    ```
    Déploiement possible tel quel sur Netlify, Vercel, GitHub Pages, Cloudflare Pages…
 
+   **GitHub Pages** : le workflow `.github/workflows/pages.yml` publie `index.html`, `css/` et `js/` à chaque push sur `main` qui les modifie (ou à la main, onglet *Actions → pages → Run workflow*). À activer une fois : *Settings → Pages → Source : GitHub Actions*. Adresse : `https://<utilisateur>.github.io/<dépôt>/`.
+
 > La clé `anon` est publique par conception : la sécurité repose sur les politiques RLS. N'utilisez **jamais** la clé `service_role` côté navigateur.
 
 ## Base de données
