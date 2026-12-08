@@ -5,5 +5,6 @@
 // En déploiement, ce fichier peut être régénéré depuis les variables
 // d'environnement SUPABASE_URL / SUPABASE_ANON_KEY :
 //   node scripts/generer-config.mjs
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://aebsxjmztlgtvddxfplv.supabase.co';
+// Clé « publishable » (sb_publishable_…) : publique, équivalente à l'ancienne clé anon.
+export const SUPABASE_ANON_KEY = 'sb_publishable_7hc1mrAuUv3ORtTgioNPzw_fL8TXnS2';
