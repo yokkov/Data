@@ -1,0 +1,1384 @@
+[
+ {
+  "code_insee": "75056",
+  "nom": "Paris",
+  "code_postal": "75001",
+  "departement": "Paris",
+  "population": 2103778,
+  "codes_commune": [
+   "75101",
+   "75102",
+   "75103",
+   "75104",
+   "75105",
+   "75106",
+   "75107",
+   "75108",
+   "75109",
+   "75110",
+   "75111",
+   "75112",
+   "75113",
+   "75114",
+   "75115",
+   "75116",
+   "75117",
+   "75118",
+   "75119",
+   "75120"
+  ]
+ },
+ {
+  "code_insee": "13055",
+  "nom": "Marseille",
+  "code_postal": "13001",
+  "departement": "Bouches-du-Rhône",
+  "population": 886040,
+  "codes_commune": [
+   "13201",
+   "13202",
+   "13203",
+   "13204",
+   "13205",
+   "13206",
+   "13207",
+   "13208",
+   "13209",
+   "13210",
+   "13211",
+   "13212",
+   "13213",
+   "13214",
+   "13215",
+   "13216"
+  ]
+ },
+ {
+  "code_insee": "69123",
+  "nom": "Lyon",
+  "code_postal": "69001",
+  "departement": "Rhône",
+  "population": 519127,
+  "codes_commune": [
+   "69381",
+   "69382",
+   "69383",
+   "69384",
+   "69385",
+   "69386",
+   "69387",
+   "69388",
+   "69389"
+  ]
+ },
+ {
+  "code_insee": "31555",
+  "nom": "Toulouse",
+  "code_postal": "31000",
+  "departement": "Haute-Garonne",
+  "population": 514819,
+  "codes_commune": [
+   "31555"
+  ]
+ },
+ {
+  "code_insee": "06088",
+  "nom": "Nice",
+  "code_postal": "06000",
+  "departement": "Alpes-Maritimes",
+  "population": 357737,
+  "codes_commune": [
+   "06088"
+  ]
+ },
+ {
+  "code_insee": "44109",
+  "nom": "Nantes",
+  "code_postal": "44000",
+  "departement": "Loire-Atlantique",
+  "population": 327734,
+  "codes_commune": [
+   "44109"
+  ]
+ },
+ {
+  "code_insee": "34172",
+  "nom": "Montpellier",
+  "code_postal": "34000",
+  "departement": "Hérault",
+  "population": 310240,
+  "codes_commune": [
+   "34172"
+  ]
+ },
+ {
+  "code_insee": "67482",
+  "nom": "Strasbourg",
+  "code_postal": "67000",
+  "departement": "Bas-Rhin",
+  "population": 293771,
+  "codes_commune": [
+   "67482"
+  ]
+ },
+ {
+  "code_insee": "33063",
+  "nom": "Bordeaux",
+  "code_postal": "33000",
+  "departement": "Gironde",
+  "population": 267991,
+  "codes_commune": [
+   "33063"
+  ]
+ },
+ {
+  "code_insee": "59350",
+  "nom": "Lille",
+  "code_postal": "59000",
+  "departement": "Nord",
+  "population": 238246,
+  "codes_commune": [
+   "59350"
+  ]
+ },
+ {
+  "code_insee": "35238",
+  "nom": "Rennes",
+  "code_postal": "35000",
+  "departement": "Ille-et-Vilaine",
+  "population": 230890,
+  "codes_commune": [
+   "35238"
+  ]
+ },
+ {
+  "code_insee": "83137",
+  "nom": "Toulon",
+  "code_postal": "83000",
+  "departement": "Var",
+  "population": 179116,
+  "codes_commune": [
+   "83137"
+  ]
+ },
+ {
+  "code_insee": "51454",
+  "nom": "Reims",
+  "code_postal": "51100",
+  "departement": "Marne",
+  "population": 177674,
+  "codes_commune": [
+   "51454"
+  ]
+ },
+ {
+  "code_insee": "42218",
+  "nom": "Saint-Étienne",
+  "code_postal": "42000",
+  "departement": "Loire",
+  "population": 173136,
+  "codes_commune": [
+   "42218"
+  ]
+ },
+ {
+  "code_insee": "76351",
+  "nom": "Le Havre",
+  "code_postal": "76600",
+  "departement": "Seine-Maritime",
+  "population": 166687,
+  "codes_commune": [
+   "76351"
+  ]
+ },
+ {
+  "code_insee": "69266",
+  "nom": "Villeurbanne",
+  "code_postal": "69100",
+  "departement": "Rhône",
+  "population": 163684,
+  "codes_commune": [
+   "69266"
+  ]
+ },
+ {
+  "code_insee": "21231",
+  "nom": "Dijon",
+  "code_postal": "21000",
+  "departement": "Côte-d'Or",
+  "population": 161830,
+  "codes_commune": [
+   "21231"
+  ]
+ },
+ {
+  "code_insee": "49007",
+  "nom": "Angers",
+  "code_postal": "49000",
+  "departement": "Maine-et-Loire",
+  "population": 159022,
+  "codes_commune": [
+   "49007"
+  ]
+ },
+ {
+  "code_insee": "38185",
+  "nom": "Grenoble",
+  "code_postal": "38000",
+  "departement": "Isère",
+  "population": 156140,
+  "codes_commune": [
+   "38185"
+  ]
+ },
+ {
+  "code_insee": "97411",
+  "nom": "Saint-Denis",
+  "code_postal": "97400",
+  "departement": "La Réunion",
+  "population": 155634,
+  "codes_commune": [
+   "97411"
+  ]
+ },
+ {
+  "code_insee": "30189",
+  "nom": "Nîmes",
+  "code_postal": "30000",
+  "departement": "Gard",
+  "population": 151839,
+  "codes_commune": [
+   "30189"
+  ]
+ },
+ {
+  "code_insee": "13001",
+  "nom": "Aix-en-Provence",
+  "code_postal": "13080",
+  "departement": "Bouches-du-Rhône",
+  "population": 149695,
+  "codes_commune": [
+   "13001"
+  ]
+ },
+ {
+  "code_insee": "93066",
+  "nom": "Saint-Denis",
+  "code_postal": "93200",
+  "departement": "Seine-Saint-Denis",
+  "population": 149077,
+  "codes_commune": [
+   "93066"
+  ]
+ },
+ {
+  "code_insee": "63113",
+  "nom": "Clermont-Ferrand",
+  "code_postal": "63000",
+  "departement": "Puy-de-Dôme",
+  "population": 146351,
+  "codes_commune": [
+   "63113"
+  ]
+ },
+ {
+  "code_insee": "72181",
+  "nom": "Le Mans",
+  "code_postal": "72000",
+  "departement": "Sarthe",
+  "population": 146249,
+  "codes_commune": [
+   "72181"
+  ]
+ },
+ {
+  "code_insee": "29019",
+  "nom": "Brest",
+  "code_postal": "29200",
+  "departement": "Finistère",
+  "population": 142346,
+  "codes_commune": [
+   "29019"
+  ]
+ },
+ {
+  "code_insee": "37261",
+  "nom": "Tours",
+  "code_postal": "37000",
+  "departement": "Indre-et-Loire",
+  "population": 139259,
+  "codes_commune": [
+   "37261"
+  ]
+ },
+ {
+  "code_insee": "80021",
+  "nom": "Amiens",
+  "code_postal": "80000",
+  "departement": "Somme",
+  "population": 136449,
+  "codes_commune": [
+   "80021"
+  ]
+ },
+ {
+  "code_insee": "74010",
+  "nom": "Annecy",
+  "code_postal": "74000",
+  "departement": "Haute-Savoie",
+  "population": 132117,
+  "codes_commune": [
+   "74010"
+  ]
+ },
+ {
+  "code_insee": "87085",
+  "nom": "Limoges",
+  "code_postal": "87000",
+  "departement": "Haute-Vienne",
+  "population": 129937,
+  "codes_commune": [
+   "87085"
+  ]
+ },
+ {
+  "code_insee": "57463",
+  "nom": "Metz",
+  "code_postal": "57000",
+  "departement": "Moselle",
+  "population": 122572,
+  "codes_commune": [
+   "57463"
+  ]
+ },
+ {
+  "code_insee": "66136",
+  "nom": "Perpignan",
+  "code_postal": "66000",
+  "departement": "Pyrénées-Orientales",
+  "population": 121616,
+  "codes_commune": [
+   "66136"
+  ]
+ },
+ {
+  "code_insee": "92012",
+  "nom": "Boulogne-Billancourt",
+  "code_postal": "92100",
+  "departement": "Hauts-de-Seine",
+  "population": 119019,
+  "codes_commune": [
+   "92012"
+  ]
+ },
+ {
+  "code_insee": "25056",
+  "nom": "Besançon",
+  "code_postal": "25000",
+  "departement": "Doubs",
+  "population": 118489,
+  "codes_commune": [
+   "25056"
+  ]
+ },
+ {
+  "code_insee": "76540",
+  "nom": "Rouen",
+  "code_postal": "76000",
+  "departement": "Seine-Maritime",
+  "population": 117662,
+  "codes_commune": [
+   "76540"
+  ]
+ },
+ {
+  "code_insee": "45234",
+  "nom": "Orléans",
+  "code_postal": "45000",
+  "departement": "Loiret",
+  "population": 116357,
+  "codes_commune": [
+   "45234"
+  ]
+ },
+ {
+  "code_insee": "93048",
+  "nom": "Montreuil",
+  "code_postal": "93100",
+  "departement": "Seine-Saint-Denis",
+  "population": 111934,
+  "codes_commune": [
+   "93048"
+  ]
+ },
+ {
+  "code_insee": "14118",
+  "nom": "Caen",
+  "code_postal": "14000",
+  "departement": "Calvados",
+  "population": 109400,
+  "codes_commune": [
+   "14118"
+  ]
+ },
+ {
+  "code_insee": "97415",
+  "nom": "Saint-Paul",
+  "code_postal": "97411",
+  "departement": "La Réunion",
+  "population": 108088,
+  "codes_commune": [
+   "97415"
+  ]
+ },
+ {
+  "code_insee": "95018",
+  "nom": "Argenteuil",
+  "code_postal": "95100",
+  "departement": "Val-d'Oise",
+  "population": 106130,
+  "codes_commune": [
+   "95018"
+  ]
+ },
+ {
+  "code_insee": "68224",
+  "nom": "Mulhouse",
+  "code_postal": "68100",
+  "departement": "Haut-Rhin",
+  "population": 104978,
+  "codes_commune": [
+   "68224"
+  ]
+ },
+ {
+  "code_insee": "54395",
+  "nom": "Nancy",
+  "code_postal": "54000",
+  "departement": "Meurthe-et-Moselle",
+  "population": 103671,
+  "codes_commune": [
+   "54395"
+  ]
+ },
+ {
+  "code_insee": "59599",
+  "nom": "Tourcoing",
+  "code_postal": "59200",
+  "departement": "Nord",
+  "population": 98772,
+  "codes_commune": [
+   "59599"
+  ]
+ },
+ {
+  "code_insee": "59512",
+  "nom": "Roubaix",
+  "code_postal": "59100",
+  "departement": "Nord",
+  "population": 98286,
+  "codes_commune": [
+   "59512"
+  ]
+ },
+ {
+  "code_insee": "92050",
+  "nom": "Nanterre",
+  "code_postal": "92000",
+  "departement": "Hauts-de-Seine",
+  "population": 97783,
+  "codes_commune": [
+   "92050"
+  ]
+ },
+ {
+  "code_insee": "94081",
+  "nom": "Vitry-sur-Seine",
+  "code_postal": "94400",
+  "departement": "Val-de-Marne",
+  "population": 93963,
+  "codes_commune": [
+   "94081"
+  ]
+ },
+ {
+  "code_insee": "92004",
+  "nom": "Asnières-sur-Seine",
+  "code_postal": "92600",
+  "departement": "Hauts-de-Seine",
+  "population": 93941,
+  "codes_commune": [
+   "92004"
+  ]
+ },
+ {
+  "code_insee": "94028",
+  "nom": "Créteil",
+  "code_postal": "94000",
+  "departement": "Val-de-Marne",
+  "population": 93397,
+  "codes_commune": [
+   "94028"
+  ]
+ },
+ {
+  "code_insee": "84007",
+  "nom": "Avignon",
+  "code_postal": "84000",
+  "departement": "Vaucluse",
+  "population": 92188,
+  "codes_commune": [
+   "84007"
+  ]
+ },
+ {
+  "code_insee": "92025",
+  "nom": "Colombes",
+  "code_postal": "92700",
+  "departement": "Hauts-de-Seine",
+  "population": 91053,
+  "codes_commune": [
+   "92025"
+  ]
+ },
+ {
+  "code_insee": "86194",
+  "nom": "Poitiers",
+  "code_postal": "86000",
+  "departement": "Vienne",
+  "population": 89916,
+  "codes_commune": [
+   "86194"
+  ]
+ },
+ {
+  "code_insee": "93001",
+  "nom": "Aubervilliers",
+  "code_postal": "93300",
+  "departement": "Seine-Saint-Denis",
+  "population": 88365,
+  "codes_commune": [
+   "93001"
+  ]
+ },
+ {
+  "code_insee": "93005",
+  "nom": "Aulnay-sous-Bois",
+  "code_postal": "93600",
+  "departement": "Seine-Saint-Denis",
+  "population": 87599,
+  "codes_commune": [
+   "93005"
+  ]
+ },
+ {
+  "code_insee": "59183",
+  "nom": "Dunkerque",
+  "code_postal": "59140",
+  "departement": "Nord",
+  "population": 86263,
+  "codes_commune": [
+   "59183"
+  ]
+ },
+ {
+  "code_insee": "97416",
+  "nom": "Saint-Pierre",
+  "code_postal": "97410",
+  "departement": "La Réunion",
+  "population": 85038,
+  "codes_commune": [
+   "97416"
+  ]
+ },
+ {
+  "code_insee": "78646",
+  "nom": "Versailles",
+  "code_postal": "78000",
+  "departement": "Yvelines",
+  "population": 84095,
+  "codes_commune": [
+   "78646"
+  ]
+ },
+ {
+  "code_insee": "92026",
+  "nom": "Courbevoie",
+  "code_postal": "92400",
+  "departement": "Hauts-de-Seine",
+  "population": 82902,
+  "codes_commune": [
+   "92026"
+  ]
+ },
+ {
+  "code_insee": "92063",
+  "nom": "Rueil-Malmaison",
+  "code_postal": "92500",
+  "departement": "Hauts-de-Seine",
+  "population": 82874,
+  "codes_commune": [
+   "92063"
+  ]
+ },
+ {
+  "code_insee": "97422",
+  "nom": "Le Tampon",
+  "code_postal": "97418",
+  "departement": "La Réunion",
+  "population": 82579,
+  "codes_commune": [
+   "97422"
+  ]
+ },
+ {
+  "code_insee": "34032",
+  "nom": "Béziers",
+  "code_postal": "34500",
+  "departement": "Hérault",
+  "population": 81545,
+  "codes_commune": [
+   "34032"
+  ]
+ },
+ {
+  "code_insee": "64445",
+  "nom": "Pau",
+  "code_postal": "64000",
+  "departement": "Pyrénées-Atlantiques",
+  "population": 80441,
+  "codes_commune": [
+   "64445"
+  ]
+ },
+ {
+  "code_insee": "17300",
+  "nom": "La Rochelle",
+  "code_postal": "17000",
+  "departement": "Charente-Maritime",
+  "population": 79851,
+  "codes_commune": [
+   "17300"
+  ]
+ },
+ {
+  "code_insee": "50129",
+  "nom": "Cherbourg-en-Cotentin",
+  "code_postal": "50100",
+  "departement": "Manche",
+  "population": 78258,
+  "codes_commune": [
+   "50129"
+  ]
+ },
+ {
+  "code_insee": "33281",
+  "nom": "Mérignac",
+  "code_postal": "33700",
+  "departement": "Gironde",
+  "population": 78090,
+  "codes_commune": [
+   "33281"
+  ]
+ },
+ {
+  "code_insee": "94017",
+  "nom": "Champigny-sur-Marne",
+  "code_postal": "94500",
+  "departement": "Val-de-Marne",
+  "population": 78072,
+  "codes_commune": [
+   "94017"
+  ]
+ },
+ {
+  "code_insee": "06004",
+  "nom": "Antibes",
+  "code_postal": "06160",
+  "departement": "Alpes-Maritimes",
+  "population": 77637,
+  "codes_commune": [
+   "06004"
+  ]
+ },
+ {
+  "code_insee": "94068",
+  "nom": "Saint-Maur-des-Fossés",
+  "code_postal": "94100",
+  "departement": "Val-de-Marne",
+  "population": 76572,
+  "codes_commune": [
+   "94068"
+  ]
+ },
+ {
+  "code_insee": "2A004",
+  "nom": "Ajaccio",
+  "code_postal": "20000",
+  "departement": "Corse-du-Sud",
+  "population": 76320,
+  "codes_commune": [
+   "2A004"
+  ]
+ },
+ {
+  "code_insee": "97209",
+  "nom": "Fort-de-France",
+  "code_postal": "97200",
+  "departement": "Martinique",
+  "population": 75506,
+  "codes_commune": [
+   "97209"
+  ]
+ },
+ {
+  "code_insee": "44184",
+  "nom": "Saint-Nazaire",
+  "code_postal": "44600",
+  "departement": "Loire-Atlantique",
+  "population": 74568,
+  "codes_commune": [
+   "44184"
+  ]
+ },
+ {
+  "code_insee": "06029",
+  "nom": "Cannes",
+  "code_postal": "06150",
+  "departement": "Alpes-Maritimes",
+  "population": 74350,
+  "codes_commune": [
+   "06029"
+  ]
+ },
+ {
+  "code_insee": "93051",
+  "nom": "Noisy-le-Grand",
+  "code_postal": "93160",
+  "departement": "Seine-Saint-Denis",
+  "population": 72978,
+  "codes_commune": [
+   "93051"
+  ]
+ },
+ {
+  "code_insee": "93029",
+  "nom": "Drancy",
+  "code_postal": "93700",
+  "departement": "Seine-Saint-Denis",
+  "population": 72390,
+  "codes_commune": [
+   "93029"
+  ]
+ },
+ {
+  "code_insee": "97611",
+  "nom": "Mamoudzou",
+  "code_postal": "97600",
+  "departement": "Mayotte",
+  "population": 71437,
+  "codes_commune": [
+   "97611"
+  ]
+ },
+ {
+  "code_insee": "95127",
+  "nom": "Cergy",
+  "code_postal": "95000",
+  "departement": "Val-d'Oise",
+  "population": 70906,
+  "codes_commune": [
+   "95127"
+  ]
+ },
+ {
+  "code_insee": "92044",
+  "nom": "Levallois-Perret",
+  "code_postal": "92300",
+  "departement": "Hauts-de-Seine",
+  "population": 68092,
+  "codes_commune": [
+   "92044"
+  ]
+ },
+ {
+  "code_insee": "92040",
+  "nom": "Issy-les-Moulineaux",
+  "code_postal": "92130",
+  "departement": "Hauts-de-Seine",
+  "population": 67669,
+  "codes_commune": [
+   "92040"
+  ]
+ },
+ {
+  "code_insee": "62193",
+  "nom": "Calais",
+  "code_postal": "62100",
+  "departement": "Pas-de-Calais",
+  "population": 67571,
+  "codes_commune": [
+   "62193"
+  ]
+ },
+ {
+  "code_insee": "33318",
+  "nom": "Pessac",
+  "code_postal": "33600",
+  "departement": "Gironde",
+  "population": 67339,
+  "codes_commune": [
+   "33318"
+  ]
+ },
+ {
+  "code_insee": "68066",
+  "nom": "Colmar",
+  "code_postal": "68000",
+  "departement": "Haut-Rhin",
+  "population": 66970,
+  "codes_commune": [
+   "68066"
+  ]
+ },
+ {
+  "code_insee": "91228",
+  "nom": "Évry-Courcouronnes",
+  "code_postal": "91000",
+  "departement": "Essonne",
+  "population": 66919,
+  "codes_commune": [
+   "91228"
+  ]
+ },
+ {
+  "code_insee": "69259",
+  "nom": "Vénissieux",
+  "code_postal": "69200",
+  "departement": "Rhône",
+  "population": 65502,
+  "codes_commune": [
+   "69259"
+  ]
+ },
+ {
+  "code_insee": "94041",
+  "nom": "Ivry-sur-Seine",
+  "code_postal": "94200",
+  "departement": "Val-de-Marne",
+  "population": 65064,
+  "codes_commune": [
+   "94041"
+  ]
+ },
+ {
+  "code_insee": "26362",
+  "nom": "Valence",
+  "code_postal": "26000",
+  "departement": "Drôme",
+  "population": 64458,
+  "codes_commune": [
+   "26362"
+  ]
+ },
+ {
+  "code_insee": "92024",
+  "nom": "Clichy",
+  "code_postal": "92110",
+  "departement": "Hauts-de-Seine",
+  "population": 64410,
+  "codes_commune": [
+   "92024"
+  ]
+ },
+ {
+  "code_insee": "29232",
+  "nom": "Quimper",
+  "code_postal": "29000",
+  "departement": "Finistère",
+  "population": 64385,
+  "codes_commune": [
+   "29232"
+  ]
+ },
+ {
+  "code_insee": "92002",
+  "nom": "Antony",
+  "code_postal": "92160",
+  "departement": "Hauts-de-Seine",
+  "population": 64263,
+  "codes_commune": [
+   "92002"
+  ]
+ },
+ {
+  "code_insee": "18033",
+  "nom": "Bourges",
+  "code_postal": "18000",
+  "departement": "Cher",
+  "population": 64186,
+  "codes_commune": [
+   "18033"
+  ]
+ },
+ {
+  "code_insee": "83126",
+  "nom": "La Seyne-sur-Mer",
+  "code_postal": "83500",
+  "departement": "Var",
+  "population": 63732,
+  "codes_commune": [
+   "83126"
+  ]
+ },
+ {
+  "code_insee": "82121",
+  "nom": "Montauban",
+  "code_postal": "82000",
+  "departement": "Tarn-et-Garonne",
+  "population": 62945,
+  "codes_commune": [
+   "82121"
+  ]
+ },
+ {
+  "code_insee": "59009",
+  "nom": "Villeneuve-d'Ascq",
+  "code_postal": "59491",
+  "departement": "Nord",
+  "population": 62868,
+  "codes_commune": [
+   "59009"
+  ]
+ },
+ {
+  "code_insee": "97302",
+  "nom": "Cayenne",
+  "code_postal": "97300",
+  "departement": "Guyane",
+  "population": 62675,
+  "codes_commune": [
+   "97302"
+  ]
+ },
+ {
+  "code_insee": "93007",
+  "nom": "Le Blanc-Mesnil",
+  "code_postal": "93150",
+  "departement": "Seine-Saint-Denis",
+  "population": 62376,
+  "codes_commune": [
+   "93007"
+  ]
+ },
+ {
+  "code_insee": "10387",
+  "nom": "Troyes",
+  "code_postal": "10000",
+  "departement": "Aube",
+  "population": 62088,
+  "codes_commune": [
+   "10387"
+  ]
+ },
+ {
+  "code_insee": "93055",
+  "nom": "Pantin",
+  "code_postal": "93500",
+  "departement": "Seine-Saint-Denis",
+  "population": 61929,
+  "codes_commune": [
+   "93055"
+  ]
+ },
+ {
+  "code_insee": "94076",
+  "nom": "Villejuif",
+  "code_postal": "94800",
+  "departement": "Val-de-Marne",
+  "population": 60183,
+  "codes_commune": [
+   "94076"
+  ]
+ },
+ {
+  "code_insee": "73065",
+  "nom": "Chambéry",
+  "code_postal": "73000",
+  "departement": "Savoie",
+  "population": 59964,
+  "codes_commune": [
+   "73065"
+  ]
+ },
+ {
+  "code_insee": "79191",
+  "nom": "Niort",
+  "code_postal": "79000",
+  "departement": "Deux-Sèvres",
+  "population": 59854,
+  "codes_commune": [
+   "79191"
+  ]
+ },
+ {
+  "code_insee": "83061",
+  "nom": "Fréjus",
+  "code_postal": "83370",
+  "departement": "Var",
+  "population": 59719,
+  "codes_commune": [
+   "83061"
+  ]
+ },
+ {
+  "code_insee": "92051",
+  "nom": "Neuilly-sur-Seine",
+  "code_postal": "92200",
+  "departement": "Hauts-de-Seine",
+  "population": 59538,
+  "codes_commune": [
+   "92051"
+  ]
+ },
+ {
+  "code_insee": "95585",
+  "nom": "Sarcelles",
+  "code_postal": "95200",
+  "departement": "Val-d'Oise",
+  "population": 59173,
+  "codes_commune": [
+   "95585"
+  ]
+ },
+ {
+  "code_insee": "97409",
+  "nom": "Saint-André",
+  "code_postal": "97440",
+  "departement": "La Réunion",
+  "population": 58885,
+  "codes_commune": [
+   "97409"
+  ]
+ },
+ {
+  "code_insee": "92023",
+  "nom": "Clamart",
+  "code_postal": "92140",
+  "departement": "Hauts-de-Seine",
+  "population": 58576,
+  "codes_commune": [
+   "92023"
+  ]
+ },
+ {
+  "code_insee": "56121",
+  "nom": "Lorient",
+  "code_postal": "56100",
+  "departement": "Morbihan",
+  "population": 58329,
+  "codes_commune": [
+   "56121"
+  ]
+ },
+ {
+  "code_insee": "11262",
+  "nom": "Narbonne",
+  "code_postal": "11100",
+  "departement": "Aude",
+  "population": 57587,
+  "codes_commune": [
+   "11262"
+  ]
+ },
+ {
+  "code_insee": "93008",
+  "nom": "Bobigny",
+  "code_postal": "93000",
+  "departement": "Seine-Saint-Denis",
+  "population": 56927,
+  "codes_commune": [
+   "93008"
+  ]
+ },
+ {
+  "code_insee": "77284",
+  "nom": "Meaux",
+  "code_postal": "77100",
+  "departement": "Seine-et-Marne",
+  "population": 56905,
+  "codes_commune": [
+   "77284"
+  ]
+ },
+ {
+  "code_insee": "94046",
+  "nom": "Maisons-Alfort",
+  "code_postal": "94700",
+  "departement": "Val-de-Marne",
+  "population": 56799,
+  "codes_commune": [
+   "94046"
+  ]
+ },
+ {
+  "code_insee": "83069",
+  "nom": "Hyères",
+  "code_postal": "83400",
+  "departement": "Var",
+  "population": 55858,
+  "codes_commune": [
+   "83069"
+  ]
+ },
+ {
+  "code_insee": "56260",
+  "nom": "Vannes",
+  "code_postal": "56000",
+  "departement": "Morbihan",
+  "population": 55790,
+  "codes_commune": [
+   "56260"
+  ]
+ },
+ {
+  "code_insee": "60057",
+  "nom": "Beauvais",
+  "code_postal": "60000",
+  "departement": "Oise",
+  "population": 55550,
+  "codes_commune": [
+   "60057"
+  ]
+ },
+ {
+  "code_insee": "97414",
+  "nom": "Saint-Louis",
+  "code_postal": "97421",
+  "departement": "La Réunion",
+  "population": 54941,
+  "codes_commune": [
+   "97414"
+  ]
+ },
+ {
+  "code_insee": "85191",
+  "nom": "La Roche-sur-Yon",
+  "code_postal": "85000",
+  "departement": "Vendée",
+  "population": 54849,
+  "codes_commune": [
+   "85191"
+  ]
+ },
+ {
+  "code_insee": "77108",
+  "nom": "Chelles",
+  "code_postal": "77500",
+  "departement": "Seine-et-Marne",
+  "population": 54620,
+  "codes_commune": [
+   "77108"
+  ]
+ },
+ {
+  "code_insee": "91174",
+  "nom": "Corbeil-Essonnes",
+  "code_postal": "91100",
+  "departement": "Essonne",
+  "population": 54471,
+  "codes_commune": [
+   "91174"
+  ]
+ },
+ {
+  "code_insee": "97311",
+  "nom": "Saint-Laurent-du-Maroni",
+  "code_postal": "97320",
+  "departement": "Guyane",
+  "population": 54429,
+  "codes_commune": [
+   "97311"
+  ]
+ },
+ {
+  "code_insee": "49099",
+  "nom": "Cholet",
+  "code_postal": "49300",
+  "departement": "Maine-et-Loire",
+  "population": 54404,
+  "codes_commune": [
+   "49099"
+  ]
+ },
+ {
+  "code_insee": "64102",
+  "nom": "Bayonne",
+  "code_postal": "64100",
+  "departement": "Pyrénées-Atlantiques",
+  "population": 54306,
+  "codes_commune": [
+   "64102"
+  ]
+ },
+ {
+  "code_insee": "94033",
+  "nom": "Fontenay-sous-Bois",
+  "code_postal": "94120",
+  "departement": "Val-de-Marne",
+  "population": 53757,
+  "codes_commune": [
+   "94033"
+  ]
+ },
+ {
+  "code_insee": "93070",
+  "nom": "Saint-Ouen-sur-Seine",
+  "code_postal": "93400",
+  "departement": "Seine-Saint-Denis",
+  "population": 53615,
+  "codes_commune": [
+   "93070"
+  ]
+ },
+ {
+  "code_insee": "06027",
+  "nom": "Cagnes-sur-Mer",
+  "code_postal": "06800",
+  "departement": "Alpes-Maritimes",
+  "population": 53354,
+  "codes_commune": [
+   "06027"
+  ]
+ },
+ {
+  "code_insee": "69256",
+  "nom": "Vaulx-en-Velin",
+  "code_postal": "69120",
+  "departement": "Rhône",
+  "population": 53069,
+  "codes_commune": [
+   "69256"
+  ]
+ },
+ {
+  "code_insee": "93031",
+  "nom": "Épinay-sur-Seine",
+  "code_postal": "93800",
+  "departement": "Seine-Saint-Denis",
+  "population": 52833,
+  "codes_commune": [
+   "93031"
+  ]
+ },
+ {
+  "code_insee": "02691",
+  "nom": "Saint-Quentin",
+  "code_postal": "02100",
+  "departement": "Aisne",
+  "population": 52813,
+  "codes_commune": [
+   "02691"
+  ]
+ },
+ {
+  "code_insee": "78586",
+  "nom": "Sartrouville",
+  "code_postal": "78500",
+  "departement": "Yvelines",
+  "population": 52763,
+  "codes_commune": [
+   "78586"
+  ]
+ },
+ {
+  "code_insee": "93071",
+  "nom": "Sevran",
+  "code_postal": "93270",
+  "departement": "Seine-Saint-Denis",
+  "population": 52535,
+  "codes_commune": [
+   "93071"
+  ]
+ },
+ {
+  "code_insee": "13004",
+  "nom": "Arles",
+  "code_postal": "13104",
+  "departement": "Bouches-du-Rhône",
+  "population": 51811,
+  "codes_commune": [
+   "13004"
+  ]
+ },
+ {
+  "code_insee": "91377",
+  "nom": "Massy",
+  "code_postal": "91300",
+  "departement": "Essonne",
+  "population": 51729,
+  "codes_commune": [
+   "91377"
+  ]
+ },
+ {
+  "code_insee": "81004",
+  "nom": "Albi",
+  "code_postal": "81000",
+  "departement": "Tarn",
+  "population": 51290,
+  "codes_commune": [
+   "81004"
+  ]
+ },
+ {
+  "code_insee": "97101",
+  "nom": "Les Abymes",
+  "code_postal": "97139",
+  "departement": "Guadeloupe",
+  "population": 51055,
+  "codes_commune": [
+   "97101"
+  ]
+ },
+ {
+  "code_insee": "92036",
+  "nom": "Gennevilliers",
+  "code_postal": "92230",
+  "departement": "Hauts-de-Seine",
+  "population": 50979,
+  "codes_commune": [
+   "92036"
+  ]
+ },
+ {
+  "code_insee": "44162",
+  "nom": "Saint-Herblain",
+  "code_postal": "44800",
+  "departement": "Loire-Atlantique",
+  "population": 50973,
+  "codes_commune": [
+   "44162"
+  ]
+ },
+ {
+  "code_insee": "06069",
+  "nom": "Grasse",
+  "code_postal": "06130",
+  "departement": "Alpes-Maritimes",
+  "population": 50970,
+  "codes_commune": [
+   "06069"
+  ]
+ },
+ {
+  "code_insee": "93010",
+  "nom": "Bondy",
+  "code_postal": "93140",
+  "departement": "Seine-Saint-Denis",
+  "population": 50595,
+  "codes_commune": [
+   "93010"
+  ]
+ }
+]

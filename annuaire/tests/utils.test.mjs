@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  bornesPage, celluleCsv, debounce, initiales, lienTelephone, messageErreur, nombrePages,
+  bornesPage, celluleCsv, contactFiche, formaterSiret, lienFicheOfficielle, titreFiche, debounce, initiales, lienTelephone, messageErreur, nombrePages,
   normaliser, pagesVisibles, pluriel, slugifier, termesRecherche, validerProfessionnel, versCsv,
 } from '../js/utils.js';
 
@@ -63,8 +63,8 @@ test('celluleCsv échappe et neutralise les formules', () => {
 
 test('versCsv produit BOM, en-tête et lignes CRLF', () => {
   const csv = versCsv([{ prenom: 'Léa', nom: 'Martin', metier_nom: 'Plombier', ville_nom: 'Lyon', code_postal: '69001', telephone: '06', email: 'a@b.fr' }]);
-  assert.ok(csv.startsWith('﻿Prénom;Nom;Métier'));
-  assert.ok(csv.includes('\r\nLéa;Martin;Plombier;Lyon;69001;06;a@b.fr\r\n'));
+  assert.ok(csv.startsWith('\uFEFFEntreprise;Prénom;Nom;Métier'));
+  assert.ok(csv.includes('\r\n;Léa;Martin;Plombier;Lyon;69001;;06;a@b.fr;\r\n'));
 });
 
 test('helpers de présentation', () => {
@@ -92,4 +92,30 @@ test('debounce ne déclenche que le dernier appel', async () => {
   f(4); f.cancel();
   await new Promise((r) => setTimeout(r, 40));
   assert.deepEqual(appels, [3]);
+});
+
+test('titre et contact d’une fiche SIRENE ou manuelle', () => {
+  const sirene = { raison_sociale: 'Plomberie du Nord', prenom: 'Marie', nom: 'Comtesse' };
+  assert.equal(titreFiche(sirene), 'Plomberie du Nord');
+  assert.equal(contactFiche(sirene), 'Marie Comtesse');
+  assert.equal(contactFiche({ raison_sociale: 'Holding' }), null);
+  const manuelle = { prenom: 'Léa', nom: 'Martin', raison_sociale: null };
+  assert.equal(titreFiche(manuelle), 'Léa Martin');
+  assert.equal(contactFiche(manuelle), null);
+  assert.equal(titreFiche({}), 'Professionnel');
+});
+
+test('SIRET : format lisible et lien vers la fiche officielle', () => {
+  assert.equal(formaterSiret('12345678900012'), '123 456 789 00012');
+  assert.equal(formaterSiret('abc'), 'abc');
+  assert.equal(lienFicheOfficielle('12345678900012'), 'https://annuaire-entreprises.data.gouv.fr/etablissement/12345678900012');
+  assert.equal(lienFicheOfficielle('123'), null);
+  assert.equal(lienFicheOfficielle(null), null);
+});
+
+test('validerProfessionnel : raison sociale facultative mais bornée', () => {
+  const base = { prenom: 'A', nom: 'B', telephone: '0612345678', email: 'a@b.fr', ville_id: 1, metier_id: 1 };
+  assert.equal(validerProfessionnel(base).valeurs.raison_sociale, null);
+  assert.equal(validerProfessionnel({ ...base, raison_sociale: ' SARL X ' }).valeurs.raison_sociale, 'SARL X');
+  assert.ok(validerProfessionnel({ ...base, raison_sociale: 'x'.repeat(201) }).erreurs.raison_sociale);
 });

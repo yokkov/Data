@@ -217,7 +217,7 @@ code { font-size: .88em; background: var(--primaire-doux); color: var(--primaire
 .grille-pros.entree > * { animation: monte var(--duree-l) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
 .grille-pros > .etat { grid-column: 1 / -1; }
 
-.pro { display: grid; gap: 1rem; padding: 1.1rem; border-radius: var(--rayon-l); background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre-1);
+.pro { display: grid; gap: .9rem; align-content: start; padding: 1.1rem; border-radius: var(--rayon-l); background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre-1);
   transition: transform var(--duree-m) var(--ease-out), box-shadow var(--duree-m) var(--ease-out), border-color var(--duree-m); }
 .pro:hover { transform: translateY(-4px); box-shadow: var(--ombre-2); border-color: var(--bord-fort); }
 .pro:hover .avatar { transform: scale(1.06) rotate(-4deg); }
@@ -228,6 +228,11 @@ code { font-size: .88em; background: var(--primaire-doux); color: var(--primaire
   background: linear-gradient(135deg, hsl(var(--teinte) 65% 46%), hsl(calc(var(--teinte) + 40) 70% 40%)); box-shadow: 0 8px 16px -8px hsl(var(--teinte) 60% 35% / .8);
   transition: transform var(--duree-l) var(--ease-ressort); }
 .pro__nom { font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pro__contact { font-size: .85rem; color: var(--encre-2); font-weight: 500; }
+.pro__adresse { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; color: var(--encre-3); margin-top: -.25rem; }
+.pro__adresse .icone { margin-top: .15rem; color: var(--encre-3); }
+.pro__sans-contact { display: flex; align-items: center; gap: .6rem; padding: .45rem .6rem; font-size: .88rem; color: var(--encre-3); font-style: italic; }
+.contact--siret .contact__lien { font-size: .82rem; color: var(--encre-3); font-variant-numeric: tabular-nums; }
 .pro__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .82rem; color: var(--encre-3); }
 .badge { padding: .1rem .55rem; border-radius: 99px; background: var(--primaire-doux); color: var(--primaire-fonce); font-weight: 600; }
 .pro__ville { display: inline-flex; align-items: center; gap: .25rem; }
@@ -289,6 +294,10 @@ code { font-size: .88em; background: var(--primaire-doux); color: var(--primaire
 .secousse { animation: secousse 420ms var(--ease-out); }
 
 .champ { display: grid; gap: .35rem; }
+.champ--large { grid-column: 1 / -1; }
+.facultatif { font-weight: 400; color: var(--encre-3); }
+.pied { max-width: 1440px; margin: 0 auto; padding: 0 1.25rem 2.5rem; font-size: .8rem; color: var(--encre-3); }
+.pied a { color: var(--primaire); text-underline-offset: 2px; }
 .champ label { font-size: .85rem; font-weight: 600; color: var(--encre-2); }
 .champ input, .champ select { width: 100%; height: 46px; padding: 0 .85rem; border-radius: 12px; border: 1px solid var(--bord-fort); background: var(--surface);
   transition: border-color var(--duree-m) var(--ease-out), box-shadow var(--duree-m) var(--ease-out); }

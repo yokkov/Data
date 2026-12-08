@@ -24,6 +24,8 @@ const ICONES = {
   vide: 'M3 7h18M6 7l1 13h10l1-13M9 7V4h6v3M10 11v6M14 11v6',
   filtre: 'M3 5h18l-7 8v6l-4 2v-8z',
   menu: 'M4 6h16M4 12h16M4 18h10',
+  adresse: 'M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  lien: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
 };
 
 export function icone(nom, classe = 'icone') {

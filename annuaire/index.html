@@ -27,7 +27,7 @@
         <label class="visuellement-cache" for="recherche-globale">Rechercher un professionnel</label>
         <span class="recherche__icone" data-icone="recherche"></span>
         <input id="recherche-globale" class="recherche__champ" type="search" autocomplete="off"
-               maxlength="80" placeholder="Nom, prénom, métier ou ville…" />
+               maxlength="80" placeholder="Entreprise, nom, métier ou ville…" />
         <span class="recherche__chargement" aria-hidden="true"></span>
         <kbd class="recherche__raccourci" aria-hidden="true">/</kbd>
       </form>
@@ -113,6 +113,12 @@
           <input id="ajout-nom" name="nom" autocomplete="family-name" maxlength="80" required />
           <p class="champ__erreur" data-erreur="nom"></p>
         </div>
+        <div class="champ champ--large">
+          <label for="ajout-raison">Entreprise <span class="facultatif">(facultatif)</span></label>
+          <input id="ajout-raison" name="raison_sociale" autocomplete="organization" maxlength="200"
+                 placeholder="Raison sociale ou enseigne" />
+          <p class="champ__erreur" data-erreur="raison_sociale"></p>
+        </div>
         <div class="champ">
           <label for="ajout-metier">Corps de métier</label>
           <select id="ajout-metier" name="metier_id" required></select>
@@ -173,6 +179,13 @@
       <p class="aide">N'utilisez jamais la clé <code>service_role</code> dans un navigateur.</p>
     </div>
   </div>
+
+  <footer class="pied">
+    <p>Données : communes et populations <a href="https://github.com/etalab/decoupage-administratif" rel="noopener noreferrer" target="_blank">INSEE / Etalab</a>,
+      entreprises base SIRENE
+      via l'<a href="https://recherche-entreprises.api.gouv.fr" rel="noopener noreferrer" target="_blank">API Recherche d'entreprises</a> — Licence Ouverte 2.0 (<a href="https://www.data.gouv.fr" rel="noopener noreferrer" target="_blank">data.gouv.fr</a>).
+      Les entreprises opposées à la réutilisation commerciale de leurs données sont exclues.</p>
+  </footer>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 </body>

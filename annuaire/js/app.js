@@ -6,8 +6,8 @@ import {
   $, boutonCopier, el, etat as blocEtat, icone, remplacer, squelettes, telecharger, toast,
 } from './ui.js';
 import {
-  debounce, formaterNombre, initiales, lienTelephone, messageErreur, nombrePages, normaliser,
-  pagesVisibles, pluriel, slugifier, teinte, versCsv,
+  contactFiche, debounce, formaterNombre, formaterSiret, initiales, lienFicheOfficielle, lienTelephone,
+  messageErreur, nombrePages, normaliser, pagesVisibles, pluriel, slugifier, teinte, titreFiche, versCsv,
 } from './utils.js';
 
 const DELAI_RECHERCHE_MS = 300;
@@ -120,6 +120,10 @@ function rendreFil() {
   remplacer($('#fil'), segments);
 }
 
+/** « <strong>3</strong> métiers » avec accord singulier / pluriel. */
+const chiffre = (n, singulier, plurielForme = `${singulier}s`) =>
+  el('span', {}, el('strong', {}, formaterNombre(n)), ` ${n > 1 ? plurielForme : singulier}`);
+
 function rendreEntete() {
   rendreFil();
   const boutonVilles = el('button', { type: 'button', class: 'btn btn--secondaire bouton-villes', onclick: ouvrirPanneauVilles },
@@ -130,16 +134,16 @@ function rendreEntete() {
         el('p', { class: 'surtitre' }, `${etat.ville.code_postal} · ${etat.ville.departement}`),
         el('h1', { class: 'titre-page' }, etat.ville.nom),
         el('p', { class: 'chiffres' },
-          el('span', {}, el('strong', {}, formaterNombre(etat.ville.population)), ' habitants'),
-          el('span', {}, el('strong', {}, formaterNombre(etat.ville.nb_professionnels)), ' professionnels'),
-          el('span', {}, el('strong', {}, formaterNombre(etat.metiers.length)), ' métiers')),
+          chiffre(etat.ville.population, 'habitant'),
+          chiffre(etat.ville.nb_professionnels, 'professionnel'),
+          chiffre(etat.metiers.length, 'métier')),
       ]
     : [
         el('p', { class: 'surtitre' }, 'Annuaire des grandes villes'),
         el('h1', { class: 'titre-page' }, 'Trouvez le bon professionnel, ', el('span', { class: 'degrade' }, 'au bon endroit.')),
         el('p', { class: 'chiffres' },
-          el('span', {}, el('strong', {}, formaterNombre(etat.totalVilles)), ' villes'),
-          el('span', {}, el('strong', {}, formaterNombre(total)), ' professionnels')),
+          chiffre(etat.totalVilles, 'ville'),
+          chiffre(total, 'professionnel')),
       ];
   remplacer($('#entete-ville'), ...contenu, boutonVilles);
 }
@@ -219,24 +223,42 @@ const grillePros = $('#grille-pros');
 const filtresCourants = () => ({ villeId: etat.ville?.id, metierId: etat.metier?.id, recherche: etat.recherche });
 const resultatsActifs = () => Boolean(etat.ville || etat.recherche.trim());
 
+function ligneContact(type, valeur, p) {
+  const titre = titreFiche(p);
+  const href = type === 'telephone' ? lienTelephone(valeur) : `mailto:${encodeURIComponent(valeur).replace('%40', '@')}`;
+  return el('div', { class: 'contact' },
+    el('a', { class: 'contact__lien', href }, icone(type), el('span', {}, valeur)),
+    boutonCopier(valeur, `Copier ${type === 'telephone' ? 'le téléphone' : "l'e-mail"} de ${titre}`));
+}
+
 function carteProfessionnel(p, i) {
-  const nouveau = etat.surligner && p.email === etat.surligner;
-  return el('article', { class: `pro${nouveau ? ' pro--nouveau' : ''}`, style: { '--i': i, '--teinte': teinte(p.prenom + p.nom) } },
+  const nouveau = etat.surligner && p.email && p.email === etat.surligner;
+  const titre = titreFiche(p);
+  const contact = contactFiche(p);
+  const fiche = lienFicheOfficielle(p.siret);
+  const contacts = [
+    p.telephone && ligneContact('telephone', p.telephone, p),
+    p.email && ligneContact('email', p.email, p),
+  ].filter(Boolean);
+  return el('article', { class: `pro${nouveau ? ' pro--nouveau' : ''}`, style: { '--i': i, '--teinte': teinte(titre) } },
     el('header', { class: 'pro__entete' },
-      el('span', { class: 'avatar', 'aria-hidden': 'true' }, initiales(p.prenom, p.nom)),
+      el('span', { class: 'avatar', 'aria-hidden': 'true' }, initiales(...(p.raison_sociale ? titre.split(/\s+/) : [p.prenom, p.nom]))),
       el('div', {},
-        el('h3', { class: 'pro__nom' }, `${p.prenom} ${p.nom}`),
+        el('h3', { class: 'pro__nom', title: titre }, titre),
+        contact ? el('p', { class: 'pro__contact' }, contact) : null,
         el('p', { class: 'pro__meta' },
           el('span', { class: 'badge' }, p.metier_nom),
           el('span', { class: 'pro__ville' }, icone('ville'), `${p.ville_nom} (${p.code_postal})`))),
     ),
+    p.adresse ? el('p', { class: 'pro__adresse' }, icone('adresse'), el('span', {}, p.adresse)) : null,
     el('div', { class: 'pro__contacts' },
-      el('div', { class: 'contact' },
-        el('a', { class: 'contact__lien', href: lienTelephone(p.telephone) }, icone('telephone'), el('span', {}, p.telephone)),
-        boutonCopier(p.telephone, `Copier le téléphone de ${p.prenom} ${p.nom}`)),
-      el('div', { class: 'contact' },
-        el('a', { class: 'contact__lien', href: `mailto:${encodeURIComponent(p.email).replace('%40', '@')}` }, icone('email'), el('span', {}, p.email)),
-        boutonCopier(p.email, `Copier l'e-mail de ${p.prenom} ${p.nom}`)),
+      contacts.length ? contacts : el('p', { class: 'pro__sans-contact' }, icone('info'), 'Coordonnées non publiques'),
+      fiche
+        ? el('div', { class: 'contact contact--siret' },
+            el('a', { class: 'contact__lien', href: fiche, target: '_blank', rel: 'noopener noreferrer' },
+              icone('lien'), el('span', {}, `SIRET ${formaterSiret(p.siret)}`)),
+            boutonCopier(p.siret, `Copier le SIRET de ${titre}`))
+        : null,
     ),
   );
 }

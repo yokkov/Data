@@ -70,6 +70,7 @@ const REGEX_TELEPHONE = /^\+?[0-9 .()-]{6,20}$/;
 /** Retourne { valeurs, erreurs } ; erreurs vide ⇔ formulaire valide. */
 export function validerProfessionnel(brut) {
   const valeurs = {
+    raison_sociale: String(brut.raison_sociale ?? '').trim() || null,
     prenom: String(brut.prenom ?? '').trim(),
     nom: String(brut.nom ?? '').trim(),
     telephone: String(brut.telephone ?? '').trim(),
@@ -82,6 +83,7 @@ export function validerProfessionnel(brut) {
   else if (valeurs.prenom.length > 80) erreurs.prenom = '80 caractères maximum.';
   if (!valeurs.nom) erreurs.nom = 'Le nom est requis.';
   else if (valeurs.nom.length > 80) erreurs.nom = '80 caractères maximum.';
+  if (valeurs.raison_sociale && valeurs.raison_sociale.length > 200) erreurs.raison_sociale = '200 caractères maximum.';
   if (!REGEX_TELEPHONE.test(valeurs.telephone)) {
     erreurs.telephone = 'Numéro invalide (ex. 06 12 34 56 78 ou +33 6 12 34 56 78).';
   }
@@ -99,14 +101,41 @@ export const lienTelephone = (telephone) => `tel:${String(telephone).replace(/[^
 // --- Export CSV ----------------------------------------------------------------
 
 export const COLONNES_CSV = [
+  ['raison_sociale', 'Entreprise'],
   ['prenom', 'Prénom'],
   ['nom', 'Nom'],
   ['metier_nom', 'Métier'],
   ['ville_nom', 'Ville'],
   ['code_postal', 'Code postal'],
+  ['adresse', 'Adresse'],
   ['telephone', 'Téléphone'],
   ['email', 'E-mail'],
+  ['siret', 'SIRET'],
 ];
+
+const URL_FICHE_OFFICIELLE = 'https://annuaire-entreprises.data.gouv.fr/etablissement/';
+
+/** Lien vers la fiche officielle de l'établissement (null si SIRET invalide). */
+export function lienFicheOfficielle(siret) {
+  return /^\d{14}$/.test(String(siret ?? '')) ? `${URL_FICHE_OFFICIELLE}${siret}` : null;
+}
+
+/** « 123 456 789 00012 » : SIRET lisible. */
+export function formaterSiret(siret) {
+  const s = String(siret ?? '');
+  return /^\d{14}$/.test(s) ? s.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/, '$1 $2 $3 $4') : s;
+}
+
+/** Titre principal d'une fiche : entreprise, sinon « Prénom Nom ». */
+export function titreFiche(p) {
+  return p.raison_sociale || [p.prenom, p.nom].filter(Boolean).join(' ') || 'Professionnel';
+}
+
+/** Sous-titre : le contact lorsque la fiche porte une raison sociale. */
+export function contactFiche(p) {
+  if (!p.raison_sociale) return null;
+  return [p.prenom, p.nom].filter(Boolean).join(' ') || null;
+}
 
 /** Échappe une cellule CSV et neutralise l'injection de formules (=, +, -, @). */
 export function celluleCsv(valeur) {

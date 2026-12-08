@@ -10,7 +10,8 @@ const TAILLE_LOT_EXPORT = 1000;
 export const MAX_EXPORT = 10000;
 
 const COLONNES_PRO =
-  'id,nom,prenom,telephone,email,ville_id,ville_nom,code_postal,metier_id,metier_nom,categorie';
+  'id,libelle,nom,prenom,raison_sociale,siret,adresse,source,telephone,email,' +
+  'ville_id,ville_nom,code_postal,metier_id,metier_nom,categorie';
 
 /** Config : js/config.js en priorité, sinon celle saisie dans l'écran d'accueil. */
 export function lireConfig() {
@@ -92,8 +93,7 @@ function requetePros(filtres, options) {
   if (filtres.villeId) requete = requete.eq('ville_id', filtres.villeId);
   if (filtres.metierId) requete = requete.eq('metier_id', filtres.metierId);
   return appliquerRecherche(requete, filtres.recherche)
-    .order('nom')
-    .order('prenom')
+    .order('libelle_tri')
     .order('id');
 }
 

@@ -28,3 +28,9 @@ jobs:
         with:
           node-version: "22"
       - run: node --test annuaire/tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest annuaire/tests
