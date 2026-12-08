@@ -157,7 +157,7 @@ def test_client_abandonne_apres_trop_d_echecs(tmp_path, monkeypatch):
 
 def test_collecter_limite_par_metier_et_dedoublonne(monkeypatch):
     class FauxClient:
-        def rechercher(self, naf, codes, par_page):
+        def rechercher(self, naf, codes, par_page, page=1):
             return [resultat(matching_etablissements=[{"siret": f"1234567890{i:04d}", "commune": "67482",
                                                        "etat_administratif": "A"}]) for i in range(6)]
     monkeypatch.setattr(imp, "METIERS", imp.METIERS[:2])
@@ -166,3 +166,69 @@ def test_collecter_limite_par_metier_et_dedoublonne(monkeypatch):
     # 2 fiches par métier ; un SIRET déjà retenu n'est ni dupliqué ni recompté.
     assert [(f.siret[-2:], f.metier) for f in fiches] == [
         ("00", "plombier"), ("01", "plombier"), ("02", "chauffagiste"), ("03", "chauffagiste")]
+
+
+def test_client_met_en_cache_chaque_page_separement(tmp_path, monkeypatch):
+    monkeypatch.setattr(imp.time, "sleep", lambda _s: None)
+    appels = []
+
+    def faux_get(url, params, timeout):
+        appels.append(params["page"])
+        return FausseReponse(200, {"results": [{"siren": str(params["page"])}]})
+
+    client = imp.ClientEntreprises(cache=tmp_path)
+    monkeypatch.setattr(client.session, "get", faux_get)
+    assert client.rechercher(("43.22A",), ["67482"], 25, page=1) == [{"siren": "1"}]
+    assert client.rechercher(("43.22A",), ["67482"], 25, page=2) == [{"siren": "2"}]
+    assert client.rechercher(("43.22A",), ["67482"], 25, page=2) == [{"siren": "2"}]  # cache
+    assert appels == [1, 2]
+
+
+def _page_de_resultats(debut, nombre, diffusable=True):
+    return [resultat(statut_diffusion="O" if diffusable else "P",
+                     matching_etablissements=[{"siret": f"9876543210{debut + i:04d}", "commune": "67482",
+                                               "etat_administratif": "A"}]) for i in range(nombre)]
+
+
+def test_collecter_parcourt_les_pages_suivantes_quand_il_manque_des_fiches(monkeypatch):
+    pages_demandees = []
+
+    class FauxClient:
+        def rechercher(self, naf, codes, par_page, page=1):
+            pages_demandees.append(page)
+            # Page 1 : uniquement des entreprises non diffusables ; page 2 : complète.
+            if page == 1:
+                return _page_de_resultats(0, par_page, diffusable=False)
+            return _page_de_resultats(100, par_page)
+
+    monkeypatch.setattr(imp, "METIERS", imp.METIERS[:1])
+    fiches = imp.collecter([{"code_insee": "67482", "codes_commune": ["67482"]}], 3, FauxClient())
+    assert len(fiches) == 3
+    assert pages_demandees == [1, 2]
+
+
+def test_collecter_s_arrete_a_la_derniere_page_incomplete(monkeypatch):
+    pages_demandees = []
+
+    class FauxClient:
+        def rechercher(self, naf, codes, par_page, page=1):
+            pages_demandees.append(page)
+            return _page_de_resultats(0, 1)  # page incomplète : plus rien après
+
+    monkeypatch.setattr(imp, "METIERS", imp.METIERS[:1])
+    fiches = imp.collecter([{"code_insee": "67482", "codes_commune": ["67482"]}], 5, FauxClient())
+    assert len(fiches) == 1
+    assert pages_demandees == [1]
+
+
+def test_collecter_borne_le_nombre_de_pages(monkeypatch):
+    pages_demandees = []
+
+    class FauxClient:
+        def rechercher(self, naf, codes, par_page, page=1):
+            pages_demandees.append(page)
+            return _page_de_resultats(0, par_page, diffusable=False)
+
+    monkeypatch.setattr(imp, "METIERS", imp.METIERS[:1])
+    assert imp.collecter([{"code_insee": "67482", "codes_commune": ["67482"]}], 5, FauxClient()) == []
+    assert pages_demandees == list(range(1, imp.PAGES_MAX + 1))

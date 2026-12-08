@@ -42,6 +42,9 @@ API_ENTREPRISES = "https://recherche-entreprises.api.gouv.fr/search"
 POPULATION_MIN = 50_000
 ZONES_SIRENE = {"metro", "drom"}  # les COM (Nouvelle-Calédonie…) ne sont pas dans SIRENE
 TAILLE_PAGE_API = 25
+# Pages lues au plus par couple ville/métier : une partie des entreprises est
+# écartée (opposition à la diffusion, établissement dans une autre commune).
+PAGES_MAX = 4
 PAUSE_ENTRE_REQUETES_S = 0.2  # l'API tolère ~7 requêtes/s
 TENTATIVES_MAX = 12
 
@@ -195,8 +198,9 @@ class ClientEntreprises:
         self.cache = cache
         self.cache.mkdir(parents=True, exist_ok=True)
 
-    def rechercher(self, codes_naf: tuple[str, ...], codes_commune: list[str], par_page: int) -> list[dict]:
-        cle = f"{'_'.join(codes_naf)}-{codes_commune[0]}-{len(codes_commune)}-{par_page}.json"
+    def rechercher(self, codes_naf: tuple[str, ...], codes_commune: list[str], par_page: int,
+                   page: int = 1) -> list[dict]:
+        cle = f"{'_'.join(codes_naf)}-{codes_commune[0]}-{len(codes_commune)}-{par_page}-p{page}.json"
         fichier = self.cache / cle
         if fichier.exists():
             return json.loads(fichier.read_text(encoding="utf-8"))
@@ -205,7 +209,7 @@ class ClientEntreprises:
             "code_commune": ",".join(codes_commune),
             "etat_administratif": "A",
             "per_page": par_page,
-            "page": 1,
+            "page": page,
         }
         resultats = self._get(params)["results"]
         fichier.write_text(json.dumps(resultats, ensure_ascii=False), encoding="utf-8")
@@ -232,22 +236,30 @@ def collecter(villes: list[dict], par_metier: int, client: ClientEntreprises) ->
     fiches: dict[str, Fiche] = {}
     total = len(villes) * len(METIERS)
     for i, ville in enumerate(villes):
-        codes = set(ville["codes_commune"])
         for j, (slug, _nom, _cat, naf) in enumerate(METIERS):
-            # On demande plus que nécessaire : une partie est filtrée (opposition, autre ville).
-            resultats = client.rechercher(naf, ville["codes_commune"], min(TAILLE_PAGE_API, par_metier * 2))
-            retenues = 0
-            for r in resultats:
-                fiche = fiche_depuis_resultat(r, ville["code_insee"], codes, slug)
-                if fiche and fiche.siret not in fiches:
-                    fiches[fiche.siret] = fiche
-                    retenues += 1
-                if retenues >= par_metier:
-                    break
+            _collecter_metier(ville, slug, naf, par_metier, client, fiches)
             n = i * len(METIERS) + j + 1
             if n % 50 == 0 or n == total:
-                print(f"{n}/{total} requêtes — {len(fiches)} fiches", file=sys.stderr, flush=True)
+                print(f"{n}/{total} couples ville/métier — {len(fiches)} fiches", file=sys.stderr, flush=True)
     return list(fiches.values())
+
+
+def _collecter_metier(ville: dict, slug: str, naf: tuple[str, ...], par_metier: int,
+                      client: ClientEntreprises, fiches: dict[str, Fiche]) -> None:
+    """Ajoute à `fiches` jusqu'à `par_metier` fiches, en lisant les pages suivantes si besoin."""
+    codes = set(ville["codes_commune"])
+    retenues = 0
+    for page in range(1, PAGES_MAX + 1):
+        resultats = client.rechercher(naf, ville["codes_commune"], TAILLE_PAGE_API, page)
+        for r in resultats:
+            fiche = fiche_depuis_resultat(r, ville["code_insee"], codes, slug)
+            if fiche and fiche.siret not in fiches:
+                fiches[fiche.siret] = fiche
+                retenues += 1
+            if retenues >= par_metier:
+                return
+        if len(resultats) < TAILLE_PAGE_API:
+            return  # dernière page atteinte
 
 
 # --- Génération SQL ------------------------------------------------------------------------
