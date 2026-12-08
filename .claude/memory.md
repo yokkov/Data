@@ -28,3 +28,7 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 - vidIQ (voix pro / musique IA) : trop peu de crédits (3) pour l'utiliser.
 - Vidéos hébergées au commit 3d7c28f9937476570df82a14ea13a024fc155b24 (28 URL vérifiées 200).
 - 28 publications programmées (send_later, 18h45 Paris, 1er → 28 févr.) ; la dernière propose de préparer mars.
+
+## Répartition des comptes (8 déc. 2026)
+- Cette discussion gère UNIQUEMENT @pourquoitufaisca2026 (psycho). Ne jamais toucher à @le_25_du_mois : c'est l'autre discussion (session_01VvgSrSi8iUDPWYpTiU1A2a).
+- Le 8 déc., toutes les publications programmées de @le_25_du_mois ont été désactivées (pas supprimées) à la demande de l'utilisateur.
