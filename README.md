@@ -1,5 +1,7 @@
 # Bons plans iPhone → Telegram
 
+Chaque alerte affiche la **photo de l'annonce** au-dessus du texte.
+
 Bot qui scanne **eBay** et **Vinted** plusieurs fois par heure, repère les iPhone 13 à 17 Pro Max vendus sous leur cote de revente, et t'envoie une alerte notée /10 sur Telegram :
 
 ```
@@ -19,7 +21,7 @@ Bot qui scanne **eBay** et **Vinted** plusieurs fois par heure, repère les iPho
 | 🟢 Excellent | marge ≥ 100 € |
 | 🟡 Bon | marge ≥ 60 € |
 | 🟠 Correct | marge ≥ 30 €, à négocier |
-| ⚫ Bloqué | iCloud verrouillé, blacklisté, pour pièces (non envoyé par défaut) |
+| ⚫ iCloud / Blacklist | iCloud verrouillé, blacklisté ou pour pièces, moins cher que la cote (envoyé avec 🔒 ; `SEND_BLOCKED=false` pour les masquer) |
 
 Marge = cote de revente − (prix + port + protection acheteur Vinted 0,70 € + 5 %). Les marges sont **estimées, non garanties** : vérifie toujours l'annonce.
 
@@ -28,7 +30,7 @@ Marge = cote de revente − (prix + port + protection acheteur Vinted 0,70 € +
 ### 1. Créer ton bot Telegram
 1. Dans Telegram, ouvre **@BotFather** → `/newbot` → choisis un nom. Il te donne un **token** (`123456:ABC…`).
 2. Envoie un message quelconque à ton nouveau bot (ou ajoute-le comme admin de ton canal).
-3. Récupère ton **chat ID** : ouvre `https://api.telegram.org/bot<TOKEN>/getUpdates` dans ton navigateur et lis `"chat":{"id": …}`. Pour un canal public, tu peux aussi mettre `@nom_du_canal`.
+3. Récupère ton **chat ID** : ouvre `https://api.telegram.org/bot<TOKEN>/getUpdates` dans ton navigateur et lis `"chat":{"id": …}`. Pour publier dans un canal, mets `@nom_du_canal` et ajoute ton bot comme **administrateur** du canal (droit « Publier des messages »).
 
 ### 2. (Recommandé) Clés eBay
 Crée un compte sur [developer.ebay.com](https://developer.ebay.com), puis une clé **Production** : tu obtiens un *App ID (Client ID)* et un *Cert ID (Client Secret)*. Sans ces clés, seul Vinted est scanné.
@@ -42,6 +44,7 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `TELEGRAM_CHAT_ID` | ton chat ID ou `@canal` |
 | `EBAY_CLIENT_ID` | App ID eBay (optionnel) |
 | `EBAY_CLIENT_SECRET` | Cert ID eBay (optionnel) |
+| `VINTED_PROXY_URL` | proxy résidentiel `http://user:mdp@hote:port` (optionnel, voir ci-dessous) |
 
 Réglages facultatifs dans l'onglet **Variables** : `MARGE_MIN`, `MARGE_BON`, `MARGE_EXCELLENT`, `MAX_ALERTS_PER_RUN` (10 par défaut), `ENABLE_VINTED`, `SEND_BLOCKED`.
 
@@ -52,7 +55,7 @@ Onglet **Actions → Alertes bons plans iPhone → Run workflow**. Coche *dry_ru
 Back Market n'a pas d'API publique : les cotes sont dans [`config/cotes.yaml`](config/cotes.yaml). **Les valeurs livrées sont indicatives**, mets-les à jour avec les prix « très bon état » actuels. Un modèle absent du fichier n'est pas recherché.
 
 ## Limites connues
-- **Vinted** n'a pas d'API officielle : le bot utilise l'endpoint interne du site, qui peut changer ou bloquer les serveurs GitHub (HTTP 403). Ses conditions d'utilisation encadrent l'extraction automatisée : à utiliser pour ton usage perso, à fréquence raisonnable. Si Vinted bloque, eBay continue de fonctionner.
+- **Vinted** n'a pas d'API officielle : le bot utilise l'endpoint interne du site, qui peut changer ou bloquer les serveurs GitHub (HTTP 403). Ses conditions d'utilisation encadrent l'extraction automatisée : à utiliser pour ton usage perso, à fréquence raisonnable. Vinted bloque les serveurs de GitHub (HTTP 403) : pour le scanner, ajoute le secret `VINTED_PROXY_URL` avec l'adresse d'un proxy **résidentiel** (service payant, quelques € par mois). Sans proxy, eBay continue de fonctionner.
 - Les planifications GitHub Actions peuvent avoir quelques minutes de retard aux heures chargées.
 - La détection (modèle, capacité, iCloud, batterie) se base sur le titre et la description : une annonce mal rédigée peut être mal notée.
 

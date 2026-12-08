@@ -109,7 +109,8 @@ def evaluate(
     )
 
     grade = grade_for(margin, bool(blockers), rules)
-    if grade is None:
+    # A locked phone is only interesting when it costs less than an unlocked one.
+    if grade is None or (blockers and margin <= 0):
         return None
     flags = blockers + warnings
     return Evaluation(

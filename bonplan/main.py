@@ -23,7 +23,7 @@ DELAY_BETWEEN_MESSAGES = 1.0
 
 
 class Sender(Protocol):
-    def send(self, html: str) -> None:
+    def send(self, html: str, image_url: str | None = None) -> None:
         ...
 
 
@@ -83,7 +83,7 @@ def run(
     sent = 0
     for evaluation in chosen[: settings.max_alerts_per_run]:
         try:
-            sender.send(format_alert(evaluation))
+            sender.send(format_alert(evaluation), evaluation.listing.image_url or None)
         except TelegramError as exc:
             errors.append(f"Telegram: {exc}")
             log.error("Telegram : %s", exc)
@@ -104,7 +104,9 @@ def run(
 class ConsoleSender:
     """DRY_RUN: print alerts instead of sending them."""
 
-    def send(self, html: str) -> None:
+    def send(self, html: str, image_url: str | None = None) -> None:
+        if image_url:
+            print(f"[photo] {image_url}")
         print(html, end="\n\n" + "-" * 40 + "\n\n")
 
 
@@ -113,7 +115,7 @@ def build_sources(settings: Settings) -> list[Source]:
     if settings.ebay_enabled:
         sources.append(EbaySource(settings.ebay_client_id, settings.ebay_client_secret))
     if settings.enable_vinted:
-        sources.append(VintedSource())
+        sources.append(VintedSource(proxy_url=settings.vinted_proxy_url or None))
     return sources
 
 

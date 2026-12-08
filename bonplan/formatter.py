@@ -52,7 +52,8 @@ def approach_message(evaluation: Evaluation) -> str:
 def format_alert(evaluation: Evaluation) -> str:
     listing = evaluation.listing
     grade = evaluation.grade
-    header = "⛔ ALERTE BLOQUÉE" if grade is Grade.BLOQUE else "ALERTE ARBITRAGE"
+    blocked = grade is Grade.BLOQUE
+    header = "🔒 ALERTE iCLOUD / BLACKLIST" if blocked else "ALERTE ARBITRAGE"
     lines = [
         f"{grade.emoji} <b>{header} | {escape(evaluation.model.label)} — {evaluation.score}/10</b>",
         f"<i>{escape(listing.title)}</i>",
@@ -69,6 +70,8 @@ def format_alert(evaluation: Evaluation) -> str:
     lines.append(_seller_line(evaluation))
     if evaluation.red_flags:
         lines.append(f"⚠️ <b>Points d'attention :</b> {escape(', '.join(evaluation.red_flags))}")
+    if blocked:
+        lines.append("🔒 Cote d'un iPhone débloqué : revente en pièces ou après déblocage, marge non garantie")
     lines += [
         "",
         "💬 <b>Message d'approche (copier-coller) :</b>",

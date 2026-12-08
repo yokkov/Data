@@ -47,7 +47,8 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           ENABLE_VINTED: ${{ vars.ENABLE_VINTED || 'true' }}
-          SEND_BLOCKED: ${{ vars.SEND_BLOCKED || 'false' }}
+          SEND_BLOCKED: ${{ vars.SEND_BLOCKED || 'true' }}
+          VINTED_PROXY_URL: ${{ secrets.VINTED_PROXY_URL }}
           MARGE_MIN: ${{ vars.MARGE_MIN }}
           MARGE_BON: ${{ vars.MARGE_BON }}
           MARGE_EXCELLENT: ${{ vars.MARGE_EXCELLENT }}

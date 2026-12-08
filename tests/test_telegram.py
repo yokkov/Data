@@ -31,6 +31,17 @@ def test_send_posts_html_message_to_chat():
     assert payload["text"] == "<b>hello</b>"
 
 
+def test_send_shows_listing_photo_above_text():
+    client, session, _ = make_client(response())
+    client.send("hi", image_url="https://img/1.jpg")
+    preview = session.post.call_args.kwargs["json"]["link_preview_options"]
+    assert preview == {
+        "url": "https://img/1.jpg",
+        "prefer_large_media": True,
+        "show_above_text": True,
+    }
+
+
 def test_send_truncates_long_messages():
     client, session, _ = make_client(response())
     client.send("x" * 5000)

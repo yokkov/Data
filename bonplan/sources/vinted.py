@@ -27,8 +27,16 @@ def buyer_protection(price: float) -> float:
 class VintedSource:
     name = "Vinted"
 
-    def __init__(self, session: requests.Session | None = None, per_page: int = 48):
+    def __init__(
+        self,
+        session: requests.Session | None = None,
+        per_page: int = 48,
+        proxy_url: str | None = None,
+    ):
         self._session = session or requests.Session()
+        if proxy_url:
+            # Vinted blocks datacenter IPs (GitHub runners): a residential proxy gets through.
+            self._session.proxies = {"http": proxy_url, "https": proxy_url}
         self._session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "fr-FR"})
         self._per_page = per_page
         self._warmed_up = False
