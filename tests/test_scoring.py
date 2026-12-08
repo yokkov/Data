@@ -62,6 +62,10 @@ def test_blocking_words_mark_listing_blocked(catalog, make_listing, description,
     assert flag in result.red_flags
 
 
+def test_blocked_listing_priced_above_resale_is_dropped(catalog, make_listing):
+    assert evaluate(make_listing(description="bloqué iCloud", price=480), catalog) is None
+
+
 def test_not_locked_mention_is_not_blocking(catalog, make_listing):
     result = evaluate(make_listing(description="Non verrouillé iCloud, débloqué tout opérateur"), catalog)
     assert result.grade is not Grade.BLOQUE

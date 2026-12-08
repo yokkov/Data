@@ -41,6 +41,7 @@ class Settings:
     ebay_client_secret: str
     enable_vinted: bool
     send_blocked: bool
+    vinted_proxy_url: str
     max_alerts_per_run: int
     dry_run: bool
     cotes_path: Path
@@ -60,7 +61,8 @@ class Settings:
             ebay_client_id=env.get("EBAY_CLIENT_ID", "").strip(),
             ebay_client_secret=env.get("EBAY_CLIENT_SECRET", "").strip(),
             enable_vinted=_flag(env, "ENABLE_VINTED", True),
-            send_blocked=_flag(env, "SEND_BLOCKED", False),
+            send_blocked=_flag(env, "SEND_BLOCKED", True),
+            vinted_proxy_url=env.get("VINTED_PROXY_URL", "").strip(),
             max_alerts_per_run=int(_number(env, "MAX_ALERTS_PER_RUN", 10)),
             dry_run=_flag(env, "DRY_RUN", False),
             cotes_path=Path(env.get("COTES_PATH") or ROOT / "config" / "cotes.yaml"),

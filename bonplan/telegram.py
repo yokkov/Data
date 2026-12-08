@@ -31,12 +31,18 @@ class TelegramClient:
         self._session = session or requests.Session()
         self._sleep = sleep
 
-    def send(self, html: str) -> None:
+    def send(self, html: str, image_url: str | None = None) -> None:
+        """Send an HTML message; with image_url, the photo is shown above the text."""
+        preview = (
+            {"url": image_url, "prefer_large_media": True, "show_above_text": True}
+            if image_url
+            else {"is_disabled": False}
+        )
         payload = {
             "chat_id": self._chat_id,
             "text": html[:MAX_MESSAGE_LENGTH],
             "parse_mode": "HTML",
-            "link_preview_options": {"is_disabled": False},
+            "link_preview_options": preview,
         }
         url = API_URL.format(token=self._token, method="sendMessage")
         for attempt in range(1, RETRY_ATTEMPTS + 1):

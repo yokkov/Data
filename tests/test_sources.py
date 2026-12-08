@@ -122,6 +122,14 @@ def test_vinted_search_warms_up_once():
     assert "User-Agent" in session.headers
 
 
+def test_vinted_uses_proxy_when_given():
+    session = MagicMock()
+    session.headers = {}
+    session.proxies = {}
+    VintedSource(session=session, proxy_url="http://p:1")
+    assert session.proxies == {"http": "http://p:1", "https": "http://p:1"}
+
+
 @pytest.mark.parametrize("status", [403, 429])
 def test_vinted_block_raises_source_error(status):
     session = MagicMock()

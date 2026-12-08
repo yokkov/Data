@@ -29,12 +29,14 @@ class FakeSource:
 class FakeSender:
     def __init__(self, fail_after=None):
         self.messages = []
+        self.images = []
         self._fail_after = fail_after
 
-    def send(self, html):
+    def send(self, html, image_url=None):
         if self._fail_after is not None and len(self.messages) >= self._fail_after:
             raise TelegramError("boom")
         self.messages.append(html)
+        self.images.append(image_url)
 
 
 @pytest.fixture
@@ -73,15 +75,23 @@ def test_run_sends_best_first_and_caps_count(settings, catalog, make_listing):
     assert "Vinted:a" not in store
 
 
-def test_run_skips_blocked_unless_enabled(settings, catalog, make_listing):
+def test_run_sends_blocked_by_default_and_can_skip_them(settings, catalog, make_listing):
     blocked = make_listing(description="bloqué iCloud")
-    report, _ = run(settings, [FakeSource("Vinted", [blocked])], FakeSender(), catalog)
+    sender = FakeSender()
+    report, _ = run(settings, [FakeSource("Vinted", [blocked])], sender, catalog)
+    assert report.sent == 1
+    assert "iCLOUD / BLACKLIST" in sender.messages[0]
+
+    skipped = replace(settings, send_blocked=False)
+    other_store = SeenStore(settings.state_path.with_name("b.json"))
+    report, _ = run(skipped, [FakeSource("Vinted", [blocked])], FakeSender(), catalog, other_store)
     assert report.sent == 0
 
-    allowed = replace(settings, send_blocked=True)
+
+def test_run_sends_listing_photo(settings, catalog, make_listing):
     sender = FakeSender()
-    report, _ = run(allowed, [FakeSource("Vinted", [blocked])], sender, catalog, SeenStore(settings.state_path.with_name("b.json")))
-    assert report.sent == 1
+    run(settings, [FakeSource("Vinted", [make_listing(image_url="https://img/1.jpg")])], sender, catalog)
+    assert sender.images == ["https://img/1.jpg"]
 
 
 def test_run_keeps_going_when_a_source_fails(settings, catalog, listing):
@@ -125,11 +135,13 @@ def test_settings_rejects_bad_numbers():
 
 def test_settings_reads_overrides():
     settings = Settings.from_env(
-        {**BASE_ENV, "EBAY_CLIENT_ID": "i", "EBAY_CLIENT_SECRET": "s", "MARGE_MIN": "50", "SEND_BLOCKED": "oui"}
+        {**BASE_ENV, "EBAY_CLIENT_ID": "i", "EBAY_CLIENT_SECRET": "s", "MARGE_MIN": "50", "SEND_BLOCKED": "non",
+         "VINTED_PROXY_URL": "http://user:pass@proxy:8000"}
     )
     assert settings.ebay_enabled
     assert settings.rules.min_margin == 50
-    assert settings.send_blocked
+    assert not settings.send_blocked
+    assert settings.vinted_proxy_url == "http://user:pass@proxy:8000"
     assert [s.name for s in app.build_sources(settings)] == ["eBay", "Vinted"]
 
 
