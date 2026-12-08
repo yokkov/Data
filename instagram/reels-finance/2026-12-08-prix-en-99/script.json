@@ -1,0 +1,46 @@
+{
+ "compte": "finance",
+ "fichier": "reel-prix-en-99",
+ "scenes": [
+  {
+   "id": "s1",
+   "image": "img/1.jpg",
+   "voix": "Pourquoi presque tous les prix finissent par quatre-vingt-dix-neuf centimes ?",
+   "sous_titres": "Pourquoi presque tous les prix finissent par 99 centimes ?"
+  },
+  {
+   "id": "s2",
+   "image": "img/2.jpg",
+   "kicker": "L'étude",
+   "voix": "En deux mille cinq, deux chercheurs américains, Thomas et Morwitz, comparent des prix presque identiques. Par exemple, deux dollars quatre-vingt-dix-neuf, ou trois dollars.",
+   "sous_titres": "En 2005, deux chercheurs américains, Thomas et Morwitz, comparent des prix presque identiques. Par exemple, 2,99 $, ou 3 $."
+  },
+  {
+   "id": "s3",
+   "image": "img/3.jpg",
+   "kicker": "Le résultat",
+   "voix": "Un seul centime d'écart. Pourtant, le prix en quatre-vingt-dix-neuf est jugé nettement moins cher.",
+   "sous_titres": "Un seul centime d'écart. Pourtant, le prix en 99 est jugé nettement moins cher."
+  },
+  {
+   "id": "s4",
+   "image": "img/4.jpg",
+   "kicker": "Pourquoi",
+   "voix": "Ton cerveau lit de gauche à droite, et il s'arrête au premier chiffre. Deux euros quelque chose, ça sonne comme deux euros."
+  },
+  {
+   "id": "s5",
+   "image": "img/5.jpg",
+   "kicker": "La preuve",
+   "voix": "D'ailleurs, l'effet disparaît quand le premier chiffre ne change pas. Entre trois euros cinquante-neuf et trois euros soixante, personne ne voit la différence.",
+   "sous_titres": "D'ailleurs, l'effet disparaît quand le premier chiffre ne change pas. Entre 3,59 € et 3,60 €, personne ne voit la différence."
+  },
+  {
+   "id": "s6",
+   "image": "img/6.jpg",
+   "kicker": "L'astuce",
+   "voix": "L'astuce : arrondis toujours au-dessus. Quatre-vingt-dix-neuf euros quatre-vingt-dix-neuf ? Dis-toi cent euros. Et décide si ça les vaut vraiment.",
+   "sous_titres": "L'astuce : arrondis toujours au-dessus. 99,99 € ? Dis-toi 100 €. Et décide si ça les vaut vraiment."
+  }
+ ]
+}

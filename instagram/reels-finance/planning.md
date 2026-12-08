@@ -10,7 +10,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | Date | Sujet | Source | Statut |
 |---|---|---|---|
 | 2026-12-07 | Carte bancaire vs espèces : tu paies plus cher avec la carte | Prelec & Simester, 2001 (Marketing Letters) | prêt |
-| 2026-12-08 | Le prix en ,99 : l'effet du chiffre de gauche | Thomas & Morwitz, 2005 (Journal of Consumer Research) | à faire |
+| 2026-12-08 | Le prix en ,99 : l'effet du chiffre de gauche | Thomas & Morwitz, 2005 (Journal of Consumer Research) | prêt |
 | 2026-12-09 | Le mot « gratuit » te fait faire de mauvais choix (livraison offerte dès 50 €) | Shampanier, Mazar & Ariely, 2007 (Marketing Science) | à faire |
 | 2026-12-10 | Comptabilité mentale : 50 € trouvés valent moins que 50 € gagnés | Thaler, 1999 (Journal of Behavioral Decision Making) | à faire |
 | 2026-12-11 | Le prix barré : l'ancrage qui te fait croire à une affaire | Tversky & Kahneman, 1974 (Science) | à faire |
