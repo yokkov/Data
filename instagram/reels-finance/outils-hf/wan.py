@@ -15,7 +15,7 @@ for i in [int(x) for x in sys.argv[1:]]:
     if os.path.exists(dst): continue
     t=time.time()
     try:
-        r=c.predict(input_image=handle_file(f"{D}/img-meche-longue/{i}.jpg"), prompt=P[i], steps=6, duration_seconds=5, randomize_seed=True, api_name="/generate_video")
+        r=c.predict(input_image=handle_file(f"{D}/img-meche-longue/{i}.jpg"), prompt=P[i], steps=4, duration_seconds=4, randomize_seed=True, api_name="/generate_video")
     except Exception as e:
         print(i,"ERR",repr(e)[:400],flush=True); break
     v=r[0] if isinstance(r,(list,tuple)) else r
