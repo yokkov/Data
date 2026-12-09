@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e3d2b}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton,sans-serif;color:#F6F1E7}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+#top{position:absolute;left:0;top:0;width:1080px;height:1000px;background:linear-gradient(180deg,rgba(20,41,29,.85) 0%,rgba(20,41,29,.55) 55%,rgba(20,41,29,0) 100%)}
+.brand{position:absolute;top:470px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.6)}
+#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);opacity:0}
+</style></head><body><div id="stage">
+<div class="bg" id="b1" style="background-image:url(../img/1.jpg)"></div>
+<div class="bg" id="b2" style="background-image:url(../img/2.jpg)"></div>
+<div class="bg" id="b3" style="background-image:url(../img/3.jpg)"></div>
+<div class="bg" id="b4" style="background-image:url(../img/4.jpg)"></div>
+<div class="bg" id="b5" style="background-image:url(../img/5.jpg)"></div>
+<div id="top"></div>
+<div id="end"></div>
+<div class="brand" id="brand">LE 25 DU MOIS</div>
+
+<div class="sc" id="s1">
+  <div class="c" id="s1a" style="top:560px;font-size:150px;line-height:1"><span class="gold">5 €</span> PAR JOUR</div>
+  <div class="c small" id="s1b" style="top:740px;font-size:48px">café · croissant · livraison</div>
+  <div class="c small" id="s1c" style="top:810px;font-size:44px;color:rgba(246,241,231,.85)">… ça paraît rien.</div>
+</div>
+<div class="sc" id="s2">
+  <div class="c small" id="s2d" style="top:570px;font-size:54px">compte avec moi</div>
+  <div class="c gold" id="s2n" style="top:640px;font-size:200px;line-height:1">0 €</div>
+</div>
+<div class="sc" id="s3">
+  <div class="c" id="s3a" style="top:560px;font-size:90px">SUR UN AN</div>
+  <div class="c gold" id="s3n" style="top:670px;font-size:210px;line-height:1">1 825 €</div>
+</div>
+<div class="sc" id="s4">
+  <div class="c" id="s4a" style="top:560px;font-size:90px">SUR 5 ANS</div>
+  <div class="c gold" id="s4n" style="top:670px;font-size:210px;line-height:1">1 825 €</div>
+</div>
+<div class="sc" id="s5">
+  <div class="c" id="s5a" style="top:560px;font-size:84px;line-height:1.05">GARDE CE QUI TE FAIT<br><span class="gold">VRAIMENT PLAISIR</span></div>
+  <div class="c" id="s5b" style="top:770px;font-size:84px"><span id="cut" style="position:relative">COUPE LE RESTE<i id="strike" style="position:absolute;left:-10px;top:52%;height:10px;background:#F0D77A;width:0"></i></span></div>
+</div>
+<div class="sc" id="s6">
+  <img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+  <div class="c" id="s6a" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+  <div class="c small" id="s6b" style="top:1070px;font-size:50px;line-height:1.3">pour que le 25 du mois<br>ne soit plus la galère</div>
+  <div class="c gold" id="s6c" style="top:1260px;font-size:70px">@le_25_du_mois</div>
+</div>
+</div>
+<script>
+const D=[5.9,6.4,3.3,3.4,6.2,5.2]; const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}
+window.TOTAL=acc;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\s/g,' ');
+function show(el,p,dy=50){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+window.render=function(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const lt=t-S[k], d=D[k];
+  // backgrounds: crossfade 0.35s, slow zoom
+  for(let i=0;i<5;i++){const b=$('b'+(i+1));let o=0;
+    if(i===k)o=1; if(i===k-1&&lt<0.35)o=1; 
+    if(i===k&&k>0)o=cl(lt/0.35);
+    b.style.opacity=k===5&&i===4?1-cl(lt/0.4):o;
+    if(k===5&&i===4)b.style.opacity=1-cl(lt/0.4);
+    const lt_i=t-S[i]; b.style.transform=`scale(${1.02+0.07*cl(lt_i/D[i])}) translateY(${-14*cl(lt_i/D[i])}px)`;}
+  $('end').style.opacity=k===5?cl(lt/0.4):0;
+  $('top').style.opacity=k===5?0:1;
+  for(let i=0;i<6;i++)$('s'+(i+1)).style.display=i===k?'block':'none';
+  $('s'+(k+1)).style.opacity=k===5?1:cl((d-lt)/0.25);
+  $('brand').style.opacity=k===5?0:1;
+  if(k===0){pop($('s1a'),(lt-0.1)/0.6);show($('s1b'),(lt-1.2)/0.4,30);show($('s1c'),(lt-3.8)/0.5,30);}
+  if(k===1){show($('s2d'),lt/0.4,30);let days=0;
+    if(lt<1.3)days=0;else if(lt<2.6)days=30*eo((lt-1.3)/1.3);else if(lt<3.4)days=30;else days=30+152*eo((lt-3.4)/1.8);
+    days=Math.round(days);$('s2n').textContent=fmt(days*5)+' €';
+    $('s2d').textContent=days>=182?'en 6 mois':days>=30&&lt<3.4?'en 1 mois':'compte avec moi';
+    show($('s2n'),(lt-0.2)/0.4,40);}
+  if(k===2){show($('s3a'),lt/0.35);pop($('s3n'),(lt-0.3)/0.6);}
+  if(k===3){show($('s4a'),lt/0.35);$('s4n').textContent=fmt(1825+7300*eo((lt-0.3)/1.8))+' €';show($('s4n'),lt/0.3,0);}
+  if(k===4){show($('s5a'),(lt-1.4)/0.5);show($('s5b'),(lt-3.5)/0.5);$('strike').style.width='calc('+(100*eo((lt-4.3)/0.5))+'% + 20px)';}
+  if(k===5){pop($('logo'),lt/0.6);show($('s6a'),(lt-0.3)/0.4);show($('s6b'),(lt-0.6)/0.4);show($('s6c'),(lt-1.2)/0.4);}
+};
+</script></body></html>
