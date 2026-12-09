@@ -17,4 +17,4 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 - Le compte psycho @pourquoitufaisca2026 est géré par une autre conversation : ne pas y toucher, ne pas en parler.
 - Depuis le 8 déc., les publications programmées de @le_25_du_mois sont en pause ; ne republier que sur ok explicite, au cas par cas.
 
-- 9 déc. 2026 : Reel animé « 5 € par jour » publié sur @le_25_du_mois (https://www.instagram.com/reel/DguWZtXtWN2/). Carrousel du 31 déc. « avant minuit » approuvé : programmé le 31/12 à 11 h 45 Paris (trig_013xCN741GxvUWPyoDi4ic5A).
+- 9 déc. 2026 : Reel animé « 5 € par jour » publié sur @le_25_du_mois (https://www.instagram.com/reel/DguWZtXtWN2/). Le 31 déc. : Reel animé « 3 gestes avant minuit » (instagram/reels-finance/2026-12-31-avant-minuit-anim, commit a2ce3da) approuvé, programmé le 31/12 à 11 h 45 Paris (trig_013xCN741GxvUWPyoDi4ic5A). Il remplace le carrousel, qui n'est pas publié. L'utilisateur aime le format Reel animé (compteurs, cartes, confettis).
