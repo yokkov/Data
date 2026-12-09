@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e3d2b}
+#stage{position:relative;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);font-family:Anton,sans-serif;color:#F6F1E7;overflow:hidden}
+#conf{position:absolute;inset:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+.brand{position:absolute;top:470px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.55)}
+.num{position:absolute;left:440px;top:580px;width:200px;height:200px;border-radius:100px;background:#F0D77A;color:#1e3d2b;font-size:140px;line-height:200px;text-align:center}
+.card{position:absolute;left:130px;width:820px;border-radius:36px;background:#F6F1E7;color:#1e3d2b;padding:36px 44px;font-family:Inter,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card .t{font-size:34px;font-weight:600;color:#557060}
+.card .v{font-size:54px;font-weight:800;margin-top:6px;position:relative;display:inline-block}
+.tag{display:inline-block;margin-top:18px;padding:10px 26px;border-radius:30px;background:#1e3d2b;color:#F0D77A;font-size:34px;font-weight:800}
+</style></head><body><div id="stage">
+<canvas id="conf" width="1080" height="1920"></canvas>
+<div class="brand" id="brand">LE 25 DU MOIS</div>
+
+<div class="sc" id="s1">
+  <div class="c small" id="s1a" style="top:600px;font-size:46px;letter-spacing:4px">31 DÉCEMBRE</div>
+  <div class="c gold" id="s1b" style="top:680px;font-size:260px;line-height:1">15 MIN</div>
+  <div class="c" id="s1c" style="top:980px;font-size:110px">3 GESTES</div>
+  <div class="c small" id="s1d" style="top:1140px;font-size:54px">pour bien démarrer <span class="gold" id="yr">2026</span></div>
+</div>
+
+<div class="sc" id="s2">
+  <div class="num" id="n2">1</div>
+  <div class="c" id="s2a" style="top:820px;font-size:92px;line-height:1.05">RÉSILIE UN ABONNEMENT<br><span class="gold">QUE TU N'UTILISES PLUS</span></div>
+  <div class="card" id="c2" style="top:1090px"><div class="t">Abonnement oublié</div><div class="v">12,99 € / mois<div id="st2" style="position:absolute;left:-6px;top:50%;height:8px;background:#c0392b;width:0"></div></div><br><span class="tag" id="tg2">RÉSILIÉ ✓</span></div>
+</div>
+
+<div class="sc" id="s3">
+  <div class="num" id="n3">2</div>
+  <div class="c" id="s3a" style="top:820px;font-size:92px;line-height:1.05">UN VIREMENT AUTO<br><span class="gold">LE JOUR DE TA PAIE</span></div>
+  <div class="card" id="c3" style="top:1090px"><div class="t">Compte courant → Épargne</div><div class="v" id="v3">20 € / mois</div><br><span class="tag" id="tg3">= 240 € PAR AN</span></div>
+</div>
+
+<div class="sc" id="s4">
+  <div class="num" id="n4">3</div>
+  <div class="c" id="s4a" style="top:820px;font-size:92px;line-height:1.05">UNE ALERTE<br><span class="gold">SOUS 100 €</span></div>
+  <div class="card" id="c4" style="top:1090px;display:flex;gap:30px;align-items:center"><div style="flex:none;width:100px;height:100px;border-radius:24px;background:#1e3d2b;color:#F0D77A;font-size:64px;font-weight:900;text-align:center;line-height:100px">!</div><div><div class="t">Ta banque · maintenant</div><div class="v" style="font-size:44px">Ton solde est passé sous 100 €</div></div></div>
+</div>
+
+<div class="sc" id="s5">
+  <div class="c" id="s5a" style="top:600px;font-size:96px;line-height:1.05">3 GESTES CE SOIR</div>
+  <div class="c small" id="s5b" style="top:730px;font-size:54px">toute l'année en profite</div>
+  <div class="c gold" id="s5c" style="top:850px;font-size:150px;line-height:1">BONNE ANNÉE</div>
+  <div class="c gold" id="s5d" style="top:1020px;font-size:280px;line-height:1">2027</div>
+</div>
+
+<div class="sc" id="s6">
+  <img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+  <div class="c" id="s6a" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+  <div class="c small" id="s6b" style="top:1070px;font-size:50px;line-height:1.3">pour que le 25 du mois<br>ne soit plus la galère</div>
+  <div class="c gold" id="s6c" style="top:1260px;font-size:70px">@le_25_du_mois</div>
+</div>
+</div>
+<script>
+const D=[5.5,3.6,5.2,4.5,5.0,5.2]; const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}
+window.TOTAL=acc;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function show(el,p,dy=60){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+function slideCard(el,p){el.style.opacity=cl(p*2);el.style.transform=`translateY(${(1-eo(p))*200}px)`}
+// confetti
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=[];for(let i=0;i<140;i++)P.push({x:rnd()*1080,y0:-rnd()*1900,v:180+rnd()*260,s:6+rnd()*12,w:rnd()*6.28,c:['#F0D77A','#B8901C','#F6F1E7'][i%3],a:rnd()*60});
+const cx=$('conf').getContext('2d');
+function conf(t,amt){cx.clearRect(0,0,1080,1920);if(amt<=0)return;const n=Math.floor(P.length*amt);
+ for(let i=0;i<n;i++){const p=P[i];let y=(p.y0+p.v*t)%2100;if(y<-50)y+=2100;const x=p.x+Math.sin(t*2+p.w)*p.a;
+ cx.save();cx.globalAlpha=0.85;cx.translate(x,y);cx.rotate(t*3+p.w);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();}}
+window.render=function(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const lt=t-S[k], d=D[k];
+  for(let i=0;i<6;i++)$('s'+(i+1)).style.display=i===k?'block':'none';
+  $('s'+(k+1)).style.opacity=k===5?1:cl((d-lt)/0.25);
+  $('brand').style.opacity=k===5?0:1;
+  conf(t, k===0?0.25:k===4?1:k===5?0.3:0);
+  if(k===0){show($('s1a'),lt/0.4);pop($('s1b'),(lt-0.2)/0.6);show($('s1c'),(lt-1.5)/0.4);show($('s1d'),(lt-2.6)/0.4,30);
+    const f=cl((lt-3.6)/0.4);$('yr').textContent=f<0.5?'2026':'2027';$('yr').style.display='inline-block';$('yr').style.transform=`scaleY(${Math.abs(1-2*f)||0.05})`;}
+  if(k>=1&&k<=3){const n=k+1;pop($('n'+n),lt/0.5);show($('s'+n+'a'),(lt-0.3)/0.4);slideCard($('c'+n),(lt-0.8)/0.5);}
+  if(k===1){$('st2').style.width=(112*eo((lt-1.8)/0.4))+'%';pop($('tg2'),(lt-2.2)/0.4);}
+  if(k===2){pop($('tg3'),(lt-3.0)/0.4);$('v3').style.transform=`scale(${1+0.06*Math.sin(cl((lt-2.2)/0.6)*Math.PI)})`;}
+  if(k===3){const sh=lt>1.4&&lt<2.2?Math.sin(lt*60)*10*(1-(lt-1.4)/0.8):0;$('c4').style.transform+=` translateX(${sh}px)`;}
+  if(k===4){show($('s5a'),lt/0.4);show($('s5b'),(lt-0.9)/0.4,30);pop($('s5c'),(lt-2.6)/0.5);pop($('s5d'),(lt-3.0)/0.6);}
+  if(k===5){pop($('logo'),lt/0.6);show($('s6a'),(lt-0.3)/0.4);show($('s6b'),(lt-0.6)/0.4);show($('s6c'),(lt-1.2)/0.4);}
+};
+</script></body></html>
