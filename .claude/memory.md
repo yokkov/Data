@@ -16,3 +16,5 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 - Cette conversation s'occupe UNIQUEMENT du compte finance @le_25_du_mois (« tu restes sur ton sujet, le 25 du mois, c'est tout »).
 - Le compte psycho @pourquoitufaisca2026 est géré par une autre conversation : ne pas y toucher, ne pas en parler.
 - Depuis le 8 déc., les publications programmées de @le_25_du_mois sont en pause ; ne republier que sur ok explicite, au cas par cas.
+
+- 9 déc. 2026 : Reel animé « 5 € par jour » publié sur @le_25_du_mois (https://www.instagram.com/reel/DguWZtXtWN2/). Carrousel du 31 déc. « avant minuit » approuvé : programmé le 31/12 à 11 h 45 Paris (trig_013xCN741GxvUWPyoDi4ic5A).
