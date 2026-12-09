@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyseur panic-full</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#15181d;--mut:#5d6675;--line:#dde1e7;--acc:#0a62d0;--on:#fff;--warn:#b45309;--warnbg:#fff7ed}
+@media (prefers-color-scheme:dark){:root{--bg:#101216;--card:#191d23;--fg:#eceef2;--mut:#9aa3b2;--line:#2c323c;--acc:#5aa2ff;--on:#07121f;--warn:#fbbf24;--warnbg:#2a2113}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.05rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+textarea,select,input{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 10px}
+textarea{min-height:160px;font:13px/1.4 ui-monospace,monospace}
+textarea.drag{border-color:var(--acc);outline:2px dashed var(--acc)}
+button,.btn{display:block;width:100%;font:inherit;font-weight:600;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;margin:6px 0}
+button.main{background:var(--acc);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.row button,.row .btn{padding:8px;font-size:.9rem}
+label.btn{position:relative;overflow:hidden}
+label.btn input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;font-size:200px;cursor:pointer}
+.mut{color:var(--mut);font-size:.9rem}a{color:var(--acc)}
+.hit{border-left:4px solid var(--acc);padding-left:10px;margin:14px 0}
+.hit.medium{border-left-color:var(--warn)}.hit.low{border-left-color:var(--line)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+.blk{margin:6px 0}.lbl{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+ol{margin:4px 0;padding-left:20px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-left:4px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0;font-size:.9rem}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+code,pre{font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:8px;margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Analyseur panic-full</h1>
+<p class="mut">Le résultat oriente le diagnostic. Un log n'est qu'un indice : confirme par des mesures.</p>
+
+<section class="card">
+<h2>1. Le log</h2>
+<label class="btn">📷 Prendre une photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="btn">🖼️ Choisir des photos<input id="gal" type="file" accept="image/*" multiple></label>
+<label class="btn">📄 Importer un fichier .ips / .txt<input id="file" type="file" accept=".ips,.txt,.log,.json,text/plain,application/json"></label>
+<p id="status" class="mut" role="status" aria-live="polite"></p>
+<textarea id="log" placeholder="Colle ici le panic-full (ou glisse le fichier .ips ici). Le texte lu sur la photo apparaît aussi ici : vérifie-le avant d'analyser."></textarea>
+<div class="row">
+<button id="paste" type="button">Coller</button>
+<button id="demo" type="button">Exemple</button>
+<button id="clear" type="button">Effacer</button>
+</div>
+<label for="model">Modèle d'iPhone</label>
+<select id="model"></select>
+<button class="main" id="go">Analyser</button>
+<p class="mut">Astuce : Ctrl/⌘ + Entrée pour analyser.</p>
+</section>
+
+<section class="card" id="out" hidden></section>
+
+<details class="card">
+<summary>Mes règles (ajouter mes cas d'atelier)</summary>
+<input id="rk" placeholder="Mot-clé présent dans le log" autocomplete="off">
+<input id="rc" placeholder="Composant à vérifier" autocomplete="off">
+<button id="add">Ajouter la règle</button>
+<ul id="rules"></ul>
+<div class="row">
+<button id="exp" type="button">Exporter</button>
+<label class="btn">Importer<input id="imp" type="file" accept=".json,application/json"></label>
+</div>
+<p class="mut">Les règles restent dans ce navigateur. Exporte-les pour les garder ou les passer à un autre poste.</p>
+</details>
+</main>
+
+<script>
+const IFX='https://www.ifixit.com/Wiki/iPhone_Kernel_Panics';
+const SMC='https://www.ifixit.com/Wiki/iPhone_SMC_Panic_Assertion_Failed';
+const MODELS={g13:'iPhone 13 / 13 Pro / 13 Pro Max',m13:'iPhone 13 mini',g14:'iPhone 14 / 14 Plus',p14:'iPhone 14 Pro / Pro Max',g15:'iPhone 15 / 15 Plus',p15:'iPhone 15 Pro / Pro Max',p16:'iPhone 16 Pro / Pro Max',other:'Autre modèle'};
+const IDS={'14,5':'g13','14,2':'g13','14,3':'g13','14,4':'m13','14,7':'g14','14,8':'g14','15,2':'p14','15,3':'p14','15,4':'g15','15,5':'g15','16,1':'p15','16,2':'p15','17,1':'p16','17,2':'p16'};
+// Nom exact de l'appareil, affiché même quand il n'a pas de table de codes SMC.
+const NAMES={'12,1':'iPhone 11','12,3':'iPhone 11 Pro','12,5':'iPhone 11 Pro Max','12,8':'iPhone SE (2e gén.)','13,1':'iPhone 12 mini','13,2':'iPhone 12','13,3':'iPhone 12 Pro','13,4':'iPhone 12 Pro Max','14,6':'iPhone SE (3e gén.)','14,4':'iPhone 13 mini','14,5':'iPhone 13','14,2':'iPhone 13 Pro','14,3':'iPhone 13 Pro Max','14,7':'iPhone 14','14,8':'iPhone 14 Plus','15,2':'iPhone 14 Pro','15,3':'iPhone 14 Pro Max','15,4':'iPhone 15','15,5':'iPhone 15 Plus','16,1':'iPhone 15 Pro','16,2':'iPhone 15 Pro Max','17,1':'iPhone 16 Pro','17,2':'iPhone 16 Pro Max','17,3':'iPhone 16','17,4':'iPhone 16 Plus','17,5':'iPhone 16e'};
+const CH='Connecteur de charge (nappe)',BAT='Batterie',FR='Nappe capteurs avant',WL='Bobine de charge sans fil',GY='Gyroscope (carte inférieure)';
+// Table iFixit « Sensor Reference » (vérifiée le 03/12/2026). Pas de données iFixit pour iPhone 11, 12, 16, 16 Plus, 16e.
+const CODES={g13:{0x1000:FR,0x800:CH,0x4000:BAT},m13:{0x400:GY},g14:{0x100000:CH,0x200000:FR,0x400000:WL,0x500000:BAT},p14:{0x41:BAT,0x20000:GY,0x40000:CH,0x80000:FR,0x100000:'Nappe bouton power'},g15:{0xa1:BAT,0x80000:CH,0x100000:FR,0x200000:WL},p15:{0xa1:BAT,0x300000:CH,0x400000:WL},p16:{0x300000:CH}};
+// Conséquences d'un remplacement, d'après les notes iFixit.
+const NOTES={[FR]:'Pièce appairée : après remplacement, True Tone et luminosité auto sont perdus (Face ID aussi avant iOS 15.2).',[BAT]:'Batterie non Apple ou non appairée : message « pièce non authentique ». Pièce Apple + Repair Assistant (iOS 18) pour l\'éviter.',[WL]:'Bobine appairée à l\'appareil : une autre bobine ou vitre arrière reproduit souvent la panne. Pièce Apple + Repair Assistant.'};
+const SOFT_CHECKS=['Sauvegarder les données.','Mettre à jour iOS, ou restaurer avec un ordinateur (DFU si besoin).','Si le même panic revient après une restauration propre : chercher une cause matérielle.'];
+const UNKNOWN_CHECKS=['Vérifier le modèle choisi.','Relire le code sur le log (erreur de lecture possible sur une photo).','Une fois la pièce confirmée à l\'atelier, l\'ajouter dans « Mes règles ».'];
+const CONF={high:'élevée',medium:'moyenne',low:'faible'},RANK={high:0,medium:1,low:2};
+const CHECKS=['Inspecter la pièce, sa nappe et son connecteur (corrosion, liquide, broches tordues).','Rebrancher puis tester avec une pièce connue bonne.','Si la panne reste : contrôler la ligne sur la carte avec le schéma (mesures en mode diode), surtout après oxydation.'];
+// sensor:true = ne chercher que dans la liste « Missing sensor(s) ».
+const RULES=[
+  {re:/PRS0/i,name:'Capteur PRS0 absent (baromètre)',part:'Connecteur de charge ou son connecteur sur la carte',sensor:true},
+  {re:/\bMic2\b/i,name:'Capteur Mic2 absent',part:'Nappe bouton power ou nappe flash',sensor:true},
+  {re:/TG0V/i,name:'Capteur TG0V absent (batterie)',part:'Batterie, son connecteur, connecteur de charge (11 Pro / Pro Max) ou circuit de charge',sensor:true},
+  {re:/\bi2c\d?\b/i,name:'Erreur i2c',part:'Périphérique ou nappe du bus indiqué (schéma du modèle nécessaire)'},
+  {re:/AOP NMI POWER/i,name:'AOP NMI POWER',part:'Nappe bouton power ou ensemble caméra avant'},
+  {re:/Bosch/i,name:'AOP / capteur Bosch',part:'Nappe du connecteur de charge, chercher une trace de liquide'},
+  {re:/ANS2/i,name:'ANS2 Recoverable Panic',part:'NAND ou lignes NAND (microsoudure)'},
+  {re:/AppleSocHot/i,name:'AppleSocHot',part:'Surchauffe CPU ou défaut carte mère'},
+  {re:/SEP ROM/i,name:'SEP ROM Boot Panic',part:'SEP ROM ou liaison avec le CPU. Données irremplaçables : prudence'},
+  {re:/no successful check.?ins/i,name:'Watchdog sans check-in',part:'Plutôt logiciel : sauvegarder, puis mettre à jour ou restaurer',software:true},
+  {re:/Undefined Kernel Instruction/i,name:'Instruction noyau indéfinie',part:'Plutôt logiciel ; sinon RAM ou NAND',software:true}];
+const EXAMPLE='{"bug_type":"210","timestamp":"2025-03-14 10:22:31.00 +0100","os_version":"iPhone OS 18.3.2 (22D82)","incident_id":"EXEMPLE"}\n{"build":"iPhone OS 18.3.2 (22D82)","product":"iPhone14,5","panicString":"panic(cpu 5 caller 0xfffffff01d2c3b40): userspace watchdog timeout: no successful checkins from thermalmonitord in 180 seconds\\nservice returned not alive with context : is_alive_func returned unhealthy : current 0, last 0, Missing sensor(s): PRS0 \\nservice: thermalmonitord, total successful checkins since load (1800 seconds ago): 179, last successful checkin: 180 seconds ago"}';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- Lecture du log ---------- */
+
+function tryJSON(s){try{return JSON.parse(s)}catch(e){return null}}
+
+// Un .ips iOS 15+ = une ligne d'en-tête JSON puis un corps JSON ; panicString y contient des « \n » échappés.
+function parseLog(raw){
+  const t=String(raw||'').replace(/\r\n?/g,'\n').trim();
+  const meta={};let text=t;
+  const nl=t.indexOf('\n');
+  const parts=[tryJSON(t),nl>0?tryJSON(t.slice(0,nl)):null,nl>0?tryJSON(t.slice(nl+1)):null].filter(o=>o&&typeof o==='object');
+  for(const o of parts){
+    if(o.os_version||o.build)meta.os=meta.os||o.os_version||o.build;
+    if(o.timestamp||o.date)meta.date=meta.date||o.timestamp||o.date;
+    if(o.bug_type)meta.bugType=meta.bugType||String(o.bug_type);
+    if(o.incident_id||o.incident)meta.incident=meta.incident||o.incident_id||o.incident;
+    if(typeof o.panicString==='string')text=o.panicString;
+  }
+  if(text===t){ // JSON tronqué ou recopié à la main : extraire panicString quand même
+    const m=t.match(/"panicString"\s*:\s*"((?:[^"\\]|\\.)*)/);
+    if(m)text=tryJSON('"'+m[1]+'"')??m[1].replace(/\\n/g,'\n').replace(/\\t/g,'\t').replace(/\\"/g,'"');
+  }
+  if(!meta.os){const o=t.match(/iPhone OS [\d.]+(?: \(\w+\))?/);if(o)meta.os=o[0]}
+  const head=(text.match(/panic\(cpu[^\n]*/)||[''])[0].replace(/^panic\(cpu \d+ caller 0x[0-9a-f]+\):\s*/i,'').trim();
+  return{text,meta,head:head.slice(0,240)};
+}
+
+function productId(t){const m=String(t).match(/iPhone\s?(\d{2},\d)/);return m?m[1]:''}
+function detectModel(t){const id=productId(t);return id?(IDS[id]||'other'):''}
+function deviceName(t){const id=productId(t);return id?(NAMES[id]||'iPhone'+id):''}
+
+/* ---------- Codes SMC ---------- */
+
+// Corrige les confusions OCR courantes dans une valeur hexa (O→0, l/I/|→1).
+function cleanHex(v){return v.trim().split(/\s/)[0].toLowerCase().replace(/o/g,'0').replace(/[il|]/g,'1')}
+
+function parseCode(v){
+  if(/^0x[0-9a-f]+$/.test(v))return parseInt(v,16);
+  if(/^[0-9a-f]+$/.test(v))return parseInt(v,/[a-f]/.test(v)?16:10);
+  return NaN;
+}
+
+function smcValues(t){
+  const out=[],seen=new Set(),re=/(?:S\.?\s*)?sensor\s+array\s+(\d+(?:\s*-\s*\d+)?)\s+is\s+([0-9a-fxoil|,\s]+)/gi;let m;
+  while((m=re.exec(t))){
+    const array=m[1].replace(/\s/g,''),words=m[2].split(',');
+    words.forEach((raw,i)=>{
+      const n=parseCode(cleanHex(raw));
+      if(n>0&&!seen.has(n)){seen.add(n);out.push({value:n,index:m.index,array,word:i+1,words:words.length})}
+    });
+  }
+  return out;
+}
+
+function decode(v,model){
+  const table=CODES[model]||{};
+  if(table[v])return{parts:[table[v]],rest:0,exact:true};
+  let rest=v;const parts=[];
+  Object.keys(table).map(Number).sort((a,b)=>b-a).forEach(c=>{if((rest&c)===c){parts.push(table[c]);rest-=c}});
+  return{parts,rest,exact:false};
+}
+
+/* ---------- Analyse ---------- */
+
+function around(t,i){return t.slice(Math.max(0,i-50),i+110).replace(/\s+/g,' ').trim()}
+
+// Chaque piste = signature détectée (why, pos, proof) → pièce candidate (title) → test de confirmation (tests).
+// conf porte sur la signature, pas sur la panne de la pièce.
+function analyse(t,model,custom){
+  const hits=[],keys=new Set();
+  const push=h=>{const k=h.title+'|'+h.why;if(keys.has(k))return;keys.add(k);hits.push(h)};
+  const proof=re=>{const m=t.match(re);return m?around(t,m.index):''};
+  const known=!!model&&model!=='other';
+
+  const low=t.toLowerCase();
+  const mineHits=(custom||[]).filter(r=>r&&r.k&&low.includes(String(r.k).toLowerCase()))
+    .map(r=>({title:r.c,why:'Ma règle : '+r.k,mine:true,conf:'medium',basis:'Mot-clé de ta règle d\'atelier trouvé dans le log',tests:CHECKS,proof:proof(new RegExp(r.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')),src:'',q:r.k}));
+  mineHits.forEach(push);
+
+  for(const c of smcValues(t)){
+    const hex='0x'+c.value.toString(16),d=decode(c.value,model),p=around(t,c.index);
+    const pos='sensor array '+c.array+(c.words>1?', mot '+c.word+'/'+c.words:'');
+    const why='Code SMC '+hex+' ('+c.value+' en décimal)';
+    for(const part of d.parts)push({title:part,note:NOTES[part]||'',why,pos,proof:p,src:SMC,q:hex,tests:CHECKS,
+      conf:d.exact?'high':'medium',basis:d.exact?'Code exact de la table iFixit pour ce modèle':'Code décomposé en plusieurs pièces : chacune est à vérifier'});
+    if(d.rest){
+      const rh='0x'+d.rest.toString(16);
+      push({title:'Code non reconnu : '+rh,why,pos,proof:p,src:SMC,q:rh,tests:UNKNOWN_CHECKS,conf:'low',
+        basis:known?'Aucune correspondance pour ce modèle':'Pas de table de codes pour ce modèle : choisis le modèle ou ajoute une règle'});
+    }
+  }
+
+  const missing=t.match(/missing sensor\(s\):\s*([^\n\\"]+)/i);
+  const watch=missing?missing[1]:'';
+  for(const r of RULES){
+    if(missing&&r.software)continue; // capteur absent : le watchdog n'est qu'une conséquence
+    if(!r.re.test(r.sensor?watch:t))continue;
+    push({title:r.part,why:r.name,proof:proof(r.re),src:IFX,q:r.name,
+      tests:r.software?SOFT_CHECKS:CHECKS,
+      conf:r.sensor?'high':r.software?'low':'medium',
+      basis:r.sensor?'Capteur nommé dans « Missing sensor(s) »':r.software?'Signature souvent logicielle':'Mot-clé connu trouvé dans le log'});
+  }
+
+  // Mes règles d'abord (ordre de saisie), puis par confiance ; sort est stable.
+  hits.sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||RANK[a.conf]-RANK[b.conf]);
+  return{hits,missing:watch.trim()};
+}
+
+function report(p,model,r,name){
+  const L=['Analyse panic-full'];
+  if(name||MODELS[model])L.push('Appareil : '+(name||MODELS[model]));
+  if(p.meta.os)L.push('iOS : '+p.meta.os);
+  if(p.meta.date)L.push('Date du panic : '+p.meta.date);
+  if(p.head)L.push('Panic : '+p.head);
+  if(r.missing)L.push('Capteur(s) absent(s) : '+r.missing);
+  L.push('');
+  if(!r.hits.length)L.push('Aucun composant proposé.');
+  r.hits.forEach((h,i)=>{
+    L.push((i+1)+'. '+h.title+' (confiance '+CONF[h.conf]+')');
+    L.push('   Signature : '+h.why+(h.pos?' — '+h.pos:''));
+    L.push('   Test : '+h.tests.join(' / '));
+  });
+  L.push('','Indice seulement : à confirmer par des mesures.');
+  return L.join('\n');
+}
+
+if(typeof module!=='undefined')module.exports={parseLog,detectModel,deviceName,smcValues,decode,analyse,report,cleanHex,EXAMPLE};
+
+/* ---------- Interface ---------- */
+
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id);
+  const sel=$('model'),log=$('log'),st=$('status');
+  const say=m=>{st.textContent=m};
+  let mine=[];try{const v=JSON.parse(localStorage.getItem('rules')||'[]');if(Array.isArray(v))mine=v.filter(r=>r&&r.k&&r.c)}catch(e){}
+  let lastReport='';
+
+  sel.innerHTML='<option value="">Détection automatique</option>'+Object.entries(MODELS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+
+  function run(){
+    const raw=log.value.trim(),o=$('out');o.hidden=false;
+    if(!raw){o.innerHTML='<p>Ajoute d\'abord un log (photo, fichier ou texte).</p>';return}
+    const p=parseLog(raw),auto=detectModel(raw),model=sel.value||auto,name=deviceName(raw),r=analyse(p.text,model,mine);
+    let h='<h2>2. Résultat</h2><dl>';
+    h+='<dt>Appareil</dt><dd>'+esc(name||MODELS[model]||'non détecté, choisis-le ci-dessus')+(name&&model==='other'?' <span class="mut">(pas de table de codes SMC)</span>':'')+'</dd>';
+    if(p.meta.os)h+='<dt>iOS</dt><dd>'+esc(p.meta.os)+'</dd>';
+    if(p.meta.date)h+='<dt>Date</dt><dd>'+esc(p.meta.date)+'</dd>';
+    if(r.missing)h+='<dt>Capteur(s) absent(s)</dt><dd><b>'+esc(r.missing)+'</b></dd>';
+    h+='</dl>';
+    if(p.meta.bugType&&p.meta.bugType!=='210')h+='<p class="warn">Ce fichier n\'est pas un panic-full (bug_type '+esc(p.meta.bugType)+'). Cherche plutôt un fichier « panic-full » dans Analyses.</p>';
+    if(sel.value&&auto&&auto!=='other'&&sel.value!==auto)h+='<p class="warn">Le log indique '+esc(name)+' mais le modèle choisi est « '+esc(MODELS[sel.value])+' ». Les codes SMC dépendent du modèle : vérifie.</p>';
+    if(p.head)h+='<p class="mut">Message du panic :</p><pre>'+esc(p.head)+'</pre>';
+    if(!r.hits.length)h+='<p><b>Log non reconnu.</b> Aucun composant proposé. Vérifie le texte (« panicString ») et le modèle, ou ajoute une règle d\'atelier.</p>';
+    if(r.hits.length)h+='<p class="mut">La confiance porte sur la signature trouvée dans le log, pas sur la panne de la pièce.</p>';
+    for(const x of r.hits)h+=hitHTML(x,name||MODELS[model]||'');
+    h+='<button id="copy" type="button">Copier le rapport (fiche client)</button>';
+    lastReport=report(p,model,r,name);
+    o.innerHTML=h;
+    $('copy').onclick=()=>copy(lastReport);
+    o.scrollIntoView({behavior:'smooth'});
+  }
+
+  function hitHTML(x,device){
+    const q=encodeURIComponent('iPhone panic '+x.q+' '+device);
+    return `<div class="hit ${x.conf}">
+<div class="blk"><span class="lbl">1. Signature détectée</span>${esc(x.why)}${x.pos?' <span class="mut">('+esc(x.pos)+')</span>':''}${x.proof?'<br><code>'+esc(x.proof)+'</code>':''}</div>
+<div class="blk"><span class="lbl">2. Pièce candidate</span><b>${esc(x.title)}</b><span class="tag">Confiance ${CONF[x.conf]}</span>${x.mine?'<span class="tag">Mon atelier</span>':''}<br><span class="mut">${esc(x.basis)}</span>${x.note?'<br><span class="mut">⚠️ '+esc(x.note)+'</span>':''}</div>
+<div class="blk"><span class="lbl">3. Test de confirmation</span><ol>${x.tests.map(c=>'<li>'+esc(c)+'</li>').join('')}</ol></div>
+<div class="mut">${x.src?`<a href="${x.src}" target="_blank" rel="noopener">Source iFixit</a> · `:''}<a href="https://www.ifixit.com/Search?query=${q}" target="_blank" rel="noopener">Chercher sur iFixit</a> · <a href="https://www.google.com/search?q=site%3Asupport.apple.com+${q}" target="_blank" rel="noopener">Chercher chez Apple</a></div></div>`;
+  }
+
+  async function copy(text){
+    try{await navigator.clipboard.writeText(text);say('Rapport copié.')}
+    catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy');say('Rapport copié.')}catch(_){say('Copie impossible : sélectionne le texte à la main.')}a.remove()}
+  }
+
+  async function loadText(f){
+    try{log.value=await f.text();say('Fichier importé : '+f.name+'.');}
+    catch(e){say('Impossible de lire ce fichier.')}
+  }
+
+  $('go').onclick=run;
+  log.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+  $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await loadText(f)};
+  $('clear').onclick=()=>{log.value='';$('out').hidden=true;say('');log.focus()};
+  $('demo').onclick=()=>{log.value=EXAMPLE;sel.value='';say('Exemple chargé (iPhone 13, capteur PRS0 absent).');run()};
+  $('paste').onclick=async()=>{
+    try{const t=await navigator.clipboard.readText();if(t){log.value=t;say('Texte collé.')}else say('Presse-papiers vide.')}
+    catch(e){say('Collage automatique refusé : appuie longuement dans la zone de texte puis « Coller ».');log.focus()}
+  };
+
+  // Glisser-déposer un .ips sur ordinateur
+  ['dragenter','dragover'].forEach(n=>log.addEventListener(n,e=>{e.preventDefault();log.classList.add('drag')}));
+  ['dragleave','drop'].forEach(n=>log.addEventListener(n,()=>log.classList.remove('drag')));
+  log.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){e.preventDefault();loadText(f)}});
+
+  /* OCR */
+  const loadOCR=()=>window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.appendChild(s)});
+  const limit=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(ko,ms))]);
+  let busy=false;
+  async function photos(e){
+    const files=[...e.target.files];e.target.value='';if(!files.length||busy)return;
+    busy=true;$('go').disabled=true;say('Préparation de la lecture…');
+    let w=null;
+    try{
+      await limit(loadOCR(),15000);
+      w=await limit(Tesseract.createWorker('eng'),60000);
+      let text='';
+      for(let i=0;i<files.length;i++){say(`Lecture de la photo ${i+1}/${files.length}…`);text+=(await w.recognize(files[i])).data.text+'\n'}
+      const keep=log.value.trim();
+      log.value=keep?keep+'\n'+text:text;
+      say(text.trim()?'Texte lu. Corrige-le si besoin (surtout les codes 0x…), puis analyse.':'Aucun texte lu : reprends la photo, bien à plat et nette.');
+    }catch(err){
+      say('Lecture photo impossible ici. Sur iPhone : ouvre la photo, copie le texte (Texte en direct) et colle-le ci-dessous.');
+    }finally{
+      if(w)w.terminate().catch(()=>{});
+      busy=false;$('go').disabled=false;
+    }
+  }
+  $('cam').onchange=photos;$('gal').onchange=photos;
+
+  /* Règles d'atelier */
+  const draw=()=>{$('rules').innerHTML=mine.map((r,i)=>`<li>${esc(r.k)} → ${esc(r.c)} <a href="#" data-i="${i}">supprimer</a></li>`).join('')||'<li class="mut">Aucune règle.</li>'};
+  const save=()=>{try{localStorage.setItem('rules',JSON.stringify(mine))}catch(e){say('Règles non enregistrées (stockage indisponible).')}draw()};
+  $('add').onclick=()=>{
+    const k=$('rk').value.trim(),c=$('rc').value.trim();
+    if(!k||!c){say('Renseigne le mot-clé et le composant.');return}
+    if(mine.some(r=>r.k.toLowerCase()===k.toLowerCase()&&r.c===c)){say('Cette règle existe déjà.');return}
+    mine=[...mine,{k,c}];$('rk').value=$('rc').value='';save();
+  };
+  $('rules').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){e.preventDefault();mine=mine.filter((_,j)=>j!==+i);save()}};
+  $('exp').onclick=()=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(mine,null,2)],{type:'application/json'}));
+    a.download='regles-panic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  $('imp').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{
+      const v=JSON.parse(await f.text());if(!Array.isArray(v))throw 0;
+      const add=v.filter(r=>r&&typeof r.k==='string'&&typeof r.c==='string'&&r.k.trim()&&r.c.trim()).map(r=>({k:r.k.trim(),c:r.c.trim()}))
+        .filter(r=>!mine.some(m=>m.k.toLowerCase()===r.k.toLowerCase()&&m.c===r.c));
+      mine=[...mine,...add];save();say(add.length+' règle(s) importée(s).');
+    }catch(err){say('Fichier de règles invalide.')}
+  };
+  draw();
+}
+</script>
+</body>
+</html>
