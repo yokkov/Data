@@ -1,0 +1,8 @@
+{"compte":"finance","type":"animation","remplace":"post 2026-12-09 « 5 € par jour = 1 825 € »",
+ "scenes":[
+  {"id":"a1","texte":"Cinq euros par jour. Un café, un croissant, une livraison. Ça paraît rien.","duree":5.9},
+  {"id":"a2","texte":"Mais compte avec moi. Un mois : cent cinquante euros. Six mois : plus de neuf cents euros.","duree":6.4},
+  {"id":"a3","texte":"Sur un an : mille huit cent vingt-cinq euros.","duree":3.3},
+  {"id":"a4","texte":"Et sur cinq ans, plus de neuf mille euros.","duree":3.4},
+  {"id":"a5","texte":"Le but, ce n'est pas de tout supprimer. Garde ce qui te fait vraiment plaisir, et coupe le reste.","duree":6.2},
+  {"id":"fin","texte":"voix-fin.mp3","duree":5.2}]}

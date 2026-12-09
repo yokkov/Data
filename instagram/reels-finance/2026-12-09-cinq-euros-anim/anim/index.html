@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1e3d2b}
+#stage{position:relative;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);font-family:Anton,sans-serif;color:#F6F1E7}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center}
+.gold{color:#F0D77A}
+.brand{position:absolute;top:470px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.55)}
+.pill{display:inline-block;padding:18px 40px;margin:0 10px;border:4px solid #F0D77A;border-radius:60px;font-size:54px;color:#F6F1E7;background:rgba(240,215,122,.08)}
+.bar{position:absolute;left:150px;width:780px;height:34px;border-radius:17px;background:rgba(246,241,231,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#B8901C,#F0D77A);border-radius:17px}
+.small{font-family:Inter,sans-serif;font-weight:700}
+.row{position:absolute;left:110px;width:860px;display:flex;align-items:center;gap:36px}
+.mark{width:120px;height:120px;border-radius:60px;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:74px;flex:none}
+</style></head><body><div id="stage">
+<div class="brand" id="brand">LE 25 DU MOIS</div>
+
+<div class="sc" id="s1">
+  <div class="c gold" id="s1a" style="top:600px;font-size:300px;line-height:1">5 €</div>
+  <div class="c" id="s1b" style="top:930px;font-size:120px">PAR JOUR</div>
+  <div class="c" style="top:1130px">
+    <span class="pill" id="p1">UN CAFÉ</span><span class="pill" id="p2">UN CROISSANT</span>
+  </div>
+  <div class="c" style="top:1250px"><span class="pill" id="p3">UNE LIVRAISON</span></div>
+  <div class="c small" id="s1c" style="top:1390px;font-size:52px;color:rgba(246,241,231,.8)">… ça paraît rien.</div>
+</div>
+
+<div class="sc" id="s2">
+  <div class="c" id="s2a" style="top:600px;font-size:80px">COMPTE AVEC MOI</div>
+  <div class="c gold" id="s2n" style="top:760px;font-size:260px;line-height:1">0 €</div>
+  <div class="c small" id="s2d" style="top:1080px;font-size:56px">jour 0</div>
+  <div class="bar" style="top:1200px"><i id="s2bar" style="width:0"></i></div>
+  <div class="c small" id="s2lab" style="top:1260px;font-size:40px;color:rgba(246,241,231,.6)">sur 365 jours</div>
+</div>
+
+<div class="sc" id="s3">
+  <div class="c" id="s3a" style="top:640px;font-size:110px">SUR UN AN</div>
+  <div class="c gold" id="s3n" style="top:800px;font-size:280px;line-height:1">1 825 €</div>
+  <div class="bar" style="top:1180px"><i style="width:100%"></i></div>
+  <div class="c small" id="s3c" style="top:1250px;font-size:52px">pour des « petites » dépenses</div>
+</div>
+
+<div class="sc" id="s4">
+  <div class="c" id="s4a" style="top:620px;font-size:110px">SUR 5 ANS</div>
+  <div class="c gold" id="s4n" style="top:780px;font-size:280px;line-height:1">1 825 €</div>
+  <div class="c" id="s4bars" style="top:1140px;height:260px;display:flex;justify-content:center;align-items:flex-end;gap:28px"></div>
+</div>
+
+<div class="sc" id="s5">
+  <div class="c" id="s5t" style="top:600px;font-size:84px">PAS BESOIN DE TOUT SUPPRIMER</div>
+  <div class="row" id="r1" style="top:820px"><div class="mark" style="background:#F0D77A;color:#1e3d2b">✓</div><div style="font-size:86px;line-height:1.05;text-align:left">GARDE CE QUI TE FAIT <span class="gold">VRAIMENT</span> PLAISIR</div></div>
+  <div class="row" id="r2" style="top:1120px"><div class="mark" style="border:6px solid #F6F1E7;color:#F6F1E7">✕</div><div style="position:relative;font-size:86px;line-height:1.05;text-align:left">COUPE LE RESTE<div id="strike" style="position:absolute;left:0;top:50%;height:10px;background:#F0D77A;width:0"></div></div></div>
+</div>
+
+<div class="sc" id="s6">
+  <img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+  <div class="c" id="s6a" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+  <div class="c small" id="s6b" style="top:1070px;font-size:50px;line-height:1.3;padding:0 110px">pour que le 25 du mois<br>ne soit plus la galère</div>
+  <div class="c gold" id="s6c" style="top:1260px;font-size:70px">@le_25_du_mois</div>
+</div>
+</div>
+<script>
+const D=[5.9,6.4,3.3,3.4,6.2,5.2]; const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}
+window.TOTAL=acc;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\s/g,' ');
+function show(el,p,dy=60){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+const bars=$('s4bars');for(let i=0;i<5;i++){const b=document.createElement('div');b.style.cssText='width:110px;border-radius:14px 14px 0 0;background:linear-gradient(0deg,#B8901C,#F0D77A);height:0';bars.appendChild(b)}
+window.render=function(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const lt=t-S[k], d=D[k];
+  for(let i=0;i<6;i++){const e=$('s'+(i+1));e.style.display=i===k?'block':'none'}
+  const sc=$('s'+(k+1));
+  const fin=cl((d-lt)/0.25); sc.style.opacity=k===5?1:fin; sc.style.filter='none';
+  $('brand').style.opacity=k===5?0:1;
+  if(k===0){pop($('s1a'),(lt-0.1)/0.6);show($('s1b'),(lt-0.5)/0.4);
+    pop($('p1'),(lt-1.2)/0.4);pop($('p2'),(lt-1.8)/0.4);pop($('p3'),(lt-2.6)/0.4);show($('s1c'),(lt-3.8)/0.5,30);}
+  if(k===1){show($('s2a'),lt/0.4);
+    let days=0;
+    if(lt<1.3)days=0;else if(lt<2.6)days=30*eo((lt-1.3)/1.3);else if(lt<3.4)days=30;else days=30+152*eo((lt-3.4)/1.8);
+    days=Math.round(days);
+    $('s2n').textContent=fmt(days*5)+' €';
+    const lab = days>=182?'6 mois':days>=30?(lt<3.4?'1 mois':'jour '+days):'jour '+days;
+    $('s2d').textContent=lab;
+    $('s2n').style.transform=`scale(${1+0.06*Math.sin(Math.min(days,182)/3)})`;
+    $('s2bar').style.width=(days/365*100)+'%';
+    show($('s2n'),(lt-0.2)/0.4,40);}
+  if(k===2){show($('s3a'),lt/0.35);pop($('s3n'),(lt-0.3)/0.6);show($('s3c'),(lt-1.2)/0.4,30);}
+  if(k===3){show($('s4a'),lt/0.35);const p=eo((lt-0.3)/1.8);$('s4n').textContent=fmt(1825+(9125-1825)*p)+' €';
+    $('s4n').style.transform=`scale(${1+0.08*eo(cl((lt-2.1)/0.3))*(1-cl((lt-2.4)/0.3))})`;
+    [...bars.children].forEach((b,i)=>{b.style.height=(240*eo((lt-0.3-i*0.35)/0.4))+'px'});}
+  if(k===4){show($('s5t'),lt/0.4);show($('r1'),(lt-1.6)/0.5,0);$('r1').style.transform=`translateX(${(1-eo((lt-1.6)/0.5))*-120}px)`;
+    show($('r2'),(lt-3.6)/0.5,0);$('r2').style.transform=`translateX(${(1-eo((lt-3.6)/0.5))*120}px)`;
+    $('strike').style.width=(100*eo((lt-4.4)/0.5))+'%';}
+  if(k===5){pop($('logo'),lt/0.6);show($('s6a'),(lt-0.3)/0.4);show($('s6b'),(lt-0.6)/0.4);show($('s6c'),(lt-1.2)/0.4);}
+};
+</script></body></html>
