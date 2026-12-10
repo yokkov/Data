@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Montage pub UGC « In-cell vs Soft OLED » — 1080x1920, sans musique, voix off Gemini TTS (vo/).
+# Montage pub UGC « In-cell vs Soft OLED » — 1080x1920, sans musique, voix off (vo/).
+# Usage : VOIX=google|gemini bash build.sh   (google par défaut)
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p txt out
@@ -76,19 +77,27 @@ fade=t=in:st=0:d=0.3,setsar=1[endc];
 "
 
 # Voix off : une réplique par séquence, posée à l'instant indiqué (secondes)
-VO_START=(0.3 8.5 16.3 26.3 37.5)
+VO_START=(0.1 8.4 16.3 26.2 37.5)
+VOIX=${VOIX:-google}
+if [ "$VOIX" = google ]; then
+  VO_FILES=(vo/gvo_1.mp3 vo/gvo_2.mp3 vo/gvo_3.mp3 vo/gvo_4.mp3 vo/gvo_5.mp3)
+  VO_TEMPO=1.2   # la voix Google Traduction est lente
+else
+  VO_FILES=(vo/vo_1.wav vo/vo_2.wav vo/vo_3.wav vo/vo_4.wav vo/vo_5.wav)
+  VO_TEMPO=1.0
+fi
 AFC=""; AMIX=""
 for i in 0 1 2 3 4; do
   ms=$(echo "${VO_START[$i]} * 1000 / 1" | bc)
-  AFC+="[$((i+2)):a]aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[vo$i];"
+  AFC+="[$((i+2)):a]aresample=48000,aformat=channel_layouts=stereo,atempo=${VO_TEMPO},adelay=${ms}|${ms}[vo$i];"
   AMIX+="[vo$i]"
 done
 AFC+="${AMIX}amix=inputs=5:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad,atrim=0:$(echo "$VDUR + $END" | bc)[a]"
 
 ffmpeg -v error -y -i src/video.mp4 -i src/affiche.jpg \
-  -i vo/vo_1.wav -i vo/vo_2.wav -i vo/vo_3.wav -i vo/vo_4.wav -i vo/vo_5.wav \
+  $(printf -- "-i %s " "${VO_FILES[@]}") \
   -filter_complex "$FC;$AFC" -map "[v]" -map "[a]" \
   -c:v libx264 -preset medium -crf 19 -profile:v high -pix_fmt yuv420p \
   -c:a aac -b:a 160k -ar 48000 -movflags +faststart \
-  out/pub_incell_vs_soft_oled_voixoff.mp4
+  out/pub_incell_vs_soft_oled_voix_${VOIX}.mp4
 echo OK
