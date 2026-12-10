@@ -28,3 +28,9 @@ build/
 
 # Cache des appels SIRENE (annuaire)
 .cache-sirene/
+
+# Montages vidéo : médias sources et rendus (lourds, hors dépôt)
+montage_incell_oled/src/
+montage_incell_oled/frames/
+montage_incell_oled/out/
+montage_incell_oled/txt/
