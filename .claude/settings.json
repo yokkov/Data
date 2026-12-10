@@ -17,11 +17,18 @@
         "source": "github",
         "repo": "Jakeschincariol/instagram-agent-skill"
       }
+    },
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
     }
   },
   "enabledPlugins": {
     "ecc@ecc": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
-    "instagram-agent@instagram-agent-skill": true
+    "instagram-agent@instagram-agent-skill": true,
+    "superpowers@superpowers-marketplace": true
   }
 }
