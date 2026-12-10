@@ -2,13 +2,14 @@
  "scenes": [
   {
    "title": [
-    "« JE LE SAVAIS ! »",
+    "NON,",
+    "TU NE LE SAVAIS",
     [
-     "VRAIMENT ?",
+     "PAS.",
      "o"
     ]
    ],
-   "voice": "« Je le savais ! » Tu es sûr ?",
+   "voice": "« Je le savais ! » Non. Tu ne le savais pas. Ton cerveau a réécrit l'histoire.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 2.54
+   "dur": 6.04
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI UNE GAFFE",
-    "TE REND",
+    "TA GAFFE",
+    "T'A RENDU",
     [
-     "PLUS SYMPA ?",
+     "PLUS SYMPA.",
      "o"
     ]
    ],
-   "voice": "Pourquoi une petite gaffe peut te rendre plus sympathique ?",
+   "voice": "Tu as renversé ton café devant tout le monde ? Bonne nouvelle : on t'aime peut-être un peu plus.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 3.77
+   "dur": 6.09
   },
   {
    "title": [

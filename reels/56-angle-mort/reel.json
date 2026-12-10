@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "« MOI, JE N'AI",
-    "PAS DE BIAIS. »",
+    "TU TE CROIS",
+    "OBJECTIF ?",
     [
-     "VRAIMENT ?",
+     "C'EST UN BIAIS.",
      "o"
     ]
    ],
-   "voice": "Tu regardes ces vidéos en pensant : les biais, ça touche les autres, pas moi ?",
+   "voice": "Tu penses que les biais, c'est pour les autres ? C'est justement un biais.",
    "els": [
     {
      "type": "fig",
@@ -31,7 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 5.39
+   "dur": 4.34
   },
   {
    "title": [

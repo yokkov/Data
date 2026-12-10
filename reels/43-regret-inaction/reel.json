@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "CE QUE TU",
-    "REGRETTERAS",
+    "CE QUE TU VAS",
+    "REGRETTER N'EST PAS",
     [
-     "LE PLUS ?",
+     "CE QUE TU CROIS.",
      "o"
     ]
    ],
-   "voice": "Tu sais ce que tu regretteras le plus, plus tard ?",
+   "voice": "Plus tard, tu ne regretteras pas tes erreurs. Tu regretteras autre chose.",
    "els": [
     {
      "type": "fig",
@@ -32,7 +32,7 @@
      "bob": true
     }
    ],
-   "dur": 3.25
+   "dur": 5.07
   },
   {
    "title": [

@@ -2,13 +2,14 @@
  "scenes": [
   {
    "title": [
-    "COMMENT RATER",
+    "LA MOITIÉ DES GENS",
+    "NE VOIENT PAS",
     [
-     "UN GORILLE ?",
+     "CE GORILLE.",
      "o"
     ]
    ],
-   "voice": "Comment peut-on ne pas voir… un gorille juste devant nos yeux ?",
+   "voice": "Un gorille traverse l'écran. Et la moitié des gens ne le voient pas.",
    "els": [
     {
      "type": "emoji",
@@ -20,7 +21,7 @@
      "bob": true
     }
    ],
-   "dur": 4.37
+   "dur": 4.58
   },
   {
    "title": [

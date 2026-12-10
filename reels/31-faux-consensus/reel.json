@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU CROIS",
-    "QUE TOUT LE MONDE",
+    "NON, TOUT LE MONDE",
+    "NE PENSE PAS",
     [
-     "PENSE COMME TOI ?",
+     "COMME TOI.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu as l'impression que tout le monde pense comme toi ?",
+   "voice": "« Tout le monde pense comme moi. » Non. Et ton cerveau te cache à quel point.",
    "els": [
     {
      "type": "people",
@@ -22,7 +22,7 @@
      "pop": false
     }
    ],
-   "dur": 3.53
+   "dur": 5.07
   },
   {
    "title": [
@@ -143,7 +143,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 6.72
+   "dur": 6.75
   },
   {
    "title": [
@@ -217,7 +217,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.78
+   "dur": 8.81
   }
  ],
  "music": 17

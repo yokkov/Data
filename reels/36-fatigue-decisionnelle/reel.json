@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI LE SOIR",
-    "TU N'ARRIVES PLUS",
+    "À 20 H,",
+    "TON CERVEAU",
     [
-     "À CHOISIR ?",
+     "EST À SEC.",
      "o"
     ]
    ],
-   "voice": "Pourquoi, le soir, tu n'arrives même plus à choisir ce que tu vas manger ?",
+   "voice": "À vingt heures, choisir entre pâtes et pizza devient une épreuve. Ton cerveau est à sec.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.94
+   "dur": 6.69
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI L'ANNÉE",
-    "EST PASSÉE",
+    "2026 EST FINIE.",
+    "TU N'AS RIEN",
     [
-     "SI VITE ?",
+     "VU PASSER.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu as l'impression que l'année est passée encore plus vite que la précédente ?",
+   "voice": "L'année est finie. Et tu as l'impression qu'elle a commencé il y a trois semaines.",
    "els": [
     {
      "type": "calendar",
@@ -28,7 +28,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 5.2
+   "dur": 5.41
   },
   {
    "title": [
@@ -235,7 +235,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.76
+   "dur": 8.73
   }
  ],
  "music": 13

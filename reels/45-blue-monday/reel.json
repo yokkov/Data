@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "LE JOUR LE PLUS",
-    "DÉPRIMANT",
+    "LE BLUE MONDAY",
+    "EST UNE",
     [
-     "DE L'ANNÉE ?",
+     "ARNAQUE.",
      "o"
     ]
    ],
-   "voice": "Aujourd'hui, c'est le Blue Monday : soi-disant le jour le plus déprimant de l'année.",
+   "voice": "Aujourd'hui, c'est le Blue Monday, le jour le plus déprimant de l'année. Sauf que c'est une arnaque.",
    "els": [
     {
      "type": "calendar",
@@ -31,7 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 5.33
+   "dur": 6.93
   },
   {
    "title": [

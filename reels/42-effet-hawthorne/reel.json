@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU BOSSES",
-    "MIEUX QUAND",
+    "QUELQU'UN TE REGARDE,",
+    "ET TU DEVIENS",
     [
-     "ON TE REGARDE ?",
+     "PRODUCTIF.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu travailles beaucoup mieux… dès que quelqu'un te regarde ?",
+   "voice": "Ton chef passe derrière toi, et soudain tu tapes deux fois plus vite.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "bob": true
     }
    ],
-   "dur": 4.34
+   "dur": 4.81
   },
   {
    "title": [
@@ -200,7 +200,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 6.41
+   "dur": 6.38
   },
   {
    "title": [

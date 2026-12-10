@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU OUBLIES",
-    "LE MILIEU",
+    "LE MILIEU,",
+    "TU L'AS DÉJÀ",
     [
-     "DE LA LISTE ?",
+     "OUBLIÉ.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu te souviens du début et de la fin d'une liste… mais jamais du milieu ?",
+   "voice": "Je vais te lire une liste. Je parie que tu oublieras le milieu.",
    "els": [
     {
      "type": "card",
@@ -41,7 +41,7 @@
      "pop": false
     }
    ],
-   "dur": 5.41
+   "dur": 4.42
   },
   {
    "title": [

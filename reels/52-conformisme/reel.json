@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU SUIS",
-    "LE GROUPE",
+    "LE GROUPE A TORT.",
+    "ET TU DIS",
     [
-     "MÊME QUAND IL A TORT ?",
+     "COMME LUI.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu suis l'avis du groupe… même quand tu penses qu'il a tort ?",
+   "voice": "Tout le groupe donne une réponse fausse. Et toi, tu dis comme eux.",
    "els": [
     {
      "type": "people",
@@ -22,7 +22,7 @@
      "pop": false
     }
    ],
-   "dur": 4.63
+   "dur": 4.58
   },
   {
    "title": [

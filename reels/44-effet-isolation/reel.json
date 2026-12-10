@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU RETIENS",
-    "CE QUI",
+    "TON CERVEAU",
+    "A DÉJÀ REPÉRÉ",
     [
-     "SORT DU LOT ?",
+     "L'INTRUS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu retiens toujours ce qui sort du lot ?",
+   "voice": "Ton cerveau a déjà repéré ce qui sort du lot. Il ne peut pas s'en empêcher.",
    "els": [
     {
      "type": "people",
@@ -31,7 +31,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 3.17
+   "dur": 5.18
   },
   {
    "title": [
@@ -228,7 +228,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.57
+   "dur": 8.6
   }
  ],
  "music": 9

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU SOUFFLES",
-    "SUR",
+    "SOUFFLER SUR LES DÉS",
+    "NE SERT",
     [
-     "LES DÉS ?",
+     "À RIEN.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu souffles sur les dés… ou tu les lances plus fort quand tu veux un six ?",
+   "voice": "Tu souffles sur les dés ? Ça ne sert à rien. Mais ton cerveau adore y croire.",
    "els": [
     {
      "type": "emoji",
@@ -29,7 +29,7 @@
      "pose": "armsup"
     }
    ],
-   "dur": 5.18
+   "dur": 5.62
   },
   {
    "title": [
@@ -203,7 +203,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 9.44
+   "dur": 9.46
   }
  ],
  "music": 11

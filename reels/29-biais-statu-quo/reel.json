@@ -2,14 +2,13 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU GARDES",
-    "LE MÊME FORFAIT",
+    "TU PAIES TROP CHER.",
     [
-     "DEPUIS 6 ANS ?",
+     "ET TU LE SAIS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu gardes le même forfait téléphone depuis six ans… alors qu'il y a moins cher ?",
+   "voice": "Tu paies trop cher ton forfait depuis six ans. Tu le sais. Et tu ne changes pas.",
    "els": [
     {
      "type": "fig",
@@ -34,7 +33,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 5.73
+   "dur": 5.39
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "PEUR DE L'AVION,",
-    "MAIS PAS DE",
+    "TU AS PEUR",
+    "DU MAUVAIS",
     [
-     "LA VOITURE ?",
+     "DANGER.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tant de gens ont peur de l'avion… mais pas de la voiture ?",
+   "voice": "Tu as peur de l'avion, mais tu prends la voiture tous les jours. Tu as peur du mauvais danger.",
    "els": [
     {
      "type": "emoji",
@@ -38,7 +38,7 @@
      "mood": -1
     }
    ],
-   "dur": 4.45
+   "dur": 6.25
   },
   {
    "title": [
@@ -221,7 +221,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 9.17
+   "dur": 9.15
   }
  ],
  "music": 20

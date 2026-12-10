@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU JUGES",
-    "LES AUTRES",
+    "LUI : UN IDIOT.",
+    "TOI :",
     [
-     "SI VITE ?",
+     "TU ÉTAIS PRESSÉ.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu juges les autres si vite… mais jamais toi-même ?",
+   "voice": "Il te double sur la route : quel idiot. Toi, tu doubles : tu étais pressé.",
    "els": [
     {
      "type": "fig",
@@ -38,7 +38,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.26
+   "dur": 6.09
   },
   {
    "title": [
@@ -226,7 +226,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 9.41
+   "dur": 9.38
   }
  ],
  "music": 26

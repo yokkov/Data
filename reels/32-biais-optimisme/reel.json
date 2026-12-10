@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU PENSES",
-    "QUE ÇA N'ARRIVE",
+    "« ÇA N'ARRIVE",
+    "QU'AUX AUTRES. »",
     [
-     "QU'AUX AUTRES ?",
+     "LES AUTRES AUSSI.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu as l'impression que les problèmes… n'arrivent qu'aux autres ?",
+   "voice": "« Ça n'arrive qu'aux autres. » Problème : les autres pensent exactement la même chose.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "bob": true
     }
    ],
-   "dur": 4.29
+   "dur": 5.67
   },
   {
    "title": [
@@ -238,7 +238,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 7.53
+   "dur": 7.5
   }
  ],
  "music": 18

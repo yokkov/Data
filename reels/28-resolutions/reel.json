@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TES",
-    "RÉSOLUTIONS",
+    "TES RÉSOLUTIONS",
+    "SONT DÉJÀ",
     [
-     "NE TIENNENT PAS ?",
+     "CONDAMNÉES.",
      "o"
     ]
    ],
-   "voice": "Bonne année ! Mais pourquoi tes résolutions ne tiennent jamais plus de quelques semaines ?",
+   "voice": "Bonne année ! Mauvaise nouvelle : tes résolutions sont déjà mal parties. Voilà pourquoi.",
    "els": [
     {
      "type": "emoji",
@@ -30,7 +30,7 @@
      "mood": 1
     }
    ],
-   "dur": 5.15
+   "dur": 6.54
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU FINIS",
-    "TOUJOURS",
+    "3 SEMAINES DE DÉLAI.",
+    "FINI",
     [
-     "À LA DERNIÈRE MINUTE ?",
+     "LA VEILLE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu finis toujours ton travail à la dernière minute… même quand tu as eu des semaines ?",
+   "voice": "Trois semaines pour rendre ton dossier. Tu l'as fini la veille à minuit.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 5.7
+   "dur": 4.84
   },
   {
    "title": [
@@ -218,7 +218,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 10.14
+   "dur": 10.17
   }
  ],
  "music": 20

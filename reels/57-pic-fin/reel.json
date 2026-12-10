@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI LA FIN",
-    "CHANGE TOUT",
+    "UNE MAUVAISE FIN",
+    "GÂCHE TOUTES",
     [
-     "LE SOUVENIR ?",
+     "TES VACANCES.",
      "o"
     ]
    ],
-   "voice": "Pourquoi une mauvaise fin peut gâcher le souvenir de toutes tes vacances ?",
+   "voice": "Deux semaines de vacances parfaites. Un vol retardé. Et c'est tout ce dont tu te souviens.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.79
+   "dur": 6.17
   },
   {
    "title": [

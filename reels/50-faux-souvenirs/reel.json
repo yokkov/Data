@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "ET SI TON SOUVENIR",
-    "ÉTAIT",
+    "CE SOUVENIR,",
+    "TU L'AS EN PARTIE",
     [
-     "FAUX ?",
+     "INVENTÉ.",
      "o"
     ]
    ],
-   "voice": "Et si ce souvenir dont tu es si sûr… était en partie faux ?",
+   "voice": "Ce souvenir dont tu es sûr à cent pour cent ? Ton cerveau l'a en partie inventé.",
    "els": [
     {
      "type": "fig",
@@ -32,7 +32,7 @@
      "bob": true
     }
    ],
-   "dur": 4.32
+   "dur": 5.39
   },
   {
    "title": [

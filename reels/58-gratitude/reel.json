@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "ET SI TU ENTRAÎNAIS",
-    "TON CERVEAU",
+    "3 MINUTES PAR JOUR",
+    "POUR RECÂBLER",
     [
-     "À VOIR LE POSITIF ?",
+     "TON CERVEAU.",
      "o"
     ]
    ],
-   "voice": "Et si tu pouvais entraîner ton cerveau… à remarquer ce qui va bien ?",
+   "voice": "Trois minutes par jour peuvent changer ce que ton cerveau remarque.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "sfx": "chime"
     }
    ],
-   "dur": 4.6
+   "dur": 3.9
   },
   {
    "title": [

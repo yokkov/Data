@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POUR QU'ON T'APPRÉCIE,",
+    "TU VEUX QU'ON T'AIME ?",
     "DEMANDE",
     [
-     "UN SERVICE ?",
+     "UN SERVICE.",
      "o"
     ]
    ],
-   "voice": "Tu veux que quelqu'un t'apprécie ? Demande-lui… un petit service.",
+   "voice": "L'astuce la plus bizarre pour qu'on t'apprécie : demande-lui un service.",
    "els": [
     {
      "type": "fig",
@@ -38,7 +38,7 @@
      "bob": true
     }
    ],
-   "dur": 4.81
+   "dur": 4.92
   },
   {
    "title": [
@@ -223,7 +223,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 7.69
+   "dur": 7.71
   }
  ],
  "music": 23

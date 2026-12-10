@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU BRILLES",
-    "QUAND ON",
+    "CE QU'ON ATTEND",
+    "DE TOI",
     [
-     "CROIT EN TOI ?",
+     "TE CHANGE VRAIMENT.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu deviens meilleur… quand quelqu'un croit vraiment en toi ?",
+   "voice": "Ce que les autres pensent de toi peut vraiment te rendre meilleur. Ou pire.",
    "els": [
     {
      "type": "spot",
@@ -34,7 +34,7 @@
      "sfx": "chime"
     }
    ],
-   "dur": 4.39
+   "dur": 5.26
   },
   {
    "title": [
@@ -226,7 +226,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.63
+   "dur": 8.65
   }
  ],
  "music": 16

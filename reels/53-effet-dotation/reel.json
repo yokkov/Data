@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TES AFFAIRES",
-    "VALENT PLUS",
+    "TON VIEUX VÉLO",
+    "NE VAUT PAS",
     [
-     "À TES YEUX ?",
+     "CE QUE TU CROIS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tes affaires valent toujours plus… à tes yeux qu'aux yeux des autres ?",
+   "voice": "Tu veux vendre ton vieux vélo deux cents euros ? Personne ne t'en donnera ça.",
    "els": [
     {
      "type": "emoji",
@@ -29,7 +29,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.89
+   "dur": 4.79
   },
   {
    "title": [

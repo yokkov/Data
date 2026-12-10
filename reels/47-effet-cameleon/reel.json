@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU COPIES",
-    "LES GESTES",
+    "TU IMITES",
+    "LES GENS",
     [
-     "DES AUTRES ?",
+     "SANS LE SAVOIR.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu copies les gestes des gens… sans même t'en rendre compte ?",
+   "voice": "En ce moment, tu imites quelqu'un. Et tu ne t'en rends même pas compte.",
    "els": [
     {
      "type": "fig",
@@ -40,7 +40,7 @@
      "bob": true
     }
    ],
-   "dur": 4.6
+   "dur": 4.66
   },
   {
    "title": [

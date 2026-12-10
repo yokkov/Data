@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI LA JOIE",
-    "D'UN ACHAT",
+    "TON NOUVEAU TÉLÉPHONE",
+    "NE TE REND DÉJÀ",
     [
-     "DISPARAÎT ?",
+     "PLUS HEUREUX.",
      "o"
     ]
    ],
-   "voice": "Pourquoi la joie d'un nouvel achat disparaît si vite ?",
+   "voice": "Ton nouveau téléphone t'a rendu heureux… combien de jours ? Trois ?",
    "els": [
     {
      "type": "fig",
@@ -28,7 +28,7 @@
      "sfx": "chime"
     }
    ],
-   "dur": 3.56
+   "dur": 4.84
   },
   {
    "title": [

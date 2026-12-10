@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI L'INTERDIT",
-    "DONNE",
+    "NE REGARDE SURTOUT",
+    "PAS LA FIN DE",
     [
-     "ENVIE ?",
+     "CETTE VIDÉO.",
      "o"
     ]
    ],
-   "voice": "Pourquoi, dès qu'on t'interdit quelque chose… tu as encore plus envie de le faire ?",
+   "voice": "Surtout, ne regarde pas cette vidéo jusqu'au bout.",
    "els": [
     {
      "type": "button",
@@ -28,7 +28,7 @@
      "at": 0.3
     }
    ],
-   "dur": 5.36
+   "dur": 3.66
   },
   {
    "title": [

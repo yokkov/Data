@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "RÉUSSITE : MOI.",
-    "ÉCHEC :",
+    "TU GAGNES : C'EST TOI.",
+    "TU PERDS :",
     [
-     "PAS MOI ?",
+     "C'EST LES AUTRES.",
      "o"
     ]
    ],
-   "voice": "Pourquoi, quand tu réussis, c'est grâce à toi… et quand tu rates, c'est la faute des autres ?",
+   "voice": "Quand tu réussis, c'est grâce à toi. Quand tu rates… c'est la faute du prof.",
    "els": [
     {
      "type": "fig",
@@ -31,7 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 6.17
+   "dur": 5.73
   },
   {
    "title": [
@@ -194,7 +194,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 10.45
+   "dur": 10.43
   }
  ],
  "music": 25

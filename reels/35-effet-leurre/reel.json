@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU PRENDS",
-    "TOUJOURS",
+    "CE POP-CORN",
+    "MOYEN EST",
     [
-     "LE GRAND ?",
+     "UN PIÈGE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi, au cinéma, tu finis toujours par prendre le grand pop-corn ?",
+   "voice": "Le pop-corn moyen au cinéma ? Personne n'est censé l'acheter. C'est un piège.",
    "els": [
     {
      "type": "emoji",
@@ -21,7 +21,7 @@
      "bob": true
     }
    ],
-   "dur": 5.13
+   "dur": 5.7
   },
   {
    "title": [

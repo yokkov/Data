@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU RELIS",
-    "3 FOIS",
+    "TU AS LU CETTE PAGE.",
+    "TU N'EN AS",
     [
-     "LA MÊME PAGE ?",
+     "RIEN RETENU.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu relis trois fois la même page… sans rien retenir ?",
+   "voice": "Tu viens de lire une page entière. Tu peux me dire ce qu'il y avait dedans ?",
    "els": [
     {
      "type": "fig",
@@ -32,7 +32,7 @@
      "bob": true
     }
    ],
-   "dur": 4.5
+   "dur": 4.68
   },
   {
    "title": [
@@ -209,7 +209,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 9.72
+   "dur": 9.7
   }
  ],
  "music": 16

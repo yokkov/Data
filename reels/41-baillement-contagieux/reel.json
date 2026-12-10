@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU BÂILLES",
-    "QUAND LES AUTRES",
+    "TU VAS BÂILLER",
+    "AVANT LA FIN DE",
     [
-     "BÂILLENT ?",
+     "CETTE VIDÉO.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu bâilles dès que quelqu'un bâille ?",
+   "voice": "Je te parie que tu vas bâiller avant la fin de cette vidéo.",
    "els": [
     {
      "type": "emoji",
@@ -21,7 +21,7 @@
      "bob": true
     }
    ],
-   "dur": 2.85
+   "dur": 4.0
   },
   {
    "title": [
