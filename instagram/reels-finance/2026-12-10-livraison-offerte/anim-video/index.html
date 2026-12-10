@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton,sans-serif;color:#F6F1E7}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+#top{position:absolute;left:0;top:0;width:1080px;height:800px;background:linear-gradient(180deg,rgba(20,41,29,.85) 0%,rgba(20,41,29,.55) 55%,rgba(20,41,29,0) 100%)}
+.brand{position:absolute;top:120px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.6)}
+#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);opacity:0}
+</style></head><body><div id="stage">
+<div id="top"></div>
+<div id="end"></div>
+<div class="brand" id="brand">LE 25 DU MOIS</div>
+
+<div class="sc" id="s1">
+  <div class="c" id="s1a" style="top:180px;font-size:120px;line-height:1">LIVRAISON<br><span class="gold">OFFERTE ?</span></div>
+  <div class="c small" id="s1b" style="top:450px;font-size:52px">tu viens de payer plus cher…</div>
+</div>
+<div class="sc" id="s2">
+  <div class="c small" id="s2a" style="top:200px;font-size:54px">panier <b>42 €</b> + port <b>4,99 €</b></div>
+  <div class="c" id="s2b" style="top:280px;font-size:110px"><span id="s2tot" style="position:relative">46,99 €<i id="s2strike" style="position:absolute;left:-10px;top:52%;height:10px;background:#F0D77A;width:0"></i></span></div>
+  <div class="c small" id="s2c" style="top:430px;font-size:50px">+ un article à 12 € « pour le gratuit »</div>
+  <div class="c gold" id="s2n" style="top:500px;font-size:150px;line-height:1">54 €</div>
+</div>
+<div class="sc" id="s3">
+  <div class="c small" id="s3t" style="top:180px;font-size:42px;letter-spacing:4px;color:rgba(246,241,231,.85)">EXPÉRIENCE · 2007</div>
+  <div id="r1">
+    <div class="c" id="s3a" style="top:250px;font-size:90px">TRUFFE <span class="gold">15 c</span> · BONBON <span class="gold">1 c</span></div>
+    <div class="c" id="s3b" style="top:380px;font-size:120px"><span class="gold">73 %</span> TRUFFE</div>
+  </div>
+  <div id="r2">
+    <div class="c" id="s3c" style="top:250px;font-size:90px">TRUFFE <span class="gold">14 c</span> · BONBON <span class="gold">0 €</span></div>
+    <div class="c" id="s3d" style="top:380px;font-size:120px"><span class="gold">69 %</span> BONBON</div>
+  </div>
+</div>
+<div class="sc" id="s4">
+  <div class="c gold" id="s4a" style="top:220px;font-size:150px;line-height:1">« GRATUIT »</div>
+  <div class="c" id="s4b" style="top:400px;font-size:90px">= CERVEAU EN PAUSE</div>
+</div>
+<div class="sc" id="s5">
+  <div class="c" id="s5a" style="top:190px;font-size:80px;line-height:1.05">ARTICLE AJOUTÉ<br>&gt; FRAIS DE PORT ?</div>
+  <div class="c gold" id="s5b" style="top:410px;font-size:110px">PAIE LA LIVRAISON</div>
+  <div class="c small" id="s5c" style="top:540px;font-size:50px">ou choisis le point relais</div>
+</div>
+<div class="sc" id="s6">
+  <img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+  <div class="c" id="s6a" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+  <div class="c small" id="s6b" style="top:1070px;font-size:50px;line-height:1.3">pour que le 25 du mois<br>ne soit plus la galère</div>
+  <div class="c gold" id="s6c" style="top:1260px;font-size:70px">@le_25_du_mois</div>
+</div>
+</div>
+<script>
+const D=[5.9,6.6,13.8,6.7,7.4,4.6]; const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}
+window.TOTAL=acc;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function show(el,p,dy=50){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+window.render=function(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const lt=t-S[k], d=D[k];
+  $('end').style.opacity=k===5?cl(lt/0.4):0;
+  $('top').style.opacity=k===5?0:1;
+  for(let i=0;i<6;i++)$('s'+(i+1)).style.display=i===k?'block':'none';
+  $('s'+(k+1)).style.opacity=k===5?1:cl((d-lt)/0.25);
+  $('brand').style.opacity=k===5?0:1;
+  if(k===0){pop($('s1a'),(lt+0.25)/0.5);show($('s1b'),(lt-2.9)/0.4,30);}
+  if(k===1){show($('s2a'),(lt-0.1)/0.4,30);show($('s2b'),(lt-1.6)/0.4,30);show($('s2c'),(lt-3.2)/0.4,30);
+    $('s2strike').style.width='calc('+(100*eo((lt-4.6)/0.4))+'% + 20px)';pop($('s2n'),(lt-4.8)/0.6);}
+  if(k===2){show($('s3t'),lt/0.4,20);const sw=cl((lt-6.6)/0.4);
+    $('r1').style.opacity=1-sw;$('r2').style.opacity=sw;
+    show($('s3a'),(lt-0.6)/0.4,30);pop($('s3b'),(lt-4.4)/0.6);
+    show($('s3c'),(lt-6.7)/0.4,30);pop($('s3d'),(lt-11.0)/0.6);}
+  if(k===3){pop($('s4a'),(lt-0.2)/0.6);show($('s4b'),(lt-2.2)/0.4);}
+  if(k===4){show($('s5a'),(lt-0.3)/0.4);pop($('s5b'),(lt-4.7)/0.6);show($('s5c'),(lt-5.6)/0.4,30);}
+  if(k===5){pop($('logo'),lt/0.6);show($('s6a'),(lt-0.3)/0.4);show($('s6b'),(lt-0.6)/0.4);show($('s6c'),(lt-1.2)/0.4);}
+};
+</script></body></html>
