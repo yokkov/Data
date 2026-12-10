@@ -8,7 +8,7 @@ Bot « bons plans iPhone » : scanne eBay (Browse API) et Vinted, note les annon
 
 ## Tooling
 
-- Claude Code loads the ECC plugin (`ecc@ecc`), UI UX Pro Max (`ui-ux-pro-max@ui-ux-pro-max-skill`) the Instagram agent skills (`instagram-agent@instagram-agent-skill`) and Superpowers (`superpowers@superpowers-marketplace`) from `.claude/settings.json`.
+- Claude Code loads the ECC plugin (`ecc@ecc`), UI UX Pro Max (`ui-ux-pro-max@ui-ux-pro-max-skill`), the Instagram agent skills (`instagram-agent@instagram-agent-skill`) and Superpowers (`superpowers@superpowers-marketplace`) from `.claude/settings.json`.
 - Shared coding rules live in `.claude/rules/ecc/common/` (style, testing, security, git workflow).
 - Durable project notes go in `.claude/memory.md`.
 
