@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU VOIS",
-    "SURTOUT CE QUI",
+    "TON CERVEAU",
+    "TRIE L'INFO",
     [
-     "TE DONNE RAISON ?",
+     "À TA PLACE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu remarques surtout les infos… qui te donnent raison ?",
+   "voice": "Tu crois te faire ton propre avis ? Ton cerveau a déjà trié ce que tu as le droit de voir.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "bob": true
     }
    ],
-   "dur": 4.47
+   "dur": 5.99
   },
   {
    "title": [

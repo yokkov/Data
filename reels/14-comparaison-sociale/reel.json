@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU TE SENS",
-    "NUL APRÈS",
+    "TES COULISSES",
+    "CONTRE LEUR",
     [
-     "LES RÉSEAUX ?",
+     "BANDE-ANNONCE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu te sens nul… après dix minutes sur les réseaux ?",
+   "voice": "Dix minutes sur les réseaux, et tu te sens nul. Normal : tu compares ta vie à des bandes-annonces.",
    "els": [
     {
      "type": "fig",
@@ -35,7 +35,7 @@
      "at": 0.2
     }
    ],
-   "dur": 4.24
+   "dur": 6.85
   },
   {
    "title": [
@@ -258,7 +258,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 9.02
+   "dur": 8.99
   }
  ],
  "music": 14

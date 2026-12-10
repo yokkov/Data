@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU ENTENDS",
-    "TON PRÉNOM",
+    "TON CERVEAU ÉCOUTE",
+    "MÊME QUAND",
     [
-     "DANS LE BRUIT ?",
+     "TU N'ÉCOUTES PAS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu entends ton prénom… même dans une pièce pleine de bruit ?",
+   "voice": "Cent personnes parlent. Une seule dit ton prénom. Et tu l'entends.",
    "els": [
     {
      "type": "people",
@@ -38,7 +38,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.53
+   "dur": 4.89
   },
   {
    "title": [

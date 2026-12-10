@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI PERDRE",
-    "FAIT PLUS MAL",
+    "PERDRE 20 €",
+    "FAIT 2 FOIS PLUS MAL",
     [
-     "QUE GAGNER ?",
+     "QU'EN GAGNER 20.",
      "o"
     ]
    ],
-   "voice": "Pourquoi perdre vingt euros fait plus mal… que gagner vingt euros ne fait plaisir ?",
+   "voice": "Perdre vingt euros te fait environ deux fois plus mal que d'en gagner vingt ne te fait plaisir.",
    "els": [
     {
      "type": "fig",

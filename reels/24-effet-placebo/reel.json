@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "UN FAUX",
-    "MÉDICAMENT",
+    "UNE PILULE",
+    "DE SUCRE",
     [
-     "QUI MARCHE ?",
+     "PEUT TE SOULAGER.",
      "o"
     ]
    ],
-   "voice": "Comment un faux médicament peut-il te faire vraiment du bien ?",
+   "voice": "Une pilule de sucre. Aucun médicament dedans. Et pourtant, tu te sens mieux.",
    "els": [
     {
      "type": "emoji",
@@ -31,7 +31,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 3.74
+   "dur": 5.75
   },
   {
    "title": [

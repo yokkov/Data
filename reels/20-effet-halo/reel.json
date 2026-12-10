@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI UNE",
-    "PREMIÈRE IMPRESSION",
+    "UN SOURIRE,",
+    "ET TU LUI DONNES",
     [
-     "CHANGE TOUT ?",
+     "TOUTES LES QUALITÉS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi une seule qualité… suffit à te faire aimer quelqu'un ?",
+   "voice": "Un beau sourire, et ton cerveau décide que cette personne est aussi gentille, drôle et intelligente.",
    "els": [
     {
      "type": "spot",
@@ -34,7 +34,7 @@
      "sfx": "chime"
     }
    ],
-   "dur": 4.19
+   "dur": 6.59
   },
   {
    "title": [
@@ -223,7 +223,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.34
+   "dur": 8.31
   }
  ],
  "music": 20

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU RESTES",
-    "DEVANT UN",
+    "LE FILM EST NUL.",
+    "ET TU RESTES",
     [
-     "FILM NUL ?",
+     "QUAND MÊME.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu restes jusqu'au bout d'un film nul… juste parce que tu as payé ta place ?",
+   "voice": "Le film est nul depuis vingt minutes. Mais tu as payé, alors tu restes. Mauvaise idée.",
    "els": [
     {
      "type": "tv",
@@ -28,7 +28,7 @@
      "mood": -1
     }
    ],
-   "dur": 5.6
+   "dur": 6.35
   },
   {
    "title": [

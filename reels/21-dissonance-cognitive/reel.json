@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU TROUVES",
-    "TOUJOURS",
+    "TU ES UN",
+    "CHAMPION",
     [
-     "UNE EXCUSE ?",
+     "DE L'EXCUSE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu trouves toujours une bonne excuse… quand tu fais quelque chose que tu sais mauvais pour toi ?",
+   "voice": "« Une dernière clope, c'est la dernière. » Tu es meilleur avocat que tu ne le crois.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 5.78
+   "dur": 5.41
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI PERSONNE",
-    "N'AIDE QUAND",
+    "PLUS IL Y A",
+    "DE MONDE,",
     [
-     "IL Y A DU MONDE ?",
+     "MOINS ON T'AIDE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi, quand il y a beaucoup de monde… personne n'aide ?",
+   "voice": "Si tu fais un malaise un jour, prie pour qu'il n'y ait pas trop de monde autour.",
    "els": [
     {
      "type": "people",
@@ -31,7 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 4.05
+   "dur": 5.02
   },
   {
    "title": [

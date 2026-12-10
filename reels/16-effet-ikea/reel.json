@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU ADORES",
     "CE MEUBLE",
+    "EST MOCHE.",
     [
-     "TOUT BANCAL ?",
+     "ET TU L'ADORES.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu adores ce meuble tout bancal… que tu as monté toi-même ?",
+   "voice": "Ce meuble est bancal, il penche… et tu ne le vendrais pour rien au monde.",
    "els": [
     {
      "type": "fig",
@@ -37,7 +37,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.86
+   "dur": 5.26
   },
   {
    "title": [

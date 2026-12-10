@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TOUT PREND",
-    "PLUS DE TEMPS",
+    "« ÇA ME PRENDRA",
+    "5 MINUTES. »",
     [
-     "QUE PRÉVU ?",
+     "MENSONGE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tout prend toujours plus de temps que prévu ?",
+   "voice": "« Ça me prendra cinq minutes. » La phrase la plus fausse que tu prononces.",
    "els": [
     {
      "type": "fig",
@@ -29,7 +29,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 3.19
+   "dur": 5.02
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU OUBLIES",
-    "CE QUE TU VENAIS",
+    "CETTE PORTE",
+    "EFFACE",
     [
-     "CHERCHER ?",
+     "TA MÉMOIRE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu oublies ce que tu venais chercher… dès que tu passes une porte ?",
+   "voice": "Chaque fois que tu passes une porte, ton cerveau efface un peu ta mémoire. Littéralement.",
    "els": [
     {
      "type": "door",
@@ -38,7 +38,7 @@
      "bob": true
     }
    ],
-   "dur": 4.81
+   "dur": 6.3
   },
   {
    "title": [
@@ -247,7 +247,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 8.7
+   "dur": 8.68
   }
  ],
  "music": 8

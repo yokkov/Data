@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU N'ARRIVES",
-    "PAS À CHOISIR",
+    "40 MINUTES",
+    "POUR CHOISIR.",
     [
-     "UN FILM ?",
+     "0 FILM REGARDÉ.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu passes quarante minutes à choisir un film… pour finalement ne rien regarder ?",
+   "voice": "Quarante minutes à choisir un film. Résultat : tu ne regardes rien.",
    "els": [
     {
      "type": "tabs",
@@ -30,7 +30,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 5.65
+   "dur": 5.23
   },
   {
    "title": [

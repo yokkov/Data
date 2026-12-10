@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TON",
-    "HOROSCOPE A",
+    "TON HOROSCOPE",
+    "EST CELUI DE",
     [
-     "TOUJOURS RAISON ?",
+     "TOUT LE MONDE.",
      "o"
     ]
    ],
-   "voice": "Pourquoi ton horoscope a l'air de si bien te connaître ?",
+   "voice": "Ton horoscope te décrit parfaitement ? Il décrit aussi ton voisin.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "bob": true
     }
    ],
-   "dur": 3.56
+   "dur": 4.76
   },
   {
    "title": [

@@ -2,14 +2,13 @@
  "scenes": [
   {
    "title": [
-    "TU TE SENS",
-    "COMME UN",
+    "TU N'AS PAS EU",
     [
-     "IMPOSTEUR ?",
+     "DE LA CHANCE.",
      "o"
     ]
    ],
-   "voice": "Tu as l'impression de ne pas mériter ta place… et qu'un jour, on va te démasquer ?",
+   "voice": "Tu penses avoir eu de la chance ? Non. Ton cerveau te ment.",
    "els": [
     {
      "type": "spot",
@@ -36,7 +35,7 @@
      "bob": true
     }
    ],
-   "dur": 5.49
+   "dur": 4.34
   },
   {
    "title": [
@@ -254,7 +253,7 @@
      "type": "ding"
     }
    ],
-   "dur": 9.88
+   "dur": 9.85
   }
  ],
  "music": 9

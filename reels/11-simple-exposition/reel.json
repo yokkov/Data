@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU FINIS",
-    "PAR AIMER",
+    "CETTE CHANSON,",
+    "TU NE L'AIMES PAS",
     [
-     "CETTE CHANSON ?",
+     "VRAIMENT.",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu finis par adorer une chanson… que tu détestais au début ?",
+   "voice": "Cette chanson que tu adores… tu ne l'aimes pas vraiment. Tu l'as juste trop entendue.",
    "els": [
     {
      "type": "emoji",
@@ -29,7 +29,7 @@
      "mood": 0
     }
    ],
-   "dur": 4.94
+   "dur": 5.99
   },
   {
    "title": [
@@ -200,7 +200,7 @@
      "bob": true
     }
    ],
-   "dur": 5.99
+   "dur": 5.96
   },
   {
    "title": [

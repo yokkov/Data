@@ -2,14 +2,13 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI UN PRIX",
-    "BARRÉ TE DONNE",
+    "CE PRIX BARRÉ",
     [
-     "ENVIE D'ACHETER ?",
+     "T'A MANIPULÉ.",
      "o"
     ]
    ],
-   "voice": "Pourquoi un prix barré te donne autant envie d'acheter ?",
+   "voice": "Ce prix barré n'est pas là pour t'informer. Il est là pour te manipuler.",
    "els": [
     {
      "type": "card",
@@ -38,7 +37,7 @@
      "at": 0.4
     }
    ],
-   "dur": 3.38
+   "dur": 4.94
   },
   {
    "title": [

@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI CEUX QUI",
-    "EN SAVENT LE MOINS",
+    "LE PLUS SÛR DE LUI",
+    "EST SOUVENT CELUI",
     [
-     "SONT SI SÛRS D'EUX ?",
+     "QUI SAIT LE MOINS.",
      "o"
     ]
    ],
-   "voice": "Pourquoi ceux qui en savent le moins… sont souvent les plus sûrs d'eux ?",
+   "voice": "Dans une réunion, méfie-toi de celui qui est le plus sûr de lui.",
    "els": [
     {
      "type": "fig",
@@ -30,7 +30,7 @@
      "sfx": "pop"
     }
    ],
-   "dur": 4.39
+   "dur": 4.63
   },
   {
    "title": [
