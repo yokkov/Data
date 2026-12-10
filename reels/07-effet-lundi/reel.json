@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "POURQUOI TU",
-    "COMMENCES TOUJOURS",
+    "« JE COMMENCE LUNDI. »",
+    "ÇA FAIT COMBIEN",
     [
-     "« LUNDI » ?",
+     "DE LUNDIS ?",
      "o"
     ]
    ],
-   "voice": "Pourquoi tu commences toujours tout… lundi ?",
+   "voice": "Tu as dit « je commence lundi » combien de fois cette année ?",
    "els": [
     {
      "type": "calendar",
@@ -21,7 +21,7 @@
      "pop": false
     }
    ],
-   "dur": 3.32
+   "dur": 3.3
   },
   {
    "title": [
