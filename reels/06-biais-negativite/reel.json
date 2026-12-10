@@ -2,14 +2,14 @@
  "scenes": [
   {
    "title": [
-    "10 COMPLIMENTS,",
-    "1 CRITIQUE…",
+    "UNE SEULE CRITIQUE",
+    "ET TA JOURNÉE",
     [
-     "TU RETIENS QUOI ?",
+     "EST FICHUE.",
      "o"
     ]
    ],
-   "voice": "Dix compliments, une seule critique… et c'est la critique qui tourne en boucle.",
+   "voice": "Dix compliments ne pèsent rien face à une seule critique. Et ce n'est pas de ta faute.",
    "els": [
     {
      "type": "comments",
@@ -48,7 +48,7 @@
      "type": "pop"
     }
    ],
-   "dur": 5.39
+   "dur": 5.54
   },
   {
    "title": [

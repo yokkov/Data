@@ -261,6 +261,17 @@ REELS = [
 ]
 
 
+HOOKS = json.loads((DIR / "hooks.json").read_text()) if (DIR / "hooks.json").exists() else {}
+
+
+def apply_hook(scene, slug):
+    """Remplace le hook (titre + voix de la 1re scène) par la version de hooks.json."""
+    if slug not in HOOKS:
+        return scene
+    lines, voice = HOOKS[slug]
+    return {**scene, "title": [*lines[:-1], [lines[-1], "o"]], "voice": voice}
+
+
 def write(reels):
     for r in reels:
         d = DIR / r["slug"]
@@ -269,7 +280,7 @@ def write(reels):
         durs = [s.get("dur") for s in json.loads(old.read_text())["scenes"]] if old.exists() else []
         scenes = []
         for i, s in enumerate(r["scenes"]):
-            s = dict(s)
+            s = apply_hook(dict(s), r["slug"]) if i == 0 else dict(s)
             s["dur"] = durs[i] if i < len(durs) and durs[i] else max(3.0, len(s["voice"]) / 14 + 0.5)
             scenes.append(s)
         data = {"scenes": scenes}
