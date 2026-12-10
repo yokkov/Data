@@ -34,3 +34,4 @@ montage_incell_oled/src/
 montage_incell_oled/frames/
 montage_incell_oled/out/
 montage_incell_oled/txt/
+montage_incell_oled/vo/*.wav
