@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#16202e"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2ee88a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2ee88a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="#2ee88a" stroke-opacity="0.35" stroke-width="6">
+    <circle cx="400" cy="400" r="330"/>
+    <circle cx="400" cy="400" r="245"/>
+    <circle cx="400" cy="400" r="160"/>
+  </g>
+  <path d="M400 400 L400 70 A330 330 0 0 1 685 235 Z" fill="url(#sweep)"/>
+  <line x1="400" y1="400" x2="400" y2="70" stroke="#2ee88a" stroke-width="8" stroke-linecap="round"/>
+  <!-- generic smartphone -->
+  <rect x="310" y="235" width="180" height="330" rx="38" fill="#0c1118" stroke="#ffffff" stroke-width="14"/>
+  <rect x="368" y="255" width="64" height="16" rx="8" fill="#ffffff"/>
+  <!-- euro price tag -->
+  <g transform="translate(470 470) rotate(-12)">
+    <path d="M0 0 H150 a22 22 0 0 1 22 22 V100 a22 22 0 0 1 -22 22 H0 L-45 61 Z" fill="#ffd23f"/>
+    <circle cx="-18" cy="61" r="11" fill="#07090d"/>
+    <text x="78" y="92" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="86" text-anchor="middle" fill="#07090d">€</text>
+  </g>
+  <!-- detected blip -->
+  <circle cx="560" cy="215" r="20" fill="#2ee88a"/>
+  <circle cx="560" cy="215" r="38" fill="none" stroke="#2ee88a" stroke-width="5" stroke-opacity="0.6"/>
+</svg>
