@@ -48,6 +48,7 @@ class Settings:
     cotes_path: Path
     state_path: Path
     rules: ScoringRules
+    send_test: bool = False
     ia_api_key: str = ""
     ia_base_url: str = DEFAULT_BASE_URL
     ia_model: str = DEFAULT_MODEL
@@ -80,6 +81,7 @@ class Settings:
                 good_margin=_number(env, "MARGE_BON", 60),
                 min_margin=_number(env, "MARGE_MIN", 30),
             ),
+            send_test=_flag(env, "SEND_TEST", False),
             ia_api_key=env.get("ANTHROPIC_API_KEY", "").strip(),
             ia_base_url=env.get("ANTHROPIC_BASE_URL", "").strip() or DEFAULT_BASE_URL,
             ia_model=env.get("IA_MODEL", "").strip() or DEFAULT_MODEL,

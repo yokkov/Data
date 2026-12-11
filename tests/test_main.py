@@ -221,3 +221,18 @@ def test_settings_reads_ai_options():
                                 "ANTHROPIC_BASE_URL": "https://apinex.example", "IA_MODEL": "x"})
     assert custom.ia_enabled and custom.ia_model == "x"
     assert app.build_analyzer(custom) is not None
+
+
+def test_send_test_message_reports_success_and_failure():
+    ok = FakeSender()
+    assert app.send_test_message(ok) == 0 and "Test du bot" in ok.messages[0]
+    assert app.send_test_message(FakeSender(fail_after=0)) == 1
+
+
+def test_main_send_test_skips_scan(monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("DRY_RUN", "1")
+    monkeypatch.setenv("SEND_TEST", "1")
+    monkeypatch.setenv("STATE_PATH", str(tmp_path / "seen.json"))
+    monkeypatch.setattr(app, "run", lambda *a, **k: pytest.fail("scan should not run"))
+    assert app.main() == 0
+    assert "Test du bot" in capsys.readouterr().out

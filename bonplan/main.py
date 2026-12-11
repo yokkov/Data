@@ -21,6 +21,7 @@ from bonplan.telegram import TelegramClient, TelegramError
 log = logging.getLogger("bonplan")
 DELAY_BETWEEN_REQUESTS = 1.5
 DELAY_BETWEEN_MESSAGES = 1.0
+TEST_MESSAGE = "✅ <b>Test du bot bons plans iPhone</b>\nLa connexion à Telegram fonctionne."
 
 
 class Sender(Protocol):
@@ -144,6 +145,16 @@ def build_analyzer(settings: Settings) -> Analyzer | None:
     return ClaudeAnalyzer(settings.ia_api_key, settings.ia_model, settings.ia_base_url)
 
 
+def send_test_message(sender: Sender) -> int:
+    try:
+        sender.send(TEST_MESSAGE)
+    except TelegramError as exc:
+        log.error("Telegram : %s", exc)
+        return 1
+    log.info("Message de test envoyé")
+    return 0
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
@@ -157,6 +168,8 @@ def main() -> int:
         if settings.dry_run
         else TelegramClient(settings.telegram_token, settings.telegram_chat_id)
     )
+    if settings.send_test:
+        return send_test_message(sender)
     report = run(
         settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog,
         analyzer=build_analyzer(settings),

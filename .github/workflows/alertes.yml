@@ -10,6 +10,10 @@ on:
         description: "Test sans envoi Telegram (affiche les alertes dans les logs)"
         type: boolean
         default: false
+      test_message:
+        description: "Envoyer seulement un message de test sur Telegram (pas de scan)"
+        type: boolean
+        default: false
 
 concurrency:
   group: alertes
@@ -58,10 +62,11 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
           IA_MODEL: ${{ vars.IA_MODEL }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          SEND_TEST: ${{ inputs.test_message && 'true' || 'false' }}
         run: python -m bonplan
 
       - name: Sauvegarder l'état
-        if: always() && !inputs.dry_run
+        if: always() && !inputs.dry_run && !inputs.test_message
         uses: actions/cache/save@v4
         with:
           path: .state
