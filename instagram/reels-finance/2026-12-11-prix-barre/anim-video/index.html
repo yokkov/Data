@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton,sans-serif;color:#F6F1E7}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+#top{position:absolute;left:0;top:0;width:1080px;height:800px;background:linear-gradient(180deg,rgba(20,41,29,.85) 0%,rgba(20,41,29,.55) 55%,rgba(20,41,29,0) 100%)}
+.brand{position:absolute;top:120px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.6)}
+#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);opacity:0}
+</style></head><body><div id="stage">
+<div id="top"></div>
+<div id="end"></div>
+<div class="brand" id="brand">LE 25 DU MOIS</div>
+
+<div class="sc" id="s1">
+  <div class="c" id="s1a" style="top:180px;font-size:150px;line-height:1"><span style="position:relative;color:rgba(246,241,231,.75)">199 €<i class="strk" id="st1" style="position:absolute;left:-10px;top:52%;height:12px;background:#F0D77A;width:0"></i></span> <span class="gold">89 €</span></div>
+  <div class="c" id="s1q" style="top:350px;font-size:90px">UNE AFFAIRE ?</div>
+  <div class="c small" id="s1b" style="top:470px;font-size:50px">non : un piège.</div>
+</div>
+<div class="sc" id="s2">
+  <div class="c small" id="s2t" style="top:180px;font-size:42px;letter-spacing:4px;color:rgba(246,241,231,.85)">EXPÉRIENCE · 1974</div>
+  <div class="c" id="s2a" style="top:240px;font-size:100px">ROUE TRUQUÉE</div>
+  <div class="c gold" id="s2b" style="top:370px;font-size:110px">10 <span style="color:#F6F1E7">ou</span> 65</div>
+  <div class="c small" id="s2c" style="top:510px;font-size:48px">« % de pays africains à l'ONU ? »</div>
+</div>
+<div class="sc" id="s3">
+  <div class="c" id="s3a" style="top:190px;font-size:90px">ROUE SUR 10 : <span class="gold">25 %</span></div>
+  <div class="c" id="s3b" style="top:310px;font-size:90px">ROUE SUR 65 : <span class="gold">45 %</span></div>
+  <div class="c small" id="s3c" style="top:440px;font-size:48px">un chiffre au hasard a faussé la réponse</div>
+</div>
+<div class="sc" id="s4">
+  <div class="c" id="s4a" style="top:190px;font-size:90px">LE PRIX BARRÉ = <span class="gold">TA ROUE</span></div>
+  <div class="c" id="s4b" style="top:310px;font-size:110px"><span class="gold">199 €</span> = L'ANCRE</div>
+  <div class="c small" id="s4c" style="top:450px;font-size:50px">89 € paraît soudain une affaire</div>
+</div>
+<div class="sc" id="s5">
+  <div class="c" id="s5a" style="top:190px;font-size:100px;line-height:1.05">CACHE LE<br><span class="gold">PRIX BARRÉ</span></div>
+  <div class="c small" id="s5b" style="top:430px;font-size:54px">tu l'achèterais à 89 € ?</div>
+</div>
+<div class="sc" id="s6">
+  <img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+  <div class="c" id="s6a" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+  <div class="c small" id="s6b" style="top:1070px;font-size:50px;line-height:1.3">pour que le 25 du mois<br>ne soit plus la galère</div>
+  <div class="c gold" id="s6c" style="top:1260px;font-size:70px">@le_25_du_mois</div>
+</div>
+</div>
+<script>
+const D=[4.1,9.9,9.9,9.7,6.4,4.6]; const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}
+window.TOTAL=acc;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function show(el,p,dy=50){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+window.render=function(t){
+  let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;
+  const lt=t-S[k], d=D[k];
+  $('end').style.opacity=k===5?cl(lt/0.4):0;
+  $('top').style.opacity=k===5?0:1;
+  for(let i=0;i<6;i++)$('s'+(i+1)).style.display=i===k?'block':'none';
+  $('s'+(k+1)).style.opacity=k===5?1:cl((d-lt)/0.25);
+  $('brand').style.opacity=k===5?0:1;
+   if(k===0){pop($('s1a'),(lt+0.3)/0.5);$('st1').style.width='calc('+(100*eo((lt-0.3)/0.35))+'% + 20px)';show($('s1q'),(lt-0.5)/0.35,30);show($('s1b'),(lt-2.0)/0.35,30);}
+  if(k===1){show($('s2t'),lt/0.4,20);show($('s2a'),(lt-0.5)/0.4,30);pop($('s2b'),(lt-2.8)/0.6);show($('s2c'),(lt-5.6)/0.4,30);}
+  if(k===2){show($('s3a'),(lt-0.3)/0.4,30);show($('s3b'),(lt-2.7)/0.4,30);show($('s3c'),(lt-5.3)/0.4,30);}
+  if(k===3){show($('s4a'),(lt-0.2)/0.4,30);pop($('s4b'),(lt-2.6)/0.6);show($('s4c'),(lt-4.8)/0.4,30);}
+  if(k===4){pop($('s5a'),(lt-0.6)/0.6);show($('s5b'),(lt-2.6)/0.4,30);}
+ if(k===5){pop($('logo'),lt/0.6);show($('s6a'),(lt-0.3)/0.4);show($('s6b'),(lt-0.6)/0.4);show($('s6c'),(lt-1.2)/0.4);}
+};
+</script></body></html>
