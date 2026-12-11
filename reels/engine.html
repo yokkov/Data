@@ -521,7 +521,7 @@ function render(T) {
   for (const e of sc.els || []) element(e, t, d);
   if (sc.duo) drawDuo(sc, t, d);
   if (sc.title2 && t >= sc.title2.at * d) title(sc.title2.lines, seg(t, sc.title2.at * d, sc.title2.at * d + 0.35));
-  else title(sc.title, seg(t, 0.05, 0.4));
+  else title(sc.title, i === 0 ? 1 : seg(t, 0.05, 0.4)); // hook visible dès la 1re image
   ctx.restore();
   captions(sc.voice, t, d, speaking(sc, t, d));
   const out = seg(t, d - 0.08, d);
