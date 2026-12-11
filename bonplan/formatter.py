@@ -40,6 +40,16 @@ def _seller_line(evaluation: Evaluation) -> str:
     return f"⭐ <b>Fiabilité :</b> {listing.seller_rating_count} avis{escape(score)}"
 
 
+def _ai_lines(evaluation: Evaluation) -> list[str]:
+    ai = evaluation.ai
+    if ai is None:
+        return []
+    lines = [f"🤖 <b>Avis IA :</b> {ai.verdict.emoji} {ai.verdict.label} — {escape(ai.advice)}"]
+    if ai.risks:
+        lines.append(f"🤖 <b>À vérifier :</b> {escape(' ; '.join(ai.risks))}")
+    return lines
+
+
 def approach_message(evaluation: Evaluation) -> str:
     listing = evaluation.listing
     offer = int(listing.price * 0.9 // 5 * 5)
@@ -70,6 +80,7 @@ def format_alert(evaluation: Evaluation) -> str:
     lines.append(_seller_line(evaluation))
     if evaluation.red_flags:
         lines.append(f"⚠️ <b>Points d'attention :</b> {escape(', '.join(evaluation.red_flags))}")
+    lines += _ai_lines(evaluation)
     if blocked:
         lines.append("🔒 Cote d'un iPhone débloqué : revente en pièces ou après déblocage, marge non garantie")
     lines += [
