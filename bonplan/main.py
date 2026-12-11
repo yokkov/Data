@@ -11,6 +11,7 @@ from typing import Callable, Iterable, Protocol
 from bonplan.catalog import Catalog
 from bonplan.config import ConfigError, Settings
 from bonplan.formatter import format_alert
+from bonplan.journal import DealJournal
 from bonplan.models import Evaluation, Grade, Listing
 from bonplan.scoring import ScoringRules, evaluate
 from bonplan.sources import EbaySource, Source, SourceError, VintedSource
@@ -74,13 +75,14 @@ def run(
     store: SeenStore,
     catalog: Catalog,
     sleep: Callable[[float], None] | None = None,
+    journal: DealJournal | None = None,
 ) -> RunReport:
     sleep = sleep or time.sleep
     listings, errors = collect(sources, search_queries(catalog), sleep)
     fresh = [l for l in listings if l.key not in store]
     chosen = select(fresh, catalog, settings.rules, settings.send_blocked)
 
-    sent = 0
+    sent_keys: set[str] = set()
     for evaluation in chosen[: settings.max_alerts_per_run]:
         try:
             sender.send(format_alert(evaluation), evaluation.listing.image_url or None)
@@ -89,7 +91,7 @@ def run(
             log.error("Telegram : %s", exc)
             break  # Unsent alerts stay unseen and are retried next run.
         store.add(evaluation.listing.key)
-        sent += 1
+        sent_keys.add(evaluation.listing.key)
         sleep(DELAY_BETWEEN_MESSAGES)
 
     # Listings that were not worth an alert are not re-scored every run.
@@ -98,7 +100,10 @@ def run(
         if listing.key not in chosen_keys:
             store.add(listing.key)
     store.save()
-    return RunReport(len(listings), len(fresh), len(chosen), sent, tuple(errors))
+    if journal is not None:
+        journal.record(chosen, sent_keys)
+        journal.save()
+    return RunReport(len(listings), len(fresh), len(chosen), len(sent_keys), tuple(errors))
 
 
 class ConsoleSender:
@@ -132,7 +137,12 @@ def main() -> int:
         if settings.dry_run
         else TelegramClient(settings.telegram_token, settings.telegram_chat_id)
     )
-    report = run(settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog)
+    # Read by the dashboard that .github/workflows/alertes.yml publishes on GitHub Pages.
+    journal = DealJournal(settings.state_path.with_name("annonces.json"))
+    report = run(
+        settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog,
+        journal=journal,
+    )
     log.info(
         "%d annonces, %d nouvelles, %d bons plans, %d alertes envoyées",
         report.fetched, report.new, report.candidates, report.sent,

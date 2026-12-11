@@ -62,3 +62,44 @@ jobs:
         with:
           path: .state
           key: bonplan-state-${{ github.run_id }}
+
+  # Republie le site GitHub Pages avec le nouveau journal des annonces
+  # (.state/annonces.json), lu par le tableau de bord /bonplans/.
+  publier:
+    needs: scan
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupérer le journal des annonces
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: bonplan-state-${{ github.run_id }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tableau/package-lock.json
+
+      - run: scripts/construire-site.sh
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
