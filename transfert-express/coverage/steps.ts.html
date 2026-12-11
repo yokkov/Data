@@ -1,0 +1,522 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for steps.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="index.html">All files</a> steps.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>41/41</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">95% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>38/40</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>11/11</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>38/38</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">180x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Génération du guide pas-à-pas selon l'outil et les données critiques.
+ * Chaque bloc est une petite fonction ; buildSteps les assemble dans l'ordre du banc.
+ */
+import type { GuideStep, LinkType, MigrationInput, ToolId } from './types';
+&nbsp;
+const step = (id: string, title: string, detail: string, tag: GuideStep['tag'], critical = false): GuideStep =&gt; ({
+  id,
+  title,
+  detail,
+  tag,
+  critical,
+});
+&nbsp;
+/** iMessage/FaceTime : à désactiver AVANT de sortir la SIM de l'iPhone, sinon les SMS d'iPhone se perdent. */
+function imessageSteps(input: MigrationInput): GuideStep[] {
+  if (input.source !== 'apple' || input.target === 'apple') return [];
+  return [
+    step(
+      'imessage-off',
+      'Désactiver iMessage et FaceTime sur l’iPhone source',
+      'Réglages › Messages › iMessage OFF, puis Réglages › FaceTime OFF — SIM encore dans l’iPhone. Sinon les SMS envoyés par des iPhone n’arriveront plus sur le nouveau téléphone.',
+      'critical',
+      true,
+    ),
+  ];
+}
+&nbsp;
+function quickStartSteps(link: LinkType): GuideStep[] {
+  return [
+    step('qs-update', 'Mettre l’iPhone source à jour', 'Réglages › Général › Mise à jour logicielle. La cible peut exiger une version d’iOS égale ou supérieure.', 'source'),
+    step('qs-near', 'Allumer la cible et la poser contre la source', 'Bluetooth activé sur la source. La pop-up « Configurer un nouvel iPhone » apparaît → Continuer.', 'both'),
+    step('qs-scan', 'Scanner le nuage animé avec la source', 'Saisir le code de la source sur la cible, puis configurer Face ID / Touch ID.', 'target'),
+    link === 'cable'
+      ? <span class="branch-0 cbranch-no" title="branch not covered" >step('qs-cable', 'Brancher le câble entre les deux iPhone', 'Choisir « Transférer depuis l’iPhone ». Les deux appareils restent sur secteur.', 'both')</span>
+      : step('qs-wireless', 'Choisir « Transférer depuis l’iPhone »', 'Garder les appareils côte à côte, Wi-Fi activé, écran allumé.', 'both'),
+    step('qs-wait', 'Laisser la copie aller jusqu’au bout', 'Ne pas utiliser la source pendant le transfert. La cible redémarre à la fin.', 'both'),
+  ];
+}
+&nbsp;
+function moveToIosSteps(input: MigrationInput): GuideStep[] {
+  const steps = [
+    step('mti-target', 'iPhone cible : aller jusqu’à « Apps et données »', 'Choisir « Depuis Android ». Un code à 6 ou 10 chiffres s’affiche.', 'target'),
+    step('mti-app', 'Android : installer et ouvrir « Migrer vers iOS »', 'Accepter les conditions et les autorisations (localisation, fichiers), puis saisir le code.', 'source'),
+    step('mti-wifi', 'Android : rejoindre le réseau Wi-Fi temporaire de l’iPhone', 'Accepter la connexion même « sans Internet ». Ne pas revenir sur le Wi-Fi de la boutique.', 'source'),
+    step('mti-select', 'Sélectionner les données à transférer', 'Contacts, messages, photos, calendriers, comptes mail, apps gratuites (et WhatsApp si coché).', 'source'),
+  ];
+  if (input.source === 'xiaomi') {
+    steps.push(step('mti-xiaomi-lock', 'Xiaomi : garder « Migrer vers iOS » au premier plan', 'Écran allumé, app verrouillée dans les récents. HyperOS tue l’app si l’écran s’éteint.', 'source', true));
+  }
+  steps.push(step('mti-wait', 'Ne pas toucher l’Android jusqu’à la fin de la barre iPhone', 'Même si l’Android affiche « terminé », attendre la fin côté iPhone.', 'both'));
+  return steps;
+}
+&nbsp;
+function setupFromIphoneSteps(tool: ToolId): GuideStep[] {
+  const toolName = tool === 'smartSwitch' ? 'Smart Switch' : 'l’outil Google';
+  return [
+    step('ios-android-start', 'Cible : démarrer l’assistant de configuration', `Choisir « Copier les applis et les données » → depuis un iPhone, avec ${toolName}.`, 'target'),
+    step('ios-android-cable', 'Brancher le câble à l’iPhone', 'Déverrouiller l’iPhone et toucher « Faire confiance », puis saisir le code.', 'both'),
+    step('ios-android-select', 'Choisir les données', 'Contacts, SMS, photos, calendriers, apps (réinstallées depuis le Play Store).', 'target'),
+    step('ios-android-wait', 'Laisser la copie aller jusqu’au bout', 'iPhone déverrouillé et branché pendant toute la copie.', 'both'),
+  ];
+}
+&nbsp;
+function smartSwitchAndroidSteps(link: LinkType, input: MigrationInput): GuideStep[] {
+  return [
+    step('ss-open', 'Ouvrir Smart Switch sur les deux téléphones', input.source === 'samsung' ? 'Source Galaxy : Paramètres › Comptes et sauvegarde › Smart Switch.' : 'Source Xiaomi : installer Smart Switch depuis le Play Store.', 'both'),
+    step('ss-role', 'Source « Envoyer » / cible « Recevoir »', link === 'cable' ? <span class="branch-0 cbranch-no" title="branch not covered" >'Choisir « Câble » et brancher le câble USB-C ↔ USB-C. Autoriser le transfert USB sur la source.' : '</span>Choisir « Sans fil », les deux appareils à moins de 50 cm.', 'both'),
+    step('ss-select', 'Choisir les données', 'Décocher les vidéos très lourdes si le client préfère les garder sur un cloud.', 'target'),
+    step('ss-wait', 'Laisser la copie aller jusqu’au bout', 'Écran source allumé, aucune autre app ouverte.', 'both'),
+  ];
+}
+&nbsp;
+function miMoverSteps(): GuideStep[] {
+  return [
+    step('mm-target', 'Cible Xiaomi : Mi Mover › « Je suis le destinataire »', 'Un QR code s’affiche ; la cible crée un point d’accès Wi-Fi 5 GHz.', 'target'),
+    step('mm-source', 'Source : Mi Mover › « Je suis l’expéditeur »', 'Installer Mi Mover depuis le Play Store si la source n’est pas un Xiaomi, puis scanner le QR code.', 'source'),
+    step('mm-select', 'Choisir les données et lancer', 'Les deux écrans restent allumés ; ne pas sortir de l’app.', 'both'),
+    step('mm-wait', 'Laisser la copie aller jusqu’au bout', 'En cas de coupure : relancer, Mi Mover reprend où il s’était arrêté.', 'both'),
+  ];
+}
+&nbsp;
+function transferSteps(input: MigrationInput, tool: ToolId, link: LinkType): GuideStep[] {
+  switch (tool) {
+    case 'quickStart':
+      return quickStartSteps(link);
+    case 'moveToIos':
+      return moveToIosSteps(input);
+    case 'googleCopy':
+      return setupFromIphoneSteps(tool);
+    case 'smartSwitch':
+      return input.source === 'apple' ? setupFromIphoneSteps(tool) : smartSwitchAndroidSteps(link, input);
+    case 'miMover':
+      return miMoverSteps();
+  }
+}
+&nbsp;
+/** Procédure WhatsApp exacte selon le couple d'OS. */
+export function whatsappSteps(input: MigrationInput): GuideStep[] {
+  if (!input.critical.includes('whatsapp')) return [];
+  const { source, target } = input;
+  if (source === 'apple' &amp;&amp; target === 'apple') {
+    return [step('wa-check-ios', 'WhatsApp : ouvrir sur la cible et vérifier les discussions', 'Copiées avec le Démarrage rapide. Si vide : sur la source, WhatsApp › Réglages › Discussions › Sauvegarde, puis restaurer depuis iCloud sur la cible.', 'critical', true)];
+  }
+  if (target === 'apple') {
+    return [
+      step('wa-mti-export', 'WhatsApp : préparer l’export depuis l’Android', 'Pendant « Migrer vers iOS », toucher WhatsApp › Démarrer › attendre « Prêt » › revenir dans Migrer vers iOS.', 'source', true),
+      step('wa-mti-import', 'WhatsApp : installer sur l’iPhone avec le MÊME numéro', 'À l’ouverture, toucher « Démarrer » pour importer. Ne pas supprimer WhatsApp de l’Android avant la vérification.', 'critical', true),
+    ];
+  }
+  if (source === 'apple') {
+    return [
+      step('wa-ios-qr', 'WhatsApp : scanner le QR code affiché par la cible', 'Avec l’appareil photo de l’iPhone → ouvrir WhatsApp → « Démarrer ». iPhone déverrouillé, câble branché.', 'critical', true),
+      step('wa-ios-activate', 'WhatsApp : installer sur la cible avec le même numéro', 'Se connecter puis accepter l’import proposé à l’ouverture.', 'target', true),
+    ];
+  }
+  return [
+    step('wa-native-target', 'WhatsApp : installer sur la cible avec le même numéro', 'À l’écran de restauration, choisir « Transférer depuis l’ancien téléphone » : un QR code s’affiche.', 'target', true),
+    step('wa-native-source', 'Source : WhatsApp › Paramètres › Discussions › Transfert de discussions', 'Scanner le QR code de la cible. Même Wi-Fi, localisation activée sur les deux. Secours : sauvegarde Google Drive puis restauration.', 'critical', true),
+  ];
+}
+&nbsp;
+function closingSteps(input: MigrationInput): GuideStep[] {
+  const steps: GuideStep[] = [
+    step('verify-data', 'Contrôle croisé avec le client', 'Nombre de contacts, dernières photos, derniers SMS, agenda : comparer source et cible côte à côte.', 'both'),
+  ];
+  if (input.critical.includes('esim')) {
+    steps.push(step('esim-activate', 'Activer l’eSIM sur la cible, puis tester un appel et un SMS', 'Transfert intégré si proposé, sinon QR code de l’opérateur. Ne supprimer l’eSIM de la source qu’après le test réussi.', 'critical', true));
+  }
+  if (input.critical.includes('banking2fa')) {
+    steps.push(step('bank-relink', 'Reconnecter les apps bancaires et 2FA sur la cible', 'Valider chaque appareil de confiance AVANT toute réinitialisation : l’ancien téléphone sert souvent à approuver le nouveau.', 'critical', true));
+  }
+  if (input.source === 'apple' &amp;&amp; input.target !== 'apple') {
+    steps.push(step('imessage-dereg', 'Si l’iPhone n’est plus disponible : désinscription iMessage en ligne', 'selfsolve.apple.com/deregister-imessage — saisir le numéro, puis le code reçu par SMS.', 'source'));
+  }
+  steps.push(step('keep-old', 'NE PAS réinitialiser l’ancien appareil', 'Le client le conserve 48 h, le temps de vérifier les comptes, la banque et les photos en cloud.', 'critical', true));
+  return steps;
+}
+&nbsp;
+export function buildSteps(input: MigrationInput, tool: ToolId, link: LinkType): GuideStep[] {
+  return [...imessageSteps(input), ...transferSteps(input, tool, link), ...whatsappSteps(input), ...closingSteps(input)];
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-11T00:48:09.389Z
+            </div>
+        <script src="prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
+    </body>
+</html>
+    
