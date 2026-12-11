@@ -5,12 +5,13 @@ from __future__ import annotations
 import logging
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Iterable, Protocol
 
 from bonplan.catalog import Catalog
 from bonplan.config import ConfigError, Settings
 from bonplan.formatter import format_alert
+from bonplan.ia import AiError, Analyzer, ClaudeAnalyzer, Verdict
 from bonplan.models import Evaluation, Grade, Listing
 from bonplan.scoring import ScoringRules, evaluate
 from bonplan.sources import EbaySource, Source, SourceError, VintedSource
@@ -67,6 +68,18 @@ def select(
     return sorted(evaluations, key=lambda e: (e.score, e.margin), reverse=True)
 
 
+def with_ai(evaluation: Evaluation, analyzer: Analyzer | None, errors: list[str]) -> Evaluation:
+    """Attach Claude's opinion; on failure the alert is still sent without it."""
+    if analyzer is None:
+        return evaluation
+    try:
+        return replace(evaluation, ai=analyzer.analyze(evaluation))
+    except AiError as exc:
+        errors.append(f"IA: {exc}")
+        log.warning("IA « %s » : %s", evaluation.listing.title, exc)
+        return evaluation
+
+
 def run(
     settings: Settings,
     sources: list[Source],
@@ -74,6 +87,7 @@ def run(
     store: SeenStore,
     catalog: Catalog,
     sleep: Callable[[float], None] | None = None,
+    analyzer: Analyzer | None = None,
 ) -> RunReport:
     sleep = sleep or time.sleep
     listings, errors = collect(sources, search_queries(catalog), sleep)
@@ -82,6 +96,11 @@ def run(
 
     sent = 0
     for evaluation in chosen[: settings.max_alerts_per_run]:
+        evaluation = with_ai(evaluation, analyzer, errors)
+        if evaluation.ai and evaluation.ai.verdict is Verdict.HORS_SUJET:
+            log.info("IA : hors sujet, ignorée — %s", evaluation.listing.title)
+            store.add(evaluation.listing.key)
+            continue
         try:
             sender.send(format_alert(evaluation), evaluation.listing.image_url or None)
         except TelegramError as exc:
@@ -119,6 +138,12 @@ def build_sources(settings: Settings) -> list[Source]:
     return sources
 
 
+def build_analyzer(settings: Settings) -> Analyzer | None:
+    if not settings.ia_enabled:
+        return None
+    return ClaudeAnalyzer(settings.ia_api_key, settings.ia_model, settings.ia_base_url)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
@@ -132,7 +157,10 @@ def main() -> int:
         if settings.dry_run
         else TelegramClient(settings.telegram_token, settings.telegram_chat_id)
     )
-    report = run(settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog)
+    report = run(
+        settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog,
+        analyzer=build_analyzer(settings),
+    )
     log.info(
         "%d annonces, %d nouvelles, %d bons plans, %d alertes envoyées",
         report.fetched, report.new, report.candidates, report.sent,

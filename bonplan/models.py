@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from bonplan.ia import AiAnalysis
 
 
 class Grade(Enum):
@@ -75,3 +79,4 @@ class Evaluation:
     grade: Grade
     red_flags: tuple[str, ...] = field(default_factory=tuple)
     battery_margin: float | None = None
+    ai: AiAnalysis | None = None
