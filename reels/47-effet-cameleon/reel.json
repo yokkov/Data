@@ -44,38 +44,6 @@
   },
   {
    "title": [
-    "TU PRENDS",
-    [
-     "L'ACCENT.",
-     "o"
-    ]
-   ],
-   "voice": "Trois jours dans le sud, et tu reviens avec l'accent. Une heure avec un ami, et tu dis les mêmes expressions.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "pop": false,
-     "pose": "wave",
-     "mood": 1
-    },
-    {
-     "type": "bubble",
-     "text": "Peuchère ! ☀️",
-     "color": "o",
-     "x": 540,
-     "y": 740,
-     "size": 50,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.11
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "CAMÉLÉON.",
@@ -123,88 +91,13 @@
   },
   {
    "title": [
-    "ÇA CRÉE",
-    [
-     "DU LIEN.",
-     "o"
-    ]
-   ],
-   "voice": "Ça crée du lien : on se sent plus proche des personnes qui nous ressemblent un peu.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 340,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "wave"
-    },
-    {
-     "type": "fig",
-     "x": 740,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "wave",
-     "color": "#4D8DFF"
-    },
-    {
-     "type": "heart",
-     "x": 540,
-     "y": 820,
-     "s": 0.9,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 5.26
-  },
-  {
-   "title": [
-    "UN RÉFLEXE",
-    [
-     "SOCIAL.",
-     "o"
-    ]
-   ],
-   "voice": "C'est un réflexe social : ton cerveau cherche à se synchroniser avec le groupe pour être accepté.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "On est pareils ! 🤝",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.82
-  },
-  {
-   "title": [
     "OBSERVE-LE",
     [
      "DEMAIN.",
      "o"
     ]
    ],
-   "voice": "L'astuce : remarque-le dans ta prochaine conversation. Tu vas voir, c'est partout. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : remarque-le dans ta prochaine conversation. Tu vas voir, c'est partout. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -228,11 +121,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.84
+   "dur": 8.73
   }
  ],
- "music": 12
+ "music": 12,
+ "short": true
 }

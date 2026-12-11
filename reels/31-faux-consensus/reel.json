@@ -26,49 +26,6 @@
   },
   {
    "title": [
-    [
-     "« L'ANANAS SUR LA PIZZA ?",
-     "w"
-    ],
-    [
-     "ÉVIDEMMENT ! »",
-     "o"
-    ]
-   ],
-   "voice": "Tu adores l'ananas sur la pizza, et tu es sûr que la plupart des gens aussi. Spoiler : pas vraiment.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🍕",
-     "x": 400,
-     "y": 900,
-     "size": 180,
-     "at": 0.0,
-     "sfx": null
-    },
-    {
-     "type": "emoji",
-     "char": "🍍",
-     "x": 700,
-     "y": 900,
-     "size": 150,
-     "at": 0.25,
-     "sfx": "pop",
-     "bob": true
-    },
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 0.8,
-     "pop": false,
-     "mood": 1
-    }
-   ],
-   "dur": 7.4
-  },
-  {
-   "title": [
     "L'EFFET DE",
     [
      "FAUX CONSENSUS.",
@@ -114,83 +71,13 @@
   },
   {
    "title": [
-    "ON VIT AVEC",
-    [
-     "DES GENS PAREILS.",
-     "o"
-    ]
-   ],
-   "voice": "Normal : on passe surtout du temps avec des gens qui nous ressemblent. Ton entourage n'est pas le monde entier.",
-   "els": [
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1250,
-     "n": 3,
-     "gap": 200,
-     "marks": "🙂",
-     "color": "#4D8DFF",
-     "pop": false
-    },
-    {
-     "type": "text",
-     "text": "Ta bulle",
-     "color": "o",
-     "size": 60,
-     "x": 540,
-     "y": 760,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.75
-  },
-  {
-   "title": [
-    "ET TON CERVEAU",
-    [
-     "SE RASSURE.",
-     "o"
-    ]
-   ],
-   "voice": "Et ton cerveau aime penser qu'il est dans la norme. Ça le rassure.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Je suis normal, ouf 😌",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 4.42
-  },
-  {
-   "title": [
     "DEMANDE",
     [
      "AUTOUR DE TOI.",
      "o"
     ]
    ],
-   "voice": "L'astuce : avant de dire « tout le monde », demande autour de toi. Tu risques d'être surpris. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : avant de dire « tout le monde », demande autour de toi. Tu risques d'être surpris. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -214,11 +101,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.81
+   "dur": 8.68
   }
  ],
- "music": 17
+ "music": 17,
+ "short": true
 }

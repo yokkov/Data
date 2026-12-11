@@ -32,44 +32,6 @@
   },
   {
    "title": [
-    [
-     "« J'AI PAYÉ,",
-     "w"
-    ],
-    [
-     "JE RESTE. »",
-     "o"
-    ]
-   ],
-   "voice": "Tu t'ennuies, tu regardes l'heure… mais tu te dis : « j'ai payé douze euros, je ne vais pas partir maintenant ».",
-   "els": [
-    {
-     "type": "fig",
-     "x": 400,
-     "y": 1330,
-     "s": 0.95,
-     "pop": false,
-     "mood": -1
-    },
-    {
-     "type": "card",
-     "lines": [
-      [
-       "🎟️ 12 €",
-       "#111"
-      ]
-     ],
-     "x": 800,
-     "y": 900,
-     "size": 64,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.01
-  },
-  {
-   "title": [
     "LES COÛTS",
     [
      "IRRÉCUPÉRABLES.",
@@ -117,92 +79,13 @@
   },
   {
    "title": [
-    "MAIS L'ARGENT",
-    [
-     "EST DÉJÀ PARTI.",
-     "o"
-    ]
-   ],
-   "voice": "Le problème : ces douze euros sont dépensés, que tu restes ou non. Rester, c'est juste perdre aussi ta soirée.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "at": 0.1,
-     "sfx": "pop",
-     "angry": true
-    },
-    {
-     "type": "bubble",
-     "text": "Je ne veux pas avoir gâché ! 😣",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 7.79
-  },
-  {
-   "title": [
-    "ÇA ARRIVE",
-    [
-     "PARTOUT.",
-     "o"
-    ]
-   ],
-   "voice": "Un abonnement que tu n'utilises plus, des études qui ne te plaisent pas, un projet qui coule… même piège.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🏋️",
-     "x": 260,
-     "y": 820,
-     "size": 120,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "📚",
-     "x": 540,
-     "y": 1000,
-     "size": 120,
-     "at": 0.35,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🚢",
-     "x": 820,
-     "y": 820,
-     "size": 120,
-     "at": 0.55,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.22
-  },
-  {
-   "title": [
     "ET SI TU",
     [
      "COMMENÇAIS AUJOURD'HUI ?",
      "o"
     ]
    ],
-   "voice": "L'astuce : demande-toi si tu choisirais encore ça, en commençant aujourd'hui. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : demande-toi si tu choisirais encore ça, en commençant aujourd'hui. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -226,11 +109,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 7.89
+   "dur": 7.76
   }
  ],
- "music": 11
+ "music": 11,
+ "short": true
 }

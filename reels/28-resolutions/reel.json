@@ -34,51 +34,6 @@
   },
   {
    "title": [
-    "1ER JANVIER : 🔥",
-    [
-     "15 JANVIER : 🛋️",
-     "o"
-    ]
-   ],
-   "voice": "Le premier janvier, tu es motivé à fond. Le quinze, la salle de sport est déjà un lointain souvenir.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "1er janv.",
-       "value": 0.9,
-       "color": "g",
-       "top": "🔥",
-       "at": 0.2
-      },
-      {
-       "label": "15 janv.",
-       "value": 0.15,
-       "color": "r",
-       "top": "🛋️",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.53
-  },
-  {
-   "title": [
     "TROP GRAND,",
     [
      "TROP FLOU.",
@@ -116,89 +71,13 @@
   },
   {
    "title": [
-    "LE CERVEAU AIME",
-    [
-     "LES PETITS PAS.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau préfère les petites étapes, claires, faciles à réussir. Chaque petite victoire lui donne envie de continuer.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Énorme but",
-       "value": 0.25,
-       "color": "#55556A",
-       "top": "🏔️",
-       "at": 0.2
-      },
-      {
-       "label": "Petit pas",
-       "value": 0.8,
-       "color": "g",
-       "top": "👣",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 8.34
-  },
-  {
-   "title": [
-    "ACCROCHE-LA",
-    [
-     "À UNE HABITUDE.",
-     "o"
-    ]
-   ],
-   "voice": "Encore mieux : accroche ta nouvelle habitude à une habitude que tu as déjà. « Après mon café, je fais une pompe. »",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "☕ Après mon café…",
-       "#111"
-      ],
-      [
-       "… 1 pompe ! 💪",
-       "o"
-      ]
-     ],
-     "x": 540,
-     "y": 900,
-     "size": 58,
-     "at": 0.15,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.24
-  },
-  {
-   "title": [
     "COMMENCE",
     [
      "MINUSCULE.",
      "o"
     ]
    ],
-   "voice": "L'astuce : commence ridiculement petit. Tu agrandiras plus tard. Bonne année ! Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : commence ridiculement petit. Tu agrandiras plus tard. Bonne année ! Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -220,11 +99,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.6
+   "dur": 8.5
   }
  ],
- "music": 14
+ "music": 14,
+ "short": true
 }

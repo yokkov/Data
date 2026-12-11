@@ -34,49 +34,6 @@
   },
   {
    "title": [
-    [
-     "« JE SAIS…",
-     "w"
-    ],
-    [
-     "MAIS BON. »",
-     "o"
-    ]
-   ],
-   "voice": "Tu sais que le fast-food n'est pas top. Mais tu te dis : « j'ai bien travaillé, je le mérite ».",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🍔",
-     "x": 540,
-     "y": 820,
-     "size": 180,
-     "pop": false,
-     "bob": true
-    },
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 0.85,
-     "pop": false,
-     "mood": 1
-    },
-    {
-     "type": "bubble",
-     "text": "Je le mérite ! 😋",
-     "color": "o",
-     "x": 820,
-     "y": 1050,
-     "size": 42,
-     "at": 0.6,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.25
-  },
-  {
-   "title": [
     "LA DISSONANCE",
     [
      "COGNITIVE.",
@@ -107,98 +64,13 @@
   },
   {
    "title": [
-    "IL VEUT",
-    [
-     "LE CALMER.",
-     "o"
-    ]
-   ],
-   "voice": "Et ce malaise, il veut le faire disparaître, vite.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "angry": true,
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Ça ne colle pas ! 😣",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.3,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 3.95
-  },
-  {
-   "title": [
-    "IL CHANGE D'EXCUSE,",
-    [
-     "PAS DE COMPORTEMENT.",
-     "o"
-    ]
-   ],
-   "voice": "Le plus simple pour lui ? Changer d'excuse, plutôt que de comportement. « Une fois, ce n'est rien. » « Tout le monde le fait. »",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "🙈 « Une fois, ce n'est rien »",
-       "at": 0.3
-      },
-      {
-       "t": "🤷 « Tout le monde le fait »",
-       "at": 0.55
-      },
-      {
-       "t": "😌 « Je commence lundi »",
-       "at": 0.75
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.3,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    },
-    {
-     "at": 0.75,
-     "type": "pop"
-    }
-   ],
-   "dur": 8.34
-  },
-  {
-   "title": [
     "REPÈRE TES",
     [
      "« OUI, MAIS… »",
      "o"
     ]
    ],
-   "voice": "L'astuce : remarque tes « oui, mais ». Ils cachent souvent une dissonance. Et c'est là que tu peux changer. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : remarque tes « oui, mais ». Ils cachent souvent une dissonance. Et c'est là que tu peux changer. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -221,11 +93,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 10.14
+   "dur": 10.04
   }
  ],
- "music": 21
+ "music": 21,
+ "short": true
 }

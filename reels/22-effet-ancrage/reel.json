@@ -41,41 +41,6 @@
   },
   {
    "title": [
-    [
-     "« -56 % ?",
-     "w"
-    ],
-    [
-     "JE PRENDS ! »",
-     "o"
-    ]
-   ],
-   "voice": "Tu n'avais pas besoin de ce pull. Mais moins cinquante-six pour cent… ce serait bête de rater ça.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 400,
-     "y": 1330,
-     "s": 0.95,
-     "pop": false,
-     "pose": "armsup",
-     "mood": 1
-    },
-    {
-     "type": "emoji",
-     "char": "🛍️",
-     "x": 800,
-     "y": 900,
-     "size": 170,
-     "at": 0.3,
-     "sfx": "pop",
-     "bob": true
-    }
-   ],
-   "dur": 6.69
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "D'ANCRAGE.",
@@ -108,105 +73,13 @@
   },
   {
    "title": [
-    "39 € PARAÎT",
-    [
-     "PETIT.",
-     "o"
-    ]
-   ],
-   "voice": "À côté de quatre-vingt-neuf euros, trente-neuf paraît petit. Même si c'est le vrai prix du pull.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Avant",
-       "value": 0.8,
-       "color": "#55556A",
-       "top": "89 €",
-       "at": 0.2
-      },
-      {
-       "label": "Après",
-       "value": 0.35,
-       "color": "g",
-       "top": "39 €",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.12
-  },
-  {
-   "title": [
-    "ÇA MARCHE",
-    [
-     "PARTOUT.",
-     "o"
-    ]
-   ],
-   "voice": "Et ça marche partout : un salaire à négocier, un loyer, et même une note quand tu estimes quelque chose.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "💼 Le 1er salaire proposé",
-       "at": 0.15
-      },
-      {
-       "t": "🏠 Le 1er loyer affiché",
-       "at": 0.35
-      },
-      {
-       "t": "🔢 Le 1er chiffre entendu",
-       "at": 0.55
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.35,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.37
-  },
-  {
-   "title": [
     "ET SANS",
     [
      "LA RÉDUCTION ?",
      "o"
     ]
    ],
-   "voice": "L'astuce : demande-toi si tu l'aurais acheté à ce prix-là, sans le prix barré. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : demande-toi si tu l'aurais acheté à ce prix-là, sans le prix barré. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -230,11 +103,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.31
+   "dur": 8.18
   }
  ],
- "music": 8
+ "music": 8,
+ "short": true
 }

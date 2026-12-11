@@ -33,49 +33,6 @@
   },
   {
    "title": [
-    [
-     "« J'EN AI POUR",
-     "w"
-    ],
-    [
-     "10 MINUTES. »",
-     "o"
-    ]
-   ],
-   "voice": "« J'en ai pour dix minutes. » Une heure plus tard, tu es encore dessus.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 380,
-     "y": 1330,
-     "s": 0.95,
-     "pop": false,
-     "pose": "phone"
-    },
-    {
-     "type": "clock",
-     "x": 780,
-     "y": 900,
-     "from": "18:00",
-     "to": "19:05",
-     "red": true,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "😅",
-     "x": 380,
-     "y": 760,
-     "size": 120,
-     "at": 0.65,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 4.66
-  },
-  {
-   "title": [
     "L'ERREUR DE",
     [
      "PLANIFICATION.",
@@ -121,109 +78,13 @@
   },
   {
    "title": [
-    "LE SCÉNARIO",
-    [
-     "PARFAIT.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau imagine le scénario parfait : pas d'imprévu, pas de pause, pas de bug.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Tout va rouler ! ✨",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.22
-  },
-  {
-   "title": [
-    "LA RÉALITÉ :",
-    [
-     "LES IMPRÉVUS.",
-     "o"
-    ]
-   ],
-   "voice": "Mais dans la vraie vie, il y a les messages, les bugs, la recherche du chargeur… et les pauses.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "📱 Un message…",
-       "at": 0.1,
-       "bad": true
-      },
-      {
-       "t": "🔌 Le chargeur ?!",
-       "at": 0.3,
-       "bad": true
-      },
-      {
-       "t": "🐛 Un bug…",
-       "at": 0.5,
-       "bad": true
-      },
-      {
-       "t": "☕ Petite pause…",
-       "at": 0.68,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "notif"
-    },
-    {
-     "at": 0.3,
-     "type": "notif"
-    },
-    {
-     "at": 0.5,
-     "type": "notif"
-    },
-    {
-     "at": 0.68,
-     "type": "notif"
-    }
-   ],
-   "dur": 7.14
-  },
-  {
-   "title": [
     "PRÉVOIS",
     [
      "LE DOUBLE.",
      "o"
     ]
    ],
-   "voice": "L'astuce : prévois le double du temps que tu imagines. Si tu finis plus tôt, c'est du bonus. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : prévois le double du temps que tu imagines. Si tu finis plus tôt, c'est du bonus. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "card",
@@ -255,11 +116,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.31
+   "dur": 9.2
   }
  ],
- "music": 19
+ "music": 19,
+ "short": true
 }

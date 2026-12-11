@@ -41,55 +41,6 @@
   },
   {
    "title": [
-    "3 HEURES,",
-    [
-     "2 VIS EN TROP.",
-     "o"
-    ]
-   ],
-   "voice": "Trois heures de montage, une notice incompréhensible, deux vis en trop… et pourtant, tu en es fier.",
-   "els": [
-    {
-     "type": "clock",
-     "x": 300,
-     "y": 900,
-     "from": "14:00",
-     "to": "17:00",
-     "at": 0.05,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🔩",
-     "x": 760,
-     "y": 820,
-     "size": 110,
-     "at": 0.35,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🔩",
-     "x": 880,
-     "y": 960,
-     "size": 110,
-     "at": 0.5,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "😤",
-     "x": 540,
-     "y": 1200,
-     "size": 130,
-     "at": 0.7,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.56
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "IKEA.",
@@ -135,87 +86,13 @@
   },
   {
    "title": [
-    "L'EFFORT CRÉE",
-    [
-     "L'ATTACHEMENT.",
-     "o"
-    ]
-   ],
-   "voice": "Pourquoi ? Parce que l'effort crée de l'attachement. Ce que tu as construit, c'est un peu toi.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🛠️",
-     "x": 360,
-     "y": 900,
-     "size": 150,
-     "pop": false
-    },
-    {
-     "type": "emoji",
-     "char": "➡️",
-     "x": 540,
-     "y": 900,
-     "size": 90,
-     "at": 0.3
-    },
-    {
-     "type": "heart",
-     "x": 740,
-     "y": 900,
-     "s": 1.0,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.28
-  },
-  {
-   "title": [
-    "TON CERVEAU",
-    [
-     "SE SENT CAPABLE.",
-     "o"
-    ]
-   ],
-   "voice": "Et ton cerveau se sent fier et compétent. Cette petite fierté, il ne veut pas la lâcher.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "C'est moi qui l'ai fait ! 💪",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.07
-  },
-  {
-   "title": [
     "METS-Y",
     [
      "LES MAINS.",
      "o"
     ]
    ],
-   "voice": "L'astuce : pour aimer un projet, participe, même un peu. Plus tu t'impliques, plus tu y tiens. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : pour aimer un projet, participe, même un peu. Plus tu t'impliques, plus tu y tiens. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -237,11 +114,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.8
+   "dur": 9.67
   }
  ],
- "music": 16
+ "music": 16,
+ "short": true
 }

@@ -42,36 +42,6 @@
   },
   {
    "title": [
-    "C'EST",
-    [
-     "CONTRE-INTUITIF.",
-     "o"
-    ]
-   ],
-   "voice": "Ça paraît bizarre : on pense plutôt qu'il faut rendre service pour être apprécié. Mais l'inverse marche aussi.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "pop": false,
-     "pose": "shrug"
-    },
-    {
-     "type": "emoji",
-     "char": "🤯",
-     "x": 820,
-     "y": 820,
-     "size": 120,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.16
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "BENJAMIN FRANKLIN.",
@@ -104,99 +74,13 @@
   },
   {
    "title": [
-    "TON CERVEAU",
-    [
-     "SE JUSTIFIE.",
-     "o"
-    ]
-   ],
-   "voice": "Quand tu aides quelqu'un, ton cerveau se dit : « si je l'aide, c'est que je l'aime bien ». Et ton avis change un peu.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Je l'aide… donc je l'aime bien 🙂",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 7.29
-  },
-  {
-   "title": [
-    "UN PETIT",
-    [
-     "SERVICE.",
-     "o"
-    ]
-   ],
-   "voice": "Attention : un petit service. Un conseil, un avis, un livre à prêter. Pas un déménagement !",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "💡 Un conseil",
-       "at": 0.15
-      },
-      {
-       "t": "📕 Un livre à prêter",
-       "at": 0.35
-      },
-      {
-       "t": "📦 Un déménagement",
-       "at": 0.55,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.35,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.56
-  },
-  {
-   "title": [
     "ET DIS",
     [
      "MERCI.",
      "o"
     ]
    ],
-   "voice": "L'astuce : demande un petit service simple, et remercie sincèrement. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : demande un petit service simple, et remercie sincèrement. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "bubble",
@@ -220,11 +104,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 7.71
+   "dur": 7.58
   }
  ],
- "music": 23
+ "music": 23,
+ "short": true
 }

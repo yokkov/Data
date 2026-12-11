@@ -32,51 +32,6 @@
   },
   {
    "title": [
-    "ENFANT : UNE ÉTERNITÉ.",
-    [
-     "ADULTE : UN CLAQUEMENT.",
-     "o"
-    ]
-   ],
-   "voice": "Enfant, un été durait une éternité. Adulte, tu clignes des yeux… et c'est déjà décembre.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Enfant",
-       "value": 0.85,
-       "color": "g",
-       "top": "🧒",
-       "at": 0.2
-      },
-      {
-       "label": "Adulte",
-       "value": 0.25,
-       "color": "o",
-       "top": "🧑",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.93
-  },
-  {
-   "title": [
     "LE CERVEAU COMPTE",
     [
      "LES NOUVEAUTÉS.",
@@ -114,103 +69,13 @@
   },
   {
    "title": [
-    "LA ROUTINE",
-    [
-     "EFFACE LES JOURS.",
-     "o"
-    ]
-   ],
-   "voice": "Adulte, les journées se ressemblent : métro, travail, dodo. Ton cerveau les range ensemble… comme une seule journée.",
-   "els": [
-    {
-     "type": "files",
-     "x": 540,
-     "y": 1100,
-     "items": [
-      "Lundi",
-      "Mardi",
-      "Mercredi"
-     ],
-     "at0": 0.15,
-     "step": 0.12,
-     "pop": false
-    },
-    {
-     "type": "text",
-     "text": "= 1 seul souvenir",
-     "color": "o",
-     "size": 60,
-     "x": 540,
-     "y": 720,
-     "at": 0.6,
-     "sfx": "pop"
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.27,
-     "type": "pop"
-    },
-    {
-     "at": 0.39,
-     "type": "pop"
-    }
-   ],
-   "dur": 9.07
-  },
-  {
-   "title": [
-    "LA NOUVEAUTÉ",
-    [
-     "ALLONGE LE TEMPS.",
-     "o"
-    ]
-   ],
-   "voice": "Un voyage, une rencontre, un nouveau loisir : ce sont eux qui rendent une année longue et riche.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "✈️",
-     "x": 260,
-     "y": 820,
-     "size": 120,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🎨",
-     "x": 540,
-     "y": 1000,
-     "size": 120,
-     "at": 0.3,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🤝",
-     "x": 820,
-     "y": 820,
-     "size": 120,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.72
-  },
-  {
-   "title": [
     "CETTE ANNÉE :",
     [
      "DU NOUVEAU.",
      "o"
     ]
    ],
-   "voice": "L'astuce pour l'année qui arrive : ajoute de la nouveauté, même petite, chaque semaine. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce pour l'année qui arrive : ajoute de la nouveauté, même petite, chaque semaine. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -232,11 +97,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.73
+   "dur": 8.63
   }
  ],
- "music": 13
+ "music": 13,
+ "short": true
 }

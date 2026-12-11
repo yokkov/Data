@@ -35,55 +35,6 @@
   },
   {
    "title": [
-    "LES AUTRES :",
-    [
-     "BOURRÉS DE BIAIS.",
-     "o"
-    ]
-   ],
-   "voice": "Ton collègue ? Influencé. Ton oncle ? Pas objectif. Ton ami ? Il ne voit que ce qui l'arrange. Et toi ?",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "🧔 L'oncle : biaisé",
-       "at": 0.12,
-       "bad": true
-      },
-      {
-       "t": "👩 La collègue : biaisée",
-       "at": 0.32,
-       "bad": true
-      },
-      {
-       "t": "😇 Moi : objectif",
-       "at": 0.55
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.12,
-     "type": "pop"
-    },
-    {
-     "at": 0.32,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 8.65
-  },
-  {
-   "title": [
     "L'ANGLE MORT",
     [
      "DES BIAIS.",
@@ -106,75 +57,13 @@
   },
   {
    "title": [
-    "ACTES CONTRE",
-    [
-     "INTENTIONS.",
-     "o"
-    ]
-   ],
-   "voice": "Pourquoi ? On juge les autres sur leurs actes… et nous-mêmes sur nos bonnes intentions.",
-   "els": [
-    {
-     "type": "scale",
-     "x": 540,
-     "y": 1000,
-     "left": "Eux",
-     "leftColor": "r",
-     "right": "Moi",
-     "rightColor": "g",
-     "tilt": 0.0,
-     "pop": false
-    }
-   ],
-   "dur": 5.94
-  },
-  {
-   "title": [
-    "TON CERVEAU NE SE VOIT",
-    [
-     "PAS PENSER.",
-     "o"
-    ]
-   ],
-   "voice": "Et ton cerveau ne voit pas ses propres raccourcis. Ils se passent en coulisses, sans te prévenir.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Moi ? Parfaitement objectif 😇",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 6.25
-  },
-  {
-   "title": [
     "DEMANDE UN",
     [
      "AUTRE REGARD.",
      "o"
     ]
    ],
-   "voice": "L'astuce : demande l'avis de quelqu'un qui pense différemment. Il verra ce que tu ne vois pas. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : demande l'avis de quelqu'un qui pense différemment. Il verra ce que tu ne vois pas. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -198,11 +87,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.84
+   "dur": 8.73
   }
  ],
- "music": 21
+ "music": 21,
+ "short": true
 }

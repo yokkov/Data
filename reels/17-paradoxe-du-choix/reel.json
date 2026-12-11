@@ -34,43 +34,6 @@
   },
   {
    "title": [
-    "TROP",
-    [
-     "DE CHOIX.",
-     "o"
-    ]
-   ],
-   "voice": "Comédie ? Action ? Série ? Tu fais défiler, tu lis les résumés, tu regardes les notes… et tu ne te décides pas.",
-   "els": [
-    {
-     "type": "emoji",
-     "cycle": [
-      "😂",
-      "💥",
-      "👻",
-      "❤️",
-      "🚀"
-     ],
-     "every": 0.4,
-     "x": 540,
-     "y": 820,
-     "size": 170,
-     "pop": false
-    },
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "headhands",
-     "mood": -1
-    }
-   ],
-   "dur": 8.99
-  },
-  {
-   "title": [
     "LE PARADOXE",
     [
      "DU CHOIX.",
@@ -116,111 +79,13 @@
   },
   {
    "title": [
-    "LA PEUR DE",
-    [
-     "RATER MIEUX.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau a peur de rater la meilleure option. Alors chaque choix semble risqué.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Et si l'autre était mieux ? 😰",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 5.62
-  },
-  {
-   "title": [
-    "UNE EXPÉRIENCE",
-    [
-     "AVEC DES CONFITURES.",
-     "o"
-    ]
-   ],
-   "voice": "Des chercheurs ont observé que les clients achètent plus souvent quand on leur propose six confitures… plutôt que vingt-quatre.",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "🍓🍑🍒",
-       "#111"
-      ],
-      [
-       "6 pots",
-       "#111"
-      ]
-     ],
-     "x": 300,
-     "y": 900,
-     "w": 300,
-     "size": 56,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "card",
-     "lines": [
-      [
-       "🍓🍑🍒🍇🍊🍋",
-       "#111"
-      ],
-      [
-       "24 pots",
-       "#111"
-      ]
-     ],
-     "x": 760,
-     "y": 900,
-     "w": 380,
-     "size": 56,
-     "at": 0.35,
-     "sfx": "pop"
-    },
-    {
-     "type": "text",
-     "text": "6 pots → plus d'achats",
-     "color": "o",
-     "size": 56,
-     "x": 540,
-     "y": 1180,
-     "at": 0.65,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.71
-  },
-  {
-   "title": [
     "3 OPTIONS,",
     [
      "5 MINUTES.",
      "o"
     ]
    ],
-   "voice": "L'astuce : limite-toi à trois options, et donne-toi cinq minutes pour choisir. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : limite-toi à trois options, et donne-toi cinq minutes pour choisir. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "checklist",
@@ -241,7 +106,8 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
    "sfx": [
@@ -258,8 +124,9 @@
      "type": "ding"
     }
    ],
-   "dur": 8.5
+   "dur": 8.37
   }
  ],
- "music": 17
+ "music": 17,
+ "short": true
 }

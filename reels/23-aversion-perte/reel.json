@@ -34,57 +34,6 @@
   },
   {
    "title": [
-    "20 € TROUVÉS…",
-    [
-     "20 € PERDUS.",
-     "o"
-    ]
-   ],
-   "voice": "Tu trouves un billet de vingt euros : sympa. Tu perds un billet de vingt euros : ta journée est gâchée.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "😊",
-     "x": 300,
-     "y": 900,
-     "size": 160,
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "text",
-     "text": "+20 €",
-     "color": "g",
-     "size": 70,
-     "x": 300,
-     "y": 1120,
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "😩",
-     "x": 780,
-     "y": 900,
-     "size": 160,
-     "at": 0.5,
-     "sfx": "pop"
-    },
-    {
-     "type": "text",
-     "text": "-20 €",
-     "color": "r",
-     "size": 70,
-     "x": 780,
-     "y": 1120,
-     "at": 0.5,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.22
-  },
-  {
-   "title": [
     "L'AVERSION",
     [
      "À LA PERTE.",
@@ -110,100 +59,13 @@
   },
   {
    "title": [
-    "UN RÉFLEXE",
-    [
-     "DE SURVIE.",
-     "o"
-    ]
-   ],
-   "voice": "Pour nos ancêtres, perdre sa nourriture pouvait être grave. Alors le cerveau protège d'abord ce qu'il a.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Ne perds rien ! 😰",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.93
-  },
-  {
-   "title": [
-    "LE MARKETING",
-    [
-     "LE SAIT.",
-     "o"
-    ]
-   ],
-   "voice": "C'est pour ça que « dernière chance » ou « l'offre expire ce soir » marchent si bien : ils te font peur de perdre.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "⏰ Dernière chance !",
-       "at": 0.15,
-       "bad": true
-      },
-      {
-       "t": "🔥 Plus que 2 en stock !",
-       "at": 0.35,
-       "bad": true
-      },
-      {
-       "t": "⌛ L'offre expire ce soir !",
-       "at": 0.55,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "notif"
-    },
-    {
-     "at": 0.35,
-     "type": "notif"
-    },
-    {
-     "at": 0.55,
-     "type": "notif"
-    }
-   ],
-   "dur": 6.75
-  },
-  {
-   "title": [
     "PENSE À CE QUE",
     [
      "TU GAGNES.",
      "o"
     ]
    ],
-   "voice": "L'astuce : demande-toi ce que tu gagnes vraiment, plutôt que ce que tu as peur de perdre. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : demande-toi ce que tu gagnes vraiment, plutôt que ce que tu as peur de perdre. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -225,11 +87,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.68
+   "dur": 8.55
   }
  ],
- "music": 9
+ "music": 9,
+ "short": true
 }

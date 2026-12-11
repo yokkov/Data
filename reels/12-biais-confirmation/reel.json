@@ -34,52 +34,6 @@
   },
   {
    "title": [
-    [
-     "« TU VOIS ?",
-     "w"
-    ],
-    [
-     "J'AVAIS RAISON ! »",
-     "o"
-    ]
-   ],
-   "voice": "Tu penses que les gens sont impolis ? Tu ne remarques que ceux qui le sont. Et tu oublies tous les autres.",
-   "els": [
-    {
-     "type": "spot",
-     "x": 540,
-     "y": 1280,
-     "w": 150,
-     "at": 0.55,
-     "pop": false
-    },
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1280,
-     "n": 5,
-     "gap": 190,
-     "marks": [
-      "🙂",
-      "🙂",
-      "😠",
-      "🙂",
-      "🙂"
-     ],
-     "color": "#C9C9D6",
-     "pop": false
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.41
-  },
-  {
-   "title": [
     "LE BIAIS DE",
     [
      "CONFIRMATION.",
@@ -120,105 +74,13 @@
   },
   {
    "title": [
-    "AVOIR RAISON,",
-    [
-     "ÇA RASSURE.",
-     "o"
-    ]
-   ],
-   "voice": "Pourquoi ? Parce qu'avoir raison, ça rassure. Changer d'avis demande plus d'énergie.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "J'ai raison, c'est tout 😌",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.3,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.35
-  },
-  {
-   "title": [
-    "LES RÉSEAUX",
-    [
-     "EN RAJOUTENT.",
-     "o"
-    ]
-   ],
-   "voice": "Et les réseaux sociaux te montrent surtout ce qui te plaît… donc ce que tu penses déjà.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "👍 Tu as raison !",
-       "at": 0.1
-      },
-      {
-       "t": "👍 Exactement !",
-       "at": 0.22
-      },
-      {
-       "t": "👍 Je pense pareil",
-       "at": 0.34
-      },
-      {
-       "t": "👍 Tellement vrai",
-       "at": 0.46
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "notif"
-    },
-    {
-     "at": 0.22,
-     "type": "notif"
-    },
-    {
-     "at": 0.34,
-     "type": "notif"
-    },
-    {
-     "at": 0.46,
-     "type": "notif"
-    }
-   ],
-   "dur": 5.44
-  },
-  {
-   "title": [
     "CHERCHE",
     [
      "L'AVIS CONTRAIRE.",
      "o"
     ]
    ],
-   "voice": "L'astuce : cherche volontairement un avis opposé, et demande-toi : « et s'il avait un peu raison ? » Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : cherche volontairement un avis opposé, et demande-toi : « et s'il avait un peu raison ? » Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "scale",
@@ -235,11 +97,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.31
+   "dur": 9.2
   }
  ],
- "music": 12
+ "music": 12,
+ "short": true
 }

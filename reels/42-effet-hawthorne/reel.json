@@ -33,54 +33,6 @@
   },
   {
    "title": [
-    "LE CHEF PASSE…",
-    [
-     "TU TE REDRESSES.",
-     "o"
-    ]
-   ],
-   "voice": "Tu traînes un peu sur ton téléphone. Le chef passe derrière toi… et d'un coup, tu es super concentré.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 360,
-     "y": 1330,
-     "s": 0.95,
-     "pop": false,
-     "pose": "phone",
-     "out": 0.45
-    },
-    {
-     "type": "fig",
-     "x": 360,
-     "y": 1330,
-     "s": 0.95,
-     "pop": false,
-     "at": 0.45
-    },
-    {
-     "type": "fig",
-     "x": 800,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "color": "#4D8DFF",
-     "at": 0.35
-    },
-    {
-     "type": "emoji",
-     "char": "😳",
-     "x": 360,
-     "y": 760,
-     "size": 110,
-     "at": 0.5,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.16
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "HAWTHORNE.",
@@ -126,91 +78,13 @@
   },
   {
    "title": [
-    "TON CERVEAU SOIGNE",
-    [
-     "SON IMAGE.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau tient à son image. Quand on le regarde, il veut paraître sérieux, poli et efficace.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "On me regarde, je me tiens ! 😇",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 7.4
-  },
-  {
-   "title": [
-    "ÇA MARCHE",
-    [
-     "PARTOUT.",
-     "o"
-    ]
-   ],
-   "voice": "Au sport, on court plus vite avec du public. À table, on se tient mieux devant des invités.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🏃",
-     "x": 260,
-     "y": 860,
-     "size": 130,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🍽️",
-     "x": 540,
-     "y": 1040,
-     "size": 130,
-     "at": 0.3,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🎤",
-     "x": 820,
-     "y": 860,
-     "size": 130,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.38
-  },
-  {
-   "title": [
     "FAIS-TOI",
     [
      "OBSERVER.",
      "o"
     ]
    ],
-   "voice": "L'astuce : utilise-le à ton avantage. Travaille avec un ami, ou annonce ton objectif à quelqu'un. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : utilise-le à ton avantage. Travaille avec un ami, ou annonce ton objectif à quelqu'un. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -234,11 +108,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.91
+   "dur": 9.8
   }
  ],
- "music": 28
+ "music": 28,
+ "short": true
 }

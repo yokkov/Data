@@ -33,53 +33,6 @@
   },
   {
    "title": [
-    "TES PETITS",
-    [
-     "RITUELS.",
-     "o"
-    ]
-   ],
-   "voice": "Choisir tes numéros au loto, appuyer dix fois sur le bouton de l'ascenseur, porter ton t-shirt porte-bonheur…",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "🎰 « Mes » numéros",
-       "at": 0.12
-      },
-      {
-       "t": "🛗 Appuyer 10 fois",
-       "at": 0.32
-      },
-      {
-       "t": "👕 Le t-shirt porte-bonheur",
-       "at": 0.52
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.12,
-     "type": "pop"
-    },
-    {
-     "at": 0.32,
-     "type": "pop"
-    },
-    {
-     "at": 0.52,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.84
-  },
-  {
-   "title": [
     "L'ILLUSION",
     [
      "DE CONTRÔLE.",
@@ -116,73 +69,13 @@
   },
   {
    "title": [
-    "LE HASARD",
-    [
-     "FAIT PEUR.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau déteste ne rien contrôler. Croire qu'il a une influence, même fausse, le rassure.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "C'est moi qui décide ! 😤",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 42
-    }
-   ],
-   "dur": 6.9
-  },
-  {
-   "title": [
-    "PARFOIS,",
-    [
-     "ÇA COÛTE.",
-     "o"
-    ]
-   ],
-   "voice": "Le problème : ça peut pousser à trop parier, ou à s'acharner sur ce qu'on ne peut pas changer.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "💸",
-     "x": 540,
-     "y": 900,
-     "size": 220,
-     "pop": false,
-     "bob": true
-    }
-   ],
-   "dur": 6.25
-  },
-  {
-   "title": [
     "CONTRÔLE CE QUI",
     [
      "DÉPEND DE TOI.",
      "o"
     ]
    ],
-   "voice": "L'astuce : concentre ton énergie sur ce qui dépend vraiment de toi. Le reste, laisse-le aller. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : concentre ton énergie sur ce qui dépend vraiment de toi. Le reste, laisse-le aller. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "scale",
@@ -200,11 +93,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.46
+   "dur": 9.33
   }
  ],
- "music": 11
+ "music": 11,
+ "short": true
 }

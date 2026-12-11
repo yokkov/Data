@@ -33,55 +33,6 @@
   },
   {
    "title": [
-    "10 JOURS DE RÊVE,",
-    [
-     "1 RETOUR CAUCHEMAR.",
-     "o"
-    ]
-   ],
-   "voice": "Dix jours de rêve. Puis un vol annulé, six heures d'attente, une valise perdue. Et ton souvenir devient « bof ».",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "🏖️ 10 jours parfaits",
-       "at": 0.12
-      },
-      {
-       "t": "❌ Vol annulé",
-       "at": 0.4,
-       "bad": true
-      },
-      {
-       "t": "🧳 Valise perdue",
-       "at": 0.6,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.12,
-     "type": "pop"
-    },
-    {
-     "at": 0.4,
-     "type": "pop"
-    },
-    {
-     "at": 0.6,
-     "type": "pop"
-    }
-   ],
-   "dur": 8.5
-  },
-  {
-   "title": [
     "LA RÈGLE DU",
     [
      "PIC ET DE LA FIN.",
@@ -127,80 +78,13 @@
   },
   {
    "title": [
-    "LA DURÉE",
-    [
-     "COMPTE PEU.",
-     "o"
-    ]
-   ],
-   "voice": "La durée, elle, compte beaucoup moins. Ton cerveau ne fait pas la moyenne : il garde des moments forts.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Je garde juste le best-of 🎞️",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.37
-  },
-  {
-   "title": [
-    "UNE BONNE FIN",
-    [
-     "SAUVE TOUT.",
-     "o"
-    ]
-   ],
-   "voice": "La bonne nouvelle : une belle fin peut rendre tout un souvenir positif. Un dessert génial sauve un repas moyen.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🍰",
-     "x": 540,
-     "y": 880,
-     "size": 220,
-     "pop": false,
-     "bob": true
-    },
-    {
-     "type": "sparkles",
-     "x": 540,
-     "y": 880,
-     "s": 1.4,
-     "at": 0.3,
-     "sfx": "chime"
-    }
-   ],
-   "dur": 7.79
-  },
-  {
-   "title": [
     "SOIGNE",
     [
      "LES FINS.",
      "o"
     ]
    ],
-   "voice": "L'astuce : termine une soirée, un rendez-vous ou une réunion sur une note positive. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : termine une soirée, un rendez-vous ou une réunion sur une note positive. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -223,11 +107,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.94
+   "dur": 8.84
   }
  ],
- "music": 22
+ "music": 22,
+ "short": true
 }

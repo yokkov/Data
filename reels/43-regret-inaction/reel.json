@@ -36,56 +36,6 @@
   },
   {
    "title": [
-    "CE QUE TU",
-    [
-     "N'AS PAS FAIT.",
-     "o"
-    ]
-   ],
-   "voice": "Le voyage pas fait. Le message pas envoyé. Le projet jamais lancé.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "✈️ Le voyage pas fait",
-       "at": 0.1,
-       "bad": true
-      },
-      {
-       "t": "💌 Le message pas envoyé",
-       "at": 0.35,
-       "bad": true
-      },
-      {
-       "t": "🚀 Le projet jamais lancé",
-       "at": 0.6,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "pop"
-    },
-    {
-     "at": 0.35,
-     "type": "pop"
-    },
-    {
-     "at": 0.6,
-     "type": "pop"
-    }
-   ],
-   "dur": 5.47
-  },
-  {
-   "title": [
     "COURT TERME : L'ACTION.",
     [
      "LONG TERME : L'INACTION.",
@@ -131,89 +81,13 @@
   },
   {
    "title": [
-    "UN « ET SI »",
-    [
-     "NE SE FERME JAMAIS.",
-     "o"
-    ]
-   ],
-   "voice": "Une erreur, tu peux l'expliquer et apprendre. Un « et si », ton cerveau l'imagine encore et encore… sans fin.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Et si j'avais osé… 💭",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.63
-  },
-  {
-   "title": [
-    "LA PEUR,",
-    [
-     "ELLE, PASSE.",
-     "o"
-    ]
-   ],
-   "voice": "La peur d'oser dure quelques minutes. Le regret de ne pas avoir osé peut durer des années.",
-   "els": [
-    {
-     "type": "timer",
-     "x": 300,
-     "y": 920,
-     "from": 300,
-     "speed": 30,
-     "s": 0.8,
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "calendar",
-     "x": 780,
-     "y": 920,
-     "s": 0.75,
-     "head": "LE REGRET",
-     "labels": [
-      "1 AN",
-      "5 ANS",
-      "10 ANS"
-     ],
-     "flip": 0.8,
-     "orange": true,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 5.99
-  },
-  {
-   "title": [
     "ET DANS",
     [
      "10 ANS ?",
      "o"
     ]
    ],
-   "voice": "L'astuce : quand tu hésites, demande-toi ce que tu regretteras dans dix ans. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : quand tu hésites, demande-toi ce que tu regretteras dans dix ans. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -235,11 +109,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.0
+   "dur": 7.89
   }
  ],
- "music": 8
+ "music": 8,
+ "short": true
 }

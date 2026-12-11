@@ -34,59 +34,6 @@
   },
   {
    "title": [
-    [
-     "« MOI, JE NE RISQUE",
-     "w"
-    ],
-    [
-     "RIEN. »",
-     "o"
-    ]
-   ],
-   "voice": "Pas besoin de sauvegarder ton travail, pas besoin d'assurance, pas besoin de casque. Toi, ça ira.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "💾 Sauvegarder ? Bof",
-       "at": 0.15,
-       "bad": true
-      },
-      {
-       "t": "🛡️ Assurance ? Bof",
-       "at": 0.35,
-       "bad": true
-      },
-      {
-       "t": "⛑️ Casque ? Bof",
-       "at": 0.55,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.35,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.42
-  },
-  {
-   "title": [
     "LE BIAIS",
     [
      "D'OPTIMISME.",
@@ -132,86 +79,13 @@
   },
   {
    "title": [
-    "ÇA DONNE",
-    [
-     "DU COURAGE.",
-     "o"
-    ]
-   ],
-   "voice": "Ce n'est pas que négatif : cet optimisme aide à se lancer, à entreprendre, à garder le moral.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "On va y arriver ! 🚀",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.53
-  },
-  {
-   "title": [
-    "MAIS ÇA FAIT",
-    [
-     "OUBLIER LES RISQUES.",
-     "o"
-    ]
-   ],
-   "voice": "Le problème : on oublie les précautions. Et le jour où ça arrive, on n'est pas préparé.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "💻",
-     "x": 540,
-     "y": 880,
-     "size": 200,
-     "pop": false
-    },
-    {
-     "type": "text",
-     "text": "Fichier perdu 😱",
-     "color": "r",
-     "size": 60,
-     "x": 540,
-     "y": 1150,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "shake": {
-    "from": 0.4,
-    "to": 0.5,
-    "amp": 8
-   },
-   "dur": 6.04
-  },
-  {
-   "title": [
     "GARDE UN",
     [
      "PLAN B.",
      "o"
     ]
    ],
-   "voice": "L'astuce : garde ton optimisme, mais prévois toujours un plan B. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : garde ton optimisme, mais prévois toujours un plan B. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -235,11 +109,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 7.5
+   "dur": 7.4
   }
  ],
- "music": 18
+ "music": 18,
+ "short": true
 }

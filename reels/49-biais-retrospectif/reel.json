@@ -35,39 +35,6 @@
   },
   {
    "title": [
-    "APRÈS LE MATCH,",
-    [
-     "TOUT ÉTAIT ÉVIDENT.",
-     "o"
-    ]
-   ],
-   "voice": "Après le match, tout le monde avait prévu le résultat. Avant le match, personne n'était sûr de rien.",
-   "els": [
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1250,
-     "n": 5,
-     "gap": 190,
-     "marks": "☝️",
-     "color": "#C9C9D6",
-     "pop": false
-    },
-    {
-     "type": "text",
-     "text": "« C'était évident ! »",
-     "color": "o",
-     "size": 60,
-     "x": 540,
-     "y": 760,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.51
-  },
-  {
-   "title": [
     "LE BIAIS",
     [
      "RÉTROSPECTIF.",
@@ -113,82 +80,13 @@
   },
   {
    "title": [
-    "TON CERVEAU",
-    [
-     "RÉÉCRIT LE PASSÉ.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau réécrit le passé pour que tout paraisse logique. Il oublie tes doutes… et garde ce qui colle.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "J'avais tout prévu, bien sûr 😏",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 7.11
-  },
-  {
-   "title": [
-    "LE PIÈGE :",
-    [
-     "TROP DE CONFIANCE.",
-     "o"
-    ]
-   ],
-   "voice": "Le piège : tu crois mieux prédire l'avenir que tu ne le fais vraiment. Et tu prends des risques en trop.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🎯",
-     "x": 540,
-     "y": 900,
-     "size": 220,
-     "pop": false
-    },
-    {
-     "type": "text",
-     "text": "Raté 😅",
-     "color": "r",
-     "size": 60,
-     "x": 540,
-     "y": 1160,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.41
-  },
-  {
-   "title": [
     "NOTE TES",
     [
      "PRÉDICTIONS.",
      "o"
     ]
    ],
-   "voice": "L'astuce : note tes prédictions avant. Tu verras que tu te trompes plus souvent que tu ne le penses. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : note tes prédictions avant. Tu verras que tu te trompes plus souvent que tu ne le penses. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "card",
@@ -211,11 +109,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.33
+   "dur": 9.2
   }
  ],
- "music": 14
+ "music": 14,
+ "short": true
 }

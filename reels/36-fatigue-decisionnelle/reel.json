@@ -33,35 +33,6 @@
   },
   {
    "title": [
-    "DES CENTAINES",
-    [
-     "DE CHOIX PAR JOUR.",
-     "o"
-    ]
-   ],
-   "voice": "Quelle tenue, quel trajet, répondre ou pas, quoi dire en réunion… tu fais des centaines de choix par jour.",
-   "els": [
-    {
-     "type": "emoji",
-     "cycle": [
-      "👕",
-      "🚇",
-      "📧",
-      "💬",
-      "🥪",
-      "📅"
-     ],
-     "every": 0.35,
-     "x": 540,
-     "y": 860,
-     "size": 180,
-     "pop": false
-    }
-   ],
-   "dur": 7.69
-  },
-  {
-   "title": [
     "LA FATIGUE",
     [
      "DÉCISIONNELLE.",
@@ -107,99 +78,13 @@
   },
   {
    "title": [
-    "LE SOIR :",
-    [
-     "LE PLUS FACILE.",
-     "o"
-    ]
-   ],
-   "voice": "Le soir, ton cerveau est fatigué de décider. Alors il prend le plus facile… ou il repousse.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Bon… pizza. 🍕",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.95
-  },
-  {
-   "title": [
-    "POURQUOI CERTAINS",
-    [
-     "S'HABILLENT PAREIL.",
-     "o"
-    ]
-   ],
-   "voice": "C'est pour ça que certaines personnes portent toujours la même tenue : un choix de moins à faire chaque matin.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 260,
-     "y": 1330,
-     "s": 0.8,
-     "pop": false,
-     "color": "#4D8DFF"
-    },
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 0.8,
-     "pop": false,
-     "color": "#4D8DFF",
-     "at": 0.15
-    },
-    {
-     "type": "fig",
-     "x": 820,
-     "y": 1330,
-     "s": 0.8,
-     "pop": false,
-     "color": "#4D8DFF",
-     "at": 0.3
-    },
-    {
-     "type": "text",
-     "text": "Lundi = Mardi = Mercredi",
-     "color": "o",
-     "size": 52,
-     "x": 540,
-     "y": 760,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.35
-  },
-  {
-   "title": [
     "DÉCIDE",
     [
      "LE MATIN.",
      "o"
     ]
    ],
-   "voice": "L'astuce : prends tes décisions importantes le matin, et prépare les petites à l'avance. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : prends tes décisions importantes le matin, et prépare les petites à l'avance. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "checklist",
@@ -220,7 +105,8 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
    "sfx": [
@@ -237,8 +123,9 @@
      "type": "ding"
     }
    ],
-   "dur": 8.94
+   "dur": 8.81
   }
  ],
- "music": 22
+ "music": 22,
+ "short": true
 }

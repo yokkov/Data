@@ -35,44 +35,6 @@
   },
   {
    "title": [
-    "9 MOTS GRIS,",
-    [
-     "1 MOT ORANGE.",
-     "o"
-    ]
-   ],
-   "voice": "Dans une liste de dix mots, il y en a un en couleur. Devine lequel tu retiens le mieux ?",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "chaise · table",
-       "#9A9AAE"
-      ],
-      [
-       "lampe · porte",
-       "#9A9AAE"
-      ],
-      [
-       "GIRAFE 🦒",
-       "o"
-      ],
-      [
-       "mur · tapis",
-       "#9A9AAE"
-      ]
-     ],
-     "x": 540,
-     "y": 920,
-     "size": 54,
-     "pop": false
-    }
-   ],
-   "dur": 6.28
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "D'ISOLATION.",
@@ -118,90 +80,13 @@
   },
   {
    "title": [
-    "LA DIFFÉRENCE =",
-    [
-     "PEUT-ÊTRE IMPORTANT.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau repère la différence, parce qu'autrefois, ce qui sortait de l'ordinaire pouvait être un danger… ou une chance.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Ça, c'est différent ! 👀",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 8.18
-  },
-  {
-   "title": [
-    "LE PIÈGE",
-    [
-     "DU SURLIGNEUR.",
-     "o"
-    ]
-   ],
-   "voice": "Le piège : si tu surlignes toute la page, plus rien ne sort du lot. Ton cerveau ne sait plus quoi retenir.",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "Tout surligné",
-       "o"
-      ],
-      [
-       "= rien ne ressort",
-       "o"
-      ]
-     ],
-     "x": 540,
-     "y": 900,
-     "size": 60,
-     "at": 0.15,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🖍️",
-     "x": 820,
-     "y": 1150,
-     "size": 120,
-     "at": 0.4,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.69
-  },
-  {
-   "title": [
     "SURLIGNE",
     [
      "L'ESSENTIEL.",
      "o"
     ]
    ],
-   "voice": "L'astuce : surligne seulement l'essentiel. Une idée par page, pas plus. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : surligne seulement l'essentiel. Une idée par page, pas plus. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -225,11 +110,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.6
+   "dur": 8.47
   }
  ],
- "music": 9
+ "music": 9,
+ "short": true
 }

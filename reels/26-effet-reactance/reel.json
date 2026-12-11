@@ -32,52 +32,6 @@
   },
   {
    "title": [
-    [
-     "« NE TOUCHE",
-     "w"
-    ],
-    [
-     "SURTOUT PAS ! »",
-     "o"
-    ]
-   ],
-   "voice": "Un panneau « ne pas toucher », et soudain, c'est la seule chose qui t'intéresse.",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "🚫 NE PAS TOUCHER",
-       "r"
-      ]
-     ],
-     "x": 540,
-     "y": 820,
-     "size": 56,
-     "pop": false
-    },
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "point"
-    },
-    {
-     "type": "emoji",
-     "char": "😏",
-     "x": 820,
-     "y": 1050,
-     "size": 110,
-     "at": 0.55,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 5.31
-  },
-  {
-   "title": [
     "LA",
     [
      "RÉACTANCE.",
@@ -117,84 +71,13 @@
   },
   {
    "title": [
-    "TON CERVEAU VEUT",
-    [
-     "GARDER LE CONTRÔLE.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau aime se sentir libre. Un ordre, c'est une menace pour cette liberté. Alors il résiste.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🕹️",
-     "x": 540,
-     "y": 900,
-     "size": 220,
-     "pop": false,
-     "bob": true
-    }
-   ],
-   "dur": 7.27
-  },
-  {
-   "title": [
-    "ÇA EXPLIQUE",
-    [
-     "BEAUCOUP.",
-     "o"
-    ]
-   ],
-   "voice": "Ça explique pourquoi les ados font l'inverse de ce qu'on leur dit… et pourquoi les régimes trop stricts craquent.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "🧒 « Va ranger ta chambre ! »",
-       "at": 0.15,
-       "bad": true
-      },
-      {
-       "t": "🍫 « Plus jamais de chocolat ! »",
-       "at": 0.4,
-       "bad": true
-      },
-      {
-       "t": "😏 Résultat : l'inverse",
-       "at": 0.65
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.4,
-     "type": "pop"
-    },
-    {
-     "at": 0.65,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.09
-  },
-  {
-   "title": [
     "PROPOSE",
     [
      "DES CHOIX.",
      "o"
     ]
    ],
-   "voice": "L'astuce : pour convaincre quelqu'un, propose-lui des choix plutôt que des ordres. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : pour convaincre quelqu'un, propose-lui des choix plutôt que des ordres. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "bubble",
@@ -218,11 +101,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.5
+   "dur": 8.37
   }
  ],
- "music": 12
+ "music": 12,
+ "short": true
 }

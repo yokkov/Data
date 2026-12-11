@@ -34,51 +34,6 @@
   },
   {
    "title": [
-    "LE BOSS PARFAIT…",
-    [
-     "RENVERSE SON CAFÉ.",
-     "o"
-    ]
-   ],
-   "voice": "Un orateur brillant fait un super discours… puis renverse son café. Et là, toute la salle le trouve encore plus sympa.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "pop": false,
-     "pose": "headhands"
-    },
-    {
-     "type": "emoji",
-     "char": "☕",
-     "x": 760,
-     "y": 1150,
-     "size": 120,
-     "at": 0.4,
-     "sfx": "pop"
-    },
-    {
-     "type": "text",
-     "text": "Oups ! 😅",
-     "color": "o",
-     "size": 60,
-     "x": 540,
-     "y": 760,
-     "at": 0.5,
-     "sfx": "pop"
-    }
-   ],
-   "shake": {
-    "from": 0.4,
-    "to": 0.48,
-    "amp": 8
-   },
-   "dur": 8.29
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "GAFFE.",
@@ -124,72 +79,13 @@
   },
   {
    "title": [
-    "IL DEVIENT",
-    [
-     "HUMAIN.",
-     "o"
-    ]
-   ],
-   "voice": "La personne paraît plus humaine, plus proche de nous. La perfection, elle, peut mettre de la distance.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Il est comme moi ! 🥰",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.11
-  },
-  {
-   "title": [
-    "ATTENTION :",
-    [
-     "« COMPÉTENT » D'ABORD.",
-     "o"
-    ]
-   ],
-   "voice": "Attention : ça marche surtout si on te trouve déjà compétent. Sinon, la gaffe confirme juste qu'on doutait.",
-   "els": [
-    {
-     "type": "stamp",
-     "text": "COMPÉTENT",
-     "x": 540,
-     "y": 900,
-     "s": 0.8,
-     "at": 0.2,
-     "sfx": "ding"
-    }
-   ],
-   "dur": 7.48
-  },
-  {
-   "title": [
     "PAS BESOIN",
     [
      "D'ÊTRE PARFAIT.",
      "o"
     ]
    ],
-   "voice": "L'astuce : pas besoin d'être parfait. Assume tes petites gaffes avec le sourire. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : pas besoin d'être parfait. Assume tes petites gaffes avec le sourire. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -211,11 +107,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.37
+   "dur": 8.26
   }
  ],
- "music": 24
+ "music": 24,
+ "short": true
 }

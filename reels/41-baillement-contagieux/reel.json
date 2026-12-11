@@ -25,39 +25,6 @@
   },
   {
    "title": [
-    "ATTENTION…",
-    [
-     "TU VAS BÂILLER.",
-     "o"
-    ]
-   ],
-   "voice": "D'ailleurs, rien qu'en regardant cette vidéo… tu vas peut-être bâiller. Essaie de résister.",
-   "els": [
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1250,
-     "n": 5,
-     "gap": 190,
-     "marks": "🥱",
-     "color": "#C9C9D6",
-     "pop": false
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.45,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.46
-  },
-  {
-   "title": [
     "C'EST",
     [
      "CONTAGIEUX.",
@@ -101,89 +68,7 @@
      "type": "pop"
     }
    ],
-   "dur": 6.75
-  },
-  {
-   "title": [
-    "ON IMITE",
-    [
-     "LE GROUPE.",
-     "o"
-    ]
-   ],
-   "voice": "Les chercheurs pensent que c'est lié à notre tendance à imiter les autres, pour être en phase avec le groupe.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Il bâille ? Je bâille ! 🥱",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.56
-  },
-  {
-   "title": [
-    "PLUS CONTAGIEUX",
-    [
-     "ENTRE PROCHES.",
-     "o"
-    ]
-   ],
-   "voice": "Et il serait plus contagieux entre proches : on « attrape » plus facilement le bâillement d'un ami que d'un inconnu.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Inconnu",
-       "value": 0.3,
-       "color": "#55556A",
-       "top": "🙂",
-       "at": 0.2
-      },
-      {
-       "label": "Proche",
-       "value": 0.8,
-       "color": "o",
-       "top": "🥰",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.61
+   "dur": 6.72
   },
   {
    "title": [
@@ -193,7 +78,7 @@
      "o"
     ]
    ],
-   "voice": "Alors, tu as bâillé pendant cette vidéo ? Avoue en commentaire. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "Alors, tu as bâillé pendant cette vidéo ? Avoue en commentaire. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -217,11 +102,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 7.06
+   "dur": 6.93
   }
  ],
- "music": 27
+ "music": 27,
+ "short": true
 }

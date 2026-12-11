@@ -33,55 +33,6 @@
   },
   {
    "title": [
-    "IL VOIT SURTOUT",
-    [
-     "CE QUI VA MAL.",
-     "o"
-    ]
-   ],
-   "voice": "Par défaut, ton cerveau remarque surtout ce qui va mal. C'est un réflexe de protection.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "😠 Le bouchon du matin",
-       "at": 0.12,
-       "bad": true
-      },
-      {
-       "t": "📧 Le mail énervant",
-       "at": 0.32,
-       "bad": true
-      },
-      {
-       "t": "☀️ Le soleil ? Pas vu",
-       "at": 0.52
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.12,
-     "type": "pop"
-    },
-    {
-     "at": 0.32,
-     "type": "pop"
-    },
-    {
-     "at": 0.52,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.25
-  },
-  {
-   "title": [
     "LA",
     [
      "GRATITUDE.",
@@ -102,96 +53,13 @@
   },
   {
    "title": [
-    "ÇA PEUT AIDER",
-    [
-     "LE MORAL.",
-     "o"
-    ]
-   ],
-   "voice": "Plusieurs études suggèrent qu'écrire régulièrement ce pour quoi on est reconnaissant peut améliorer le moral.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Sans",
-       "value": 0.4,
-       "color": "#55556A",
-       "top": "😐",
-       "at": 0.2
-      },
-      {
-       "label": "Avec",
-       "value": 0.7,
-       "color": "g",
-       "top": "🙂",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.38
-  },
-  {
-   "title": [
-    "PLUS TU CHERCHES,",
-    [
-     "PLUS TU TROUVES.",
-     "o"
-    ]
-   ],
-   "voice": "Plus tu cherches les bonnes choses, plus ton cerveau apprend à les repérer tout seul.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "g",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Tiens, encore un truc bien ! 😊",
-     "color": "g",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 5.2
-  },
-  {
-   "title": [
     "3 BONNES CHOSES",
     [
      "CHAQUE SOIR.",
      "o"
     ]
    ],
-   "voice": "L'astuce : chaque soir, écris trois bonnes choses de ta journée. Même petites. Merci d'être là ce mois-ci. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : chaque soir, écris trois bonnes choses de ta journée. Même petites. Merci d'être là ce mois-ci. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "checklist",
@@ -212,7 +80,8 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
    "sfx": [
@@ -229,8 +98,9 @@
      "type": "ding"
     }
    ],
-   "dur": 10.51
+   "dur": 10.38
   }
  ],
- "music": 23
+ "music": 23,
+ "short": true
 }

@@ -31,50 +31,7 @@
      "bob": true
     }
    ],
-   "dur": 5.73
-  },
-  {
-   "title": [
-    [
-     "« J'AI BIEN BOSSÉ ! »",
-     "w"
-    ],
-    [
-     "« LE PROF ME DÉTESTE. »",
-     "o"
-    ]
-   ],
-   "voice": "Bonne note : « j'ai bien bossé ». Mauvaise note : « le prof me déteste », « le sujet était nul ».",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "✅ 18/20 → « Je suis fort ! »",
-       "at": 0.15
-      },
-      {
-       "t": "❌ 6/20 → « Le prof est nul ! »",
-       "at": 0.5,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.95
+   "dur": 5.75
   },
   {
    "title": [
@@ -102,72 +59,13 @@
   },
   {
    "title": [
-    "ÇA PROTÈGE",
-    [
-     "TON ESTIME.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau fait ça pour protéger ton estime de toi. C'est humain, et ça aide à garder le moral.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Ce n'est pas ma faute 😌",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.35
-  },
-  {
-   "title": [
-    "MAIS ÇA EMPÊCHE",
-    [
-     "D'APPRENDRE.",
-     "o"
-    ]
-   ],
-   "voice": "Le problème : si ce n'est jamais ta faute, tu ne changes rien. Et tu refais les mêmes erreurs.",
-   "els": [
-    {
-     "type": "emoji",
-     "char": "🔁",
-     "x": 540,
-     "y": 900,
-     "size": 220,
-     "pop": false,
-     "bob": true
-    }
-   ],
-   "dur": 6.46
-  },
-  {
-   "title": [
     "QU'EST-CE QUI",
     [
      "DÉPENDAIT DE MOI ?",
      "o"
     ]
    ],
-   "voice": "L'astuce : après un échec, demande-toi ce qui dépendait de toi. Sans te juger, juste pour progresser. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : après un échec, demande-toi ce qui dépendait de toi. Sans te juger, juste pour progresser. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -191,11 +89,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 10.43
+   "dur": 10.32
   }
  ],
- "music": 25
+ "music": 25,
+ "short": true
 }

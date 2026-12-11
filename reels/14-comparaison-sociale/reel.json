@@ -39,47 +39,6 @@
   },
   {
    "title": [
-    "EUX : LE MEILLEUR.",
-    [
-     "TOI : TOUT LE RESTE.",
-     "o"
-    ]
-   ],
-   "voice": "Tu vois les vacances, les réussites, les corps parfaits des autres. Et tu compares avec ta vie… de tous les jours.",
-   "els": [
-    {
-     "type": "card",
-     "lines": [
-      [
-       "Eux : 🏖️ 🏆 ✨",
-       "#111"
-      ]
-     ],
-     "x": 540,
-     "y": 760,
-     "size": 54,
-     "at": 0.08,
-     "sfx": "pop"
-    },
-    {
-     "type": "card",
-     "lines": [
-      [
-       "Toi : 🛋️ 🧺 😴",
-       "#111"
-      ]
-     ],
-     "x": 540,
-     "y": 960,
-     "size": 54,
-     "at": 0.6,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 8.29
-  },
-  {
-   "title": [
     "LA COMPARAISON",
     [
      "SOCIALE.",
@@ -117,95 +76,13 @@
   },
   {
    "title": [
-    "MAIS LE MATCH",
-    [
-     "EST TRUQUÉ.",
-     "o"
-    ]
-   ],
-   "voice": "Le problème : tu compares tes coulisses… avec leur meilleur moment, choisi, retouché et filtré.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 920,
-     "pop": false,
-     "items": [
-      {
-       "t": "📸 1 photo postée ✨",
-       "at": 0.2
-      },
-      {
-       "t": "🗑️ 47 photos ratées",
-       "at": 0.5,
-       "bad": true
-      },
-      {
-       "t": "🎨 + 3 filtres",
-       "at": 0.7,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    },
-    {
-     "at": 0.7,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.11
-  },
-  {
-   "title": [
-    "PERSONNE NE POSTE",
-    [
-     "SES MAUVAIS JOURS.",
-     "o"
-    ]
-   ],
-   "voice": "Personne ne poste ses mauvais jours, ses doutes ou son linge sale. Mais tout le monde en a.",
-   "els": [
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1250,
-     "n": 4,
-     "gap": 230,
-     "think": "😮‍💨",
-     "color": "#C9C9D6",
-     "pop": false
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.4,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.28
-  },
-  {
-   "title": [
     "COMPARE-TOI",
     [
      "À TOI D'HIER.",
      "o"
     ]
    ],
-   "voice": "L'astuce : compare-toi à toi d'hier, pas aux autres. C'est le seul match équitable. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : compare-toi à toi d'hier, pas aux autres. C'est le seul match équitable. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -255,11 +132,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.99
+   "dur": 8.89
   }
  ],
- "music": 14
+ "music": 14,
+ "short": true
 }

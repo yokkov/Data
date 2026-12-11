@@ -33,51 +33,6 @@
   },
   {
    "title": [
-    "TOI : 150 €.",
-    [
-     "L'ACHETEUR : 50 €.",
-     "o"
-    ]
-   ],
-   "voice": "Tu veux vendre ton vieux vélo cent cinquante euros. L'acheteur t'en propose cinquante. Tu te sens presque insulté.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Pour toi",
-       "value": 0.85,
-       "color": "o",
-       "top": "🥺",
-       "at": 0.2
-      },
-      {
-       "label": "Pour lui",
-       "value": 0.3,
-       "color": "#55556A",
-       "top": "🤷",
-       "at": 0.5
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.5,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.5
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "DE DOTATION.",
@@ -100,73 +55,13 @@
   },
   {
    "title": [
-    "DES SOUVENIRS",
-    [
-     "ATTACHÉS.",
-     "o"
-    ]
-   ],
-   "voice": "Ton cerveau y attache des souvenirs : les balades, les vacances… Et ça, l'acheteur ne le paie pas.",
-   "els": [
-    {
-     "type": "cloud",
-     "x": 540,
-     "y": 880,
-     "r": 200,
-     "label": "🌳 🏖️ 🚲",
-     "size": 70,
-     "pop": false,
-     "bob": true
-    }
-   ],
-   "dur": 7.48
-  },
-  {
-   "title": [
-    "VENDRE =",
-    [
-     "PERDRE.",
-     "o"
-    ]
-   ],
-   "voice": "Et pour ton cerveau, se séparer de quelque chose ressemble à une perte. Et il déteste perdre.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "r",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Non, pas mon vélo ! 😢",
-     "color": "r",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.77
-  },
-  {
-   "title": [
     "ET SI TU",
     [
      "L'ACHETAIS ?",
      "o"
     ]
    ],
-   "voice": "L'astuce : pour fixer un prix juste, demande-toi combien tu paierais pour l'acheter. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : pour fixer un prix juste, demande-toi combien tu paierais pour l'acheter. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -190,11 +85,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.57
+   "dur": 8.47
   }
  ],
- "music": 18
+ "music": 18,
+ "short": true
 }

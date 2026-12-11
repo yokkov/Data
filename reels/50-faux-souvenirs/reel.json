@@ -36,48 +36,6 @@
   },
   {
    "title": [
-    [
-     "« MAIS SI,",
-     "w"
-    ],
-    [
-     "J'Y ÉTAIS ! »",
-     "o"
-    ]
-   ],
-   "voice": "Tu racontes un souvenir d'enfance… et ta mère te dit : « mais non, tu n'étais même pas là ».",
-   "els": [
-    {
-     "type": "fig",
-     "x": 320,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "point"
-    },
-    {
-     "type": "fig",
-     "x": 760,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "color": "#4D8DFF"
-    },
-    {
-     "type": "bubble",
-     "text": "Tu n'étais pas là 😅",
-     "color": "b",
-     "x": 760,
-     "y": 760,
-     "size": 42,
-     "at": 0.45,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.33
-  },
-  {
-   "title": [
     "LA MÉMOIRE N'EST PAS",
     [
      "UNE VIDÉO.",
@@ -95,95 +53,7 @@
      "pop": false
     }
    ],
-   "dur": 7.06
-  },
-  {
-   "title": [
-    "IL AJOUTE",
-    [
-     "DES DÉTAILS.",
-     "o"
-    ]
-   ],
-   "voice": "Il peut ajouter des détails, mélanger deux moments… ou garder ce qu'on lui a raconté comme si tu l'avais vécu.",
-   "els": [
-    {
-     "type": "comments",
-     "x": 540,
-     "y": 940,
-     "pop": false,
-     "items": [
-      {
-       "t": "➕ Des détails ajoutés",
-       "at": 0.15,
-       "bad": true
-      },
-      {
-       "t": "🔀 Deux moments mélangés",
-       "at": 0.35,
-       "bad": true
-      },
-      {
-       "t": "👂 Une histoire entendue",
-       "at": 0.55,
-       "bad": true
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.35,
-     "type": "pop"
-    },
-    {
-     "at": 0.55,
-     "type": "pop"
-    }
-   ],
-   "dur": 7.29
-  },
-  {
-   "title": [
-    "DES EXPÉRIENCES",
-    [
-     "L'ONT MONTRÉ.",
-     "o"
-    ]
-   ],
-   "voice": "Des chercheurs ont réussi à faire croire à certaines personnes qu'elles s'étaient perdues enfant… alors que c'était faux.",
-   "els": [
-    {
-     "type": "brain",
-     "x": 540,
-     "y": 920,
-     "s": 0.85,
-     "pop": false
-    },
-    {
-     "type": "blob",
-     "x": 540,
-     "y": 930,
-     "color": "b",
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Je m'en souviens très bien ! 😳",
-     "color": "b",
-     "x": 540,
-     "y": 650,
-     "at": 0.35,
-     "sfx": "pop",
-     "size": 40
-    }
-   ],
-   "dur": 7.01
+   "dur": 7.03
   },
   {
    "title": [
@@ -193,7 +63,7 @@
      "o"
     ]
    ],
-   "voice": "L'astuce : pour les choses importantes, écris-les sur le moment. Ta mémoire n'est pas un disque dur. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : pour les choses importantes, écris-les sur le moment. Ta mémoire n'est pas un disque dur. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -217,11 +87,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 9.54
+   "dur": 9.44
   }
  ],
- "music": 15
+ "music": 15,
+ "short": true
 }
