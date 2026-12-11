@@ -53,6 +53,10 @@ jobs:
           MARGE_BON: ${{ vars.MARGE_BON }}
           MARGE_EXCELLENT: ${{ vars.MARGE_EXCELLENT }}
           MAX_ALERTS_PER_RUN: ${{ vars.MAX_ALERTS_PER_RUN }}
+          # Analyse IA (facultative) : sans clé, les alertes partent sans avis IA.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
+          IA_MODEL: ${{ vars.IA_MODEL }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: python -m bonplan
 

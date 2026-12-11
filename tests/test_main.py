@@ -190,3 +190,66 @@ def test_main_reports_bad_config(monkeypatch):
 def test_listing_key_and_total_cost():
     listing = Listing("eBay", "1", "t", 100, "u", shipping=5.5, buyer_fee=1)
     assert (listing.key, listing.total_cost) == ("eBay:1", 106.5)
+
+
+class FakeAnalyzer:
+    def __init__(self, verdict=None, error=None):
+        self.verdict, self.error, self.calls = verdict, error, 0
+
+    def analyze(self, evaluation):
+        from bonplan.ia import AiAnalysis
+        self.calls += 1
+        if self.error:
+            raise self.error
+        return AiAnalysis(self.verdict, "Conseil IA.")
+
+
+def run_with_ai(settings, catalog, listing, analyzer):
+    sender = FakeSender()
+    store = SeenStore(settings.state_path)
+    report = app.run(settings, [FakeSource("Vinted", [listing])], sender, store, catalog,
+                     sleep=lambda _: None, analyzer=analyzer)
+    return report, sender, store
+
+
+def test_run_adds_ai_opinion_to_alert(settings, catalog, listing):
+    from bonplan.ia import Verdict
+    report, sender, _ = run_with_ai(settings, catalog, listing, FakeAnalyzer(Verdict.PRUDENCE))
+    assert report.sent == 1 and "Conseil IA." in sender.messages[0]
+
+
+def test_run_skips_off_topic_listing_and_marks_it_seen(settings, catalog, listing):
+    from bonplan.ia import Verdict
+    report, sender, store = run_with_ai(settings, catalog, listing, FakeAnalyzer(Verdict.HORS_SUJET))
+    assert report.sent == 0 and sender.messages == [] and listing.key in store
+
+
+def test_run_leaves_off_topic_listing_out_of_journal(settings, catalog, listing):
+    from bonplan.ia import Verdict
+    path = settings.state_path.with_name("annonces.json")
+
+    app.run(
+        settings, [FakeSource("Vinted", [listing])], FakeSender(), SeenStore(settings.state_path),
+        catalog, sleep=lambda _: None, analyzer=FakeAnalyzer(Verdict.HORS_SUJET),
+        journal=DealJournal(path),
+    )
+
+    assert json.loads(path.read_text(encoding="utf-8"))["annonces"] == []
+
+
+def test_run_sends_alert_without_ai_when_analysis_fails(settings, catalog, listing):
+    from bonplan.ia import AiError
+    report, sender, _ = run_with_ai(settings, catalog, listing, FakeAnalyzer(error=AiError("down")))
+    assert report.sent == 1 and "Avis IA" not in sender.messages[0]
+    assert report.errors == ("IA: down",)
+
+
+def test_settings_reads_ai_options():
+    from bonplan.ia import DEFAULT_BASE_URL, DEFAULT_MODEL
+    default = Settings.from_env({**BASE_ENV, "ANTHROPIC_BASE_URL": " "})
+    assert not default.ia_enabled and app.build_analyzer(default) is None
+    assert (default.ia_base_url, default.ia_model) == (DEFAULT_BASE_URL, DEFAULT_MODEL)
+    custom = Settings.from_env({**BASE_ENV, "ANTHROPIC_API_KEY": "k",
+                                "ANTHROPIC_BASE_URL": "https://apinex.example", "IA_MODEL": "x"})
+    assert custom.ia_enabled and custom.ia_model == "x"
+    assert app.build_analyzer(custom) is not None

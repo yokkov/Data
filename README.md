@@ -45,8 +45,17 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
 | `EBAY_CLIENT_ID` | App ID eBay (optionnel) |
 | `EBAY_CLIENT_SECRET` | Cert ID eBay (optionnel) |
 | `VINTED_PROXY_URL` | proxy résidentiel `http://user:mdp@hote:port` (optionnel, voir ci-dessous) |
+| `ANTHROPIC_API_KEY` | clé API Claude pour l'avis IA (optionnel, voir ci-dessous) |
 
 Réglages facultatifs dans l'onglet **Variables** : `MARGE_MIN`, `MARGE_BON`, `MARGE_EXCELLENT`, `MAX_ALERTS_PER_RUN` (10 par défaut), `ENABLE_VINTED`, `SEND_BLOCKED`.
+
+### Avis IA (optionnel)
+Avec le secret `ANTHROPIC_API_KEY`, chaque alerte retenue est relue par Claude avant l'envoi. L'alerte gagne une ligne **🤖 Avis IA** (✅ bon plan, ⚠️ prudence, 🚩 arnaque probable) et, si besoin, les points **À vérifier**. Une annonce jugée hors sujet (coque, boîte vide, échange…) n'est pas envoyée. Si l'IA ne répond pas, l'alerte part quand même, sans l'avis.
+
+- Clé officielle : [platform.claude.com](https://platform.claude.com), modèle `claude-opus-5-5` par défaut.
+- Autre fournisseur compatible avec l'API Anthropic : ajoute les **variables** `ANTHROPIC_BASE_URL` (ex. `https://apinex.bond`) et `IA_MODEL` (nom du modèle chez ce fournisseur, ex. `claude-opus-5.5`).
+
+Seules les alertes réellement envoyées sont analysées (au plus `MAX_ALERTS_PER_RUN` appels par passage).
 
 ### 4. Lancer
 Onglet **Actions → Alertes bons plans iPhone → Run workflow**. Coche *dry_run* pour un premier test sans envoi (les alertes s'affichent dans les logs). Ensuite le scan tourne tout seul toutes les 15 minutes.

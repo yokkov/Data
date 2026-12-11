@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
+from bonplan.ia import DEFAULT_BASE_URL, DEFAULT_MODEL
 from bonplan.scoring import ScoringRules
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,10 +48,17 @@ class Settings:
     cotes_path: Path
     state_path: Path
     rules: ScoringRules
+    ia_api_key: str = ""
+    ia_base_url: str = DEFAULT_BASE_URL
+    ia_model: str = DEFAULT_MODEL
 
     @property
     def ebay_enabled(self) -> bool:
         return bool(self.ebay_client_id and self.ebay_client_secret)
+
+    @property
+    def ia_enabled(self) -> bool:
+        return bool(self.ia_api_key)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "Settings":
@@ -72,6 +80,9 @@ class Settings:
                 good_margin=_number(env, "MARGE_BON", 60),
                 min_margin=_number(env, "MARGE_MIN", 30),
             ),
+            ia_api_key=env.get("ANTHROPIC_API_KEY", "").strip(),
+            ia_base_url=env.get("ANTHROPIC_BASE_URL", "").strip() or DEFAULT_BASE_URL,
+            ia_model=env.get("IA_MODEL", "").strip() or DEFAULT_MODEL,
         )
         settings.validate()
         return settings

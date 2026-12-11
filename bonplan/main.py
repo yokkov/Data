@@ -5,12 +5,13 @@ from __future__ import annotations
 import logging
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Iterable, Protocol
 
 from bonplan.catalog import Catalog
 from bonplan.config import ConfigError, Settings
 from bonplan.formatter import format_alert
+from bonplan.ia import AiError, Analyzer, ClaudeAnalyzer, Verdict
 from bonplan.journal import DealJournal
 from bonplan.models import Evaluation, Grade, Listing
 from bonplan.scoring import ScoringRules, evaluate
@@ -68,6 +69,18 @@ def select(
     return sorted(evaluations, key=lambda e: (e.score, e.margin), reverse=True)
 
 
+def with_ai(evaluation: Evaluation, analyzer: Analyzer | None, errors: list[str]) -> Evaluation:
+    """Attach Claude's opinion; on failure the alert is still sent without it."""
+    if analyzer is None:
+        return evaluation
+    try:
+        return replace(evaluation, ai=analyzer.analyze(evaluation))
+    except AiError as exc:
+        errors.append(f"IA: {exc}")
+        log.warning("IA « %s » : %s", evaluation.listing.title, exc)
+        return evaluation
+
+
 def run(
     settings: Settings,
     sources: list[Source],
@@ -75,6 +88,7 @@ def run(
     store: SeenStore,
     catalog: Catalog,
     sleep: Callable[[float], None] | None = None,
+    analyzer: Analyzer | None = None,
     journal: DealJournal | None = None,
 ) -> RunReport:
     sleep = sleep or time.sleep
@@ -83,7 +97,14 @@ def run(
     chosen = select(fresh, catalog, settings.rules, settings.send_blocked)
 
     sent_keys: set[str] = set()
+    off_topic: set[str] = set()
     for evaluation in chosen[: settings.max_alerts_per_run]:
+        evaluation = with_ai(evaluation, analyzer, errors)
+        if evaluation.ai and evaluation.ai.verdict is Verdict.HORS_SUJET:
+            log.info("IA : hors sujet, ignorée — %s", evaluation.listing.title)
+            store.add(evaluation.listing.key)
+            off_topic.add(evaluation.listing.key)
+            continue
         try:
             sender.send(format_alert(evaluation), evaluation.listing.image_url or None)
         except TelegramError as exc:
@@ -101,7 +122,7 @@ def run(
             store.add(listing.key)
     store.save()
     if journal is not None:
-        journal.record(chosen, sent_keys)
+        journal.record([e for e in chosen if e.listing.key not in off_topic], sent_keys)
         journal.save()
     return RunReport(len(listings), len(fresh), len(chosen), len(sent_keys), tuple(errors))
 
@@ -124,6 +145,12 @@ def build_sources(settings: Settings) -> list[Source]:
     return sources
 
 
+def build_analyzer(settings: Settings) -> Analyzer | None:
+    if not settings.ia_enabled:
+        return None
+    return ClaudeAnalyzer(settings.ia_api_key, settings.ia_model, settings.ia_base_url)
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
@@ -141,6 +168,7 @@ def main() -> int:
     journal = DealJournal(settings.state_path.with_name("annonces.json"))
     report = run(
         settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog,
+        analyzer=build_analyzer(settings),
         journal=journal,
     )
     log.info(
