@@ -34,7 +34,7 @@ jobs:
 
       # Annonces déjà envoyées : restaurées puis sauvegardées à chaque passage.
       - name: Restaurer l'état
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .state
           key: bonplan-state-${{ github.run_id }}
@@ -62,7 +62,7 @@ jobs:
 
       - name: Sauvegarder l'état
         if: always() && !inputs.dry_run
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .state
           key: bonplan-state-${{ github.run_id }}
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Récupérer le journal des annonces
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .state
           key: bonplan-state-${{ github.run_id }}

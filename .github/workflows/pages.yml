@@ -36,7 +36,7 @@ jobs:
 
       # Dernier journal des annonces écrit par le bot, s'il y en a un.
       - name: Récupérer le journal des annonces
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .state
           key: bonplan-state-pages-${{ github.run_id }}
