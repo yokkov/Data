@@ -17,6 +17,7 @@ __pycache__/
 *.pyc
 .venv/
 dist/
+_site/
 build/
 
 # Claude Code local settings

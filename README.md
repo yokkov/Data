@@ -60,6 +60,19 @@ Seules les alertes réellement envoyées sont analysées (au plus `MAX_ALERTS_PE
 ### 4. Lancer
 Onglet **Actions → Alertes bons plans iPhone → Run workflow**. Coche *dry_run* pour un premier test sans envoi (les alertes s'affichent dans les logs). Ensuite le scan tourne tout seul toutes les 15 minutes.
 
+## Tableau de bord
+Après chaque passage, le bot publie sur GitHub Pages un tableau de bord des bons plans trouvés ces 48 dernières heures (prix, cote, marge, note, alertes envoyées), avec des filtres par source et par note : `https://<utilisateur>.github.io/<dépôt>/bonplans/`.
+
+À activer une fois : **Settings → Pages → Source : GitHub Actions**. Le site est public (comme le dépôt) : il montre les annonces, jamais tes secrets.
+
+La page est dans [`tableau/`](tableau/) (React + design system [Astryx](https://github.com/meta/astryx)) et lit `annonces.json`, le journal écrit par `bonplan/journal.py`. Le workflow `alertes.yml` construit le site avec `scripts/construire-site.sh`, puis le publie.
+
+```bash
+cd tableau && npm ci
+node --test tests/*.test.ts     # tests des données
+npm run dev                     # aperçu local (copie un annonces.json dans public/ pour avoir des données)
+```
+
 ## Mettre à jour les cotes
 Back Market n'a pas d'API publique : les cotes sont dans [`config/cotes.yaml`](config/cotes.yaml). **Les valeurs livrées sont indicatives**, mets-les à jour avec les prix « très bon état » actuels. Un modèle absent du fichier n'est pas recherché.
 
@@ -75,4 +88,4 @@ python -m pytest --cov          # tests + couverture (≥ 80 %)
 DRY_RUN=1 python -m bonplan     # scan local, affiche les alertes sans les envoyer
 ```
 
-Structure : `bonplan/sources/` (eBay, Vinted) → `catalog.py` (modèle + cote) → `scoring.py` (marge, note, drapeaux) → `formatter.py` (message) → `telegram.py` (envoi). `state.py` évite d'envoyer deux fois la même annonce.
+Structure : `bonplan/sources/` (eBay, Vinted) → `catalog.py` (modèle + cote) → `scoring.py` (marge, note, drapeaux) → `formatter.py` (message) → `telegram.py` (envoi). `state.py` évite d'envoyer deux fois la même annonce. `journal.py` garde les annonces notées des 48 dernières heures pour le tableau de bord.

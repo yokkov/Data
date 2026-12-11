@@ -1,4 +1,6 @@
-# Publie l'annuaire (annuaire/) sur GitHub Pages à chaque push sur main.
+# Publie le site sur GitHub Pages à chaque push sur main : l'annuaire (annuaire/)
+# à la racine et le tableau de bord des bons plans (tableau/) sous /bonplans/.
+# alertes.yml le republie aussi après chaque passage du bot.
 # Prérequis, une seule fois : Settings → Pages → Source : « GitHub Actions ».
 name: pages
 
@@ -9,6 +11,8 @@ on:
       - "annuaire/index.html"
       - "annuaire/css/**"
       - "annuaire/js/**"
+      - "tableau/**"
+      - "scripts/construire-site.sh"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -30,13 +34,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Dernier journal des annonces écrit par le bot, s'il y en a un.
+      - name: Récupérer le journal des annonces
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: bonplan-state-pages-${{ github.run_id }}
+          restore-keys: bonplan-state-
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tableau/package-lock.json
+
       # Seuls les fichiers servis au navigateur sont publiés (pas les scripts,
       # tests ni le SQL).
-      - name: Préparer le site
-        run: |
-          mkdir -p _site
-          cp -r annuaire/index.html annuaire/css annuaire/js _site/
-          touch _site/.nojekyll
+      - run: scripts/construire-site.sh
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

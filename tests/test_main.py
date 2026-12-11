@@ -3,7 +3,10 @@ from dataclasses import replace
 import pytest
 
 from bonplan import main as app
+import json
+
 from bonplan.config import ConfigError, Settings
+from bonplan.journal import DealJournal
 from bonplan.models import Listing
 from bonplan.sources import SourceError
 from bonplan.state import SeenStore
@@ -109,6 +112,21 @@ def test_run_leaves_unsent_alert_for_next_time_on_telegram_error(settings, catal
     assert report.errors == ("Telegram: boom",)
 
 
+def test_run_records_deals_in_journal(settings, catalog, make_listing):
+    capped = replace(settings, max_alerts_per_run=1)
+    listings = [make_listing(item_id="a", price=400), make_listing(item_id="b", price=250)]
+    path = settings.state_path.with_name("annonces.json")
+    journal = DealJournal(path)
+
+    app.run(
+        capped, [FakeSource("Vinted", listings)], FakeSender(), SeenStore(settings.state_path),
+        catalog, sleep=lambda _: None, journal=journal,
+    )
+
+    rows = json.loads(path.read_text(encoding="utf-8"))["annonces"]
+    assert {r["cle"]: r["alerte_envoyee"] for r in rows} == {"Vinted:a": False, "Vinted:b": True}
+
+
 def test_run_marks_uninteresting_listings_as_seen(settings, catalog, make_listing):
     expensive = make_listing(item_id="x", price=460)
     _, store = run(settings, [FakeSource("Vinted", [expensive])], FakeSender(), catalog)
@@ -153,6 +171,7 @@ def test_main_dry_run_prints_alerts(monkeypatch, tmp_path, capsys, listing):
 
     assert app.main() == 0
     assert "ALERTE ARBITRAGE" in capsys.readouterr().out
+    assert (tmp_path / "annonces.json").exists()
 
 
 def test_main_fails_when_every_source_fails(monkeypatch, tmp_path):
@@ -203,6 +222,19 @@ def test_run_skips_off_topic_listing_and_marks_it_seen(settings, catalog, listin
     from bonplan.ia import Verdict
     report, sender, store = run_with_ai(settings, catalog, listing, FakeAnalyzer(Verdict.HORS_SUJET))
     assert report.sent == 0 and sender.messages == [] and listing.key in store
+
+
+def test_run_leaves_off_topic_listing_out_of_journal(settings, catalog, listing):
+    from bonplan.ia import Verdict
+    path = settings.state_path.with_name("annonces.json")
+
+    app.run(
+        settings, [FakeSource("Vinted", [listing])], FakeSender(), SeenStore(settings.state_path),
+        catalog, sleep=lambda _: None, analyzer=FakeAnalyzer(Verdict.HORS_SUJET),
+        journal=DealJournal(path),
+    )
+
+    assert json.loads(path.read_text(encoding="utf-8"))["annonces"] == []
 
 
 def test_run_sends_alert_without_ai_when_analysis_fails(settings, catalog, listing):

@@ -12,6 +12,7 @@ from bonplan.catalog import Catalog
 from bonplan.config import ConfigError, Settings
 from bonplan.formatter import format_alert
 from bonplan.ia import AiError, Analyzer, ClaudeAnalyzer, Verdict
+from bonplan.journal import DealJournal
 from bonplan.models import Evaluation, Grade, Listing
 from bonplan.scoring import ScoringRules, evaluate
 from bonplan.sources import EbaySource, Source, SourceError, VintedSource
@@ -88,18 +89,21 @@ def run(
     catalog: Catalog,
     sleep: Callable[[float], None] | None = None,
     analyzer: Analyzer | None = None,
+    journal: DealJournal | None = None,
 ) -> RunReport:
     sleep = sleep or time.sleep
     listings, errors = collect(sources, search_queries(catalog), sleep)
     fresh = [l for l in listings if l.key not in store]
     chosen = select(fresh, catalog, settings.rules, settings.send_blocked)
 
-    sent = 0
+    sent_keys: set[str] = set()
+    off_topic: set[str] = set()
     for evaluation in chosen[: settings.max_alerts_per_run]:
         evaluation = with_ai(evaluation, analyzer, errors)
         if evaluation.ai and evaluation.ai.verdict is Verdict.HORS_SUJET:
             log.info("IA : hors sujet, ignorée — %s", evaluation.listing.title)
             store.add(evaluation.listing.key)
+            off_topic.add(evaluation.listing.key)
             continue
         try:
             sender.send(format_alert(evaluation), evaluation.listing.image_url or None)
@@ -108,7 +112,7 @@ def run(
             log.error("Telegram : %s", exc)
             break  # Unsent alerts stay unseen and are retried next run.
         store.add(evaluation.listing.key)
-        sent += 1
+        sent_keys.add(evaluation.listing.key)
         sleep(DELAY_BETWEEN_MESSAGES)
 
     # Listings that were not worth an alert are not re-scored every run.
@@ -117,7 +121,10 @@ def run(
         if listing.key not in chosen_keys:
             store.add(listing.key)
     store.save()
-    return RunReport(len(listings), len(fresh), len(chosen), sent, tuple(errors))
+    if journal is not None:
+        journal.record([e for e in chosen if e.listing.key not in off_topic], sent_keys)
+        journal.save()
+    return RunReport(len(listings), len(fresh), len(chosen), len(sent_keys), tuple(errors))
 
 
 class ConsoleSender:
@@ -157,9 +164,12 @@ def main() -> int:
         if settings.dry_run
         else TelegramClient(settings.telegram_token, settings.telegram_chat_id)
     )
+    # Read by the dashboard that .github/workflows/alertes.yml publishes on GitHub Pages.
+    journal = DealJournal(settings.state_path.with_name("annonces.json"))
     report = run(
         settings, build_sources(settings), sender, SeenStore(settings.state_path), catalog,
         analyzer=build_analyzer(settings),
+        journal=journal,
     )
     log.info(
         "%d annonces, %d nouvelles, %d bons plans, %d alertes envoyées",
