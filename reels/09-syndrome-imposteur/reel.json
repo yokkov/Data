@@ -39,58 +39,6 @@
   },
   {
    "title": [
-    [
-     "« J'AI EU",
-     "w"
-    ],
-    [
-     "DE LA CHANCE. »",
-     "o"
-    ]
-   ],
-   "voice": "Tu réussis quelque chose, et tu te dis : « j'ai eu de la chance », « c'était facile », « ils vont voir que je ne suis pas si bon ».",
-   "els": [
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "pop": false,
-     "mood": -1
-    },
-    {
-     "type": "bubble",
-     "text": "J'ai eu de la chance…",
-     "x": 540,
-     "y": 640,
-     "size": 42,
-     "at": 0.12,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "C'était facile…",
-     "x": 280,
-     "y": 800,
-     "size": 42,
-     "at": 0.38,
-     "sfx": "pop"
-    },
-    {
-     "type": "bubble",
-     "text": "Ils vont voir…",
-     "x": 800,
-     "y": 880,
-     "size": 42,
-     "color": "r",
-     "at": 0.62,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 7.89
-  },
-  {
-   "title": [
     "LE SYNDROME",
     [
      "DE L'IMPOSTEUR.",
@@ -131,91 +79,13 @@
   },
   {
    "title": [
-    "TU N'ES",
-    [
-     "PAS SEUL.",
-     "o"
-    ]
-   ],
-   "voice": "Et tu n'es pas seul : beaucoup de gens le ressentent, même des personnes très compétentes.",
-   "els": [
-    {
-     "type": "people",
-     "x": 540,
-     "y": 1250,
-     "n": 5,
-     "gap": 190,
-     "marks": "🎭",
-     "color": "#C9C9D6",
-     "pop": false
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.2,
-     "type": "pop"
-    },
-    {
-     "at": 0.45,
-     "type": "pop"
-    }
-   ],
-   "dur": 5.67
-  },
-  {
-   "title": [
-    "LE PARADOXE :",
-    [
-     "PLUS TU SAIS…",
-     "o"
-    ]
-   ],
-   "voice": "Le paradoxe : souvent, plus on est compétent, plus on voit tout ce qu'on ne sait pas encore.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Tu sais",
-       "value": 0.4,
-       "color": "g",
-       "top": "🧠",
-       "at": 0.15
-      },
-      {
-       "label": "Tu vois",
-       "value": 0.8,
-       "color": "o",
-       "top": "🔭",
-       "at": 0.45
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.15,
-     "type": "pop"
-    },
-    {
-     "at": 0.45,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.48
-  },
-  {
-   "title": [
     "ÉCRIS",
     [
      "TES RÉUSSITES.",
      "o"
     ]
    ],
-   "voice": "L'astuce : garde une liste de tes réussites, avec des faits. Ton cerveau aura du mal à les contester. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : garde une liste de tes réussites, avec des faits. Ton cerveau aura du mal à les contester. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "checklist",
@@ -236,7 +106,8 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
    "sfx": [
@@ -253,8 +124,9 @@
      "type": "ding"
     }
    ],
-   "dur": 9.85
+   "dur": 9.75
   }
  ],
- "music": 9
+ "music": 9,
+ "short": true
 }

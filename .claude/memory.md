@@ -32,3 +32,11 @@ Durable notes and decisions for this repository. Add an entry when a decision is
 ## Répartition des comptes (8 déc. 2026)
 - Cette discussion gère UNIQUEMENT @pourquoitufaisca2026 (psycho). Ne jamais toucher à @le_25_du_mois : c'est l'autre discussion (session_01VvgSrSi8iUDPWYpTiU1A2a).
 - Le 8 déc., toutes les publications programmées de @le_25_du_mois ont été désactivées (pas supprimées) à la demande de l'utilisateur.
+
+## Reels psycho courts (11 déc. 2026)
+- Stats au 11/12 : ~120 vues/Reel, 5-9 s regardées sur ~45 s, quasi 0 partage, 1 abonné.
+- Décision (accord utilisateur) : Reels 07-58 raccourcis à ~20 s avec `reels/raccourcir.py`
+  (garde scènes 0, 2, 5 ; voix finale « Envoie ça à quelqu'un qui en a besoin. » ; bouton « 📤 PARTAGE-LE » ;
+  ligne de partage ajoutée à legende.txt). Hook visible dès la 1re image (engine.html).
+- Si on regénère un Reel avec scripts.py, relancer raccourcir.py ensuite.
+- Février (59-86, format dialogue) pas encore raccourci. Refaire le point stats vers le 25/12.

@@ -34,54 +34,6 @@
   },
   {
    "title": [
-    "« MOI, JE SAIS",
-    [
-     "MIEUX ! »",
-     "o"
-    ]
-   ],
-   "voice": "Tu as sûrement déjà croisé quelqu'un qui a vu une vidéo de deux minutes… et qui t'explique ton métier.",
-   "els": [
-    {
-     "type": "fig",
-     "x": 300,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "pose": "point",
-     "mood": 1
-    },
-    {
-     "type": "fig",
-     "x": 790,
-     "y": 1330,
-     "s": 0.9,
-     "pop": false,
-     "mood": -1
-    },
-    {
-     "type": "bubble",
-     "text": "J'ai vu une vidéo ! 📱",
-     "x": 340,
-     "y": 760,
-     "size": 42,
-     "at": 0.1,
-     "sfx": "pop"
-    },
-    {
-     "type": "emoji",
-     "char": "🙄",
-     "x": 880,
-     "y": 760,
-     "size": 110,
-     "at": 0.62,
-     "sfx": "pop"
-    }
-   ],
-   "dur": 6.72
-  },
-  {
-   "title": [
     "L'EFFET",
     [
      "DUNNING-KRUGER.",
@@ -128,91 +80,13 @@
   },
   {
    "title": [
-    "CONFIANCE",
-    [
-     "≠ COMPÉTENCE.",
-     "o"
-    ]
-   ],
-   "voice": "Résultat : au début, la confiance grimpe très vite… bien plus vite que la compétence.",
-   "els": [
-    {
-     "type": "bars",
-     "x": 540,
-     "y": 1180,
-     "pop": false,
-     "items": [
-      {
-       "label": "Confiance",
-       "value": 0.85,
-       "color": "o",
-       "top": "😎",
-       "at": 0.1
-      },
-      {
-       "label": "Compétence",
-       "value": 0.2,
-       "color": "g",
-       "top": "🌱",
-       "at": 0.45
-      }
-     ]
-    }
-   ],
-   "sfx": [
-    {
-     "at": 0.1,
-     "type": "pop"
-    },
-    {
-     "at": 0.45,
-     "type": "pop"
-    }
-   ],
-   "dur": 6.64
-  },
-  {
-   "title": [
-    "PLUS TU APPRENDS,",
-    [
-     "PLUS TU DOUTES.",
-     "o"
-    ]
-   ],
-   "voice": "Puis, en apprenant, on découvre tout ce qu'on ignore… et on devient plus prudent. C'est bon signe !",
-   "els": [
-    {
-     "type": "fig",
-     "x": 540,
-     "y": 1330,
-     "s": 1.0,
-     "pop": false,
-     "pose": "shrug"
-    },
-    {
-     "type": "cloud",
-     "x": 540,
-     "y": 780,
-     "r": 180,
-     "tail": true,
-     "label": "🤔 En fait…",
-     "size": 56,
-     "at": 0.15,
-     "sfx": "pop",
-     "bob": true
-    }
-   ],
-   "dur": 6.93
-  },
-  {
-   "title": [
     "DIS :",
     [
      "« JE NE SAIS PAS. »",
      "o"
     ]
    ],
-   "voice": "L'astuce : ose dire « je ne sais pas encore ». C'est souvent le signe de quelqu'un qui progresse. Abonne-toi pour comprendre ton cerveau.",
+   "voice": "L'astuce : ose dire « je ne sais pas encore ». C'est souvent le signe de quelqu'un qui progresse. Envoie ça à quelqu'un qui en a besoin.",
    "els": [
     {
      "type": "fig",
@@ -236,11 +110,13 @@
      "type": "button",
      "y": 1330,
      "at": 0.72,
-     "sfx": "pop"
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
     }
    ],
-   "dur": 8.97
+   "dur": 8.84
   }
  ],
- "music": 10
+ "music": 10,
+ "short": true
 }
