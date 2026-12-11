@@ -32,7 +32,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Dernier journal des annonces écrit par le bot, s'il y en a un.
       - name: Récupérer le journal des annonces
