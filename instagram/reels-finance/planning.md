@@ -14,7 +14,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-09 | Le mot « gratuit » te fait faire de mauvais choix (livraison offerte dès 50 €) | Shampanier, Mazar & Ariely, 2007 (Marketing Science) | publié 10/12 20:31 — https://www.instagram.com/reel/Dgx6P6Oglt2/ |
 | 2026-12-09 (anim) | 5 € par jour = 1 825 €/an, 9 125 € sur 5 ans (Reel animé, remplace le post) | calcul simple | publié 09/12 11:20 — https://www.instagram.com/reel/DguWZtXtWN2/ |
 | 2026-12-10 | Comptabilité mentale : 50 € trouvés valent moins que 50 € gagnés | Thaler, 1999 (Journal of Behavioral Decision Making) | à faire |
-| 2026-12-11 | Le prix barré : l'ancrage qui te fait croire à une affaire | Tversky & Kahneman, 1974 (Science) | à faire |
+| 2026-12-11 | Le prix barré : l'ancrage qui te fait croire à une affaire | Tversky & Kahneman, 1974 (Science) | publié 12/12 20:44 — https://www.instagram.com/reel/Dg3FTrTJ03p/ |
 | 2026-12-12 | L'effet Diderot : un achat en appelle un autre | McCracken, 1988 | à faire |
 | 2026-12-13 | Ton cerveau s'allume avant l'achat, pas après (dopamine et règle des 48 h) | Knutson et al., 2007 (Neuron) | à faire |
 | 2026-12-14 | Biais du présent : pourquoi épargner « plus tard » ne marche jamais | Laibson, 1997 ; Thaler & Benartzi, 2004 | à faire |
