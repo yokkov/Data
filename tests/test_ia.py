@@ -48,8 +48,30 @@ def test_parse_analysis_keeps_at_most_three_risks():
     assert len(parse_analysis(answer(risques=["a", "b", "c", "d"])).risks) == 3
 
 
+@pytest.mark.parametrize("wrapped", [
+    "```json\n{answer}\n```",
+    "Voici mon analyse :\n{answer}\nBonne chance !",
+    "```\n{answer}\n```",
+])
+def test_parse_analysis_extracts_json_wrapped_by_free_models(wrapped):
+    # Arrange: modèles derrière FreeLLMAPI, qui n'appliquent pas le schéma JSON forcé.
+    text = wrapped.replace("{answer}", answer("arnaque", "Fuis.", ["paiement hors plateforme"]))
+
+    # Act
+    result = parse_analysis(text)
+
+    # Assert
+    assert result == AiAnalysis(Verdict.ARNAQUE, "Fuis.", ("paiement hors plateforme",))
+
+
+def test_system_prompt_spells_out_json_keys_for_models_without_schema_support():
+    from bonplan.ia import SYSTEM_PROMPT
+    assert all(key in SYSTEM_PROMPT for key in ('"verdict"', '"conseil"', '"risques"', "JSON"))
+
+
 @pytest.mark.parametrize("text", ["pas du json", "[]", '{"verdict": "bon_plan"}',
-                                  answer(verdict="génial")])
+                                  answer(verdict="génial"), "texte { pas fermé",
+                                  "```json\n{cassé\n```"])
 def test_parse_analysis_rejects_bad_answers(text):
     with pytest.raises(AiError):
         parse_analysis(text)

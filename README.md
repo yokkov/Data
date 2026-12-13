@@ -54,6 +54,7 @@ Avec le secret `ANTHROPIC_API_KEY`, chaque alerte retenue est relue par Claude a
 
 - Clé officielle : [platform.claude.com](https://platform.claude.com), modèle `claude-opus-5-5` par défaut.
 - Autre fournisseur compatible avec l'API Anthropic : ajoute les **variables** `ANTHROPIC_BASE_URL` (ex. `https://apinex.bond`) et `IA_MODEL` (nom du modèle chez ce fournisseur, ex. `claude-opus-5.5`).
+- Gratuit avec [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi), un routeur auto-hébergé qui regroupe les offres gratuites de Groq, Google, OpenRouter… Installe-le chez toi, ajoute tes clés fournisseurs dans sa page **Keys**, puis expose-le en HTTPS (par exemple avec un tunnel Cloudflare), car GitHub Actions doit pouvoir le joindre. Côté GitHub : la variable `ANTHROPIC_BASE_URL` reçoit son URL publique, sans `/v1`, et le secret `ANTHROPIC_API_KEY` reçoit sa clé unifiée. Les noms de modèles Claude y servent d'alias : c'est un modèle gratuit qui répond. Ces modèles ignorent souvent le format JSON imposé, alors le bot sait aussi lire une réponse entourée de texte ou de balises Markdown.
 
 Seules les alertes réellement envoyées sont analysées (au plus `MAX_ALERTS_PER_RUN` appels par passage).
 
