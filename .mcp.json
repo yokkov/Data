@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "openverse": {
+      "command": "npx",
+      "args": ["-y", "mcp-openverse@0.1.1"],
+      "env": {
+        "NODE_USE_ENV_PROXY": "1"
+      }
+    }
+  }
+}
