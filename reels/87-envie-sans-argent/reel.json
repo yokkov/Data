@@ -172,5 +172,7 @@
   }
  ],
  "music": 0,
- "short": true
+ "short": true,
+ "nofx": true,
+ "nodrums": true
 }

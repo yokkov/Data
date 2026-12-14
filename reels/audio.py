@@ -160,7 +160,7 @@ for _i, _ch in enumerate(PROGS):
 for _i, _ch in enumerate(PROGS):
     VARIANTS.append({"bpm": 60 + (_i * 7) % 14, "chords": _ch, "mbox": True, "pat": MBOX[(_i + 2) % 4], "step": 1})
 
-def music(total, variant=0):
+def music(total, variant=0, drums=True):
     v = VARIANTS[variant % len(VARIANTS)]
     beat = 60 / v["bpm"]
     bar = beat * 4
@@ -191,7 +191,7 @@ def music(total, variant=0):
         add(out, np.sin(2 * np.pi * note_hz(ch[0] - 12) * t_axis(bar)) * env(int(bar * SR), 0.05, 0.3) * 0.22, start)
         for i in range(int(4 / step)):
             add(out, lead(note_hz(notes[v["pat"][i % 4] % len(notes)])) * 0.11, start + i * step * beat)
-        if b >= v.get("late", 1):
+        if drums and b >= v.get("late", 1):
             for i in range(4):
                 if i in v["kick"]:
                     add(out, kick() * 0.45, start + i * beat)
@@ -297,6 +297,8 @@ def main():
         p = d / "voix" / f"scene-{i}.mp3"
         if p.exists():
             add(voice, load_voice(p), st + 0.05)
+        if reel.get("nofx"):  # aucun bruitage (ni boum, ni pop)
+            continue
         if i == 1:
             add(fx, sfx_boom(), st + 0.05)
         events = list(s.get("sfx", []))
@@ -313,7 +315,7 @@ def main():
             else:
                 add(fx, FX[ev["type"]](ev), at)
     variant = reel.get("music", int(d.name[:2]) if d.name[:2].isdigit() else 0)
-    mus = music(total, variant)
+    mus = music(total, variant, drums=not reel.get("nodrums"))
     mus /= np.abs(mus).max() + 1e-9
     mix = mus * 0.16 * env(n, 0.3, 1.2) + fx * 0.55 + voice * 0.95
     mix /= max(1.0, np.abs(mix).max() / 0.95)
