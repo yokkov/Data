@@ -19,6 +19,15 @@ Angle du compte : **la psychologie de l'argent**. Pourquoi ton cerveau te fait d
 
 Chaque sujet doit partir de **ce que les gens vivent au quotidien en ce moment** : une galère concrète de la semaine (une facture qui monte, les courses, Noël, les soldes, la paie qui arrive ou pas, le découvert, une nouvelle règle, un truc dont tout le monde parle). La psychologie et l'étude viennent ensuite, pour expliquer et donner l'astuce. Un sujet « intemporel » sans accroche d'actualité passe en dernier.
 
+## Le hook est obligatoire et doit retenir
+
+Chaque sujet vit ou meurt sur son hook : la personne décide en 1 seconde si elle reste. Pour chaque sujet, écris **3 hooks différents** et marque le meilleur. Un bon hook :
+- parle directement à la personne (« tu », « ton », « ta ») et de SA situation du moment (sa facture, sa paie, ses courses, son Noël) ;
+- crée une tension ou une curiosité qu'on ne peut résoudre qu'en restant : une question qui pique, un chiffre choc, une contradiction (« 581 € en moyenne… mais la moitié dépense moins de 400 € »), une erreur qu'on fait tous (« tu fais ça chaque mois sans le savoir »), une promesse concrète (« le truc qui t'évite le découvert le 16 ») ;
+- est lisible à l'écran en 3 à 6 mots ET dit à voix haute dès la 1re seconde, sans intro ni « salut » ;
+- ne ment pas et ne promet rien que la vidéo ne tient pas.
+Prévois aussi une **relance au milieu** (une phrase qui relance l'attention vers la moitié, ex. « et c'est là que ça devient vicieux ») et une **fin qui donne envie d'enregistrer ou de commenter**.
+
 ## Sources, dans cet ordre
 
 1. **Web et actu (gratuit)** : WebSearch sur l'actualité argent / budget / consommation en France de la semaine (prix, soldes, Noël, impôts, salaires, épargne, inflation, arnaques, nouvelles lois au 1er janvier…), et sur ce qui circule sur Instagram et TikTok côté finance perso francophone.
@@ -32,9 +41,9 @@ Chaque sujet doit partir de **ce que les gens vivent au quotidien en ce moment**
    - **Tendances de la semaine** : 5 à 8 puces, chacune avec ce qui se passe, pourquoi ça touche le public, et le lien source.
    - **5 sujets de Reels proposés**, classés du plus fort au moins fort. Pour chacun :
      - le sujet en une ligne ;
-     - **l'accroche** (texte écran de la 1re seconde, 3 à 6 mots en majuscules) + la 1re phrase de voix (moins de 20 mots) ;
+     - **3 hooks** (texte écran de la 1re seconde, 3 à 6 mots en majuscules, + la 1re phrase de voix de moins de 20 mots), le meilleur marqué ⭐, et la relance du milieu ;
      - le lien avec la tendance (pourquoi maintenant) ;
      - le biais psychologique ou le mécanisme expliqué ;
      - **une source sérieuse vérifiable** (étude publiée : auteurs, année, revue ; ou chiffre officiel : INSEE, Banque de France, DGCCRF, service-public.fr). N'invente jamais une étude ni un chiffre : si tu n'en trouves pas, écris « source à trouver » ;
      - l'astuce concrète de fin.
-3. Réponds avec un résumé court en français : les 5 accroches numérotées 1 à 5, une ligne chacune, et le chemin du rapport. L'utilisateur choisira en répondant « 1 », « 2 », etc.
+3. Réponds avec un résumé court en français : les 5 sujets numérotés 1 à 5, chacun avec son meilleur hook (écran + 1re phrase de voix), et le chemin du rapport. L'utilisateur choisira en répondant « 1 », « 2 », etc.
