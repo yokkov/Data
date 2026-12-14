@@ -16,7 +16,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-10 | Comptabilité mentale : 50 € trouvés valent moins que 50 € gagnés | Thaler, 1999 (Journal of Behavioral Decision Making) | publié 13/12 20:32 — https://www.instagram.com/reel/Dg5oq1mB79q/ |
 | 2026-12-11 | Le prix barré : l'ancrage qui te fait croire à une affaire | Tversky & Kahneman, 1974 (Science) | publié 12/12 20:44 — https://www.instagram.com/reel/Dg3FTrTJ03p/ |
 | 2026-12-12 | L'effet Diderot : un achat en appelle un autre | McCracken, 1988 | publié 13/12 12:57 — https://www.instagram.com/reel/Dg40qMyTpDX/ |
-| 2026-12-13 | Ton cerveau s'allume avant l'achat, pas après (dopamine et règle des 48 h) | Knutson et al., 2007 (Neuron) | à faire |
+| 2026-12-13 | Ton cerveau s'allume avant l'achat, pas après (dopamine et règle des 48 h) | Knutson et al., 2007 (Neuron) | publié 14/12 20:33 — https://www.instagram.com/reel/Dg8Nn4XA-27/ |
 | 2026-12-14 | Biais du présent : pourquoi épargner « plus tard » ne marche jamais | Laibson, 1997 ; Thaler & Benartzi, 2004 | à faire |
 | 2026-12-15 | Épargne automatique : le plan qui a fait passer l'épargne de 3,5 % à 13,6 % | Thaler & Benartzi, 2004 (Journal of Political Economy) | à faire |
 | 2026-12-16 | L'effet leurre : la 3e offre qui sert juste à te faire choisir la plus chère | Huber, Payne & Puto, 1982 (Journal of Consumer Research) | à faire |
