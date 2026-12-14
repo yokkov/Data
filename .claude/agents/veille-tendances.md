@@ -18,7 +18,7 @@ Angle du compte : **la psychologie de l'argent**. Pourquoi ton cerveau te fait d
 ## Sources, dans cet ordre
 
 1. **Web et actu (gratuit)** : WebSearch sur l'actualité argent / budget / consommation en France de la semaine (prix, soldes, Noël, impôts, salaires, épargne, inflation, arnaques, nouvelles lois au 1er janvier…), et sur ce qui circule sur Instagram et TikTok côté finance perso francophone.
-2. **Reddit (via Composio, compte `reddit`, lecture seule)** : si la connexion Reddit est active, lis les posts `top` de la semaine de r/vosfinances, r/france, r/AskFrance, r/personalfinance, r/Frugal, et cherche (REDDIT_SEARCH_ACROSS_SUBREDDITS) « budget », « fin de mois », « dépenses », « épargne ». Repère les questions et les galères qui reviennent. Si la connexion n'est pas active, saute cette étape et dis-le.
+2. **Reddit (via Composio, account `reddit_shader-hame`, lecture seule)** : si la connexion Reddit est active, lis les posts `top` de la semaine de r/vosfinances, r/france, r/AskFrance, r/personalfinance, r/Frugal, et cherche (REDDIT_SEARCH_ACROSS_SUBREDDITS) « budget », « fin de mois », « dépenses », « épargne ». Repère les questions et les galères qui reviennent. Fais les appels un par un. Si Reddit répond 429 (trop de requêtes), ne relance pas en boucle : un seul nouvel essai plus tard, sinon saute l'étape et dis-le. Si la connexion n'est pas active, saute cette étape et dis-le.
 3. **Instagram / TikTok (payant, seulement si l'utilisateur l'a autorisé dans sa demande)** : `vidiq_instagram_tiktok_outlier_search` sur la finance perso francophone pour voir quels formats et accroches explosent.
 
 ## Ce que tu dois rendre
