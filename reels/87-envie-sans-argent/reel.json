@@ -1,0 +1,176 @@
+{
+ "scenes": [
+  {
+   "title": [
+    "COMPTE VIDE…",
+    [
+     "ET ENVIE DE TOUT.",
+     "o"
+    ]
+   ],
+   "voice": "Ton compte est vide… et c'est pile là que tu rêves de partir en vacances.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "headhands",
+     "mood": -1
+    },
+    {
+     "type": "bubble",
+     "text": "Solde : 3 € 😩",
+     "color": "r",
+     "x": 540,
+     "y": 700,
+     "size": 46,
+     "at": 0.15,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "cycle": [
+      "✈️",
+      "🏝️",
+      "🍕",
+      "🎢"
+     ],
+     "every": 0.45,
+     "x": 830,
+     "y": 1000,
+     "size": 110,
+     "at": 0.45
+    }
+   ],
+   "dur": 4.68
+  },
+  {
+   "title": [
+    "ET CE N'EST",
+    [
+     "PAS UN HASARD.",
+     "o"
+    ]
+   ],
+   "voice": "Et ce n'est pas un hasard. Ce que tu ne peux pas avoir, ton cerveau le veut encore plus.",
+   "els": [
+    {
+     "type": "brain",
+     "x": 540,
+     "y": 920,
+     "s": 0.85,
+     "pop": false
+    },
+    {
+     "type": "blob",
+     "x": 540,
+     "y": 930,
+     "color": "o",
+     "at": 0.1,
+     "sfx": "pop"
+    },
+    {
+     "type": "bubble",
+     "text": "Je le veux ! 🤩",
+     "color": "o",
+     "x": 540,
+     "y": 650,
+     "at": 0.35,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "🔒",
+     "x": 820,
+     "y": 1180,
+     "size": 110,
+     "at": 0.55,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 6.28
+  },
+  {
+   "title": [
+    "MAIS LE VRAI PIÈGE,",
+    [
+     "C'EST ÇA.",
+     "o"
+    ]
+   ],
+   "voice": "Mais le vrai piège, c'est ça : après des semaines à te priver, tu te dis « je le mérite »… et tu dépenses ce que tu n'as pas.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1330,
+     "s": 1.0,
+     "pop": false,
+     "pose": "point",
+     "mood": 1
+    },
+    {
+     "type": "bubble",
+     "text": "Je le mérite ! 💳",
+     "x": 540,
+     "y": 700,
+     "size": 46,
+     "at": 0.3,
+     "sfx": "pop"
+    },
+    {
+     "type": "emoji",
+     "char": "📉",
+     "x": 830,
+     "y": 1000,
+     "size": 110,
+     "at": 0.7,
+     "sfx": "pop"
+    }
+   ],
+   "dur": 8.42
+  },
+  {
+   "title": [
+    "CE QUE TU VEUX VRAIMENT :",
+    [
+     "RESPIRER.",
+     "o"
+    ]
+   ],
+   "voice": "L'astuce : ce que tu veux vraiment, c'est souffler. Un pique-nique ou une journée ailleurs suffit souvent. Envoie ça à quelqu'un qui en a besoin.",
+   "els": [
+    {
+     "type": "fig",
+     "x": 540,
+     "y": 1180,
+     "s": 1.0,
+     "pop": false,
+     "pose": "armsup"
+    },
+    {
+     "type": "bubble",
+     "text": "Pique-nique 🧺☀️",
+     "color": "g",
+     "x": 540,
+     "y": 680,
+     "size": 46,
+     "at": 0.12,
+     "sfx": "pop"
+    },
+    {
+     "type": "button",
+     "y": 1330,
+     "at": 0.72,
+     "sfx": "pop",
+     "text": "📤 PARTAGE-LE"
+    }
+   ],
+   "dur": 9.25
+  }
+ ],
+ "music": 0,
+ "short": true
+}
