@@ -1,0 +1,3 @@
+Déposer ici voix.mp3 (voix-off ElevenLabs) avant le rendu.
+Polices : Inter / Inter Display installées sur la machine, ou fichiers .otf dans public/fonts/
+(Inter-Medium, Inter-SemiBold, Inter-Bold, InterDisplay-Bold, InterDisplay-Black).

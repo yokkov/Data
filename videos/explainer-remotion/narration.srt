@@ -1,0 +1,179 @@
+1
+00:00:00,400 --> 00:00:02,120
+Quel écran iPhone poser ?
+
+2
+00:00:02,120 --> 00:00:03,900
+Celui que votre client attend !
+
+3
+00:00:03,900 --> 00:00:05,620
+Le bon choix dépend de son usage,
+
+4
+00:00:05,620 --> 00:00:06,780
+pas juste du stock.
+
+5
+00:00:06,780 --> 00:00:08,040
+LCD ou OLED ?
+
+6
+00:00:08,040 --> 00:00:10,120
+Le LCD est éclairé par l'arrière.
+
+7
+00:00:10,120 --> 00:00:12,720
+Plus épais, noirs grisés, mais l'image ne clignote
+
+8
+00:00:12,720 --> 00:00:13,240
+pas.
+
+9
+00:00:13,240 --> 00:00:15,340
+Le OLED allume chaque pixel.
+
+10
+00:00:15,340 --> 00:00:17,580
+Noirs profonds, module plus fin.
+
+11
+00:00:17,580 --> 00:00:20,900
+En compatible, LCD Incell ou LTPS,
+
+12
+00:00:20,900 --> 00:00:21,840
+le plus épais.
+
+13
+00:00:21,840 --> 00:00:23,880
+Hard OLED support rigide.
+
+14
+00:00:23,880 --> 00:00:25,880
+Soft OLED souple et fin,
+
+15
+00:00:25,880 --> 00:00:27,340
+au plus proche de l'origine.
+
+16
+00:00:27,340 --> 00:00:29,280
+Vous posez un LCD sur un iPhone OLED,
+
+17
+00:00:29,280 --> 00:00:31,180
+annoncez trois choses.
+
+18
+00:00:31,180 --> 00:00:34,360
+L'autonomie, la luminosité auto à tester,
+
+19
+00:00:34,360 --> 00:00:36,760
+et l'épaisseur à vérifier avant de coller.
+
+20
+00:00:36,760 --> 00:00:38,020
+La découpe caméra.
+
+21
+00:00:38,020 --> 00:00:40,040
+Trop petite, elle gêne Face ID.
+
+22
+00:00:40,040 --> 00:00:42,680
+Testez-le en pleine lumière, puis dans la pénombre.
+
+23
+00:00:42,680 --> 00:00:43,340
+Les gammes :
+
+24
+00:00:43,340 --> 00:00:44,260
+ReLife :
+
+25
+00:00:44,260 --> 00:00:46,360
+L'écran d'origine avec vitre neuve.
+
+26
+00:00:46,360 --> 00:00:48,420
+BOLT, le meilleur compatible.
+
+27
+00:00:48,420 --> 00:00:50,960
+SPARK, le LTPS accessible.
+
+28
+00:00:50,960 --> 00:00:51,680
+PRIME :
+
+29
+00:00:51,680 --> 00:00:54,720
+« Pièce réutilisée » au lieu de « Pièce inconnue ».
+
+30
+00:00:54,720 --> 00:00:56,540
+Trois questions, dans l'ordre.
+
+31
+00:00:56,540 --> 00:00:57,600
+Téléphone récent ?
+
+32
+00:00:57,600 --> 00:00:58,160
+ReLife.
+
+33
+00:00:58,160 --> 00:00:59,940
+Exigeant sur l'image ?
+
+34
+00:00:59,940 --> 00:01:00,740
+BOLT.
+
+35
+00:01:00,740 --> 00:01:02,400
+« Pièce inconnue » le gêne ?
+
+36
+00:01:02,400 --> 00:01:03,220
+PRIME.
+
+37
+00:01:03,220 --> 00:01:03,940
+Sinon :
+
+38
+00:01:03,940 --> 00:01:04,720
+SPARK.
+
+39
+00:01:04,720 --> 00:01:05,660
+En atelier :
+
+40
+00:01:05,660 --> 00:01:06,900
+notez ce qui marche.
+
+41
+00:01:06,900 --> 00:01:08,020
+Débranchez la batterie.
+
+42
+00:01:08,020 --> 00:01:09,980
+Gardez l'ancien écran pour le True Tone,
+
+43
+00:01:09,980 --> 00:01:11,880
+et testez en blanc, gris,
+
+44
+00:01:11,880 --> 00:01:12,620
+puis noir.
+
+45
+00:01:12,620 --> 00:01:15,540
+Un conseil clair, un client rassuré !
