@@ -28,6 +28,10 @@ Chaque sujet vit ou meurt sur son hook : la personne décide en 1 seconde si ell
 - ne ment pas et ne promet rien que la vidéo ne tient pas.
 Prévois aussi une **relance au milieu** (une phrase qui relance l'attention vers la moitié, ex. « et c'est là que ça devient vicieux ») et une **fin qui donne envie d'enregistrer ou de commenter**.
 
+## Budget de tokens (demande de l'utilisateur)
+
+Au maximum **5 recherches web** et **2 appels Reddit** par veille. Ne lis pas de pages entières : les résultats de recherche suffisent, sauf pour vérifier une source précise (1 page max). Rapport court : pas plus de 120 lignes.
+
 ## Sources, dans cet ordre
 
 1. **Web et actu (gratuit)** : WebSearch sur l'actualité argent / budget / consommation en France de la semaine (prix, soldes, Noël, impôts, salaires, épargne, inflation, arnaques, nouvelles lois au 1er janvier…), et sur ce qui circule sur Instagram et TikTok côté finance perso francophone.
