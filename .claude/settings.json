@@ -27,8 +27,14 @@
   },
   "enabledPlugins": {
     "ecc@ecc": true,
-    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
-    "instagram-agent@instagram-agent-skill": true,
-    "astryx@astryx": true
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
+    "instagram-agent@instagram-agent-skill": false,
+    "astryx@astryx": false
+  },
+  "permissions": {
+    "deny": [
+      "Read(./annuaire/supabase/seed.sql)",
+      "Read(./tableau/package-lock.json)"
+    ]
   }
 }
