@@ -52,7 +52,7 @@ Réglages facultatifs dans l'onglet **Variables** : `MARGE_MIN`, `MARGE_BON`, `M
 ### Avis IA (optionnel)
 Avec le secret `ANTHROPIC_API_KEY`, chaque alerte retenue est relue par Claude avant l'envoi. L'alerte gagne une ligne **🤖 Avis IA** (✅ bon plan, ⚠️ prudence, 🚩 arnaque probable) et, si besoin, les points **À vérifier**. Une annonce jugée hors sujet (coque, boîte vide, échange…) n'est pas envoyée. Si l'IA ne répond pas, l'alerte part quand même, sans l'avis.
 
-- Clé officielle : [platform.claude.com](https://platform.claude.com), modèle `claude-opus-5-5` par défaut.
+- Clé officielle : [platform.claude.com](https://platform.claude.com), modèle `claude-haiku-5-5` par défaut (le moins cher ; pour un avis plus fin, mets la variable `IA_MODEL` à `claude-sonnet-5-5` ou `claude-opus-5-5`).
 - Autre fournisseur compatible avec l'API Anthropic : ajoute les **variables** `ANTHROPIC_BASE_URL` (ex. `https://apinex.bond`) et `IA_MODEL` (nom du modèle chez ce fournisseur, ex. `claude-opus-5.5`).
 
 Seules les alertes réellement envoyées sont analysées (au plus `MAX_ALERTS_PER_RUN` appels par passage).

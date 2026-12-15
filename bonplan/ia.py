@@ -11,7 +11,7 @@ import anthropic
 
 from bonplan.models import Evaluation
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"  # tri court et répétitif : le modèle le moins cher suffit
 DEFAULT_BASE_URL = "https://api.anthropic.com"
 REQUEST_TIMEOUT_SECONDS = 60.0
 MAX_RETRIES = 1
