@@ -1,9 +1,6 @@
 name: Alertes bons plans iPhone
 
 on:
-  schedule:
-    # Toutes les 15 minutes (GitHub peut retarder les tâches planifiées).
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
