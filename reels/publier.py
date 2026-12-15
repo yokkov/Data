@@ -5,7 +5,7 @@ Usage : python3 publier.py <dossier> <sha-complet-du-commit>
 Exemple : python3 publier.py 87-envie-sans-argent e7344d3b8d72aa642abb8f5ddf07f36885f5d90f
 
 Variables d'environnement (à mettre dans l'environnement, jamais dans le code) :
-  COMPOSIO_API_KEY         clé API Composio
+  COMPOSIO_API_KEY         facultatif : la clé est ajoutée par le réseau (défaut « proxy-injected »)
   COMPOSIO_IG_ACCOUNT_ID   identifiant du compte connecté instagram_ozonic-sprang
 
 Affiche une seule ligne : « OK <lien> » ou « ECHEC : <raison> ».
@@ -56,7 +56,7 @@ def call_composio(slug, arguments):
         COMPOSIO_EXECUTE + slug,
         data=body,
         method="POST",
-        headers={"x-api-key": os.environ["COMPOSIO_API_KEY"], "Content-Type": "application/json"},
+        headers={"x-api-key": os.environ.get("COMPOSIO_API_KEY", "proxy-injected"), "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(request, timeout=180) as response:
         result = json.loads(response.read().decode("utf-8"))
