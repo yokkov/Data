@@ -1,0 +1,15 @@
+
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton,sans-serif;color:#F6F1E7}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+#top{position:absolute;left:0;top:0;width:1080px;height:800px;background:linear-gradient(180deg,rgba(20,41,29,.85) 0%,rgba(20,41,29,.55) 55%,rgba(20,41,29,0) 100%)}
+.brand{position:absolute;top:120px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.6)}
+#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);opacity:0}
+

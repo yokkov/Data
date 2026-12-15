@@ -1,0 +1,134 @@
+{
+ "titre": "Ton cerveau s'allume avant l'achat",
+ "date": "2026-12-14",
+ "slug": "cerveau-achat",
+ "scenes": [
+  {
+   "image": "The small white character from the reference holds ONE smartphone in one hand, excited, with small glowing golden sparkles bursting around its head.",
+   "mouvement": "(clip déjà fait)",
+   "voix": "Ce petit frisson quand tu cliques sur « commander » ? C'est ton cerveau qui te récompense… avant même d'avoir acheté.",
+   "textes": [
+    {
+     "html": "LE PLAISIR,<br><g>C'EST AVANT</g>",
+     "top": 180,
+     "taille": 130,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "avant même d'avoir acheté",
+     "top": 460,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.6
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference stands in front of a large white medical MRI scanner machine, looking at it curiously.",
+   "mouvement": "(clip déjà fait)",
+   "voix": "En 2007, des chercheurs de Stanford observent le cerveau de volontaires pendant qu'ils font du shopping, dans un scanner.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 2007 · STANFORD",
+     "top": 180,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 0.1
+    },
+    {
+     "html": "SHOPPING<br><g>DANS UN SCANNER</g>",
+     "top": 240,
+     "taille": 110,
+     "anim": "pop",
+     "t": 2.5
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference stands next to a floating glowing golden translucent hologram of a human brain, holding a small shopping bag.",
+   "mouvement": "(clip déjà fait)",
+   "voix": "Quand un produit leur plaît, une zone du plaisir s'allume. Et rien qu'en la regardant, les chercheurs peuvent prédire qui va acheter.",
+   "textes": [
+    {
+     "html": "ZONE DU PLAISIR : <g>ON</g>",
+     "top": 190,
+     "taille": 100,
+     "anim": "pop",
+     "t": 1.5
+    },
+    {
+     "html": "= on peut prédire l'achat",
+     "top": 320,
+     "taille": 54,
+     "petit": true,
+     "anim": "show",
+     "t": 3.7
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference stands next to a floating glowing red translucent hologram of a human brain, looking at a giant blank price tag, recoiling slightly.",
+   "mouvement": "(clip déjà fait)",
+   "voix": "Quand le prix paraît trop élevé, c'est une zone liée à la douleur qui réagit. L'achat se joue entre ce plaisir et cette douleur… pas sur un calcul.",
+   "textes": [
+    {
+     "html": "PRIX TROP ÉLEVÉ",
+     "top": 190,
+     "taille": 100,
+     "anim": "show",
+     "t": 0.3
+    },
+    {
+     "html": "= <r>DOULEUR</r>",
+     "top": 310,
+     "taille": 110,
+     "anim": "pop",
+     "t": 2.7
+    },
+    {
+     "html": "plaisir contre douleur, pas un calcul",
+     "top": 450,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 4.9
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference holds ONE smartphone calmly, a golden hourglass standing on the floor beside it.",
+   "mouvement": "(clip déjà fait)",
+   "voix": "L'astuce : la règle des 48 heures. Mets l'article dans ton panier, et attends deux jours. Si l'envie est retombée, c'était juste la dopamine.",
+   "textes": [
+    {
+     "html": "RÈGLE DES <g>48 H</g>",
+     "top": 190,
+     "taille": 120,
+     "anim": "pop",
+     "t": 0.8
+    },
+    {
+     "html": "dans le panier… et tu attends 2 jours",
+     "top": 340,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 2.9
+    },
+    {
+     "html": "l'envie retombe ? c'était la dopamine",
+     "top": 420,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.4
+    }
+   ]
+  }
+ ],
+ "legende": "Ce petit frisson quand tu cliques sur « commander » ? Ton cerveau te récompense… avant même d'avoir acheté. 🧠✨\n\nEn 2007, des chercheurs de Stanford (Knutson et ses collègues) observent le cerveau de volontaires qui font du shopping dans un scanner. Quand un produit leur plaît, une zone du plaisir s'allume, et rien qu'en la regardant, on peut prédire qui va acheter. Quand le prix paraît trop élevé, c'est une zone liée à la douleur qui réagit.\n\nL'achat se joue entre ce plaisir et cette douleur… pas sur un calcul.\n\n✅ L'astuce : la règle des 48 heures. Mets l'article dans ton panier, et attends deux jours. Si l'envie est retombée, c'était juste la dopamine.\n\nEt toi, combien d'articles dorment dans ton panier en ce moment ? 👇\n\n📌 Enregistre ce Reel pour ta prochaine envie d'achat.\n\n#argent #budget #epargne #financespersonnelles #psychologie #consommation #shopping #astuceargent #le25dumois"
+}

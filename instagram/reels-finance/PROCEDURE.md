@@ -5,6 +5,17 @@ Ne plus jamais publier sur @pourquoitufaisca2026 (demande de l'utilisateur, 6 d�
 
 On suit `instagram/reels/PROCEDURE.md` (mêmes outils, même style « Choc + karaoké »), avec ces différences :
 
+## Méthode rapide (économise les tokens) : `outils-reel/reel.py`
+
+Tout le Reel se décrit dans **un seul fichier `reel.json`** (exemple complet : `2026-12-14-cerveau-achat/reel.json`). Ne pas réécrire de HTML, de build.sh ni de code de vérif à la main.
+
+1. `python3 outils-reel/reel.py nouveau AAAA-MM-JJ-slug` puis remplir `reel.json` (5 scènes : image, mouvement, voix, textes ; légende).
+2. `reel.py images <dossier>` puis `reel.py verif <dossier> images` (regarder `verif/images.jpg` : aucun visage).
+3. `reel.py clips <dossier>` puis `reel.py verif <dossier> clips` ; refaire une scène avec `reel.py clips <dossier> 3 --strict`.
+4. `reel.py voix-code <dossier>` : coller chaque bloc dans COMPOSIO_REMOTE_WORKBENCH (bloc final = lien du zip), puis `reel.py voix-import <dossier> <lien>`.
+5. `reel.py montage <dossier>` (fait aussi `verif/final.jpg` et le volume), `reel.py legende <dossier>`, commit + push.
+6. Après le ok : `reel.py publier <dossier>` donne les arguments exacts d'INSTAGRAM_POST_IG_USER_MEDIA.
+
 ## Sujet et dossier
 - Sujet du jour : `instagram/reels-finance/planning.md` (date de Paris). **S'il n'y a pas de ligne pour la date du jour, ne rien faire** (rythme d'un jour sur deux à partir du 21 décembre). Si la ligne du jour est déjà « prêt » ou « publié », ne rien refaire.
 - Dossier : `instagram/reels-finance/AAAA-MM-JJ-sujet/`.
