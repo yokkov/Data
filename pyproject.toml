@@ -3,7 +3,8 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.coverage.run]
-source = ["bonplan"]
+source = ["bonplan", "domaines"]
+omit = ["domaines/__main__.py"]
 
 [tool.coverage.report]
 fail_under = 80

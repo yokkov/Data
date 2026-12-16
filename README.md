@@ -89,3 +89,11 @@ DRY_RUN=1 python -m bonplan     # scan local, affiche les alertes sans les envoy
 ```
 
 Structure : `bonplan/sources/` (eBay, Vinted) → `catalog.py` (modèle + cote) → `scoring.py` (marge, note, drapeaux) → `formatter.py` (message) → `telegram.py` (envoi). `state.py` évite d'envoyer deux fois la même annonce. `journal.py` garde les annonces notées des 48 dernières heures pour le tableau de bord.
+
+## Préfiltre de domaines expirés
+
+`domaines/` prépare une shortlist pour le bot « Chasseur de Domaines Expirés » (fichiers DropCatch, liste `.fr`, page WebExpire). Il n'achète rien et ne se connecte pas. Mode d'emploi : [`domaines/README.md`](domaines/README.md).
+
+```bash
+python -m domaines --sans-vus export.bin page.html dropcatch.txt
+```
