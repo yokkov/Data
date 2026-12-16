@@ -19,6 +19,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-13 | Ton cerveau s'allume avant l'achat, pas après (dopamine et règle des 48 h) | Knutson et al., 2007 (Neuron) | publié 14/12 20:33 — https://www.instagram.com/reel/Dg8Nn4XA-27/ |
 | 2026-12-14 | Biais du présent : pourquoi épargner « plus tard » ne marche jamais | Laibson, 1997 ; Thaler & Benartzi, 2004 | à faire |
 | 2026-12-15 | Épargne automatique : le plan qui a fait passer l'épargne de 3,5 % à 13,6 % | Thaler & Benartzi, 2004 (Journal of Political Economy) | à faire |
+| 2026-12-16 (tendance) | La moyenne te ment : 581 € de budget de Noël en moyenne, 400 € en médiane (norme sociale) | Schultz et al., 2007 (Psychological Science) ; baromètre Cofidis/CSA 2026 | à faire |
 | 2026-12-16 | L'effet leurre : la 3e offre qui sert juste à te faire choisir la plus chère | Huber, Payne & Puto, 1982 (Journal of Consumer Research) | à faire |
 | 2026-12-17 | Pourquoi tu gardes un abonnement inutile (biais du statu quo) | Samuelson & Zeckhauser, 1988 | à faire |
 | 2026-12-18 | Perdre 50 € fait plus mal que gagner 50 € fait plaisir (aversion à la perte) | Kahneman & Tversky, 1979 (Econometrica) | à faire |

@@ -1,0 +1,149 @@
+{
+ "titre": "La moyenne te ment",
+ "date": "2026-12-16",
+ "slug": "moyenne-noel",
+ "scenes": [
+  {
+   "image": "The small white character from the reference stands next to a tall wobbly stack of wrapped Christmas gift boxes with red and gold ribbons, one hand raised in surprise.",
+   "mouvement": "stands still next to the stack of gifts; the gift stack wobbles slightly and tiny golden sparkles drift down.",
+   "voix": "On te dit 581 euros pour Noël. Mais la moitié des Français dépense moins de 400 euros.",
+   "textes": [
+    {
+     "html": "LA MOYENNE<br><g>TE MENT</g>",
+     "top": 180,
+     "taille": 130,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "581 € pour Noël ? vraiment ?",
+     "top": 460,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 2.4
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference stands between two columns of shiny gold coins: one very tall column and one medium column, pointing at the medium one.",
+   "mouvement": "points at the medium column of coins; the coins glint softly.",
+   "voix": "Pourquoi cet écart ? Quelques très gros budgets tirent la moyenne vers le haut. La médiane, c'est ce que dépense vraiment le Français du milieu.",
+   "textes": [
+    {
+     "html": "MOYENNE : <g>581 €</g>",
+     "top": 190,
+     "taille": 100,
+     "anim": "pop",
+     "t": 1.5
+    },
+    {
+     "html": "MÉDIANE : <g>400 €</g>",
+     "top": 310,
+     "taille": 100,
+     "anim": "pop",
+     "t": 5.0
+    },
+    {
+     "html": "le Français du milieu",
+     "top": 440,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 6.3
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference stands next to a small white house with warmly glowing windows and a large glowing light bulb floating above it.",
+   "mouvement": "stands still; the light bulb above the house glows brighter and dimmer slowly.",
+   "voix": "Et c'est là que ça devient vicieux. En 2007, des chercheurs américains montrent à des foyers leur consommation d'électricité, comparée à la moyenne du quartier.",
+   "textes": [
+    {
+     "html": "<r>LE PIÈGE</r>",
+     "top": 190,
+     "taille": 120,
+     "anim": "pop",
+     "t": 0.2
+    },
+    {
+     "html": "EXPÉRIENCE · 2007 · CALIFORNIE",
+     "top": 340,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 2.6
+    },
+    {
+     "html": "ta conso vs celle du quartier",
+     "top": 410,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.5
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference climbs a short golden staircase reaching up toward a glowing number-free golden target ring floating above.",
+   "mouvement": "slowly lifts one foot onto the next golden step; the golden target ring glows softly.",
+   "voix": "Ceux qui consommaient moins que la moyenne se mettent à consommer plus, pour s'en rapprocher. À Noël, c'est pareil : 581 euros devient une cible.",
+   "textes": [
+    {
+     "html": "SOUS LA MOYENNE ?",
+     "top": 190,
+     "taille": 100,
+     "anim": "show",
+     "t": 0.3
+    },
+    {
+     "html": "TU <r>DÉPENSES PLUS</r>",
+     "top": 310,
+     "taille": 100,
+     "anim": "pop",
+     "t": 2.6
+    },
+    {
+     "html": "la moyenne devient une cible",
+     "top": 440,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 6.0
+    }
+   ]
+  },
+  {
+   "image": "The small white character from the reference holds a small open white notepad in one hand and a yellow pencil in the other hand, writing on the notepad, with one small wrapped gift box at its feet. It holds nothing else, no cup.",
+   "mouvement": "writes slowly on the notepad with the pencil.",
+   "voix": "L'astuce : fixe ton budget de Noël avant de lire les sondages, ou d'entrer dans un magasin. Et si tu te compares, fais-le à la médiane. Pas à la moyenne.",
+   "textes": [
+    {
+     "html": "TON CHIFFRE <g>D'ABORD</g>",
+     "top": 190,
+     "taille": 110,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "avant les sondages et les magasins",
+     "top": 340,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 2.6
+    },
+    {
+     "html": "compare-toi à la médiane",
+     "top": 420,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.6
+    }
+   ]
+  }
+ ],
+ "legende": "On te dit 581 € pour Noël… mais la moitié des Français dépense moins de 400 €. 🎄\n\nPourquoi un tel écart ? Quelques très gros budgets tirent la moyenne vers le haut. La médiane, elle, c'est ce que dépense vraiment le Français du milieu (baromètre Cofidis/CSA 2026).\n\n🧠 Et c'est là que c'est vicieux : en 2007, des chercheurs (Schultz, Cialdini et leurs collègues) montrent à des foyers californiens leur consommation d'électricité comparée à la moyenne du quartier. Ceux qui consommaient moins… se mettent à consommer plus, pour s'en rapprocher. À Noël, c'est pareil : la moyenne devient une cible.\n\n✅ L'astuce : fixe ton budget de Noël AVANT de lire les sondages ou d'entrer dans un magasin. Et si tu te compares, fais-le à la médiane, pas à la moyenne.\n\nEt toi, ton budget de Noël, il est au-dessus ou en dessous de 400 € ? 👇\n\n📌 Enregistre ce Reel avant tes derniers achats.\n\n#argent #budget #noel #cadeauxdenoel #financespersonnelles #psychologie #consommation #astuceargent #le25dumois"
+}
