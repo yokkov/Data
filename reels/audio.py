@@ -315,7 +315,11 @@ def main():
             else:
                 add(fx, FX[ev["type"]](ev), at)
     variant = reel.get("music", int(d.name[:2]) if d.name[:2].isdigit() else 0)
-    mus = music(total, variant, drums=not reel.get("nodrums"))
+    if reel.get("musique"):  # musique fournie (fichier MP3), bouclée puis coupée à la durée de la vidéo
+        mus = load_voice(d / reel["musique"]).astype(np.float64)
+        mus = np.resize(mus, n) if len(mus) < n else mus[:n]
+    else:
+        mus = music(total, variant, drums=not reel.get("nodrums"))[:n]
     mus /= np.abs(mus).max() + 1e-9
     mix = mus * 0.16 * env(n, 0.3, 1.2) + fx * 0.55 + voice * 0.95
     mix /= max(1.0, np.abs(mix).max() / 0.95)
