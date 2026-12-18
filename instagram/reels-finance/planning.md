@@ -22,6 +22,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-16 (tendance) | La moyenne te ment : 581 € de budget de Noël en moyenne, 400 € en médiane (norme sociale) | Schultz et al., 2007 (Psychological Science) ; baromètre Cofidis/CSA 2026 | publié 17/12 20:59 — https://www.instagram.com/reel/DhD-_sguI-q/ |
 | 2026-12-16 | L'effet leurre : la 3e offre qui sert juste à te faire choisir la plus chère | Huber, Payne & Puto, 1982 (Journal of Consumer Research) | à faire |
 | 2026-12-17 | Pourquoi tu gardes un abonnement inutile (biais du statu quo) | Samuelson & Zeckhauser, 1988 | à faire |
+| 2026-12-18 (tendance) | Ta paie arrive trop tôt : 5 semaines à tenir, découpe-la en enveloppes | Soman & Cheema, 2011 (Journal of Marketing Research) | à faire |
 | 2026-12-18 | Perdre 50 € fait plus mal que gagner 50 € fait plaisir (aversion à la perte) | Kahneman & Tversky, 1979 (Econometrica) | à faire |
 | 2026-12-19 | Faire ses courses le ventre vide te fait acheter plus | Xu, Schwarz & Wyer, 2015 (PNAS) | à faire |
 | 2026-12-20 | Payer d'avance rend la dépense moins douloureuse (la « douleur de payer ») | Prelec & Loewenstein, 1998 (Marketing Science) | à faire |
