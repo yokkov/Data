@@ -1,0 +1,151 @@
+{
+ "titre": "Ta paie arrive trop tôt",
+ "date": "2026-12-18",
+ "slug": "paie-5-semaines-b2",
+ "scenes": [
+  {
+   "image": "The glossy black stick figure from the reference stands next to a small decorated Christmas tree with a few wrapped gifts at its base, holding a thick fan of green banknotes in one hand and looking at it.",
+   "mouvement": "slowly fans the banknotes with its hand; tiny golden sparkles drift down near the Christmas tree.",
+   "voix": "Ta paie tombe avant Noël ? La prochaine arrive fin janvier. Ça fait cinq semaines à tenir.",
+   "textes": [
+    {
+     "html": "TA PAIE<br><g>ARRIVE TROP TÔT</g>",
+     "top": 180,
+     "taille": 120,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "la prochaine : fin janvier",
+     "top": 460,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.4
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference stands next to one very large single cube-shaped block of green banknotes tied with a paper band, the block is taller than the figure, one hand resting on it.",
+   "mouvement": "rests its hand on the big block of banknotes; a few banknotes flutter off the top.",
+   "voix": "Cinq semaines à tenir avec un seul gros montant. Et quand l'argent reste en un seul bloc, il part plus vite.",
+   "textes": [
+    {
+     "html": "5 SEMAINES<br><g>À TENIR</g>",
+     "top": 190,
+     "taille": 110,
+     "anim": "pop",
+     "t": 0.3
+    },
+    {
+     "html": "un seul bloc = ça part plus vite",
+     "top": 450,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 4.0
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference stands next to a small yellow construction helmet and a wooden wheelbarrow filled with shiny golden coins.",
+   "mouvement": "stands still next to the wheelbarrow; the golden coins glint softly.",
+   "voix": "Et le vrai piège, ce n'est pas Noël. C'est la mi-janvier, quand il ne reste plus rien. En deux mille onze, des chercheurs ont suivi des ouvriers payés chaque semaine, en Inde.",
+   "textes": [
+    {
+     "html": "LE VRAI PIÈGE ?",
+     "top": 180,
+     "taille": 100,
+     "anim": "show",
+     "t": 0.2
+    },
+    {
+     "html": "<r>MI-JANVIER</r>",
+     "top": 290,
+     "taille": 110,
+     "anim": "pop",
+     "t": 1.8
+    },
+    {
+     "html": "EXPÉRIENCE · 2011 · INDE",
+     "top": 440,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    },
+    {
+     "html": "ouvriers payés chaque semaine",
+     "top": 510,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 6.8
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference stands behind a low dark table with two identical open kraft paper envelopes side by side, each holding a few golden coins, pointing at them.",
+   "mouvement": "points slowly at the two envelopes; the coins glint softly.",
+   "voix": "Ceux dont l'argent mis de côté était réparti en deux enveloppes ont plus épargné que ceux qui le gardaient en un seul bloc.",
+   "textes": [
+    {
+     "html": "<g>2 ENVELOPPES</g>",
+     "top": 190,
+     "taille": 110,
+     "anim": "pop",
+     "t": 1.0
+    },
+    {
+     "html": "épargnent plus qu'un seul bloc",
+     "top": 330,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 3.8
+    },
+    {
+     "html": "Soman &amp; Cheema · 2011",
+     "top": 410,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 5.8
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference stands in front of a row of five small identical golden pots lined up on the floor, holding one shiny golden coin above the first pot.",
+   "mouvement": "lowers the golden coin slowly toward the first golden pot.",
+   "voix": "L'astuce : le jour de ta paie, enlève le loyer et les factures, et divise le reste par cinq. Un virement par semaine, pas tout d'un coup.",
+   "textes": [
+    {
+     "html": "après loyer et factures",
+     "top": 190,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 1.5
+    },
+    {
+     "html": "DIVISE PAR <g>5</g>",
+     "top": 270,
+     "taille": 120,
+     "anim": "pop",
+     "t": 3.6
+    },
+    {
+     "html": "un virement par semaine",
+     "top": 420,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 6.2
+    }
+   ]
+  }
+ ],
+ "legende": "Ta paie tombe avant Noël ? La prochaine arrive fin janvier : ça fait 5 semaines à tenir. 🎄💸\n\nQuand la paie est avancée avant les fêtes, tout le gros montant arrive d'un seul coup. Et un gros montant d'un seul bloc part plus vite.\n\n🧠 En 2011, Soman et Cheema ont suivi des ouvriers payés chaque semaine, sur un chantier en Inde. Ceux dont l'argent mis de côté était réparti en deux enveloppes ont plus épargné que ceux qui le gardaient en un seul bloc.\n\n✅ L'astuce : le jour de ta paie, enlève le loyer et les factures, divise le reste par 5, et fais-toi un virement par semaine vers ton compte courant.\n\nEt toi, ta paie tombe quand ce mois-ci ? 👇\n\n📌 Enregistre ce Reel pour le jour de ta paie.\n\n#argent #budget #salaire #noel #financespersonnelles #psychologie #astuceargent #epargne #le25dumois",
+ "style": "b2"
+}

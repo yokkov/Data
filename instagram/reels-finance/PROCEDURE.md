@@ -14,6 +14,7 @@ Tout le Reel se décrit dans **un seul fichier `reel.json`** (exemple complet : 
 3. `reel.py clips <dossier>` puis `reel.py verif <dossier> clips` ; refaire une scène avec `reel.py clips <dossier> 3 --strict`.
 4. `reel.py voix-code <dossier>` : coller chaque bloc dans COMPOSIO_REMOTE_WORKBENCH (bloc final = lien du zip), puis `reel.py voix-import <dossier> <lien>`.
 5. `reel.py montage <dossier>` (fait aussi `verif/final.jpg` et le volume), `reel.py legende <dossier>`, commit + push.
+Style graphique : `"style": "b2"` dans reel.json = silhouettes noires brillantes sur fond sombre (choisi le 18/12) ; sans cette clé, le bonhomme blanc historique. Si un plan b2 déforme la tête, utiliser `reel.py clips <dossier> N --fixe` (plan fixe avec zoom lent, sans IA).
 6. Après le ok : `reel.py publier <dossier>` donne les arguments exacts d'INSTAGRAM_POST_IG_USER_MEDIA.
 
 ## Sujet et dossier

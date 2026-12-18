@@ -37,6 +37,28 @@ B_STRICT = ("Smooth 3D animation, static camera. The small glossy white characte
             "and a long golden tuft of hair on its head. ")
 T = " The character never grows a face and stays standing in the same place. The hair tuft sways gently."
 
+# Styles graphiques : "bonhomme" (défaut, historique) et "b2" (silhouettes noires brillantes, choisi le 18/12).
+B2_SUFFIX = (" Keep the same glossy black stick figure look as the reference: smooth polished black figure with a round "
+             "head and thin limbs, NO face, NO eyes, NO mouth at all. Dark charcoal background, warm golden spotlight "
+             "from above, soft reflections on a glossy floor, cinematic 3D render. Vertical 9:16, the subject in the "
+             "lower two thirds, empty dark space at the top for a title. No text, no numbers, no letters.")
+STYLES = {
+    "bonhomme": {"ref": REF, "img_suffix": K, "clip_base": B, "clip_strict": B_STRICT, "clip_tail": T,
+                 "top_rgb": "20,41,29"},
+    "b2": {"ref": os.path.join(ICI, "styles/b2-ref.jpg"), "img_suffix": B2_SUFFIX,
+           "clip_base": ("Smooth 3D animation, static camera, subtle minimal motion. The glossy black stick figure has a "
+                         "completely smooth featureless round head with no eyes, no mouth, no nose and no face at any "
+                         "moment. It "),
+           "clip_strict": ("Smooth 3D animation, static camera. The glossy black stick figure is completely motionless "
+                           "like a statue; its head is a perfectly smooth blank black sphere with no face at all. "),
+           "clip_tail": " The figure never grows a face and stays in the same place. Golden light glints softly.",
+           "top_rgb": "8,8,8"},
+}
+
+
+def style(cfg):
+    return STYLES[cfg.get("style", "bonhomme")]
+
 
 # ---------- utilitaires ----------
 def dossier(arg):
@@ -104,12 +126,13 @@ def cmd_images(args):
     from PIL import Image
     d = dossier(args[0]); cfg = charger(d)
     os.makedirs(os.path.join(d, "img"), exist_ok=True)
-    P = {str(i): s["image"] + K for i, s in enumerate(cfg["scenes"], 1)}
+    st = style(cfg)
+    P = {str(i): s["image"] + st["img_suffix"] for i, s in enumerate(cfg["scenes"], 1)}
     pj = os.path.join(d, "prompts-images.json")
     json.dump(P, open(pj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     nums = [str(n) for n in numeros(args[1:], len(P))]
     with tempfile.TemporaryDirectory() as tmp:   # -I + cwd neutre : rien d'inattendu n'est importé
-        r = subprocess.run([sys.executable, "-I", os.path.join(REELS, "outils-hf/klein.py"), REF,
+        r = subprocess.run([sys.executable, "-I", os.path.join(REELS, "outils-hf/klein.py"), st["ref"],
                             os.path.join(d, "img"), pj] + nums, cwd=tmp, text=True)
     for n in nums:
         raw = [f for f in os.listdir(os.path.join(d, "img")) if f.startswith(f"raw{n}.")]
@@ -125,13 +148,21 @@ def cmd_images(args):
 def cmd_clips(args):
     d = dossier(args[0]); cfg = charger(d)
     strict = "--strict" in args
+    fixe = "--fixe" in args   # plan fixe : zoom lent sur l'image, sans animation IA (aucun risque de visage)
     os.makedirs(os.path.join(d, "clips"), exist_ok=True)
     for n in numeros(args[1:], len(cfg["scenes"])):
         out = os.path.join(d, f"clips/c{n}.mp4")
         if os.path.exists(out):                                   # garde l'ancienne version
             os.makedirs(os.path.join(d, "clips/v1"), exist_ok=True)
             shutil.move(out, os.path.join(d, f"clips/v1/c{n}-{int(time.time())}.mp4"))
-        p = (B_STRICT if strict else B) + cfg["scenes"][n - 1]["mouvement"] + T
+        if fixe:
+            sh(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(d, f"img/{n}.jpg"), "-vf",
+                "scale=1080:1920,zoompan=z='min(zoom+0.0006,1.12)':x='iw/2-(iw/zoom/2)':y='ih*0.62-(ih/zoom/2)'"
+                ":d=120:s=540x960:fps=30", "-t", "4", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", out])
+            print(f"c{n} fixe ok")
+            continue
+        st = style(cfg)
+        p = (st["clip_strict"] if strict else st["clip_base"]) + cfg["scenes"][n - 1]["mouvement"] + st["clip_tail"]
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, "-I", os.path.join(REELS, "outils-hf/wan1.py"),
                                 os.path.join(d, f"img/{n}.jpg"), out, p], cwd=tmp, text=True,
@@ -242,7 +273,7 @@ def html_overlay(cfg, D):
         sc.append(f'<div class="sc" id="s{i}">' + "".join(divs) + "</div>")
         js.append(f"if(k==={i - 1}){{{';'.join(anims)}}}")
     n = len(cfg["scenes"])
-    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}</style></head>
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSS.replace("20,41,29", style(cfg)["top_rgb"])}</style></head>
 <body><div id="stage"><div id="top"></div><div id="end"></div><div class="brand" id="brand">LE 25 DU MOIS</div>
 {''.join(sc)}
 <div class="sc" id="s{n + 1}">
