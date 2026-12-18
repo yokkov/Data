@@ -39,3 +39,7 @@ Composio, compte **`instagram_ruer-sence`** (ig_user_id **29333763639608452**). 
 Avant de publier, vérifier avec `INSTAGRAM_GET_USER_INFO` (ou équivalent) que le compte est bien @le_25_du_mois.
 REELS, share_to_feed true, thumb_offset 1500, puis PUBLISH (max_wait_seconds 120), puis lien du post.
 Heure par défaut : 20 h 30 (Paris), avec send_later.
+
+
+## Hashtags
+Varier les hashtags à chaque publication : ne jamais reprendre le même lot que les Reels précédents (voir `grep '^#' */legende.md`). Garder seulement `#le25dumois` en tag de marque, et choisir 8 autres tags liés au sujet du jour.

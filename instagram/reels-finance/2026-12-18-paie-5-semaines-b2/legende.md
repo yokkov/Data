@@ -12,4 +12,4 @@ Et toi, ta paie tombe quand ce mois-ci ? 👇
 
 📌 Enregistre ce Reel pour le jour de ta paie.
 
-#argent #budget #salaire #noel #financespersonnelles #psychologie #astuceargent #epargne #le25dumois
+#salaire #findemois #gestiondargent #noel2026 #budgetfamille #pouvoirdachat #psychologiedelargent #conseilsfinanciers #le25dumois
