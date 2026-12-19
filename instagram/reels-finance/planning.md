@@ -24,7 +24,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-17 | Pourquoi tu gardes un abonnement inutile (biais du statu quo) | Samuelson & Zeckhauser, 1988 | à faire |
 | 2026-12-18 (tendance) | Ta paie arrive trop tôt : 5 semaines à tenir, découpe-la en enveloppes | Soman & Cheema, 2011 (Journal of Marketing Research) | publié 18/12 20:31 — https://www.instagram.com/reel/DhGgpu2h55q/ |
 | 2026-12-18 | Perdre 50 € fait plus mal que gagner 50 € fait plaisir (aversion à la perte) | Kahneman & Tversky, 1979 (Econometrica) | à faire |
-| 2026-12-19 | Faire ses courses le ventre vide te fait acheter plus | Xu, Schwarz & Wyer, 2015 (PNAS) | à faire |
+| 2026-12-19 | Faire ses courses le ventre vide te fait acheter plus | Xu, Schwarz & Wyer, 2015 (PNAS) | publié 19/12 20:31 — https://www.instagram.com/reel/DhJFXOgsa6h/ |
 | 2026-12-20 | Payer d'avance rend la dépense moins douloureuse (la « douleur de payer ») | Prelec & Loewenstein, 1998 (Marketing Science) | à faire |
 | 2026-12-21 | Le cadeau vaut moins que son prix : la « perte sèche » de Noël | Waldfogel, 1993 (American Economic Review) | à faire |
 | 2026-12-23 | « Plus que 2 en stock » : la rareté qui te fait acheter en urgence | Worchel, Lee & Adewole, 1975 (Journal of Personality and Social Psychology) | à faire |
