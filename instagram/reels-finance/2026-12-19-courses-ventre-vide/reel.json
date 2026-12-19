@@ -1,0 +1,146 @@
+{
+ "titre": "Courses le ventre vide",
+ "date": "2026-12-19",
+ "slug": "courses-ventre-vide",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame, pushes a supermarket shopping cart overflowing with colorful boxes and bottles, one hand on its stomach.",
+   "mouvement": "pushes the overflowing cart slowly forward; a few golden sparkles twinkle above the cart.",
+   "voix": "Tu fais tes courses le ventre vide ? Ton caddie va coûter plus cher. Et pas seulement sur la nourriture.",
+   "textes": [
+    {
+     "html": "COURSES<br><g>LE VENTRE VIDE</g>",
+     "top": 180,
+     "taille": 115,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "ton caddie coûte plus cher",
+     "top": 470,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.6
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame, stands in a supermarket aisle holding a loaf of bread in one hand, with a shelf behind it full of non-food items like candles, mugs and batteries.",
+   "mouvement": "turns its head from the bread toward the shelf of mugs and candles; golden light glints on the shelf.",
+   "voix": "Quand on a faim, le cerveau n'a pas envie que de manger. Il a envie de prendre, tout court. Même des choses qui n'ont rien à voir avec la nourriture.",
+   "textes": [
+    {
+     "html": "LA FAIM<br><g>DONNE ENVIE</g><br>DE TOUT PRENDRE",
+     "top": 180,
+     "taille": 105,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.3
+    },
+    {
+     "html": "même ce qui n'est pas à manger",
+     "top": 520,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.2
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame, stands behind a table covered with a big pile of silver binder clips, pointing at the pile.",
+   "mouvement": "points slowly at the pile of binder clips; the metal clips glint softly.",
+   "voix": "En deux mille quinze, des chercheurs américains ont proposé des pinces à dossier à des gens, certains à jeun, d'autres rassasiés.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 2015",
+     "top": 190,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "<g>PINCES</g><br>À DOSSIER",
+     "top": 270,
+     "taille": 115,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 1.8
+    },
+    {
+     "html": "à jeun ou rassasiés",
+     "top": 560,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame, holds a huge armful of silver binder clips, so many that a few fall to the floor, with a small empty plate at its feet.",
+   "mouvement": "hugs the armful of clips closer; a few clips tumble down and glint on the floor.",
+   "voix": "Résultat : ceux qui avaient faim en ont pris plus. Même sans les trouver plus jolies.",
+   "textes": [
+    {
+     "html": "<g>PLUS DE PINCES</g>",
+     "top": 190,
+     "taille": 100,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "affamés = plus de choses prises",
+     "top": 340,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 3.0
+    },
+    {
+     "html": "Xu, Schwarz &amp; Wyer · PNAS 2015",
+     "top": 420,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame, stands in front of a supermarket cart holding a small paper shopping list in one hand and a golden apple in the other.",
+   "mouvement": "raises the golden apple slightly and nods toward the paper list; golden sparkles drift by.",
+   "voix": "L'astuce : mange quelque chose avant d'aller au supermarché, et pars avec une liste écrite. Tu achètes ce qu'il te faut, pas ce que ta faim choisit.",
+   "textes": [
+    {
+     "html": "MANGE <g>AVANT</g>",
+     "top": 190,
+     "taille": 115,
+     "anim": "pop",
+     "t": 1.6
+    },
+    {
+     "html": "+ une liste écrite",
+     "top": 340,
+     "taille": 60,
+     "petit": true,
+     "anim": "show",
+     "t": 4.0
+    },
+    {
+     "html": "tu achètes ce qu'il te faut",
+     "top": 440,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 6.8
+    }
+   ]
+  }
+ ],
+ "legende": "Tu fais tes courses le ventre vide ? Ton caddie va coûter plus cher, et pas seulement sur la nourriture. 🛒\n\nLa faim ne donne pas envie que de manger : elle donne envie de prendre, même ce qui n'a rien à voir avec la nourriture.\n\n🧠 En 2015, Xu, Schwarz et Wyer ont proposé des pinces à dossier à des gens, à jeun ou rassasiés. Ceux qui avaient faim en ont pris plus, sans les trouver plus jolies pour autant (PNAS, 2015).\n\n✅ L'astuce : mange quelque chose avant d'aller au supermarché, et pars avec une liste écrite.\n\nEt toi, tu craques sur quoi quand tu as faim en magasin ? 👇\n\n📌 Enregistre ce Reel avant tes courses de Noël.\n\n#courses #supermarche #astucecourses #budgetcourses #economiesdumenage #caddie #faim #neurosciences #le25dumois"
+}
