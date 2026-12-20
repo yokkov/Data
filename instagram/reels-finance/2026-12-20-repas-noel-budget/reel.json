@@ -1,0 +1,152 @@
+{
+ "titre": "Ton repas de Noël coûtera plus",
+ "date": "2026-12-20",
+ "slug": "repas-noel-budget",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, stands next to a long festive dinner table with plates, candles and a roast, holding a small paper note in one hand.",
+   "mouvement": "looks at the note and then slowly at the table; golden candle lights flicker softly.",
+   "voix": "Tu as fixé ton budget pour le repas du 24 ? Il y a de grandes chances que tu le dépasses.",
+   "textes": [
+    {
+     "html": "TON REPAS<br><g>COÛTERA PLUS</g>",
+     "top": 180,
+     "taille": 120,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "ton budget du 24, tu le dépasses",
+     "top": 470,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 3.0
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, stands behind a kitchen counter piled with many small items: a cheese, a small cake, a wine bottle, a bag of chocolates, a jar of olives.",
+   "mouvement": "adds one more small item onto the pile with its hand; golden sparkles twinkle above the counter.",
+   "voix": "Et ce n'est pas un gros achat qui fait déborder. Ce sont dix petits : le fromage en plus, la bûche, la bouteille de dernière minute.",
+   "textes": [
+    {
+     "html": "PAS UN GROS ACHAT",
+     "top": 180,
+     "taille": 90,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "<r>10 PETITS</r>",
+     "top": 280,
+     "taille": 130,
+     "anim": "pop",
+     "t": 2.0
+    },
+    {
+     "html": "le fromage, la bûche, la bouteille",
+     "top": 470,
+     "taille": 46,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, sits at a small desk holding a pencil over a paper calendar page with a weekly grid, with a small pile of coins next to it.",
+   "mouvement": "taps the pencil on the weekly grid; the golden coins glint softly.",
+   "voix": "En deux mille neuf, des chercheurs canadiens ont demandé à des gens de prévoir ce qu'ils allaient dépenser sur la semaine. Puis ils ont comparé avec leurs vraies dépenses.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 2009",
+     "top": 190,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "<g>PRÉVU</g><br>VS RÉEL",
+     "top": 270,
+     "taille": 120,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 2.2
+    },
+    {
+     "html": "dépenses de la semaine",
+     "top": 560,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 6.5
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, stands between two stacks of golden coins, a small short stack on its left and a much taller stack on its right, pointing at the tall one.",
+   "mouvement": "points slowly at the taller stack; golden sparkles drift down.",
+   "voix": "Résultat : ils dépensaient plus que ce qu'ils avaient prévu. Ils sous-estimaient leurs propres dépenses.",
+   "textes": [
+    {
+     "html": "<g>PRÉVU</g> &lt; <r>RÉEL</r>",
+     "top": 190,
+     "taille": 110,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "ils sous-estimaient leurs dépenses",
+     "top": 330,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 2.8
+    },
+    {
+     "html": "Peetz &amp; Buehler · 2009",
+     "top": 410,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 4.4
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, holds a kraft paper envelope with a small golden coin on it, standing in front of a festive dinner table.",
+   "mouvement": "lifts the envelope slightly and nods; golden sparkles drift by.",
+   "voix": "L'astuce : garde dix pour cent de ton budget dans une enveloppe pour les imprévus du repas. Un seul retrait, et tu sais d'avance où va le petit extra.",
+   "textes": [
+    {
+     "html": "GARDE <g>10 %</g>",
+     "top": 190,
+     "taille": 115,
+     "anim": "pop",
+     "t": 1.2
+    },
+    {
+     "html": "une enveloppe « imprévus du repas »",
+     "top": 340,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 3.8
+    },
+    {
+     "html": "un seul retrait",
+     "top": 430,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 6.8
+    }
+   ]
+  }
+ ],
+ "legende": "Tu as fixé ton budget pour le repas du 24 ? Il y a de grandes chances que tu le dépasses. 🎄\n\nCe n'est pas un gros achat qui fait déborder, ce sont dix petits : le fromage en plus, la bûche, la bouteille de dernière minute.\n\n🧠 En 2009, Peetz et Buehler ont demandé à des gens de prévoir leurs dépenses de la semaine, puis ont comparé avec leurs dépenses réelles. Ils sous-estimaient ce qu'ils allaient dépenser (Personality and Social Psychology Bulletin, 2009).\n\n✅ L'astuce : garde 10 % de ton budget dans une enveloppe « imprévus du repas ». Un seul retrait, et tu sais d'avance où va le petit extra.\n\nEt toi, tu comptes combien par personne pour le 24 ? 👇\n\n📌 Enregistre ce Reel avant tes courses de Noël.\n\n#repasdenoel #reveillon #budgetnoel #depensesdefetes #astucebudget #organisation #fetes #cuisine #le25dumois"
+}
