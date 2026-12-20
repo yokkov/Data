@@ -57,6 +57,17 @@ Avec le secret `ANTHROPIC_API_KEY`, chaque alerte retenue est relue par Claude a
 
 Seules les alertes réellement envoyées sont analysées (au plus `MAX_ALERTS_PER_RUN` appels par passage).
 
+#### Via OmniRoute (facultatif)
+[OmniRoute](https://github.com/diegosouzapw/OmniRoute) est une passerelle IA qui accepte plusieurs fournisseurs (Anthropic, Groq, OpenRouter…). Le workflow peut le démarrer dans un conteneur Docker, le temps de chaque passage (`scripts/omniroute.sh`, image `diegosouzapw/omniroute:3.8.55`, sans tableau de bord, joignable uniquement depuis le runner).
+
+1. Secret `OMNIROUTE_ENV` : une ligne `NOM=valeur` par clé de fournisseur, nommée d'après l'identifiant OmniRoute du fournisseur (ex. `ANTHROPIC_API_KEY=sk-ant-…`, `GROQ_API_KEY=gsk_…`).
+2. Variable `IA_VIA_OMNIROUTE` = `true`.
+3. Variable `OMNIROUTE_MODEL` : modèle préfixé par son fournisseur (`anthropic/claude-opus-5-5` par défaut, ex. `groq/…`). Un nom sans préfixe est refusé par OmniRoute.
+
+Pour un essai ponctuel : **Actions → Alertes bons plans iPhone → Run workflow**, cocher « Test sans envoi » et « Faire passer l'avis IA par OmniRoute ».
+
+Si OmniRoute ne démarre pas, le passage continue avec la config IA directe (`ANTHROPIC_API_KEY`…). Limite : la sortie JSON structurée n'est transmise qu'aux fournisseurs Anthropic officiels (`anthropic/…`) ; les autres modèles doivent répondre en JSON d'eux-mêmes, sinon l'alerte part sans avis.
+
 ### 4. Lancer
 Onglet **Actions → Alertes bons plans iPhone → Run workflow**. Coche *dry_run* pour un premier test sans envoi (les alertes s'affichent dans les logs). Ensuite le scan tourne tout seul toutes les 15 minutes.
 

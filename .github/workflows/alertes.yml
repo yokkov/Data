@@ -10,6 +10,10 @@ on:
         description: "Test sans envoi Telegram (affiche les alertes dans les logs)"
         type: boolean
         default: false
+      omniroute:
+        description: "Faire passer l'avis IA par OmniRoute pour ce passage"
+        type: boolean
+        default: false
 
 concurrency:
   group: alertes
@@ -40,6 +44,16 @@ jobs:
           key: bonplan-state-${{ github.run_id }}
           restore-keys: bonplan-state-
 
+      # Passerelle IA facultative (variable IA_VIA_OMNIROUTE=true) : OmniRoute
+      # tourne le temps du job. S'il ne démarre pas, le bot garde sa config IA directe.
+      - name: Démarrer OmniRoute
+        id: omniroute
+        if: vars.IA_VIA_OMNIROUTE == 'true' || inputs.omniroute
+        continue-on-error: true
+        env:
+          OMNIROUTE_ENV: ${{ secrets.OMNIROUTE_ENV }}
+        run: scripts/omniroute.sh
+
       - name: Scanner et envoyer les alertes
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -54,9 +68,11 @@ jobs:
           MARGE_EXCELLENT: ${{ vars.MARGE_EXCELLENT }}
           MAX_ALERTS_PER_RUN: ${{ vars.MAX_ALERTS_PER_RUN }}
           # Analyse IA (facultative) : sans clé, les alertes partent sans avis IA.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
-          IA_MODEL: ${{ vars.IA_MODEL }}
+          # Via OmniRoute, les vraies clés restent dans le conteneur : le bot n'a
+          # besoin que d'une valeur non vide, et le modèle porte le préfixe du fournisseur.
+          ANTHROPIC_API_KEY: ${{ steps.omniroute.outcome == 'success' && 'omniroute-local' || secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ steps.omniroute.outcome == 'success' && 'http://127.0.0.1:20128' || vars.ANTHROPIC_BASE_URL }}
+          IA_MODEL: ${{ steps.omniroute.outcome == 'success' && (vars.OMNIROUTE_MODEL || 'anthropic/claude-opus-5-5') || vars.IA_MODEL }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: python -m bonplan
 
