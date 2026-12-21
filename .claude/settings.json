@@ -23,12 +23,19 @@
         "source": "github",
         "repo": "meta/astryx"
       }
+    },
+    "treg": {
+      "source": {
+        "source": "github",
+        "repo": "superdesigndev/treg"
+      }
     }
   },
   "enabledPlugins": {
     "ecc@ecc": true,
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "instagram-agent@instagram-agent-skill": true,
-    "astryx@astryx": true
+    "astryx@astryx": true,
+    "treg@treg": true
   }
 }
