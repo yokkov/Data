@@ -1,0 +1,154 @@
+{
+ "titre": "Navigo : 93,40 € par mois",
+ "date": "2026-12-21",
+ "slug": "navigo-par-mois",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, stands on a subway platform holding a small rectangular transit pass card in one hand, a subway train blurred behind it.",
+   "mouvement": "looks at the pass card in its hand; warm lights of the subway glide softly in the background.",
+   "voix": "Le Navigo passe à quatre-vingt-treize euros quarante par mois en deux mille vingt-sept. Ça te paraît raisonnable ?",
+   "textes": [
+    {
+     "html": "NAVIGO<br><g>93,40 €</g>",
+     "top": 180,
+     "taille": 125,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "par mois, en 2027",
+     "top": 480,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.4
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark empty stage with a warm golden spotlight from above. The figure stands beside a long straight row of twelve identical small stacks of golden coins lined up on the floor like twelve months, one hand stretched toward the row.",
+   "mouvement": "slowly sweeps its hand along the row of twelve coin stacks; golden sparkles twinkle above.",
+   "voix": "Multiplie par douze : mille cent vingt euros par an. Mais personne ne te le dit comme ça.",
+   "textes": [
+    {
+     "html": "× 12",
+     "top": 180,
+     "taille": 130,
+     "anim": "pop",
+     "t": 0.4
+    },
+    {
+     "html": "<g>1 120,80 €</g> PAR AN",
+     "top": 330,
+     "taille": 85,
+     "anim": "pop",
+     "t": 2.6
+    },
+    {
+     "html": "personne ne te le dit comme ça",
+     "top": 480,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.8
+    }
+   ]
+  },
+  {
+   "image": "The glossy black stick figure from the reference, large in the frame filling most of the frame height, sits at a small desk with a notepad and a pencil, a single golden coin on the desk next to a small coffee cup.",
+   "mouvement": "taps the pencil on the notepad; the golden coin glints softly.",
+   "voix": "En mille neuf cent quatre-vingt-dix-huit, le chercheur John Gourville a étudié un truc simple : présenter un prix en petites sommes, par jour ou par mois.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 1998",
+     "top": 190,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "PRIX EN<br><g>PETITES SOMMES</g>",
+     "top": 270,
+     "taille": 105,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 2.6
+    },
+    {
+     "html": "par jour, par mois",
+     "top": 560,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 6.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark empty stage with a warm golden spotlight from above. The figure stands behind a dark table, pointing at a long row of many tiny single golden coins spread out evenly in a line on the table.",
+   "mouvement": "points slowly along the row of tiny coins; golden sparkles drift down.",
+   "voix": "Résultat : les gens étaient plus prêts à acheter quand le coût était découpé en petites sommes. Le cerveau compare à de petites dépenses, pas au total.",
+   "textes": [
+    {
+     "html": "<g>PLUS FACILE</g><br>À ACCEPTER",
+     "top": 190,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "on ne voit plus le total",
+     "top": 430,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 4.6
+    },
+    {
+     "html": "Gourville · JCR 1998",
+     "top": 510,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 6.2
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark empty stage with a warm golden spotlight from above. The figure holds a single golden coin in one hand, in front of two coin stacks on the floor: a tall one with twelve coins on its left and a slightly shorter one with eleven coins on its right.",
+   "mouvement": "nods and lifts the coin slightly; golden sparkles drift by.",
+   "voix": "L'astuce : multiplie chaque abonnement par douze. Et pour le Navigo, le forfait annuel à mille vingt-sept euros quarante te fait gagner un mois.",
+   "textes": [
+    {
+     "html": "CHAQUE ABONNEMENT<br><g>× 12</g>",
+     "top": 180,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 1.0
+    },
+    {
+     "html": "Navigo annuel : 1 027,40 €",
+     "top": 440,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 4.6
+    },
+    {
+     "html": "= 1 mois offert",
+     "top": 520,
+     "taille": 56,
+     "petit": true,
+     "anim": "show",
+     "t": 6.4
+    }
+   ]
+  }
+ ],
+ "legende": "Le Navigo passe à 93,40 € par mois en 2027. Ça te paraît raisonnable ? 🚇\n\nMultiplie par 12 : 1 120,80 € par an. Personne ne te le dit comme ça, et c'est fait exprès : un prix en petites sommes paraît plus facile à accepter.\n\n🧠 En 1998, John Gourville a montré que présenter un coût en petites sommes (par jour, par mois) rend les gens plus prêts à acheter (Journal of Consumer Research, 1998).\n\n✅ L'astuce : multiplie chaque abonnement par 12 avant de le prendre. Et pour le Navigo, le forfait annuel à 1 027,40 € revient à un mois offert.\n\nEt toi, quel abonnement tu paies sans y penser ? 👇\n\n📌 Enregistre ce Reel avant de renouveler un abonnement.\n\n#navigo #navigo2027 #iledefrance #transports #abonnements #depensesfixes #parisien #budgetmensuel #le25dumois"
+}
