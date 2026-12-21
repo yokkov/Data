@@ -26,6 +26,7 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-18 | Perdre 50 € fait plus mal que gagner 50 € fait plaisir (aversion à la perte) | Kahneman & Tversky, 1979 (Econometrica) | à faire |
 | 2026-12-19 | Faire ses courses le ventre vide te fait acheter plus | Xu, Schwarz & Wyer, 2015 (PNAS) | publié 19/12 20:31 — https://www.instagram.com/reel/DhJFXOgsa6h/ |
 | 2026-12-20 | Payer d'avance rend la dépense moins douloureuse (la « douleur de payer ») | Prelec & Loewenstein, 1998 (Marketing Science) | à faire |
+| 2026-12-21 (tendance) | Navigo : 93,40 € par mois, le cadrage en petites sommes | Gourville, 1998 (Journal of Consumer Research) | publié 21/12 20:31 — https://www.instagram.com/reel/DhOO-x2hHu9/ |
 | 2026-12-21 | Le cadeau vaut moins que son prix : la « perte sèche » de Noël | Waldfogel, 1993 (American Economic Review) | à faire |
 | 2026-12-23 | « Plus que 2 en stock » : la rareté qui te fait acheter en urgence | Worchel, Lee & Adewole, 1975 (Journal of Personality and Social Psychology) | à faire |
 | 2026-12-25 | Pourquoi tu dépenses plus juste après la paie (et galères le 25) | Stephens, 2006 (Economic Journal) | à faire |
