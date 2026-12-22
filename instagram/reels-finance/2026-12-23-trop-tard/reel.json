@@ -1,0 +1,153 @@
+{
+ "titre": "Tu achètes toujours trop tard",
+ "date": "2026-12-23",
+ "slug": "trop-tard",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands on a train station platform looking up at a big round station clock on a pillar, a suitcase next to its feet, a train blurred behind.",
+   "mouvement": "looks up at the big clock and then slowly down at the suitcase; the warm lights of the station glide softly.",
+   "voix": "Tu n'as pas encore ton billet de train pour le 31 ? Ni ton dernier cadeau ? Ton cerveau t'a dit que tu avais le temps.",
+   "textes": [
+    {
+     "html": "TU ACHÈTES<br><g>TOUJOURS TROP TARD</g>",
+     "top": 180,
+     "taille": 105,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "ton cerveau dit : « t'as le temps »",
+     "top": 480,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands at the bottom of a staircase made of golden coin stacks that gets higher and higher toward the top, looking up at it.",
+   "mouvement": "looks up the staircase of coins; golden sparkles twinkle along the steps.",
+   "voix": "Sauf que plus la date approche, plus les prix montent. Et plus il reste peu de places et de choix.",
+   "textes": [
+    {
+     "html": "PLUS LA DATE APPROCHE",
+     "top": 190,
+     "taille": 72,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "<r>PLUS C'EST CHER</r>",
+     "top": 290,
+     "taille": 100,
+     "anim": "pop",
+     "t": 2.2
+    },
+    {
+     "html": "et moins il reste de choix",
+     "top": 470,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure sits at a desk with a thick stack of papers, a wall calendar and a pencil, looking at the calendar.",
+   "mouvement": "taps the pencil on the desk and looks at the calendar; the lamp light flickers softly.",
+   "voix": "En mille neuf cent quatre-vingt-quatorze, des chercheurs ont demandé à des étudiants de prévoir quand ils auraient fini leur mémoire.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 1994",
+     "top": 190,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "QUAND AUREZ-VOUS<br><g>FINI ?</g>",
+     "top": 270,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 2.4
+    },
+    {
+     "html": "des étudiants, leur mémoire",
+     "top": 560,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 6.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands next to a very tall stack of papers that leans slightly, with a small empty wall clock on the floor beside it, shrugging with both hands open.",
+   "mouvement": "opens both hands in a shrug; a few sheets of paper drift down beside the tall stack.",
+   "voix": "Résultat : la plupart ont mis plus de temps que prévu. Ils avaient déjà été en retard avant, mais ils n'y pensaient pas.",
+   "textes": [
+    {
+     "html": "<r>PLUS LONG</r><br>QUE PRÉVU",
+     "top": 190,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "ils oublient leurs retards passés",
+     "top": 440,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.2
+    },
+    {
+     "html": "Buehler, Griffin &amp; Ross · 1994",
+     "top": 520,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 6.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a small paper calendar page in one hand and a train ticket in the other, standing in front of a train station with a train in the background.",
+   "mouvement": "raises the train ticket slightly and nods; golden sparkles drift by.",
+   "voix": "L'astuce : ce que tu comptes faire plus tard, fais-le aujourd'hui, ou mets une date dans ton agenda. Pour le billet du 31, réserve maintenant.",
+   "textes": [
+    {
+     "html": "FAIS-LE <g>AUJOURD'HUI</g>",
+     "top": 190,
+     "taille": 95,
+     "anim": "pop",
+     "t": 1.0
+    },
+    {
+     "html": "ou mets une date dans ton agenda",
+     "top": 330,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.0
+    },
+    {
+     "html": "le billet du 31 : maintenant",
+     "top": 420,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 6.6
+    }
+   ]
+  }
+ ],
+ "legende": "Tu n'as pas encore ton billet de train pour le 31 ? Ni ton dernier cadeau ? Ton cerveau t'a dit que tu avais le temps. 🚄\n\nSauf que plus la date approche, plus les prix montent, et moins il reste de choix.\n\n🧠 En 1994, Buehler, Griffin et Ross ont demandé à des étudiants de prévoir quand ils auraient fini leur mémoire. La plupart ont mis plus de temps que prévu, en oubliant leurs retards passés (Journal of Personality and Social Psychology, 1994).\n\n✅ L'astuce : ce que tu comptes faire « plus tard », fais-le aujourd'hui, ou mets une date dans ton agenda. Pour le billet du 31, réserve maintenant.\n\nEt toi, qu'est-ce que tu as encore à acheter avant le 31 ? 👇\n\n📌 Enregistre ce Reel pour tes prochaines réservations.\n\n#derniereminute #sncf #billetdetrain #nouvelan #procrastination #planification #voyage #erreurdeplanification #le25dumois"
+}
