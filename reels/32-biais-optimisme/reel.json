@@ -117,5 +117,7 @@
   }
  ],
  "music": 18,
- "short": true
+ "short": true,
+ "musique": "musique.mp3",
+ "nofx": true
 }
