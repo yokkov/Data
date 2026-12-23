@@ -42,6 +42,26 @@ def note_hz(midi):
 
 
 # ---------- musique ----------
+SILENCE = 0.01  # niveau relatif sous lequel la musique est considérée comme finie
+END_FADE_S = 1.0  # la fin de la vidéo est déjà en fondu : un arrêt plus court ne s'entend pas
+CROSSFADE_S = 1.5
+
+
+def fill_music(mus, n):
+    """Prolonge en fondu enchaîné une musique qui s'arrête avant la fin de la vidéo."""
+    end = int(np.nonzero(np.abs(mus) > SILENCE * np.abs(mus).max())[0][-1]) + 1
+    if len(mus) >= n and end >= n - int(END_FADE_S * SR):
+        return mus[:n]
+    body, fade = mus[:end], int(CROSSFADE_S * SR)
+    if len(body) <= 2 * fade:
+        return np.resize(body, n)
+    ramp, out = np.linspace(0, 1, fade), body
+    while len(out) < n:
+        joint = out[-fade:] * (1 - ramp) + body[:fade] * ramp
+        out = np.concatenate([out[:-fade], joint, body[fade:]])
+    return out[:n]
+
+
 def pad(freqs, dur):
     t = t_axis(dur)
     sig = sum(np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.004 * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t) for f in freqs)
@@ -317,7 +337,7 @@ def main():
     variant = reel.get("music", int(d.name[:2]) if d.name[:2].isdigit() else 0)
     if reel.get("musique"):  # musique fournie (fichier MP3), bouclée puis coupée à la durée de la vidéo
         mus = load_voice(d / reel["musique"]).astype(np.float64)
-        mus = np.resize(mus, n) if len(mus) < n else mus[:n]
+        mus = fill_music(mus, n)
     else:
         mus = music(total, variant, drums=not reel.get("nodrums"))[:n]
     mus /= np.abs(mus).max() + 1e-9
