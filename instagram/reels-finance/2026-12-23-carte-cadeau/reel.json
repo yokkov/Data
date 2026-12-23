@@ -1,0 +1,131 @@
+{
+ "titre": "Ce cadeau dort dans ton portefeuille",
+ "date": "2026-12-23",
+ "slug": "carte-cadeau",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a gift card with a golden ribbon in one hand and looks at it, a closed brown leather wallet lies at its feet.",
+   "mouvement": "looks at the gift card then slowly slips it into the wallet; golden dust floats softly.",
+   "voix": "Si tu reçois une carte cadeau à Noël, elle risque de dormir dans ton portefeuille.",
+   "textes": [
+    {
+     "html": "CE CADEAU DORT<br><g>DANS TON PORTEFEUILLE</g>",
+     "top": 180,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "la carte cadeau de Noël",
+     "top": 520,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 3.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands next to a tall wall calendar with a large red circle around one date, pointing at the calendar with one hand.",
+   "mouvement": "points at the circled date on the calendar; the spotlight pulses softly.",
+   "voix": "Beaucoup de cartes ont une date limite, souvent douze mois. Passé ce délai, le solde est en général perdu.",
+   "textes": [
+    {
+     "html": "UNE DATE LIMITE<br><r>SOUVENT 12 MOIS</r>",
+     "top": 190,
+     "taille": 90,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.5
+    },
+    {
+     "html": "ensuite, le solde est en général perdu",
+     "top": 470,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.5
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure sits at a laptop on a desk, looking at the screen showing several small gift cards displayed like an online shop, warm lamp light.",
+   "mouvement": "scrolls through the screen with one hand; the screen glow flickers softly.",
+   "voix": "En deux mille sept, une étude américaine a regardé des cartes cadeaux remises en vente sur internet.",
+   "textes": [
+    {
+     "html": "ÉTUDE US · 2007",
+     "top": 190,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "DES CARTES<br><g>REMISES EN VENTE</g>",
+     "top": 270,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 2.2
+    },
+    {
+     "html": "Offenberg, Journal of Economic Perspectives",
+     "top": 560,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 5.5
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a gift card in one hand and hands it forward while a small golden price tag with a downward arrow floats beside it.",
+   "mouvement": "extends the card forward slightly and lowers it; the small tag with the arrow bobs gently.",
+   "voix": "Leurs propriétaires acceptaient de les céder avec environ quinze pour cent de moins. Pour eux, la carte valait moins que son prix.",
+   "textes": [
+    {
+     "html": "ENVIRON<br><r>−15 %</r>",
+     "top": 190,
+     "taille": 115,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "de moins que la valeur de la carte",
+     "top": 500,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a gift card in one hand and a pen in the other, standing next to a small wall calendar, nodding confidently.",
+   "mouvement": "nods and lifts the card slightly; golden sparkles drift by.",
+   "voix": "L'astuce : note la date limite dès que tu la reçois, et utilise la carte dans les premières semaines.",
+   "textes": [
+    {
+     "html": "NOTE LA <g>DATE LIMITE</g>",
+     "top": 190,
+     "taille": 95,
+     "anim": "pop",
+     "t": 0.8
+    },
+    {
+     "html": "et utilise-la dans les premières semaines",
+     "top": 330,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 3.8
+    }
+   ]
+  }
+ ],
+ "legende": "Si tu reçois une carte cadeau à Noël, elle risque de dormir dans ton portefeuille. 🎁\n\nBeaucoup de cartes ont une date limite, souvent douze mois, et passé ce délai le solde est en général perdu.\n\n🧠 En 2007, l'économiste Jennifer Pate Offenberg a étudié des cartes cadeaux remises en vente sur internet aux États-Unis. Leurs propriétaires acceptaient de les céder avec environ 15 % de moins que leur valeur (Journal of Economic Perspectives, 2007).\n\n✅ L'astuce : note la date limite dès que tu reçois la carte, et utilise-la dans les premières semaines.\n\nEt toi, tu as déjà laissé une carte cadeau expirer ? 👇\n\n📌 Enregistre ce Reel pour le jour où tu en recevras une.\n\n#cartecadeau #cadeauxdenoel #apresnoel #bonachat #consommation #conseilconso #reventecadeau #cadeaux #le25dumois"
+}

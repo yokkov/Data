@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+20AC}
+@font-face{font-family:Anton;src:url(../../../outils/polices/anton-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton,sans-serif;color:#F6F1E7}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.sc{position:absolute;inset:0;display:none}
+.c{position:absolute;left:0;width:1080px;text-align:center;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.gold{color:#F0D77A}
+.small{font-family:Inter,sans-serif;font-weight:700}
+#top{position:absolute;left:0;top:0;width:1080px;height:800px;background:linear-gradient(180deg,rgba(8,8,8,.85) 0%,rgba(8,8,8,.55) 55%,rgba(8,8,8,0) 100%)}
+.brand{position:absolute;top:120px;left:0;width:1080px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:8px;color:rgba(246,241,231,.6)}
+#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a5239 0%,#1e3d2b 55%,#14291d 100%);opacity:0}
+
+</style></head>
+<body><div id="stage"><div id="top"></div><div id="end"></div><div class="brand" id="brand">LE 25 DU MOIS</div>
+<div class="sc" id="s1"><div class="c" id="s1_0" style="top:180px;font-size:95px;line-height:1">CE CADEAU DORT<br><span class="gold">DANS TON PORTEFEUILLE</span></div><div class="c small" id="s1_1" style="top:520px;font-size:48px;line-height:1.05">la carte cadeau de Noël</div></div><div class="sc" id="s2"><div class="c" id="s2_0" style="top:190px;font-size:90px;line-height:1">UNE DATE LIMITE<br><span style="color:#E8736B">SOUVENT 12 MOIS</span></div><div class="c small" id="s2_1" style="top:470px;font-size:48px;line-height:1.05">ensuite, le solde est en général perdu</div></div><div class="sc" id="s3"><div class="c small" id="s3_0" style="top:190px;font-size:52px;line-height:1.05">ÉTUDE US · 2007</div><div class="c" id="s3_1" style="top:270px;font-size:95px;line-height:1">DES CARTES<br><span class="gold">REMISES EN VENTE</span></div><div class="c small" id="s3_2" style="top:560px;font-size:42px;line-height:1.05">Offenberg, Journal of Economic Perspectives</div></div><div class="sc" id="s4"><div class="c" id="s4_0" style="top:190px;font-size:115px;line-height:1">ENVIRON<br><span style="color:#E8736B">−15 %</span></div><div class="c small" id="s4_1" style="top:500px;font-size:48px;line-height:1.05">de moins que la valeur de la carte</div></div><div class="sc" id="s5"><div class="c" id="s5_0" style="top:190px;font-size:95px;line-height:1.05">NOTE LA <span class="gold">DATE LIMITE</span></div><div class="c small" id="s5_1" style="top:330px;font-size:48px;line-height:1.05">et utilise-la dans les premières semaines</div></div>
+<div class="sc" id="s6">
+<img id="logo" src="../../../outils/fin-finance/profil.jpg" style="position:absolute;left:390px;top:600px;width:300px;height:300px;border-radius:150px;border:8px solid #F0D77A;object-fit:cover">
+<div class="c" id="fa" style="top:960px;font-size:84px;line-height:1.1">ABONNE-TOI</div>
+<div class="c small" id="fb" style="top:1070px;font-size:50px;line-height:1.3">pour que le 25 du mois<br>ne soit plus la galère</div>
+<div class="c gold" id="fc" style="top:1260px;font-size:70px">@le_25_du_mois</div></div></div>
+<script>
+const D=[4.35, 7.05, 6.05, 7.9, 5.65, 4.6];const S=[];let acc=0;for(const d of D){S.push(acc);acc+=d}window.TOTAL=acc;const N=5;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function show(el,p,dy=50){el.style.opacity=cl(p);el.style.transform=`translateY(${(1-eo(p))*dy}px)`}
+function pop(el,p){el.style.opacity=cl(p*3);el.style.transform=`scale(${0.3+0.7*back(p)})`}
+window.render=function(t){let k=0;for(let i=0;i<S.length;i++)if(t>=S[i])k=i;const lt=t-S[k],d=D[k],fin=k===N;
+$('end').style.opacity=fin?cl(lt/0.4):0;$('top').style.opacity=fin?0:1;$('brand').style.opacity=fin?0:1;
+for(let i=0;i<=N;i++)$('s'+(i+1)).style.display=i===k?'block':'none';
+$('s'+(k+1)).style.opacity=fin?1:cl((d-lt)/0.25);
+if(k===0){pop($('s1_0'),(lt-(-0.3))/0.6);show($('s1_1'),(lt-(3.0))/0.4,30)}
+if(k===1){pop($('s2_0'),(lt-(0.5))/0.6);show($('s2_1'),(lt-(4.5))/0.4,30)}
+if(k===2){show($('s3_0'),(lt-(0.4))/0.4,30);pop($('s3_1'),(lt-(2.2))/0.6);show($('s3_2'),(lt-(5.5))/0.4,30)}
+if(k===3){pop($('s4_0'),(lt-(0.6))/0.6);show($('s4_1'),(lt-(4.0))/0.4,30)}
+if(k===4){pop($('s5_0'),(lt-(0.8))/0.6);show($('s5_1'),(lt-(3.8))/0.4,30)}
+if(fin){pop($('logo'),lt/0.6);show($('fa'),(lt-0.3)/0.4);show($('fb'),(lt-0.6)/0.4);show($('fc'),(lt-1.2)/0.4);}};
+</script></body></html>
