@@ -1,0 +1,431 @@
+{
+ "duration": 19.0,
+ "scenes": [
+  {
+   "type": "panne",
+   "start": 0,
+   "title": "TON TÉLÉPHONE",
+   "accent": "NE CHARGE PLUS ?"
+  },
+  {
+   "type": "stop",
+   "start": 1.25,
+   "title": "ATTENDS !",
+   "text": "AVANT D'EN RACHETER UN"
+  },
+  {
+   "type": "tests",
+   "start": 2.72,
+   "failAt": 8.52,
+   "failText": "TOUJOURS RIEN ?",
+   "items": [
+    {
+     "at": 2.8,
+     "label": "UN AUTRE CÂBLE",
+     "kind": "cable"
+    },
+    {
+     "at": 4.45,
+     "label": "UN AUTRE CHARGEUR",
+     "kind": "chargeur"
+    },
+    {
+     "at": 6.2,
+     "label": "DE LA POUSSIÈRE ?",
+     "kind": "poussiere"
+    }
+   ]
+  },
+  {
+   "type": "piece",
+   "start": 9.36,
+   "intro": "SOUVENT, C'EST ÇA",
+   "name": "LE CONNECTEUR",
+   "accent": "DE CHARGE",
+   "nameAt": 11.6,
+   "photos": [
+    {
+     "src": "a.jpg"
+    },
+    {
+     "src": "b.jpg"
+    },
+    {
+     "src": "c.jpg",
+     "focus": [
+      0.368,
+      0.803
+     ]
+    }
+   ]
+  },
+  {
+   "type": "repare",
+   "start": 12.98,
+   "title": "ET ÇA",
+   "accent": "SE REMPLACE !"
+  },
+  {
+   "type": "cta",
+   "start": 14.02,
+   "title": "ENVOIE-MOI",
+   "accent": "UN MESSAGE",
+   "bubbles": [
+    {
+     "at": 15.1,
+     "text": "Mon modèle 📱"
+    },
+    {
+     "at": 16.05,
+     "text": "Mon problème 🔌"
+    }
+   ],
+   "badge": "RÉPARATION TÉLÉPHONE",
+   "city": "TA VILLE"
+  }
+ ],
+ "subs": [
+  {
+   "s": 0.0,
+   "e": 1.3,
+   "words": [
+    {
+     "w": "Ton",
+     "s": 0.0
+    },
+    {
+     "w": "téléphone",
+     "s": 0.16
+    },
+    {
+     "w": "ne",
+     "s": 0.48
+    },
+    {
+     "w": "charge",
+     "s": 0.64
+    },
+    {
+     "w": "plus ?",
+     "s": 0.82
+    }
+   ]
+  },
+  {
+   "s": 1.3,
+   "e": 1.74,
+   "words": [
+    {
+     "w": "Attends,",
+     "s": 1.3
+    }
+   ]
+  },
+  {
+   "s": 1.74,
+   "e": 2.84,
+   "words": [
+    {
+     "w": "avant",
+     "s": 1.74
+    },
+    {
+     "w": "d'en",
+     "s": 1.86
+    },
+    {
+     "w": "racheter",
+     "s": 2.04
+    },
+    {
+     "w": "un !",
+     "s": 2.38
+    }
+   ]
+  },
+  {
+   "s": 2.84,
+   "e": 2.98,
+   "words": [
+    {
+     "w": "Un :",
+     "s": 2.84
+    }
+   ]
+  },
+  {
+   "s": 2.98,
+   "e": 4.5,
+   "words": [
+    {
+     "w": "essaie",
+     "s": 2.98
+    },
+    {
+     "w": "un",
+     "s": 3.58
+    },
+    {
+     "w": "autre",
+     "s": 3.7
+    },
+    {
+     "w": "câble.",
+     "s": 3.88
+    }
+   ]
+  },
+  {
+   "s": 4.5,
+   "e": 5.14,
+   "words": [
+    {
+     "w": "Deux :",
+     "s": 4.5
+    }
+   ]
+  },
+  {
+   "s": 5.14,
+   "e": 6.24,
+   "words": [
+    {
+     "w": "un",
+     "s": 5.14
+    },
+    {
+     "w": "autre",
+     "s": 5.22
+    },
+    {
+     "w": "chargeur.",
+     "s": 5.44
+    }
+   ]
+  },
+  {
+   "s": 6.24,
+   "e": 6.82,
+   "words": [
+    {
+     "w": "Trois :",
+     "s": 6.24
+    }
+   ]
+  },
+  {
+   "s": 6.82,
+   "e": 7.36,
+   "words": [
+    {
+     "w": "regarde",
+     "s": 6.82
+    },
+    {
+     "w": "s'il",
+     "s": 7.02
+    },
+    {
+     "w": "y",
+     "s": 7.24
+    },
+    {
+     "w": "a",
+     "s": 7.24
+    },
+    {
+     "w": "de",
+     "s": 7.3
+    }
+   ]
+  },
+  {
+   "s": 7.36,
+   "e": 8.56,
+   "words": [
+    {
+     "w": "la",
+     "s": 7.36
+    },
+    {
+     "w": "poussière",
+     "s": 7.44
+    },
+    {
+     "w": "dans",
+     "s": 7.82
+    },
+    {
+     "w": "la",
+     "s": 7.94
+    },
+    {
+     "w": "prise.",
+     "s": 8.04
+    }
+   ]
+  },
+  {
+   "s": 8.56,
+   "e": 9.4,
+   "words": [
+    {
+     "w": "Toujours",
+     "s": 8.56
+    },
+    {
+     "w": "rien ?",
+     "s": 8.92
+    }
+   ]
+  },
+  {
+   "s": 9.4,
+   "e": 11.0,
+   "words": [
+    {
+     "w": "Ça",
+     "s": 9.4
+    },
+    {
+     "w": "vient",
+     "s": 9.62
+    },
+    {
+     "w": "souvent",
+     "s": 9.82
+    },
+    {
+     "w": "de",
+     "s": 10.22
+    },
+    {
+     "w": "cette",
+     "s": 10.74
+    }
+   ]
+  },
+  {
+   "s": 11.0,
+   "e": 11.58,
+   "words": [
+    {
+     "w": "pièce :",
+     "s": 11.0
+    }
+   ]
+  },
+  {
+   "s": 11.58,
+   "e": 13.04,
+   "words": [
+    {
+     "w": "le",
+     "s": 11.58
+    },
+    {
+     "w": "connecteur",
+     "s": 11.76
+    },
+    {
+     "w": "de",
+     "s": 12.3
+    },
+    {
+     "w": "charge.",
+     "s": 12.42
+    }
+   ]
+  },
+  {
+   "s": 13.04,
+   "e": 14.06,
+   "words": [
+    {
+     "w": "Et",
+     "s": 13.04
+    },
+    {
+     "w": "ça",
+     "s": 13.14
+    },
+    {
+     "w": "se",
+     "s": 13.26
+    },
+    {
+     "w": "remplace !",
+     "s": 13.4
+    }
+   ]
+  },
+  {
+   "s": 14.06,
+   "e": 15.34,
+   "words": [
+    {
+     "w": "Envoie-moi",
+     "s": 14.06
+    },
+    {
+     "w": "un",
+     "s": 14.54
+    },
+    {
+     "w": "message",
+     "s": 14.64
+    },
+    {
+     "w": "avec",
+     "s": 14.92
+    },
+    {
+     "w": "ton",
+     "s": 15.14
+    }
+   ]
+  },
+  {
+   "s": 15.34,
+   "e": 17.06,
+   "words": [
+    {
+     "w": "modèle",
+     "s": 15.34
+    },
+    {
+     "w": "et",
+     "s": 15.74
+    },
+    {
+     "w": "ton",
+     "s": 16.1
+    },
+    {
+     "w": "problème.",
+     "s": 16.26
+    }
+   ]
+  },
+  {
+   "s": 17.06,
+   "e": 17.62,
+   "words": [
+    {
+     "w": "Allez,",
+     "s": 17.06
+    }
+   ]
+  },
+  {
+   "s": 17.62,
+   "e": 18.26,
+   "words": [
+    {
+     "w": "go !",
+     "s": 17.62
+    }
+   ]
+  }
+ ]
+}

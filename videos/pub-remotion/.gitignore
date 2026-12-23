@@ -1,0 +1,6 @@
+# Dépôt public : jamais de voix, photos, rushes ni contenu personnel
+node_modules
+out/
+public/*
+!public/LISEZMOI.txt
+pub.json
