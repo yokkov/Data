@@ -1,0 +1,131 @@
+{
+ "titre": "« J'épargne plus » ne marche pas",
+ "date": "2026-12-24",
+ "slug": "resolution-epargne",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a glossy golden piggy bank in both hands and looks at it, small golden confetti falling softly around.",
+   "mouvement": "raises the piggy bank slightly and lowers it; golden confetti drifts down.",
+   "voix": "Chaque 31 décembre, tu te dis : « j'épargne plus en deux mille vingt-sept ». Mais cette phrase ne dit ni quand, ni où, ni combien.",
+   "textes": [
+    {
+     "html": "« J'ÉPARGNE PLUS »<br><r>= AUCUN PLAN</r>",
+     "top": 180,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "ni quand, ni où, ni combien",
+     "top": 520,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands at the start of a long empty road fading into dark fog with no signposts, looking ahead with one hand shading its head.",
+   "mouvement": "looks left and right along the foggy road, then shrugs; soft golden light pulses.",
+   "voix": "Un objectif flou, c'est une intention sans mode d'emploi. Le jour venu, tu n'as encore rien décidé.",
+   "textes": [
+    {
+     "html": "OBJECTIF FLOU<br><r>= RIEN DE DÉCIDÉ</r>",
+     "top": 190,
+     "taille": 90,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure stands beside a large open book on a tall stand with a golden bookmark, one hand resting on the book.",
+   "mouvement": "turns a page of the large open book; warm light sparkles over the pages.",
+   "voix": "En mille neuf cent quatre-vingt-dix-neuf, le psychologue Peter Gollwitzer décrit une astuce simple : le plan « si… alors… ».",
+   "textes": [
+    {
+     "html": "PSYCHOLOGUE · 1999",
+     "top": 190,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "LE PLAN<br><g>« SI… ALORS… »</g>",
+     "top": 270,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 3.2
+    },
+    {
+     "html": "Peter Gollwitzer, American Psychologist",
+     "top": 600,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 7.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a clipboard with a long checklist of golden check marks, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, upright posture.",
+   "mouvement": "taps the checklist with one finger and nods; golden check marks twinkle.",
+   "voix": "Une synthèse de quatre-vingt-quatorze études montre que ceux qui font ce plan atteignent plus souvent leur objectif.",
+   "textes": [
+    {
+     "html": "<g>94 ÉTUDES</g>",
+     "top": 190,
+     "taille": 115,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "ceux qui font ce plan réussissent plus souvent",
+     "top": 370,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 3.4
+    },
+    {
+     "html": "Gollwitzer &amp; Sheeran · 2006",
+     "top": 520,
+     "taille": 42,
+     "petit": true,
+     "anim": "show",
+     "t": 6.0
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, dark stage with a warm golden spotlight from above. The figure holds a glossy smartphone in one hand and taps it with the other, standing confidently, golden sparkles around.",
+   "mouvement": "taps the phone screen and lifts it slightly; golden sparkles drift by.",
+   "voix": "Écris-le : si mon salaire tombe, alors je mets tout de suite une somme fixe de côté. Un déclencheur, une action, c'est tout.",
+   "textes": [
+    {
+     "html": "SI MON SALAIRE TOMBE,<br><g>ALORS JE VIRE</g>",
+     "top": 180,
+     "taille": 85,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 1.0
+    },
+    {
+     "html": "un déclencheur, une action",
+     "top": 450,
+     "taille": 50,
+     "petit": true,
+     "anim": "show",
+     "t": 5.0
+    }
+   ]
+  }
+ ],
+ "legende": "Chaque 31 décembre, tu te dis : « j'épargne plus en 2027 ». Mais cette phrase ne dit ni quand, ni où, ni combien. 🥂\n\nUn objectif flou, c'est une intention sans mode d'emploi.\n\n🧠 En 1999, le psychologue Peter Gollwitzer décrit le plan « si… alors… » (American Psychologist, 1999). Une synthèse de 94 études (Gollwitzer et Sheeran, 2006) montre que ceux qui font ce plan atteignent plus souvent leur objectif.\n\n✅ L'astuce : écris-le. « Si mon salaire tombe, alors je mets tout de suite une somme fixe de côté. » Un déclencheur, une action.\n\nEt toi, c'est quoi ta phrase pour 2027 ? 👇\n\n📌 Enregistre ce Reel avant le 31 décembre.\n\n#resolutions2027 #bonnesresolutions #objectifs2027 #habitudes #nouvelleannee #epargner #planepargne #argent2027 #le25dumois"
+}
