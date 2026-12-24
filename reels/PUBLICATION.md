@@ -11,3 +11,8 @@ Compte : @pourquoitufaisca2026 uniquement. Composio, `session_id "list"`, accoun
 7. **Lien.** `INSTAGRAM_GET_IG_MEDIA` (fields `permalink`), puis envoyer le lien à l'utilisateur en français.
 
 En cas d'erreur : ne pas publier et expliquer simplement le problème.
+
+## Reels validés par l'utilisateur (nouvelle version)
+
+- 23 décembre 2026 : 18, 19
+- 24 décembre 2026 : 20, 21, 22, 23, 24, 27, 28
