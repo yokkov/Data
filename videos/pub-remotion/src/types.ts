@@ -5,7 +5,9 @@ export type Scene =
   | (Base & { type: 'panne'; title: string; accent: string })
   | (Base & { type: 'stop'; title: string; text: string })
   | (Base & { type: 'tests'; items: Array<{ at: number; label: string; kind: 'cable' | 'chargeur' | 'poussiere' }>; failAt: number; failText: string })
-  | (Base & { type: 'piece'; intro: string; name: string; accent: string; nameAt: number; photos: [Photo, Photo, Photo] })
+  | (Base & { type: 'piece'; intro: string; name: string; accent: string; nameAt: number; /** zoom ajouté sur la photo centrale (0,5 par défaut) */ zoom?: number; photos: [Photo, Photo, Photo] })
+  | (Base & { type: 'fete'; title: string; accent: string; alertAt: number; alert: string; alertText: string })
+  | (Base & { type: 'pieges'; /** cues : verre [éteindre, ne pas charger], chute [choc], poche [s'asseoir, casse] */ items: Array<{ at: number; label: string; kind: 'verre' | 'chute' | 'poche'; cues: number[] }> })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 
@@ -13,6 +15,8 @@ export type Sub = { s: number; e: number; words: Array<{ w: string; s: number }>
 
 export type PubProps = {
   duration: number;
+  /** neige et guirlande par-dessus toutes les scènes */
+  noel?: boolean;
   audio?: string;
   scenes: Scene[];
   subs: Sub[];

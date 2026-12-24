@@ -16,6 +16,12 @@ export const usePop = (at: number, damping = 14): number => {
   return spring({ frame: frame - Math.round(at * fps), fps, config: { damping, mass: 0.7, stiffness: 160 } });
 };
 
+/** Pseudo-hasard stable 0→1 (même valeur à chaque image). */
+export const hash = (i: number, seed = 1): number => {
+  const x = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
 /** Progression adoucie 0→1. */
 export const ramp = (t: number, from: number, dur: number): number => {
   const x = interpolate(t, [from, from + dur], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });

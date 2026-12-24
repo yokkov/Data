@@ -5,7 +5,7 @@ import type { Scene } from '../types';
 type Props = Extract<Scene, { type: 'tests' }>;
 const PORT_Y = 960;
 
-const Step: React.FC<{ n: number; at: number; current: boolean; failAt: number }> = ({ n, at, current, failAt }) => {
+export const Step: React.FC<{ n: number; at: number; current: boolean; failAt: number }> = ({ n, at, current, failAt }) => {
   const p = usePop(at);
   const f = usePop(failAt + (n - 1) * 0.08, 10);
   const failed = f > 0.05;

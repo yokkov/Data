@@ -8,7 +8,7 @@ const W = 800;
 const H = 960;
 
 /** Vraies photos en éventail, puis zoom sur la pièce centrale. */
-export const Piece: React.FC<Props> = ({ start, intro, name, accent, nameAt, photos }) => {
+export const Piece: React.FC<Props> = ({ start, intro, name, accent, nameAt, zoom: zoomBy = 0.5, photos }) => {
   const t = useTime();
   const fan = [usePop(start + 0.1, 15), usePop(start + 0.22, 15), usePop(start + 0.36, 14)];
   const zoom = ramp(t, nameAt - 0.35, 0.6);
@@ -37,7 +37,7 @@ export const Piece: React.FC<Props> = ({ start, intro, name, accent, nameAt, pho
         const sc = main ? s + 0.12 * zoom : s;
         return (
           <div key={ph.src} style={{ position: 'absolute', left: 540 - W / 2, top: 500, width: W, height: H, borderRadius: 48, overflow: 'hidden', border: `8px solid ${main ? C.yellow : '#fff'}`, boxSizing: 'border-box', boxShadow: '0 40px 90px #000c', opacity: Math.min(1, p * 2) * (main ? 1 : 1 - 0.55 * zoom), transform: `translate(${x * p * (1 + (main ? 0 : zoom * 0.8))}px, ${(1 - p) * 900}px) rotate(${r * p * (main ? 1 - zoom : 1)}deg) scale(${sc})` }}>
-            <div style={{ position: 'absolute', inset: 0, transformOrigin: `${fx * 100}% ${fy * 100}%`, transform: main ? `translateY(${-90 * zoom}px) scale(${1.02 + 0.5 * zoom + 0.03 * (t - start)})` : `scale(${1.03 + 0.04 * (t - start)})` }}>
+            <div style={{ position: 'absolute', inset: 0, transformOrigin: `${fx * 100}% ${fy * 100}%`, transform: main ? `translateY(${-180 * zoomBy * zoom}px) scale(${1.02 + zoomBy * zoom + 0.03 * (t - start)})` : `scale(${1.03 + 0.04 * (t - start)})` }}>
               <Img src={staticFile(ph.src)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               {main ? (
                 <svg viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
