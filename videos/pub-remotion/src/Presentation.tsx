@@ -10,7 +10,7 @@ const INK = '#0c0d12';
 const PAPER = '#ecebe6';
 const ANTON = 'Anton, sans-serif';
 const MARKER = "'Permanent Marker', cursive";
-const CUT = { a: 2.42, b: 7.3, c: 11.3, d: 14.2, e: 18.85 };
+const CUT = { a: 2.42, b: 7.3, c: 11.3, d: 14.2, e: 18.85, f: 24.45 };
 const Dir = React.createContext('');
 const useSrc = () => { const d = React.useContext(Dir); return (f: string) => staticFile(`${d}/${f}`); };
 
@@ -45,19 +45,19 @@ const Ruban: React.FC<{ text: string; w: number }> = ({ text, w }) => (
   <div style={{ width: w, height: 220, background: '#f3efdf', clipPath: 'polygon(0 6%,2% 18%,0 32%,2% 46%,0 60%,2% 76%,0 94%,100% 100%,98% 84%,100% 68%,98% 52%,100% 36%,98% 20%,100% 0)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: 150, color: BLUE, letterSpacing: 2 }}>{text}</div>
 );
 
-/** Tête autocollante ; le ruban est toujours présent sur la bouche. `split` écarte le haut et le bas. */
-const Tete: React.FC<{ w: number; ruban: string; split?: number }> = ({ w, ruban, split = 0 }) => {
+/** Tête autocollante avec ruban sous le menton. `split` écarte le haut et le bas. */
+const Tete: React.FC<{ w: number; photo: 1 | 2 | 3; ruban: string; split?: number }> = ({ w, photo, ruban, split = 0 }) => {
   const src = useSrc();
   const k = w / 980;
   const half = (clip: string, dy: number, r: number) => (
-    <div style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 16px 18px #0006)', transform: `translate(${r * 9}px, ${dy}px) rotate(${r}deg)` }}><Img src={src('tete.png')} style={{ width: 980, height: 1474, clipPath: clip }} /></div>
+    <div style={{ position: 'absolute', inset: 0, filter: 'drop-shadow(0 16px 18px #0006)', transform: `translate(${r * 9}px, ${dy}px) rotate(${r}deg)` }}><Img src={src(`tete${photo}.png`)} style={{ width: 980, height: 1474, clipPath: clip }} /></div>
   );
   return (
     <div style={{ width: w, height: 1474 * k, position: 'relative' }}>
       <div style={{ width: 980, height: 1474, position: 'absolute', left: 0, top: 0, transform: `scale(${k})`, transformOrigin: '0 0' }}>
-        {split > 0 ? <>{half('polygon(0 0,100% 0,100% 47%,0 42.5%)', -70 * split, -2 * split)}{half('polygon(0 42.5%,100% 47%,100% 100%,0 100%)', 70 * split, 2 * split)}</> : half('none', 0, 0)}
-        <div style={{ position: 'absolute', left: 92, top: 600 + 70 * split, width: 320, height: 320, borderRadius: 160, background: BLUE, border: '14px solid #fff', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 170, transform: 'rotate(-14deg)', filter: 'drop-shadow(0 8px 10px #0005)' }}>🔧</div>
-        <div style={{ position: 'absolute', left: 150, top: 820 + 70 * split, transform: 'rotate(-5deg)', filter: 'drop-shadow(0 10px 10px #0006)' }}><Ruban text={ruban} w={700} /></div>
+        {split > 0 ? <>{half('polygon(0 0,100% 0,100% 51%,0 51.5%)', -30 * split, -2 * split)}{half('polygon(0 51.5%,100% 51%,100% 100%,0 100%)', 70 * split, 2 * split)}</> : half('none', 0, 0)}
+        <div style={{ position: 'absolute', left: 700, top: 930 + 70 * split, width: 250, height: 250, borderRadius: 125, background: BLUE, border: '14px solid #fff', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 130, transform: 'rotate(-14deg)', filter: 'drop-shadow(0 8px 10px #0005)' }}>🔧</div>
+        <div style={{ position: 'absolute', left: 120, top: 1185 + 70 * split, transform: 'rotate(-5deg)', filter: 'drop-shadow(0 10px 10px #0006)' }}><Ruban text={ruban} w={700} /></div>
       </div>
     </div>
   );
@@ -71,15 +71,14 @@ const Trait: React.FC<{ d: string; at: number; dur?: number; w?: number; color?:
 const Intro: React.FC = () => {
   const t = useTime();
   const src = useSrc();
-  const p = usePop(-0.3, 13);
   const big = usePop(1.28, 12);
   return (
     <AbsoluteFill style={{ background: '#111' }}>
-      <Img src={src('atelier.jpg')} style={{ position: 'absolute', width: 1080, height: 1920, objectFit: 'cover', filter: 'blur(7px) brightness(.5) saturate(.8)', transform: `scale(${1.12 + t * 0.03})` }} />
-      <div style={{ position: 'absolute', left: 215, top: 640 + (1 - p) * 1300, transform: `rotate(${-4 + 3 * Math.sin(t * 2.4)}deg) scale(${1 + 0.12 * big})`, transformOrigin: '50% 60%' }}><Tete w={650} ruban="SALUT !" /></div>
-      <div style={{ position: 'absolute', left: 90, top: 300, fontFamily: DISPLAY, fontWeight: 800, fontSize: 66, color: '#fff', opacity: 1 }}>À partir de</div>
-      <Pop at={0.55} style={{ left: 80, top: 355, transformOrigin: '0 50%' }}><div style={{ fontFamily: ANTON, fontSize: 194, lineHeight: 1.15, color: '#fff', textShadow: '0 12px 40px #000a' }}>MAINTENANT</div></Pop>
-      <Pop at={1.36} rot={-5} style={{ left: 130, top: 1490 }}><div style={{ fontFamily: ANTON, fontSize: 130, color: '#fff', background: BLUE, padding: '4px 40px 12px', whiteSpace: 'nowrap' }}>JE ME MONTRE !</div></Pop>
+      <OffthreadVideo muted src={src('moi.mp4')} style={{ position: 'absolute', width: 1080, height: 1920, transform: `scale(${1.02 + 0.05 * big + t * 0.01})` }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(#0000 50%, #000b 88%)' }} />
+      <div style={{ position: 'absolute', left: 85, top: 1090, fontFamily: DISPLAY, fontWeight: 800, fontSize: 66, color: '#fff', opacity: 1 }}>À partir de</div>
+      <Pop at={0.55} style={{ left: 80, top: 1140, transformOrigin: '0 50%' }}><div style={{ fontFamily: ANTON, fontSize: 194, lineHeight: 1.15, color: '#fff', textShadow: '0 12px 40px #000a' }}>MAINTENANT</div></Pop>
+      <Pop at={1.36} rot={-5} style={{ left: 130, top: 1400 }}><div style={{ fontFamily: ANTON, fontSize: 130, color: '#fff', background: BLUE, padding: '4px 40px 12px', whiteSpace: 'nowrap' }}>JE ME MONTRE !</div></Pop>
     </AbsoluteFill>
   );
 };
@@ -94,22 +93,22 @@ const Collage: React.FC<{ nom: string; ville: string }> = ({ nom, ville }) => {
   return (
     <AbsoluteFill>
       <Paper />
-      <div style={{ position: 'absolute', left: 255, top: 440, transform: `rotate(${3 * Math.sin(t * 2)}deg) scale(${0.5 + 0.5 * p + 0.025 * (t - CUT.a)})` }}><Tete w={570} ruban={t >= 4.8 ? '+10 ANS' : 'SALUT !'} split={split} /></div>
+      <div style={{ position: 'absolute', left: 255, top: 440, transform: `rotate(${3 * Math.sin(t * 2)}deg) scale(${0.5 + 0.5 * p + 0.025 * (t - CUT.a)})` }}><Tete photo={3} w={570} ruban={t >= 4.8 ? '+10 ANS' : 'SALUT !'} split={split} /></div>
       <Arc id="a1" d="M60 330 Q250 170 520 170" size={62} mots={[{ at: 2.58, w: 'Moi,' }, { at: 2.92, w: "c'est" }]} />
-      <Pop at={3.02} rot={-6} style={{ left: 90, right: 90, top: 205, textAlign: 'center' }}><div style={{ fontFamily: MARKER, fontSize: 178, color: BLUE, lineHeight: 1.1 }}>{nom}</div></Pop>
+      <Pop at={3.02} rot={-6} style={{ left: 90, right: 90, top: 205, textAlign: 'center' }}><div style={{ fontFamily: MARKER, fontSize: Math.min(225, 1420 / nom.length), color: BLUE, lineHeight: 1.1 }}>{nom}</div></Pop>
       <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0 }}>
         <Trait at={3.4} d="M235 430 Q540 385 850 418 M300 456 Q560 425 790 444" />
         <g transform="translate(59 -14) scale(0.89)">
-        <Trait at={4.0} d="M640 790 q105 -70 170 25 q30 105 -85 115 q-130 -5 -115 -100 q10 -60 90 -62" />
+        <Trait at={4.0} d="M575 878 q105 -70 170 25 q30 105 -85 115 q-130 -5 -115 -100 q10 -60 90 -62" />
         <Trait at={4.3} d="M120 700 l60 40 M100 800 l70 6 M135 905 l58 -30" />
         <Trait at={4.45} d="M905 650 l50 50 m0 -50 l-50 50 M905 750 l50 50 m0 -50 l-50 50" />
         </g>
-        <Trait at={6.75} d="M285 1660 Q540 1705 800 1652" w={14} />
+        <Trait at={6.75} d="M285 1688 Q540 1733 800 1680" w={14} />
       </svg>
-      <Pop at={3.7} rot={-7} style={{ left: 60, top: 1120 }}><div style={{ background: INK, color: '#fff', fontFamily: ANTON, fontSize: 92, padding: '4px 30px 10px' }}>TECHNICIEN</div></Pop>
-      <div style={{ position: 'absolute', left: 700, top: 880, transform: `translate(${(1 - phone) * 600}px, ${(1 - phone) * 300}px) rotate(${18 + 5 * Math.sin(t * 3)}deg)`, filter: 'drop-shadow(0 18px 18px #0006)' }}><Img src={src('casse.png')} style={{ width: 270 }} /></div>
-      <Pop at={5.55} rot={3} style={{ left: 0, right: 0, top: 1370, textAlign: 'center' }}><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 60, color: INK }}>je répare les téléphones à</div></Pop>
-      <Pop at={6.6} rot={-3} style={{ left: 0, right: 0, top: 1440, textAlign: 'center' }}><div style={{ fontFamily: ANTON, fontSize: 178, lineHeight: 1.2, color: BLUE }}>{ville}</div></Pop>
+      <Pop at={3.7} rot={-8} style={{ left: 30, top: 930 }}><div style={{ background: INK, color: '#fff', fontFamily: ANTON, fontSize: 80, padding: '4px 26px 10px' }}>TECHNICIEN</div></Pop>
+      <div style={{ position: 'absolute', left: 740, top: 850, transform: `translate(${(1 - phone) * 600}px, ${(1 - phone) * 300}px) rotate(${18 + 5 * Math.sin(t * 3)}deg)`, filter: 'drop-shadow(0 18px 18px #0006)' }}><Img src={src('casse.png')} style={{ width: 270 }} /></div>
+      <Pop at={5.55} rot={3} style={{ left: 0, right: 0, top: 1405, textAlign: 'center' }}><div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 60, color: INK }}>je répare les téléphones à</div></Pop>
+      <Pop at={6.6} rot={-3} style={{ left: 0, right: 0, top: 1468, textAlign: 'center' }}><div style={{ fontFamily: ANTON, fontSize: 178, lineHeight: 1.2, color: BLUE }}>{ville}</div></Pop>
     </AbsoluteFill>
   );
 };
@@ -161,7 +160,7 @@ const Foule: React.FC = () => {
           return <div key={r} style={{ position: 'absolute', left: -1900 + (r % 2 ? 1 : -1) * 90 * u - hash(r) * 200, top: (r - 8.5) * 205, fontFamily: ANTON, fontSize: 190, lineHeight: '205px', color: k === 1 ? INK : BLUE, whiteSpace: 'pre', opacity: ramp(t, said[k] - 0.05, 0.12) }}>{line}</div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: 345, top: 640, transform: `rotate(${-6 + 6 * Math.sin(t * 3)}deg) scale(${1.25 - 0.25 * ramp(t, CUT.c, 2.7)})`, transformOrigin: '50% 50%' }}><Tete w={390} ruban="PFFF…" /></div>
+      <div style={{ position: 'absolute', left: 345, top: 640, transform: `rotate(${-6 + 6 * Math.sin(t * 3)}deg) scale(${1.25 - 0.25 * ramp(t, CUT.c, 2.7)})`, transformOrigin: '50% 50%' }}><Tete photo={1} w={390} ruban="PFFF…" /></div>
     </AbsoluteFill>
   );
 };
@@ -188,7 +187,7 @@ const Repare: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 42%,#31456b,#0b101d 70%)' }}>
       {Array.from({ length: 26 }, (_, i) => <Feuille key={i} i={i} />)}
-      <div style={{ position: 'absolute', left: 290, top: 1010, transform: `rotate(${4 * Math.sin(t * 2.5)}deg)` }}><Tete w={500} ruban={t >= 17.1 ? 'CHRONO !' : 'ÉCOUTE…'} /></div>
+      <div style={{ position: 'absolute', left: 290, top: 1010, transform: `rotate(${4 * Math.sin(t * 2.5)}deg)` }}><Tete photo={2} w={500} ruban={t >= 17.1 ? 'CHRONO !' : 'ÉCOUTE…'} /></div>
       <Panneau at={14.35} out={16.12}>
         <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 64, color: INK, opacity: ramp(t, 14.6, 0.12) }}>Moi, je te dis :</div>
         <div style={{ fontFamily: ANTON, fontSize: 190, whiteSpace: 'nowrap', lineHeight: 1.25, color: BLUE, transform: `scale(${repare})` }}>RÉPARE-LE !</div>
@@ -223,7 +222,7 @@ const Profil: React.FC<Pick<PresentationProps, 'nom' | 'compte' | 'bio'>> = ({ n
       <div style={{ position: 'absolute', left: 120, top: 510, width: 840, height: 1010, borderRadius: 60, background: '#fff', boxShadow: '0 60px 120px #1a245055', padding: 56, boxSizing: 'border-box', transform: `perspective(1800px) translateY(${(1 - p) * 1400}px) rotateY(${-9 + 5 * Math.sin((t - CUT.e) * 1.1)}deg) rotateX(5deg) rotate(1.5deg)`, fontFamily: DISPLAY, color: INK }}>
         <div style={{ textAlign: 'center', fontWeight: 800, fontSize: 48 }}>{compte}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 44, marginTop: 36 }}>
-          <div style={{ width: 250, height: 250, borderRadius: 125, background: BLUE, overflow: 'hidden', position: 'relative', flexShrink: 0 }}><div style={{ position: 'absolute', left: 35, top: 12 }}><Tete w={180} ruban="PRO" /></div></div>
+          <div style={{ width: 250, height: 250, borderRadius: 125, background: BLUE, overflow: 'hidden', position: 'relative', flexShrink: 0 }}><div style={{ position: 'absolute', left: 35, top: -20 }}><Tete photo={3} w={180} ruban="PRO" /></div></div>
           <div><div style={{ fontWeight: 900, fontSize: 62 }}>{nom}</div>{bio.map((b) => <div key={b} style={{ fontWeight: 600, fontSize: 38, lineHeight: 1.45, whiteSpace: 'nowrap' }}>{b}</div>)}</div>
         </div>
         <div style={{ display: 'flex', gap: 26, marginTop: 66 }}>
@@ -234,6 +233,18 @@ const Profil: React.FC<Pick<PresentationProps, 'nom' | 'compte' | 'bio'>> = ({ n
       </div>
       <Pop at={23.45} rot={-7} style={{ left: 190, top: 1500 }}><div style={{ fontFamily: MARKER, fontSize: 118, color: '#fff', background: BLUE, padding: '0 50px 6px', whiteSpace: 'nowrap', boxShadow: '0 20px 50px #0005' }}>Allez, go !</div></Pop>
       {t < 21.8 ? <div style={{ position: 'absolute', left: cx, top: cy, width: 74, height: 74, borderRadius: 37, background: '#1118', border: '5px solid #fff', transform: `scale(${press(19.62) * press(20.98)})` }} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+/** 7. Dernier plan réel, plein cadre. */
+const Fin: React.FC = () => {
+  const { fps } = useVideoConfig();
+  const src = useSrc();
+  return (
+    <AbsoluteFill>
+      <Sequence from={Math.round(CUT.f * fps)} layout="none"><OffthreadVideo muted src={src('fin.mp4')} style={{ width: 1080, height: 1920 }} /></Sequence>
+      <Pop at={CUT.f + 0.1} rot={-5} style={{ left: 130, top: 1330 }}><div style={{ fontFamily: ANTON, fontSize: 150, color: '#fff', background: BLUE, padding: '4px 44px 14px', whiteSpace: 'nowrap' }}>ÉCRIS-MOI !</div></Pop>
     </AbsoluteFill>
   );
 };
@@ -251,7 +262,7 @@ export const Presentation: React.FC<PresentationProps> = ({ dossier, nom, ville,
   useFonts(dossier);
   const cuts = Object.values(CUT);
   const flash = Math.max(0, ...cuts.map((c) => (t >= c ? 1 - (t - c) / 0.16 : 0)));
-  const scene = t < CUT.a ? <Intro /> : t < CUT.b ? <Collage nom={nom} ville={ville} /> : t < CUT.c ? <Mur /> : t < CUT.d ? <Foule /> : t < CUT.e ? <Repare /> : <Profil nom={nom} compte={compte} bio={bio} />;
+  const scene = t < CUT.a ? <Intro /> : t < CUT.b ? <Collage nom={nom} ville={ville} /> : t < CUT.c ? <Mur /> : t < CUT.d ? <Foule /> : t < CUT.e ? <Repare /> : t < CUT.f ? <Profil nom={nom} compte={compte} bio={bio} /> : <Fin />;
   return (
     <Dir.Provider value={dossier}>
       <AbsoluteFill style={{ background: '#000' }}>
