@@ -1,7 +1,7 @@
 import React from 'react';
 import { C, Phone, ramp, useTime } from './lib';
 
-export type Mood = 'content' | 'peur' | 'ko' | 'eteint';
+export type Mood = 'content' | 'triste' | 'peur' | 'ko' | 'eteint';
 
 const CRACKS = ['M60 420 L20 330 L0 300', 'M60 420 L130 340 L170 230 L260 170', 'M60 420 L150 440 L230 400 L300 410', 'M60 420 L90 520 L70 620', 'M60 420 L0 470', 'M130 340 L110 240 L140 120', 'M150 440 L210 540 L200 620', 'M170 230 L250 280 L300 270'];
 
@@ -22,6 +22,7 @@ export const Perso: React.FC<{ width: number; mood: Mood; crackAt?: number; glow
               <g key={x} stroke="none"><ellipse cx={x} cy="260" rx={mood === 'peur' ? 36 : 26} ry={(mood === 'peur' ? 42 : 32) * blink} fill="#fff" /><circle cx={x} cy={mood === 'peur' ? 266 : 260} r={(mood === 'peur' ? 13 : 17) * blink} fill="#0b0b14" /></g>
             ))}
             {mood === 'content' ? <path d="M95 340 Q150 405 205 340" strokeWidth="15" /> : null}
+            {mood === 'triste' ? <><path d="M100 384 Q150 330 200 384" strokeWidth="15" /><path d="M62 206 L118 184 M238 206 L182 184" strokeWidth="11" /><path d={`M95 ${300 + ((t * 60) % 90)} q-13 24 0 32 q13 -8 0 -32`} fill="#bfe6ff" stroke="none" /></> : null}
             {mood === 'peur' ? <><ellipse cx="150" cy="372" rx="26" ry="34" fill="#0b0b14" stroke="none" /><path d="M58 196 L118 178 M242 196 L182 178" strokeWidth="11" /></> : null}
             {mood === 'ko' ? <path d="M95 380 q14 -26 28 0 t28 0 t28 0 t28 0" strokeWidth="13" /> : null}
           </g>

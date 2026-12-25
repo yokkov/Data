@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, staticFile } from 'remotion';
 import { C, DISPLAY, ramp, useTime } from './lib';
+import { Ancien } from './scenes/Ancien';
 import { Cta } from './scenes/Cta';
 import { Fete, Guirlande, Neige } from './scenes/Fete';
 import { Panne } from './scenes/Panne';
@@ -12,7 +13,7 @@ import { Tests } from './scenes/Tests';
 import type { PubProps, Scene, Sub } from './types';
 
 const TRANSITION = 0.16;
-const GLOW: Record<Scene['type'], string> = { panne: C.red, stop: C.yellow, tests: C.blue, piece: '#3b5bff', repare: C.green, cta: C.blue, fete: '#ff8a3d', pieges: '#5a4dff' };
+const GLOW: Record<Scene['type'], string> = { panne: C.red, stop: C.yellow, tests: C.blue, piece: '#3b5bff', repare: C.green, cta: C.blue, fete: '#ff8a3d', pieges: '#5a4dff', ancien: '#4a6cff' };
 
 const render = (s: Scene): React.ReactNode => {
   switch (s.type) {
@@ -23,6 +24,7 @@ const render = (s: Scene): React.ReactNode => {
     case 'repare': return <Repare {...s} />;
     case 'fete': return <Fete {...s} />;
     case 'pieges': return <Pieges {...s} />;
+    case 'ancien': return <Ancien {...s} />;
     case 'cta': return <Cta {...s} />;
   }
 };

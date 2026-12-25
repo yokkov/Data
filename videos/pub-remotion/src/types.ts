@@ -8,6 +8,7 @@ export type Scene =
   | (Base & { type: 'piece'; intro: string; name: string; accent: string; nameAt: number; /** zoom ajouté sur la photo centrale (0,5 par défaut) */ zoom?: number; photos: [Photo, Photo, Photo] })
   | (Base & { type: 'fete'; title: string; accent: string; alertAt: number; alert: string; alertText: string })
   | (Base & { type: 'pieges'; /** cues : verre [éteindre, ne pas charger], chute [choc], poche [s'asseoir, casse] */ items: Array<{ at: number; label: string; kind: 'verre' | 'chute' | 'poche'; cues: number[] }> })
+  | (Base & { type: 'ancien'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'gift' | 'open' | 'bin' | 'screen' | 'battery' | 'fixed' | 'use', number>; uses: Array<{ at: number; icon: string; text: string }> })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 
