@@ -1,0 +1,131 @@
+{
+ "titre": "Ton cadeau vaut moins que tu crois",
+ "date": "2026-12-25",
+ "slug": "cadeau-revente",
+ "style": "b2",
+ "scenes": [
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, dark stage with a warm golden spotlight from above. The figure holds a wrapped gift box with a golden ribbon in both hands in front of its chest, a large golden price tag hangs from the box.",
+   "mouvement": "lifts the gift box slightly and tilts it; golden sparkles drift softly.",
+   "voix": "Tu veux revendre ton cadeau de Noël au prix neuf ? Voilà pourquoi il ne partira pas.",
+   "textes": [
+    {
+     "html": "TON CADEAU<br><r>NE PARTIRA PAS</r>",
+     "top": 180,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": -0.3
+    },
+    {
+     "html": "au prix neuf",
+     "top": 470,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.2
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, dark stage with a warm golden spotlight from above. The figure stands behind a small market table with a single ceramic mug on it and a large plain blank golden price tag with no text and no numbers hanging on the mug, hands resting on the table.",
+   "mouvement": "adjusts the big price tag and steps back; golden light pulses softly.",
+   "voix": "Dès qu'un objet est à toi, tu le trouves plus précieux. Alors tu le mets trop cher.",
+   "textes": [
+    {
+     "html": "CE QUI EST À TOI<br><g>VAUT PLUS</g>",
+     "top": 190,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "à tes yeux",
+     "top": 470,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 3.8
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, dark stage with a warm golden spotlight from above. The figure stands next to a table holding several identical ceramic coffee mugs in a row, one hand resting on the table.",
+   "mouvement": "picks up one mug and sets it down; warm light flickers softly.",
+   "voix": "En mille neuf cent quatre-vingt-dix, des chercheurs ont donné une tasse à la moitié de participants. Puis ils ont ouvert un marché.",
+   "textes": [
+    {
+     "html": "EXPÉRIENCE · 1990",
+     "top": 190,
+     "taille": 52,
+     "petit": true,
+     "anim": "show",
+     "t": 0.4
+    },
+    {
+     "html": "UNE TASSE<br><g>POUR LA MOITIÉ</g>",
+     "top": 270,
+     "taille": 95,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 3.0
+    },
+    {
+     "html": "Kahneman, Knetsch &amp; Thaler",
+     "top": 590,
+     "taille": 44,
+     "petit": true,
+     "anim": "show",
+     "t": 6.5
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, dark stage with a warm golden spotlight from above. The figure holds one ceramic mug high in one hand with a big golden price tag, the other hand open in a questioning gesture.",
+   "mouvement": "holds the mug up high and opens the other hand; the price tag swings gently.",
+   "voix": "Ceux qui avaient reçu la tasse en demandaient bien plus que ce que les autres voulaient payer.",
+   "textes": [
+    {
+     "html": "VENDEURS<br><r>BIEN PLUS CHER</r>",
+     "top": 190,
+     "taille": 100,
+     "interligne": 1,
+     "anim": "pop",
+     "t": 0.6
+    },
+    {
+     "html": "que ce que les acheteurs voulaient payer",
+     "top": 480,
+     "taille": 46,
+     "petit": true,
+     "anim": "show",
+     "t": 4.2
+    }
+   ]
+  },
+  {
+   "image": "ONE single glossy black stick figure only, alone in the frame, no second figure, no pile of coins, large in the frame filling most of the frame height, the head is a completely smooth blank glossy black sphere with no face, no mouth, no marks, dark stage with a warm golden spotlight from above. The figure holds a glossy smartphone in one hand and points at its screen with the other, standing confidently, golden sparkles around.",
+   "mouvement": "points at the phone screen and nods; golden sparkles drift by.",
+   "voix": "L'astuce : regarde à quel prix des objets identiques se sont vraiment vendus, et fixe le tien juste en dessous.",
+   "textes": [
+    {
+     "html": "PRIX <g>VRAIMENT VENDUS</g>",
+     "top": 190,
+     "taille": 88,
+     "anim": "pop",
+     "t": 0.8
+    },
+    {
+     "html": "et mets le tien juste en dessous",
+     "top": 330,
+     "taille": 48,
+     "petit": true,
+     "anim": "show",
+     "t": 4.0
+    }
+   ]
+  }
+ ],
+ "legende": "Tu veux revendre ton cadeau de Noël au prix neuf ? Voilà pourquoi il ne partira pas. 🎁\n\nDès qu'un objet est à toi, tu le trouves plus précieux, alors tu le mets trop cher.\n\n🧠 En 1990, Kahneman, Knetsch et Thaler ont donné une tasse à la moitié de participants, puis ont ouvert un marché. Ceux qui avaient reçu la tasse en demandaient bien plus que ce que les autres voulaient payer (Journal of Political Economy, 1990). On appelle ça l'effet de dotation.\n\n✅ L'astuce : regarde à quel prix des objets identiques se sont vraiment vendus, et fixe le tien juste en dessous.\n\nEt toi, tu as déjà gardé un objet trop cher en vente ? 👇\n\n📌 Enregistre ce Reel avant de mettre ton cadeau en vente.\n\n#vinted #revente #occasion #secondemain #effetdedotation #vendre #psychologieeconomique #leboncoin #le25dumois"
+}
