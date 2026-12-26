@@ -9,6 +9,7 @@ export type Scene =
   | (Base & { type: 'fete'; title: string; accent: string; alertAt: number; alert: string; alertText: string })
   | (Base & { type: 'pieges'; /** cues : verre [éteindre, ne pas charger], chute [choc], poche [s'asseoir, casse] */ items: Array<{ at: number; label: string; kind: 'verre' | 'chute' | 'poche'; cues: number[] }> })
   | (Base & { type: 'ancien'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'gift' | 'open' | 'bin' | 'screen' | 'battery' | 'fixed' | 'use', number>; uses: Array<{ at: number; icon: string; text: string }> })
+  | (Base & { type: 'allo'; titles: Array<{ at: number; top: string; accent: string }>; bulles: Array<{ at: number; text: string; x: number; y: number; size: number }>; /** instants (s) de chaque étape */ cues: Record<'coque' | 'coqueOff' | 'grille' | 'brosse' | 'memo' | 'rec' | 'lecture' | 'rien' | 'pieces' | 'pieces2' | 'repare' | 'pas' | 'pasNon', number> })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 
