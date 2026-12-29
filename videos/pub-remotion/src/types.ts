@@ -12,6 +12,7 @@ export type Scene =
   | (Base & { type: 'allo'; titles: Array<{ at: number; top: string; accent: string }>; bulles: Array<{ at: number; text: string; x: number; y: number; size: number }>; /** instants (s) de chaque étape */ cues: Record<'coque' | 'coqueOff' | 'grille' | 'brosse' | 'memo' | 'rec' | 'lecture' | 'rien' | 'pieces' | 'pieces2' | 'repare' | 'pas' | 'pasNon', number> })
   | (Base & { type: 'flou'; /** photo du viseur et photo de la caméra cassée (public/) */ photo: string; casse: string; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'camera' | 'fete' | 'essuie' | 'essuieGo' | 'coque' | 'coqueOff' | 'film' | 'compare' | 'avant' | 'arriere' | 'encore' | 'vitre' | 'abime' | 'net', number> })
   | (Base & { type: 'tache'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'hier' | 'auj' | 'mange' | 'non' | 'un' | 'appui' | 'interdit' | 'deux' | 'photos' | 'trois' | 'change' | 'chrono', number> })
+  | (Base & { type: 'chaud'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'frigo' | 'interdit' | 'buee' | 'gestes' | 'debranche' | 'coque' | 'ombre' | 'encore' | 'batterie' | 'gonfle' | 'stop' | 'charge', number> })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 
