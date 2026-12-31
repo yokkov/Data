@@ -14,6 +14,8 @@ export type Scene =
   | (Base & { type: 'tache'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'hier' | 'auj' | 'mange' | 'non' | 'un' | 'appui' | 'interdit' | 'deux' | 'photos' | 'trois' | 'change' | 'chrono', number> })
   | (Base & { type: 'chaud'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'frigo' | 'interdit' | 'buee' | 'gestes' | 'debranche' | 'coque' | 'ombre' | 'encore' | 'batterie' | 'gonfle' | 'stop' | 'charge', number> })
   | (Base & { type: 'semaine'; titles: Array<{ at: number; top: string; accent: string }>; /** début (s) de lundi à vendredi */ jours: number[]; cues: Record<'coupe' | 'pluie' | 'eau' | 'attends' | 'change' | 'chrono', number> })
+  | (Base & { type: 'voeux'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'quoi' | 'cher' | 'escalier' | 'toilettes' | 'plouf' | 'nuit' | 'pour' | 'minuit' | 'repare', number> })
+  | (Base & { type: 'bonneannee'; accent: string; badge: string; city: string })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 

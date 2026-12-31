@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, staticFile } from 'remotion';
 import { C, DISPLAY, ramp, useTime } from './lib';
 import { Allo } from './scenes/Allo';
 import { Ancien } from './scenes/Ancien';
+import { BonneAnnee, Voeux } from './scenes/Voeux';
 import { Chaud } from './scenes/Chaud';
 import { Cta } from './scenes/Cta';
 import { Fete, Guirlande, Neige } from './scenes/Fete';
@@ -18,7 +19,7 @@ import { Tests } from './scenes/Tests';
 import type { PubProps, Scene, Sub } from './types';
 
 const TRANSITION = 0.16;
-const GLOW: Record<Scene['type'], string> = { panne: C.red, stop: C.yellow, tests: C.blue, piece: '#3b5bff', repare: C.green, cta: C.blue, fete: '#ff8a3d', pieges: '#5a4dff', ancien: '#4a6cff', allo: '#ff4a5e', flou: '#3d6bff', tache: '#7b2cff', chaud: '#ff3b2e', semaine: '#2e8bff' };
+const GLOW: Record<Scene['type'], string> = { panne: C.red, stop: C.yellow, tests: C.blue, piece: '#3b5bff', repare: C.green, cta: C.blue, fete: '#ff8a3d', pieges: '#5a4dff', ancien: '#4a6cff', allo: '#ff4a5e', flou: '#3d6bff', tache: '#7b2cff', chaud: '#ff3b2e', semaine: '#2e8bff', voeux: '#ff9d42', bonneannee: '#2e8bff' };
 
 const render = (s: Scene): React.ReactNode => {
   switch (s.type) {
@@ -35,6 +36,8 @@ const render = (s: Scene): React.ReactNode => {
     case 'tache': return <Tache {...s} />;
     case 'chaud': return <Chaud {...s} />;
     case 'semaine': return <Semaine {...s} />;
+    case 'voeux': return <Voeux {...s} />;
+    case 'bonneannee': return <BonneAnnee {...s} />;
     case 'cta': return <Cta {...s} />;
   }
 };
