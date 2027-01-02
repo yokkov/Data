@@ -35,7 +35,7 @@ Accroche, explication en 2 lignes, astuce (✍️), question (👇), « 📌 Enr
 8 à 10 hashtags parmi : #argent #budget #epargne #financespersonnelles #educationfinanciere #consommation #psychologie #astuce #reels.
 
 ## Publication (après le « ok »)
-Composio, compte **`instagram_ruer-sence`** (ig_user_id **29333763639608452**). Passer `account` explicitement dans chaque appel.
+Composio, compte **`instagram_javer-tall` (reconnecté le 02/01/2027 ; l'ancien `instagram_ruer-sence` est invalidé par Facebook)** (ig_user_id **29333763639608452**). Passer `account` explicitement dans chaque appel.
 Avant de publier, vérifier avec `INSTAGRAM_GET_USER_INFO` (ou équivalent) que le compte est bien @le_25_du_mois.
 REELS, share_to_feed true, thumb_offset 1500, puis PUBLISH (max_wait_seconds 120), puis lien du post.
 Heure par défaut : 20 h 30 (Paris), avec send_later.

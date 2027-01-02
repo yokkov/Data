@@ -34,4 +34,5 @@ Publication : 20 h 30 (Paris), après le « ok » de l'utilisateur. Les posts de
 | 2026-12-25 | Pourquoi tu dépenses plus juste après la paie (et galères le 25) | Stephens, 2006 (Economic Journal) | à faire |
 | 2026-12-27 | Pourquoi tu n'arrives pas à revendre ce cadeau (effet de dotation) | Kahneman, Knetsch & Thaler, 1990 (Journal of Political Economy) | à faire |
 | 2026-12-29 | Soldes : une simple étiquette « promo » suffit à faire vendre, même sans baisse de prix | Inman, McAlister & Hoyer, 1990 (Journal of Consumer Research) | à faire |
+| 2026-12-30 (tendance) | J'épargne plus = aucun plan (plan si… alors…) | Gollwitzer, 1999 (American Psychologist) ; Gollwitzer & Sheeran, 2006 | publié 02/01/2027 10:55 (retard : connexion Instagram coupée 26/12-02/01) — https://www.instagram.com/reel/DhsNfk5oRar/ |
 | 2026-12-31 | L'effet « nouveau départ » : pourquoi le 1er janvier est le meilleur jour pour lancer ton épargne | Dai, Milkman & Riis, 2014 (Management Science) | à faire |
