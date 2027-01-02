@@ -17,6 +17,7 @@ export type Scene =
   | (Base & { type: 'voeux'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'quoi' | 'cher' | 'escalier' | 'toilettes' | 'plouf' | 'nuit' | 'pour' | 'minuit' | 'repare', number> })
   | (Base & { type: 'bonneannee'; accent: string; badge: string; city: string })
   | (Base & { type: 'quiz'; titles: Array<{ at: number; top: string; accent: string }>; reponses: Array<{ at: number; lettre: string; texte: string }>; /** indice de la bonne réponse */ bonne: number; cues: Record<'casse' | 'trois' | 'deux' | 'un' | 'verdict' | 'scotch' | 'verre' | 'attention' | 'rien', number> })
+  | (Base & { type: 'disco'; titles: Array<{ at: number; top: string; accent: string }>; /** instants (s) de chaque étape */ cues: Record<'nuit' | 'stop' | 'redemarre' | 'encore' | 'ecran' | 'nappe' | 'chute' | 'soir' | 'noir' | 'fin', number> })
   | (Base & { type: 'repare'; title: string; accent: string })
   | (Base & { type: 'cta'; title: string; accent: string; bubbles: Array<{ at: number; text: string }>; badge: string; city: string });
 
